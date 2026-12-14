@@ -763,7 +763,7 @@
     "scripts/p3cb/accept.py": "2b28d57da8ee8aac2b08f937efd879ee505b769fabdb660ff95683f02969f595",
     "scripts/p3fb/run.ps1": "6fe9e1f74217d401e4f3f41684148d06acb28024352f951971a5c673fcb7d454",
     "scripts/p3fb/accept.py": "c41d1da6b03c3900b2947b82898cbffcb9d5bdf42d9b8ebeabd2be76efdebe31",
-    "contracts/README.md": "c6b0c8f0a3c8323566ec3733b59e3af0098c3b600d7720b22ec1cb553fbd48d7",
+    "contracts/README.md": "33bef2e15abaeff7dfe5e3bf7267f5da925d2167c53e830be69184194849506b",
     "contracts/2.4.0/common.schema.json": "2bec27cd8f42a7ca33d0790c1e79feb7b9821a31b964806a12dbb9e6e6658b6d",
     "contracts/2.4.0/value-graph.schema.json": "4cc3619df97d7319fa5356ed626a7462ca1e75a88c81d224c0145e1f40d5555a",
     "contracts/2.4.0/preview-scenario.schema.json": "43268382d58106c6210c5bfacfa5b68a7fb7614fe39b8c83a7fd5e84c28350a0",
