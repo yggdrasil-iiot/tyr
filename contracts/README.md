@@ -1,6 +1,6 @@
 # Týr 데이터 계약 1.0.0
 
-규범 파일은 1.0.0/*.schema.json이다. JSON Schema Draft 2020-12를 사용한다. common은 공통 정의이며 나머지 10개는 문서 종류별 스키마다.
+규범 파일은 1.0.0/*.schema.json이다. JSON Schema Draft 2020-12를 사용한다. common은 공통 정의이며 나머지 11개는 문서 종류별 스키마다.
 
 | 문서 종류 | 역할 |
 |---|---|
@@ -14,6 +14,7 @@
 | mapping-proposal | 제출 파일·ID·버전·바이트 해시 |
 | validation-report | 특정 proposal 해시에 대한 결과 |
 | mapping-release | proposal과 고정 파일 목록·로컬 승인 기록 |
+| governance-assessment | 분석한 proposalSha256과 정준 bindings, 표본 valueOutcomes, projectionLosses, changeAssessments 기록 |
 
 ## 형식과 관계 검증
 
@@ -126,3 +127,26 @@ common/value-graph만 추가한다. 2.5.0 그래프의 기존 노드와 sqrt/cla
 ## 2.12.0 논리 구조·구조 배열
 
 semantic-definition/mapping-set/common만 추가한다. Structure/StructureArray의 inline members, shape/lowerBounds와 member/index 경로를 선언한다. 깊이 8·정의 256·확장 말단 256·rank 3의 bounded 논리 모델이며 native byte 배치는 정의하지 않는다. 기존 64개 schema와 workspace 2.0.0·SQLite 테이블·publication envelope는 유지한다. [상세](../docs/P3-E-LOGICAL-STRUCTURES.md).
+
+## 2.10.0·2.13.0~2.27.0 버전 색인
+
+`contracts/`에는 이 README에서 다루지 않은 2.10.0과 2.13.0~2.27.0 버전도 있다. 아래 표는 버전별로 각 디렉터리의 스키마 파일과 그 버전을 설명하는 설계 문서를 정리한다.
+
+| 버전 | 스키마 | 설명 문서 |
+|---|---|---|
+| 2.10.0 | common, source-definition | [A07-SOURCE-VIEWS](../docs/A07-SOURCE-VIEWS.md) |
+| 2.13.0 | common, value-graph | [P3-F-GRAPH-CANDIDATES](../docs/P3-F-GRAPH-CANDIDATES.md) |
+| 2.14.0 | common, import-batch | [P4-A-IMPORT-RECONCILIATION](../docs/P4-A-IMPORT-RECONCILIATION.md) |
+| 2.15.0 | common, value-graph | [P3-C-BOUNDED-ARITHMETIC](../docs/P3-C-BOUNDED-ARITHMETIC.md) |
+| 2.16.0 | semantic-catalog | [P6-SEMANTIC-CATALOG](../docs/P6-SEMANTIC-CATALOG.md) |
+| 2.17.0 | common, value-graph | [P3-F-CROSS-GRAPH](../docs/P3-F-CROSS-GRAPH.md) |
+| 2.18.0 | common, mapping-proposal, semantic-lifecycle | [P6-SEMANTIC-LIFECYCLE](../docs/P6-SEMANTIC-LIFECYCLE.md) |
+| 2.19.0 | common, mapping-proposal, mapping-template, template-application | [P6-MAPPING-TEMPLATES](../docs/P6-MAPPING-TEMPLATES.md) |
+| 2.20.0 | common, mapping-proposal, record-mapping, virtual-result-set | [P4-C-RECORD-MAPPINGS](../docs/P4-C-RECORD-MAPPINGS.md) |
+| 2.21.0 | common, mapping-proposal, object-preview-scenario, preview-scenario, source-definition | [P4-D-MIXED-OBJECTS](../docs/P4-D-MIXED-OBJECTS.md) |
+| 2.22.0 | broadcast-scenario, common, mapping-proposal, record-mapping | [P4-E-RECORD-BROADCAST](../docs/P4-E-RECORD-BROADCAST.md) |
+| 2.23.0 | common, equipment-hierarchy, mapping-proposal | [P4-G-EQUIPMENT-HIERARCHY](../docs/P4-G-EQUIPMENT-HIERARCHY.md) |
+| 2.24.0 | common, mapping-proposal, metric-definition | [P4-H-METRIC-DEFINITION](../docs/P4-H-METRIC-DEFINITION.md) |
+| 2.25.0 | command-binding, common, mapping-proposal | [P4-I-COMMAND-BINDING](../docs/P4-I-COMMAND-BINDING.md) |
+| 2.26.0 | command-binding, common, mapping-proposal | [P4-I-COMMAND-BINDING](../docs/P4-I-COMMAND-BINDING.md) · [P4-J-ATTRIBUTION-RULE](../docs/P4-J-ATTRIBUTION-RULE.md) |
+| 2.27.0 | attribution-rule, common, impact-rule, mapping-proposal, source-definition | [P4-J-ATTRIBUTION-RULE](../docs/P4-J-ATTRIBUTION-RULE.md) |
