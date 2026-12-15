@@ -17,7 +17,7 @@ Tyr (Týr)는 작성·검토, Mimir (Mímir)는 후보 도출과 vendor 설정 �
 
 ## 저장소 포함 범위
 
-코드·계약·재현용 합성 fixture·설계/사용 문서·Markdown 검증 기록과 함께 불변성 테스트가 읽는 `docs/verification` 아래 일부 JSON 파일(기준선 핀과 검증 기록, `.gitignore`에 명시된 약 22개 파일)을 버전 관리한다. build/ 산출물, 로컬 SQLite와 백업/제출 폴더, 의존성, 개인 키·환경 설정, docs/verification의 원시 로그/캡처/테스트 결과는 로컬에 보존하고 커밋에서 제외한다. 문서가 참조하는 원시 검증 파일은 해당 로컬 실행 환경에서만 존재할 수 있다.
+코드·계약·재현용 합성 fixture·설계/사용 문서·Markdown 검증 기록과 함께 불변성 테스트가 읽는 `docs/verification` 아래 일부 JSON 파일(기준선 핀과 검증 기록, `.gitignore`에 명시된 약 22개 파일)을 버전 관리한다. build/ 산출물, 로컬 SQLite와 백업/제출 폴더, 의존성, 개인 키·환경 설정, docs/verification의 원시 로그/캡처/테스트 결과는 로컬에 보존하고 커밋에서 제외한다. 문서가 참조하는 원시 검증 파일은 그 로컬 실행 환경에만 있을 수 있다.
 
 기존 fixture와 참조 무결성의 SHA-256을 보존하기 위해 Git의 줄바꿈 자동 변환을 사용하지 않는다. 줄바꿈 정규화가 필요하면 관련 해시/manifest 재생성과 별도 검증을 동반한다.
 
@@ -30,7 +30,7 @@ Tyr (Týr)는 작성·검토, Mimir (Mímir)는 후보 도출과 vendor 설정 �
 
 검증: python scripts/validate_contracts.py --deny-network
 
-P0·P1은 가상 문서·설정으로 정준 의미의 수렴·구분·수치/투영 손실·의미 변경을 검증한다. [검증 기준](docs/P1-GOVERNANCE-CRITERIA.md)을 따른다. 실제 장치 통신은 완료 조건에서 제외하며 실제 원본의 대표성은 P4/P7에서 확장한다.
+P0·P1은 가상 문서·설정으로 기준 의미의 수렴·구분·수치/생성 손실·의미 변경을 검증한다. [검증 기준](docs/P1-GOVERNANCE-CRITERIA.md)을 따른다. 실제 장치 통신은 완료 조건에서 제외하며 실제 원본의 대표성은 P4/P7에서 확장한다.
 
 
 ## 로컬 작성 화면
@@ -98,7 +98,7 @@ Tyr 폴더에서 python backend/server.py를 실행하고 출력된 로컬 주�
 
 ## P7 오프라인 수용
 
-최초 P7 실행에서는 기존 fixture와 화면·복제 SQLite 저장 경로를 검증했고 A01~A16 중 14개 충족, 전체 워드/비트 view A07 및 PC 전체 네트워크 격리 A14는 부분 충족이다. 실제 현장 자료·독립 검토·시간 측정 PoV는 미수행이다. [실행 결과](docs/verification/P7-RESULTS.md) · [재현·PoV 절차](docs/P7-OFFLINE-ACCEPTANCE.md). 장치·외부 SQL·쓰기 실행은 제외한다.
+최초 P7 실행에서는 기존 fixture와 화면·복제 SQLite 저장 경로를 검증했고 A01~A16 중 14개 충족, 전체 워드/비트 view A07 및 PC 전체 네트워크 격리 A14는 부분 충족이다. 실제 현장 자료·독립 검토·시간 측정 PoV는 하지 않았다. [실행 결과](docs/verification/P7-RESULTS.md) · [재현·PoV 절차](docs/P7-OFFLINE-ACCEPTANCE.md). 장치·외부 SQL·쓰기 실행은 제외한다.
 
 
 ## A07 명시적 source view
@@ -108,7 +108,7 @@ Tyr 폴더에서 python backend/server.py를 실행하고 출력된 로컬 주�
 
 ## P7 A14 실제 네트워크 격리 수용
 
-브라우저·Python·Java 전체를 Linux OS network namespace에서 localhost만 가능한 상태로 실행해 작성·저장·미리보기·Bifrost 서명 승인·파일 발행·재조회와 740개 기존 검증을 통과했다. 기존 view 편집 ID 처리 버그를 수정했고 계약·SQLite 스키마는 유지했다. [결과](docs/verification/A14-RESULTS.md) · [설계·재현](docs/A14-NETWORK-ISOLATION.md). 호스트 Windows 전체 방화벽과 실제 현장 PoV는 별도 미수행이다.
+브라우저·Python·Java 전체를 Linux OS network namespace에서 localhost만 가능한 상태로 실행해 작성·저장·미리보기·Bifrost 서명 승인·파일 발행·재조회와 740개 기존 검증을 통과했다. 기존 view 편집 ID 처리 버그를 수정했고 계약·SQLite 스키마는 유지했다. [결과](docs/verification/A14-RESULTS.md) · [설계·재현](docs/A14-NETWORK-ISOLATION.md). 호스트 Windows 전체 방화벽과 실제 현장 PoV는 별도로 하지 않았다.
 
 
 ## P3-C B 제한 sqrt·clamp
