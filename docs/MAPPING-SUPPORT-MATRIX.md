@@ -41,7 +41,7 @@ Ignition UDT의 멤버별 경로·매개변수·override와 Kepware Complex Tags
 - [Ignition 8.1 UDT Inheritance](https://www.docs.inductiveautomation.com/docs/8.1/platform/tags/user-defined-types-udts/udt-inheritance): MP03
 - [Kepware Complex Tags](https://support.ptc.com/help/kepware/kepwareplus/en/kepwareplus/advanced-tags/complex-tags.html): MP02, MP16
 - [Kepware Derived Tags](https://support.ptc.com/help/kepware/kepwareplus/en/kepwareplus/advanced-tags/derived-tags.html): MP11
-- [Kepware Scaling](https://www.ptc.com/help/kepware/kepware_server/en/kepware/server/scaling.html): MP10
+- [Kepware Scaling](https://support.ptc.com/help/kepware/kepware_server/en/kepware/server/scaling.html): MP10
 - [Beckhoff OPC UA StructuredTypes](https://infosys.beckhoff.com/content/1033/ts6100_tc2_opcua_server/15563544971.html): MP04
 - [Ignition 8.1 Mitsubishi TCP Driver](https://www.docs.inductiveautomation.com/docs/8.1/ignition-modules/opc-ua/opc-ua-drivers/mitsubishi-tcp-driver): MP06, MP07, MP08, MP09
 - [Ignition 8.1 Siemens Driver / Addressing](https://www.docs.inductiveautomation.com/docs/8.1/ignition-modules/opc-ua/opc-ua-drivers/siemens): MP08, MP09, MP11
