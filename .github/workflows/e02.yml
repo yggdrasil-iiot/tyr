@@ -1,0 +1,92 @@
+# E02 (Mimir, Tyr, Bifrost): scripts/e02_gate.py runs the real Mimir CLI and Bifrost's gates jar, each built from
+# its own checkout at a pinned full commit SHA, as separate processes. Nothing from either repository is linked
+# into Tyr. The pins are workflow_dispatch inputs; pull requests and pushes use the defaults below.
+name: E02 Mimir-Tyr-Bifrost gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mimir_commit:
+        description: Mimir commit (full 40-character SHA)
+        required: true
+        default: a4ea7481fb5de6c698ed99254e8be0772b58d261
+      bifrost_commit:
+        description: Bifrost commit (full 40-character SHA)
+        required: true
+        default: 4d80b35ee2646fcefead70683a2701385ad069a0
+
+permissions:
+  contents: read
+
+env:
+  MIMIR_COMMIT: ${{ inputs.mimir_commit || 'a4ea7481fb5de6c698ed99254e8be0772b58d261' }}
+  BIFROST_COMMIT: ${{ inputs.bifrost_commit || '4d80b35ee2646fcefead70683a2701385ad069a0' }}
+
+jobs:
+  e02:
+    name: E02 gate (MI-02, TY-02)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tyr
+
+      - name: Check out Mimir at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: yggdrasil-iiot/mimir
+          ref: ${{ env.MIMIR_COMMIT }}
+          path: mimir
+
+      - name: Check out Bifrost at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: yggdrasil-iiot/bifrost
+          ref: ${{ env.BIFROST_COMMIT }}
+          path: bifrost
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tyr/requirements-contracts.txt
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: maven
+
+      - name: Build the Mimir CLI
+        working-directory: mimir
+        run: mvn -B -ntp -q package -DskipTests
+
+      - name: Build Bifrost's gates CLI
+        working-directory: bifrost
+        run: mvn -B -ntp -q -pl gates -am package -DskipTests
+
+      - name: Install pinned contract dependencies
+        working-directory: tyr
+        run: python -m pip install -r requirements-contracts.txt
+
+      - name: E02 gate
+        working-directory: tyr
+        run: >-
+          python -B scripts/e02_gate.py
+          --mimir ../mimir --mimir-commit "$MIMIR_COMMIT"
+          --bifrost ../bifrost --bifrost-commit "$BIFROST_COMMIT"
+          --run-id "${{ github.run_id }}-${{ github.run_attempt }}"
+
+      - name: Upload the E02 report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e02-report
+          path: |
+            tyr/build/e02/reports/*/summary.json
+            tyr/build/e02/reports/*/versions.json
+          if-no-files-found: warn
