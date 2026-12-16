@@ -31,6 +31,43 @@ jobs:
           repository: yggdrasil-iiot/bifrost
           path: bifrost
 
+      - name: Check out Vor at the commit TY-01's expectations were copied from
+        uses: actions/checkout@v4
+        with:
+          repository: yggdrasil-iiot/vor
+          ref: 53b78c421a6a8c67e617ecdafa427158f248f44b
+          path: vor
+
+      - name: TY-01 Vor expectations still match their pinned source files
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          q = json.loads(pathlib.Path("tyr/fixtures/ty01/q-cases.json").read_text(encoding="utf-8"))
+          for rel, pin in q["vor"]["files"].items():
+              got = hashlib.sha256(pathlib.Path("vor", rel).read_bytes()).hexdigest()
+              assert got == pin, f"vor/{rel}: {got} != {pin}"
+              print("ok", rel)
+          PY
+
+      - name: Check out Mimir at the commit the MI-02 hand-off fixtures were copied from
+        uses: actions/checkout@v4
+        with:
+          repository: yggdrasil-iiot/mimir
+          ref: a4ea7481fb5de6c698ed99254e8be0772b58d261
+          path: mimir
+
+      - name: MI-02 fixtures are byte copies of Mimir's hand-off set
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          m = json.loads(pathlib.Path("tyr/fixtures/mi02/MANIFEST.json").read_text(encoding="utf-8"))
+          src = m["source"]
+          for rel in m["files"]:
+              theirs = pathlib.Path("mimir", src["export"]["path"]) if rel == "source/export.json" else pathlib.Path("mimir", src["path"], rel)
+              assert pathlib.Path("tyr/fixtures/mi02", rel).read_bytes() == theirs.read_bytes(), rel
+              print("ok", rel)
+          PY
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
