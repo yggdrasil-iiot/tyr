@@ -1,0 +1,9 @@
+{
+  "about": "E02 cases that are expected to report BLOCKED. e02_gate.py exits 0 only if every case is PASS or is listed here with the same reason and reports BLOCKED. A listed case that reports anything else (PASS included) fails the gate, so the entry has to be removed when the blocker is gone.",
+  "cases": [
+    {
+      "caseId": "E02-XLINK-SNAPSHOT-TO-SUBMISSION",
+      "reason": "Tyr P4-F D (adoption and submission of interpretation snapshots) not implemented; see docs/P4-F-A2-INTAKE.md section 5"
+    }
+  ]
+}
