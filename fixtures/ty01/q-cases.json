@@ -1,0 +1,52 @@
+{
+  "about": "TY-01: the shared observation-quality inputs Q01-Q11 in the plan's relative coordinates (100000 ms = T), the Tyr preview result each must give, and the usability Vor gives under the same temporal policy. Vor expectations are copied from Vor's own tests at the pinned commit; 'basis' names the test, or 'rule' where Vor has no test vector and the value follows the check order in vor/src/vor/verdict.py at that commit. Tyr does not import Vor.",
+  "T": "2026-12-16T00:00:00+00:00",
+  "coordinateOfT": 100000,
+  "policy": {"timestampBasis": "source", "maxAgeMs": 5000, "maxSkewMs": 0, "uncertainInput": "reject", "missingInput": "reject", "badInput": "propagate", "assembly": "latest"},
+  "vor": {
+    "repository": "yggdrasil-iiot/vor",
+    "commit": "53b78c421a6a8c67e617ecdafa427158f248f44b",
+    "files": {
+      "tests/test_refusal_table.py": "ecb77bbe0fcf84c9631fb50c00ac662a44c517880180eda1060a36f1d9b57ac4",
+      "src/vor/verdict.py": "7a766fe4afa6742c6ff7ce503a2238493ebfc8502820c35d5b2518bf43e217a7",
+      "src/vor/release.py": "aacfe9427ecdbf8269bf5ca1f51d1bc5f34d1868187f1480fb216e6623e3031b",
+      "tests/fixtures/registries/active/mappings/releases/vor-read/1.0.0/payload/mappings/0.json": "0cfbc62562b703d2f4272ddec191b22dfa377ebea33f583668e45ee2bfe414df"
+    },
+    "policySource": "tests/fixtures/registries/active/mappings/releases/vor-read/1.0.0/payload/mappings/0.json mappings[0].temporalPolicy (mixer1-mapping/temp), equal to Tyr's fixtures/command-binding/workspace.json mixer1-mapping/temp"
+  },
+  "correspondence": {
+    "quality.bad-input": ["bad-quality", "sample-unknown"],
+    "quality.uncertain-input": ["uncertain-rejected"],
+    "quality.invalid": ["sample-unknown"],
+    "time.timestamp-missing": ["sample-unknown"],
+    "time.stale-input": ["stale"],
+    "time.future-input": ["future-sample"],
+    "sample.missing": ["no-sample"],
+    "sample.missing-value": ["sample-unknown"],
+    "sample.numeric": ["sample-unknown"],
+    "conversion:invalid-value": ["invalid-value"]
+  },
+  "cases": [
+    {"id": "Q01", "input": {"status": 0, "value": 42.0, "t": 99000}, "tyr": {"usable": true, "codes": []}, "vor": {"usable": true, "reason": null, "basis": "test_answer_from_bifrost_bytes"}},
+    {"id": "Q02-upper", "input": {"status": 0, "value": 42.5, "t": 99000}, "tyr": {"usable": true, "codes": []}, "vor": {"usable": true, "reason": null, "basis": "rule: no tolerance check in Vor; a valid Good sample is usable"}},
+    {"id": "Q02-lower", "input": {"status": 0, "value": 41.5, "t": 99000}, "tyr": {"usable": true, "codes": []}, "vor": {"usable": true, "reason": null, "basis": "rule: no tolerance check in Vor; a valid Good sample is usable"}},
+    {"id": "Q03", "input": {"status": 0, "value": 42.6, "t": 99000}, "tyr": {"usable": true, "codes": []}, "vor": {"usable": true, "reason": null, "basis": "rule: no tolerance check in Vor; a valid Good sample is usable"}},
+    {"id": "Q04-42.0", "input": {"status": 2147483648, "value": 42.0, "t": 99000}, "tyr": {"usable": false, "codes": ["quality.bad-input"]}, "vor": {"usable": false, "reason": "bad-quality", "basis": "test_bad_quality (0x808B0000, same severity bits 10)"}},
+    {"id": "Q04-42.6", "input": {"status": 2147483648, "value": 42.6, "t": 99000}, "tyr": {"usable": false, "codes": ["quality.bad-input"]}, "vor": {"usable": false, "reason": "bad-quality", "basis": "test_bad_quality (0x808B0000, same severity bits 10)"}},
+    {"id": "Q04-no-value", "input": {"status": 2147483648, "value": null, "t": 99000}, "tyr": {"usable": false, "codes": ["quality.bad-input", "sample.missing-value"]}, "vor": {"usable": false, "reason": "sample-unknown", "basis": "rule: value missing on a numeric field is sample-unknown, checked before quality"}},
+    {"id": "Q05-42.0", "input": {"status": 1073741824, "value": 42.0, "t": 99000}, "tyr": {"usable": false, "codes": ["quality.uncertain-input"]}, "vor": {"usable": false, "reason": "uncertain-rejected", "basis": "test_uncertain_rejected (0x40900000, same severity bits 01)"}},
+    {"id": "Q05-42.6", "input": {"status": 1073741824, "value": 42.6, "t": 99000}, "tyr": {"usable": false, "codes": ["quality.uncertain-input"]}, "vor": {"usable": false, "reason": "uncertain-rejected", "basis": "test_uncertain_rejected (0x40900000, same severity bits 01)"}},
+    {"id": "Q06-5000", "input": {"status": 0, "value": 42.0, "t": 95000}, "tyr": {"usable": true, "codes": []}, "vor": {"usable": true, "reason": null, "basis": "rule: stale only when age > maxAgeMs; no Vor vector at exactly 5000 ms"}},
+    {"id": "Q06-5001", "input": {"status": 0, "value": 42.0, "t": 94999}, "tyr": {"usable": false, "codes": ["time.stale-input"]}, "vor": {"usable": false, "reason": "stale", "basis": "test_stale (ageMs 5001)"}},
+    {"id": "Q07", "input": {"status": 0, "value": 42.0, "t": 100001}, "tyr": {"usable": false, "codes": ["time.future-input"]}, "vor": {"usable": false, "reason": "future-sample", "basis": "test_future_sample (+1 ms)"}},
+    {"id": "Q08-status", "input": {"status": null, "value": 42.0, "t": 99000}, "tyr": {"usable": false, "codes": ["quality.invalid"]}, "vor": {"usable": false, "reason": "sample-unknown", "basis": "test_sample_unknown[status None]"}},
+    {"id": "Q08-time", "input": {"status": 0, "value": 42.0, "t": null}, "tyr": {"usable": false, "codes": ["time.timestamp-missing"]}, "vor": {"usable": false, "reason": "sample-unknown", "basis": "test_sample_unknown[timestamp None]"}},
+    {"id": "Q09-exception", "input": {"read": "exception"}, "tyr": {"usable": false, "codes": ["sample.missing"]}, "vor": {"usable": false, "reason": "no-sample", "basis": "test_no_sample"}},
+    {"id": "Q09-timeout", "input": {"read": "timeout"}, "tyr": {"usable": false, "codes": ["sample.missing"]}, "vor": {"usable": false, "reason": "no-sample", "basis": "test_no_sample"}},
+    {"id": "Q09-good-no-value", "input": {"status": 0, "value": null, "t": 99000}, "tyr": {"usable": false, "codes": ["sample.missing-value"]}, "vor": {"usable": false, "reason": "sample-unknown", "basis": "rule: value missing on a numeric field is sample-unknown"}},
+    {"id": "Q09-good-non-numeric", "input": {"status": 0, "value": "abc", "t": 99000}, "tyr": {"usable": false, "codes": ["sample.numeric"]}, "vor": {"usable": false, "reason": "sample-unknown", "basis": "rule: a non-numeric value on a numeric field is sample-unknown"}},
+    {"id": "Q10-NaN", "input": {"status": 0, "value": {"nonFinite": "NaN"}, "t": 99000}, "tyr": {"usable": false, "codes": ["conversion:invalid-value"]}, "vor": {"usable": false, "reason": "invalid-value", "basis": "test_invalid_value[nan]"}},
+    {"id": "Q10-+Infinity", "input": {"status": 0, "value": {"nonFinite": "+Infinity"}, "t": 99000}, "tyr": {"usable": false, "codes": ["conversion:invalid-value"]}, "vor": {"usable": false, "reason": "invalid-value", "basis": "test_invalid_value[inf]"}},
+    {"id": "Q10--Infinity", "input": {"status": 0, "value": {"nonFinite": "-Infinity"}, "t": 99000}, "tyr": {"usable": false, "codes": ["conversion:invalid-value"]}, "vor": {"usable": false, "reason": "invalid-value", "basis": "test_invalid_value[-inf]"}}
+  ]
+}

@@ -16,6 +16,16 @@ def schema(kind,doc):
 def manifest_digest(files):
     return hashlib.sha256("".join(p+"\t"+h+"\n" for p,h in sorted(files.items())).encode()).hexdigest()
 def _fault(point):pass # Test-only process interruption seam, no request parameter.
+def policy_problems(state,mapping_ids):
+    """Temporal policies of the chosen mapping sets that the contract does not support, one reason each (submit-side check)."""
+    out=[]
+    for m in state.get("mappings",[]):
+        if m.get("id") not in mapping_ids:continue
+        for e in vc.schema_validator("mapping-set",m["schemaVersion"]).iter_errors(m):
+            path=list(e.absolute_path)
+            if len(path)>=3 and path[0]=="mappings" and path[2]=="temporalPolicy":
+                out.append(m["id"]+"/"+str(m["mappings"][path[1]].get("mappingId"))+": temporalPolicy"+"".join("."+str(x) for x in path[3:])+": "+e.message)
+    return sorted(out)
 
 def file_pins(folder):
     try:return _file_pins(folder)
@@ -182,7 +192,10 @@ def export(store,request,Conflict,build_package,adapter):
         if revision!=request["revision"]:raise Conflict("작성본이 변경됐습니다. 다시 제출본을 만드세요.")
         if c.execute("SELECT 1 FROM mapping_submissions WHERE id=?",(id,)).fetchone():raise Conflict("제출본은 불변입니다. 새 제출본 ID를 사용하세요.")
         require(c.execute("SELECT COUNT(*) FROM mapping_submissions").fetchone()[0]<100,"At most 100 submissions")
-        w=json.loads(body);folder=store.path.resolve().with_suffix(".submissions")/(id+"-"+uuid.uuid4().hex)
+        w=json.loads(body)
+        problems=policy_problems(w,request["mappingSetIds"]) if isinstance(request["mappingSetIds"],list) else []
+        require(not problems,"Unsupported temporal policy: "+"; ".join(problems))
+        folder=store.path.resolve().with_suffix(".submissions")/(id+"-"+uuid.uuid4().hex)
         doc,pins,findings=build(w,folder,id,request["streamId"],request["proposedBy"],base,request["mappingSetIds"],request["includeWrites"],build_package)
         _fault("bundle-built")
         record={"id":id,"streamId":request["streamId"],"workspaceRevision":revision,"workspaceSha256":doc["workspaceSha256"],"proposalSha256":doc["proposalSha256"],"bundleSha256":manifest_digest(pins),"mappingSetIds":request["mappingSetIds"],"includeWrites":request["includeWrites"],"path":str(folder),"exportedAt":datetime.now(timezone.utc).isoformat(),"preflightFindings":findings,"validation":None,"publication":None}
