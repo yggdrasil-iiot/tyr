@@ -1,7 +1,7 @@
 """P4-F D0 PR 1: E02 input suitability of the MI-02 Ignition snapshot, the editor 2.2.0 documents for Line1/Counter (n.4),
 the independent oracle run through Tyr's real mapping preview, and the wire 2.28.0 interpretation-evidence contract.
 
-Adoption and submission stay locked: the furthest a plan reaches is "candidate". Negative cases are built with
+A plan reaches at most "candidate"; adoption and the 2.28.0 submission are tested in test_p4f_d0_adoption. Negative cases are built with
 p4f_d0_fixtures.build(edits), so every digest and pin around the edit is re-sealed and only the edited fact is wrong.
 """
 import copy, hashlib, json, shutil, sys, tempfile, unittest
@@ -259,7 +259,7 @@ class Contracts(unittest.TestCase):
 
 
 class Envelope(unittest.TestCase):
-    """Tyr's preflight (p3a_contracts) for 2.28.0. The package is assembled here by hand: no 2.28.0 builder exists yet."""
+    """Tyr's preflight (p3a_contracts) for 2.28.0. The package is assembled here by hand; the builder's own output is tested in test_p4f_d0_adoption."""
     PLACEHOLDER = b'{"about": "stand-in for Mimir fixtures/p2/mi02/input-manifest.json, which is not copied into Tyr"}\n'
 
     def package(self, root, version="2.28.0", manifest=True, drop=None):

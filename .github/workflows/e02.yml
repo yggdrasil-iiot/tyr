@@ -1,6 +1,8 @@
 # E02 (Mimir, Tyr, Bifrost): scripts/e02_gate.py runs the real Mimir CLI and Bifrost's gates jar, each built from
 # its own checkout at a pinned full commit SHA, as separate processes. Nothing from either repository is linked
 # into Tyr. The pins are workflow_dispatch inputs; pull requests and pushes use the defaults below.
+# The Bifrost default is the merge of Bifrost's 2.28.0 receiving check (P4-F D0, yggdrasil-iiot/bifrost#78):
+# chain 3 needs a 2.28.0-capable jar.
 name: E02 Mimir-Tyr-Bifrost gate
 
 on:
@@ -16,14 +18,14 @@ on:
       bifrost_commit:
         description: Bifrost commit (full 40-character SHA)
         required: true
-        default: 4d80b35ee2646fcefead70683a2701385ad069a0
+        default: 2251b869d8ff03eb774a9200404e963cea1d6f3e
 
 permissions:
   contents: read
 
 env:
   MIMIR_COMMIT: ${{ inputs.mimir_commit || 'a4ea7481fb5de6c698ed99254e8be0772b58d261' }}
-  BIFROST_COMMIT: ${{ inputs.bifrost_commit || '4d80b35ee2646fcefead70683a2701385ad069a0' }}
+  BIFROST_COMMIT: ${{ inputs.bifrost_commit || '2251b869d8ff03eb774a9200404e963cea1d6f3e' }}
 
 jobs:
   e02:

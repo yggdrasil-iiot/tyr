@@ -2,7 +2,7 @@
 
 Tyr never parses a vendor file. It checks what Mimir published — schema, digest, internal references and pins
 against the bundle/profile/request it names — and its own review, assessment and plan documents against that
-snapshot. Nothing here writes: storage (sidecar) is P4-F B. Documents checked together must share one snapshot
+snapshot. Nothing here writes: D0 adoption is backend/interpretation_adoption.py, storage (sidecar) is P4-F B. Documents checked together must share one snapshot
 contract version; a mixed set is refused, not reconciled.
 
 Digest (both contracts): SHA-256 over the UTF-8 bytes of the RFC 8785 (JCS) form of the document without its
@@ -357,7 +357,7 @@ def check_plan(plan, assessment, snapshot, profile, decisions=(), **d0):
 # ---- Tyr editor documents 2.2.0 (P4-F D0) -------------------------------------------------------------------
 # One endpoint of a 1.1.0 snapshot becomes existing wire documents. The generated wire files and the oracle result
 # arrive as raw bytes (wire documents are pinned by raw SHA-256, editor and Mimir documents by JCS digest). Nothing
-# here runs a preview or writes anything. A plan ends at "candidate": adopting or submitting it stays locked.
+# here runs a preview or writes anything. A plan ends at "candidate"; backend/interpretation_adoption.py adopts and submits it.
 
 D0_SNAPSHOT_VERSIONS = ("1.1.0",)
 TRANSFORM_RULES = {"int4-to-int32": {"nativeDataType": "Int4", "valueType": "Int32"}}  # no transform step
