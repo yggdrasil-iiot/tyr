@@ -8,6 +8,7 @@ import validate_contracts as vc
 import command_binding as cb
 import attribution_rule as ar
 import impact_rule as ir
+import interpretation_adoption as ia
 ID=re.compile(r"^[a-z][a-z0-9._-]{0,127}$")
 def require(v,message):
     if not v:raise ValueError(message)
@@ -42,7 +43,7 @@ def _file_pins(folder):
     for path,h in pins.items():require(vc.hashed(vc.safe(folder,path))==h,"Submission file digest mismatch")
     require({str(p.relative_to(folder)).replace(chr(92),"/") for p in folder.rglob("*") if p.is_file()}==set(pins),"Submission inventory mismatch")
     return pins
-def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_package):
+def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_package,adoption_evidence=None):
     require(isinstance(stream,str) and ID.fullmatch(stream) and isinstance(id,str) and ID.fullmatch(id) and isinstance(by,str) and ID.fullmatch(by),"Invalid submission ID/principal")
     require(isinstance(mapping_ids,list) and (1<=len(mapping_ids)<=1000 or len(mapping_ids)==0 and bool(state.get("semanticLifecycles"))) and len(set(mapping_ids))==len(mapping_ids),"Choose mapping sets")
     require(type(include_writes) is bool,"Explicit includeWrites Boolean required")
@@ -146,6 +147,11 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         # Vor reads a binding only under the stream it names: a profile commissioned for another stream needs a new one.
         for k in selected:
             if k[0]=="evidence-artifact" and k[1].startswith(cb.PREFIX):require(read_binding({"id":k[1],"version":k[2]})["streamId"]==stream,"read-binding.stream")
+        # P4-F D0: whether the selection holds adopted interpretation documents is read from the workspace section, not a
+        # flag. Such a selection goes out only as a 2.28.0 proposal with the manifest built from the stored adoption record
+        # and evidence bytes (adoption_evidence, read in the export transaction); anything else is refused before building.
+        adopted=ia.adopted_in(state,selected)
+        if adopted:carried,carried_entries,_=ia.carry(state,adopted,selected,{k:vc.hashed(root/entries[k]["path"]) for k in selected},adoption_evidence)
         folder.mkdir(parents=True,exist_ok=False)
         p["files"]=[entries[k] for k in sorted(selected)]
         p["baseRelease"]=copy.deepcopy(base)
@@ -154,6 +160,10 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
             d=docs[(e["kind"],e["id"],e["version"])]
             if e["kind"]=="evidence-artifact":
                 dest=folder/d["file"]["path"];dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/d["file"]["path"],dest)
+        if adopted:
+            for rel,raw in carried:
+                dest=vc.safe(folder,rel);require(not dest.exists(),"Interpretation evidence path collision");dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+            p["files"]+=carried_entries;p["schemaVersion"]="2.28.0"
         vc.save(folder/"proposal.json",p)
     submission={"kind":"mapping-submission","schemaVersion":"2.9.0","id":id,"streamId":stream,"version":"1.0.0","workspaceSha256":sq.digest(state),"proposalSha256":vc.hashed(folder/"proposal.json"),"baseRelease":base,"proposedBy":by,"execution":"excluded","context":{"equipment":copy.deepcopy(state["equipment"]),"connections":copy.deepcopy(state["connections"])}}
     schema("mapping-submission",submission);vc.save(folder/"submission.json",submission)
@@ -196,7 +206,7 @@ def export(store,request,Conflict,build_package,adapter):
         problems=policy_problems(w,request["mappingSetIds"]) if isinstance(request["mappingSetIds"],list) else []
         require(not problems,"Unsupported temporal policy: "+"; ".join(problems))
         folder=store.path.resolve().with_suffix(".submissions")/(id+"-"+uuid.uuid4().hex)
-        doc,pins,findings=build(w,folder,id,request["streamId"],request["proposedBy"],base,request["mappingSetIds"],request["includeWrites"],build_package)
+        doc,pins,findings=build(w,folder,id,request["streamId"],request["proposedBy"],base,request["mappingSetIds"],request["includeWrites"],build_package,adoption_evidence=ia.stored(c))
         _fault("bundle-built")
         record={"id":id,"streamId":request["streamId"],"workspaceRevision":revision,"workspaceSha256":doc["workspaceSha256"],"proposalSha256":doc["proposalSha256"],"bundleSha256":manifest_digest(pins),"mappingSetIds":request["mappingSetIds"],"includeWrites":request["includeWrites"],"path":str(folder),"exportedAt":datetime.now(timezone.utc).isoformat(),"preflightFindings":findings,"validation":None,"publication":None}
         c.execute("INSERT INTO mapping_submissions VALUES (?,?,?)",(id,1,json.dumps(record,ensure_ascii=False,allow_nan=False)))

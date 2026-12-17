@@ -41,6 +41,7 @@ import broadcast_authoring
 import broadcast_preview
 import mixed_object_authoring
 import expression_authoring
+import interpretation_adoption
 import pov_evaluation
 
 EMPTY = {"equipment": [], "connections": [], "sources": [], "semantics": [], "mappings": []}
@@ -220,7 +221,7 @@ class Store:
         with self.connect() as c:
             migration=c.execute("SELECT revision,backup,assignments,created_at FROM migrations ORDER BY revision DESC LIMIT 1").fetchone()
         return {"revision": revision, "workspace": state, "updatedAt": at, "findings": findings_for(state), "migration": ({"revision":migration[0],"backup":migration[1],"assignments":json.loads(migration[2]),"createdAt":migration[3]} if migration else None)}
-    def save(self, revision, state, expression_recipe=None):
+    def save(self, revision, state, expression_recipe=None, adoption=None):
         require(type(revision) is int and revision >= 0, "revision: expected nonnegative integer")
         check_state(state)
         findings = findings_for(state)
@@ -239,6 +240,8 @@ class Store:
             __import__("read_bindings").transition(json.loads(current_body),state)
             __import__("server_certificates").transition(json.loads(current_body),state)
             __import__("binding_profiles").transition(json.loads(current_body),state)
+            try:interpretation_adoption.transition(json.loads(current_body),state,adoption)
+            except ValueError as e:raise Invalid(str(e)) from e
             try:import_workflow.check_transition(json.loads(current_body),state)
             except ValueError as e:raise Invalid(str(e)) from e
             cursor = c.execute("UPDATE workspace SET revision=revision+1,body=?,updated_at=? WHERE id=1 AND revision=?",
@@ -246,6 +249,7 @@ class Store:
             if cursor.rowcount != 1:
                 raise Conflict("다른 창에서 변경했습니다. 작성 내용을 복사한 뒤 최신 저장본을 다시 여세요.")
             if expression_recipe is not None:expression_authoring.insert(c,expression_recipe,state,revision+1)
+            if adoption is not None:interpretation_adoption.insert(c,adoption,state,revision+1)
         return {"revision": revision + 1, "workspace": state, "updatedAt": at, "findings": findings}
 
     def scenarios(self):
@@ -351,7 +355,7 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
         def do_PUT(self):
             if not self.origin_ok() or self.headers.get("X-Tyr-Editor") != "1":
                 return self.reply(403, {"error": "Local editor request required"})
-            if self.path not in ("/api/equipment-hierarchy-plan","/api/equipment-hierarchy-apply","/api/command-binding-plan","/api/command-binding-apply","/api/attribution-rule-plan","/api/attribution-rule-apply","/api/server-certificate-import","/api/result-schema-plan","/api/result-schema-apply","/api/broadcast-compose","/api/broadcast-preview","/api/broadcast-scenarios","/api/mixed-object-compose","/api/mixed-object-apply","/api/record-compose","/api/record-plan","/api/record-apply","/api/record-preview","/api/record-scenarios","/api/template-capture","/api/template-save","/api/template-choices","/api/template-plan","/api/template-apply","/api/semantic-lifecycle-apply","/api/expression-compile","/api/expression-apply","/api/workspace","/api/migrate","/api/preview","/api/logical-preview","/api/scenarios","/api/array-index","/api/import-review","/api/import-adopt-reviewed","/api/import-merge-preview","/api/import-merge-apply","/api/import-preview","/api/import-apply","/api/review-baselines","/api/review-diff","/api/reviews","/api/submissions","/api/submission-refresh","/api/submission-download","/api/submission-maintenance","/api/pov-template","/api/pov-evaluate"):
+            if self.path not in ("/api/equipment-hierarchy-plan","/api/equipment-hierarchy-apply","/api/command-binding-plan","/api/command-binding-apply","/api/attribution-rule-plan","/api/attribution-rule-apply","/api/server-certificate-import","/api/result-schema-plan","/api/result-schema-apply","/api/broadcast-compose","/api/broadcast-preview","/api/broadcast-scenarios","/api/mixed-object-compose","/api/mixed-object-apply","/api/record-compose","/api/record-plan","/api/record-apply","/api/record-preview","/api/record-scenarios","/api/template-capture","/api/template-save","/api/template-choices","/api/template-plan","/api/template-apply","/api/semantic-lifecycle-apply","/api/expression-compile","/api/expression-apply","/api/workspace","/api/migrate","/api/preview","/api/logical-preview","/api/scenarios","/api/array-index","/api/import-review","/api/import-adopt-reviewed","/api/import-merge-preview","/api/import-merge-apply","/api/import-preview","/api/import-apply","/api/review-baselines","/api/review-diff","/api/reviews","/api/interpretation-adoption","/api/submissions","/api/submission-refresh","/api/submission-download","/api/submission-maintenance","/api/pov-template","/api/pov-evaluate"):
                 return self.reply(404, {"error": "Not found"})
             try:
                 length = int(self.headers.get("Content-Length", "-1"))
@@ -399,6 +403,7 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
                     if value["revision"]!=snap["revision"]:raise Conflict("작성본이 변경됐습니다. 평가 입력을 다시 확인하세요.")
                     if self.path=="/api/pov-template":return self.reply(200,dict(pov_evaluation.template(snap["workspace"],value["mappingSetIds"]),revision=snap["revision"],persisted=False))
                     return self.reply(200,pov_evaluation.evaluate(snap["workspace"],value["pack"],snap["revision"]))
+                if self.path=="/api/interpretation-adoption":return self.reply(200,interpretation_adoption.adopt(store,value,Conflict))
                 if self.path=="/api/submissions":return self.reply(200,publication.export(store,value,Conflict,build_package,publication_adapter))
                 if self.path=="/api/submission-refresh":return self.reply(200,publication.refresh(store,value,Conflict,publication_adapter))
                 if self.path=="/api/submission-maintenance":return self.reply(200,publication.maintenance(store,value))

@@ -1,9 +1,4 @@
 {
   "about": "E02 cases that are expected to report BLOCKED. e02_gate.py exits 0 only if every case is PASS or is listed here with the same reason and reports BLOCKED. A listed case that reports anything else (PASS included) fails the gate, so the entry has to be removed when the blocker is gone.",
-  "cases": [
-    {
-      "caseId": "E02-XLINK-SNAPSHOT-TO-SUBMISSION",
-      "reason": "Tyr has no path that adopts a Mimir interpretation snapshot into a submission: P4-F D (opt-in evidence contract, Bifrost receiving check, explicit adoption) is not implemented; see MVP-PLAN.md P4-F and docs/P4-F-A2-INTAKE.md section 5"
-    }
-  ]
+  "cases": []
 }

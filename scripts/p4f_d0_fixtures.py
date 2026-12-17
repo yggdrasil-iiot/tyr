@@ -37,8 +37,8 @@ WIRE_FILES = {"sourceDefinition": "wire/source-definition.json", "semanticDefini
               "targetInstance": "wire/target-instance.json", "mappingSet": "wire/mapping-set.json"}
 WORKSPACE_REVISION = 2  # an empty Tyr store migrated to workspace 2.0 (revision 1), then this workspace saved
 # Raw SHA-256 of Mimir's fixtures/p2/mi02/input-manifest.json at the Mimir revision fixtures/mi02/MANIFEST.json
-# names (a4ea7481). That file is not copied into Tyr, so the example manifest carries the value read there; the
-# E02 gate (P4-F D0 PR 3) recomputes it from the pinned Mimir checkout.
+# names (a4ea7481). Its byte copy is fixtures/p4f-d0-adoption/mimir-input-manifest.json; the E02 gate recomputes
+# the value from the pinned Mimir checkout.
 MIMIR_INPUT_MANIFEST_SHA256 = "5ad97d02b1482fdd28ccaf8c2b0bc1426ad113dc844e4d199a03b7cc0c1060f9"
 
 
@@ -217,8 +217,9 @@ def build(edits=None):
 
 
 def manifest(m, files, editor, cases, w, endpoint, closure, gc):
-    """An example 2.28.0 manifest. The evidence-artifact ids and versions name the files a 2.28.0 bundle would carry; no
-    builder writes this yet (P4-F D0 PR 3), and the raw SHA-256 values are those of the fixture files."""
+    """An example 2.28.0 manifest. The evidence-artifact ids and versions name the files a 2.28.0 bundle would carry; the
+    real one is built by backend/interpretation_adoption.py from an adoption record, and the raw SHA-256 values here
+    are those of the fixture files."""
     def mimir_pin(kind, path):
         d = m[kind]; return {"evidence": {"id": "interp-" + kind, "version": "1.0.0"}, "sha256": sha((MI02/path).read_bytes()), "document": pin(d)}
     def editor_pin(path, name):

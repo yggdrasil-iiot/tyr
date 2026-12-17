@@ -99,7 +99,7 @@ def findings(state,legacy_build):
 
 def check(state,legacy_check,legacy_build):
     keys={"workspaceVersion","equipment","connections","sources","semantics","mappings","targets","graphs"}
-    if not keys<=set(state) or set(state)-keys-{"imports","writes","semanticLifecycles","mappingTemplates","templateApplications","recordMappings","resultSchemas","equipmentHierarchies","hierarchyEvidence","metricDefinitions","readBindings","serverCertificates","commandBindings","occupancyBindings","incidentBindings","attributionRules","impactRules"}:raise ValueError("workspace: unexpected/missing fields")
+    if not keys<=set(state) or set(state)-keys-{"imports","writes","semanticLifecycles","mappingTemplates","templateApplications","recordMappings","resultSchemas","equipmentHierarchies","hierarchyEvidence","metricDefinitions","readBindings","serverCertificates","commandBindings","occupancyBindings","incidentBindings","attributionRules","impactRules","interpretationAdoptions"}:raise ValueError("workspace: unexpected/missing fields")
     if state["workspaceVersion"]!=VERSION:raise ValueError("Unsupported workspaceVersion")
     for k in keys-{"workspaceVersion"}:
         if not isinstance(state[k],list) or len(state[k])>1000:raise ValueError(k+": expected list")
@@ -182,6 +182,9 @@ def check(state,legacy_check,legacy_build):
             if d.get("schemaVersion")!=cb.VERSION or p3.schema_errors(cb.KIND,d):raise ValueError(cb.KIND+": schema validation failed")
             if d["id"] in ids:raise ValueError(cb.KIND+": duplicate id")
             ids.add(d["id"])
+    # P4-F D0: the opt-in adoption section (D0 interim storage), present only once an adoption committed.
+    import interpretation_adoption
+    interpretation_adoption.check_section(state)
     # Incomplete objects and changed semantic constraints may remain drafts.
     draft={"lifecycle.retired-binding","view.snapshot-mismatch","view.parent-not-ready","source.timezone-required","source.bit-coordinate-required","workspace.empty","mapping.incomplete-object","mapping.type","mapping.unit","mapping.unit-conversion-required",
            "mapping.input-unit-unknown-preserved","semantic.identity-conflict","semantic.unit","semantic.range",

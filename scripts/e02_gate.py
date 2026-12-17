@@ -16,17 +16,20 @@ bundle hash equals the published one, and the link table source -> workspace sna
 proposal -> bundle -> validation -> approval -> publication has no missing link. The flow reuses the World and
 chain helpers of scripts/test_ty02_publication.py.
 
-Cross-link. Tyr has no path that adopts a Mimir interpretation snapshot into a submission (P4-F D is not
-implemented). The case E02-XLINK-SNAPSHOT-TO-SUBMISSION probes for one and reports BLOCKED; it is listed in
-scripts/e02-known-blocked.json. The probe is diagnostic only. A submission file that merely contains the snapshot's
-id or digest is not a link: it FAILs the case, so the known-blocked entry cannot be removed on that evidence. Before
-the entry is removed, the case has to check a structured evidence manifest in the submission that names the Mimir
-snapshot, bundle and profile digests and the input manifest hash (the Mimir interpretation snapshot, not Tyr's
-workspace snapshot of chain 2), recompute those hashes through the same submission's proposal, approval and
-publication, require Bifrost's receiving check of that manifest, and refuse a tampered snapshot digest, a submission
-from an unrelated workspace and an id pasted into an unrelated file. The interpretationSnapshots refusal below only
-shows that the existing workspace schema refuses the field, which stays true with or without P4-F D; it goes with
-the replacement.
+Chain 3 (cross-link, P4-F D0). It starts from the three Mimir files chain 1 actually delivered to Tyr's inbox and the
+raw bytes of Mimir's external input manifest (fixtures/p2/mi02/input-manifest.json in the pinned Mimir checkout).
+Tyr adopts endpoint Line1/Counter into a fresh minimal workspace (fixtures/p4f-d0/workspace.json saved into a new
+store, the workspace the D0 plan pins), exports the 2.28.0 submission that carries the interpretation-evidence
+manifest built from the stored adoption record, and the pinned Bifrost jar validates, separately approves and
+publishes it. The published release is then read again: every file hash is recomputed, the manifest and the carried
+Mimir files are found through the proposal, their raw SHA-256 must equal the files chain 1 received, the input
+manifest must name chain 1's pinned export hash, and proposalSha256 and bundleSha256 must be equal across the
+submission, validation, approval and release. The link is judged by that structured check only: a bundle that
+merely contains the snapshot's id or digest is not a link and FAILs the positive case. Negative controls, each
+re-sealed so only the intended check can catch it: a forged snapshot digest (Bifrost refuses), Line1/Counter swapped
+for Line1/Mode (Bifrost refuses interpretation.tag-path), chain 2's unrelated submission and a re-sealed copy of it
+with the snapshot id and digest pasted in (both valid Bifrost bundles; the gate says they are not a link), and a
+manifest-less export of the adopted documents (Tyr refuses before building).
 
 Exit codes: 0 when every case is PASS or a listed known-blocked case reporting BLOCKED with the listed reason
 (the integration release candidate still counts such a run as BLOCKED);
@@ -52,14 +55,13 @@ TYR_MI02 = R/"fixtures/mi02"
 DOCS = ("interpretation-snapshot.json", "source-bundle.json", "interpretation-profile.json")
 KNOWN = R/"scripts/e02-known-blocked.json"
 XLINK = "E02-XLINK-SNAPSHOT-TO-SUBMISSION"
-XLINK_REASON = ("Tyr has no path that adopts a Mimir interpretation snapshot into a submission: P4-F D (opt-in evidence "
-                "contract, Bifrost receiving check, explicit adoption) is not implemented; see MVP-PLAN.md P4-F and docs/"
-                "P4-F-A2-INTAKE.md section 5")
+XLINK_CASES = ("E02-XLINK-ADOPTION", "E02-XLINK-SUBMISSION", XLINK, "E02-XLINK-NEG-SNAPSHOT-DIGEST", "E02-XLINK-NEG-COUNTER-TO-MODE",
+               "E02-XLINK-NEG-UNRELATED-WORKSPACE", "E02-XLINK-NEG-PASTED-ID", "E02-XLINK-NEG-MANIFEST-LESS-EXPORT")
 # Every case the gate reports, in order. A case that did not run because an earlier step stopped is BLOCKED.
 CASES = ("E02-PIN-MIMIR", "MI02-SOURCE-PIN", "MI02-CLI-RUN", "MI02-INPUT-MANIFEST", "MI02-DOC-DIGESTS", "MI02-CLI-EQUALS-PIN",
          "MI02-HANDOFF-VALID", "MI02-HANDOFF-BODY-TAMPERED", "MI02-HANDOFF-REF-BROKEN", "MI02-SOURCE-ONLY-CONTROL",
          "E02-PIN-BIFROST", "TY02-FLOW", "TY02-PROPOSAL-ONLY-NOT-PUBLISHED", "TY02-VALIDATION", "TY02-APPROVAL-SEPARATE",
-         "TY02-APPROVED-EQ-PUBLISHED", "TY02-LINK-TABLE", "TY02-LINK-TABLE-CONTROL", "TY02-TAMPER-AFTER-APPROVAL", XLINK)
+         "TY02-APPROVED-EQ-PUBLISHED", "TY02-LINK-TABLE", "TY02-LINK-TABLE-CONTROL", "TY02-TAMPER-AFTER-APPROVAL", *XLINK_CASES)
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -188,6 +190,7 @@ def chain1(g, a, work):
         check(len(source) == pin["sizeBytes"], f"size {len(source)} != pinned {pin['sizeBytes']}")
         copy_ = (TYR_MI02/"source/export.json").read_bytes()
         check(copy_ == source, "Tyr's fixtures/mi02/source/export.json differs from Mimir's source")
+        g.ctx["source_sha256"] = got; g.ctx["input_manifest"] = (m.dir/MIMIR_PIN).read_bytes()
         return {"sourceSha256": got, "sizeBytes": len(source)}, {"source": got, "inputManifest": fsha(m.dir/MIMIR_PIN)}
     g.case("MI02-SOURCE-PIN", "chain1", "source SHA-256 and size recomputed here equal Mimir's pinned input manifest", source_pin)
 
@@ -300,7 +303,7 @@ def chain2(g, a, tmp_root):
     g.case("E02-PIN-BIFROST", "prerequisite", "Bifrost checkout at the pinned commit and its gates jar built",
            lambda: _set(g, "bifrost", pinned_checkout("Bifrost", a.bifrost, a.bifrost_commit, jar)()))
     if "bifrost" not in g.ctx: return
-    os.environ["TYR_BIFROST_JAR"] = str(jar)
+    os.environ["TYR_BIFROST_JAR"] = str(jar); g.ctx["bifrost_jar"] = jar
     import test_ty02_publication as ty
     import publication as pub, server
     ty.JAR = jar
@@ -419,34 +422,268 @@ def chain2(g, a, tmp_root):
     g.case("TY02-TAMPER-AFTER-APPROVAL", "chain2", "bundle changed after approval: publish refused (bundle.digest:semantics/0.json), 0 releases", tamper)
 
 
-# ---- Cross-link -------------------------------------------------------------------------------------------
+# ---- Chain 3: cross-link (P4-F D0) ------------------------------------------------------------------------
 
-def xlink(g):
-    def fn():
-        if "accepted" not in g.ctx or "submission" not in g.ctx:
-            raise Blocked("prerequisite missing: " + ", ".join(k for k in ("accepted", "submission") if k not in g.ctx))
-        snap = g.ctx["snapshot"]; folder = Path(g.ctx["submission"])
-        hits = [p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()
-                and (fsha(p) == snap["fileSha256"] or snap["digest"].encode() in p.read_bytes() or snap["id"].encode() in p.read_bytes())]
-        inputs = {"snapshotDigest": snap["digest"], "snapshotFile": snap["fileSha256"]}
-        if hits:
-            # Naming the snapshot is not linking it (see the module docstring): never a PASS.
-            raise Fail("submission files %s name the snapshot, but a name is not a link; replace this probe with the "
-                       "structured evidence check before removing the known-blocked entry" % hits)
-        import server, test_ty02_publication as ty
-        snapshot, bundle, profile = load_docs(g.ctx["accepted"])
-        state = dict(server.contracts.load(ty.WORKSPACE), interpretationSnapshots=[snapshot, bundle, profile])
+D0_KEY = "e02-line1-counter"
+D0_PLAN = R/"fixtures/p4f-d0/editor/plan.json"
+MIMIR_ROLES = (("snapshot", DOCS[0]), ("bundle", DOCS[1]), ("profile", DOCS[2]))
+WIRE_KINDS = (("sourceDefinition", "source-definition"), ("semanticDefinition", "semantic-definition"),
+              ("targetInstance", "target-instance"), ("mappingSet", "mapping-set"))
+
+
+def load(p): return json.loads(Path(p).read_bytes().decode("utf-8"))
+
+
+def save(p, doc): Path(p).write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+def string_hits(folder, snap):
+    """Files that merely name the snapshot (its id or digest) or are byte-equal to it."""
+    return sorted(p.relative_to(folder).as_posix() for p in Path(folder).rglob("*") if p.is_file()
+                  and (fsha(p) == snap["fileSha256"] or snap["digest"].encode() in p.read_bytes() or snap["id"].encode() in p.read_bytes()))
+
+
+class Miss(Exception): pass
+
+
+def interpretation_link(folder, inbox, input_manifest, source_sha):
+    """The structured cross-link check of one bundle (a submission folder or a published payload), every hash recomputed
+    from that bundle's own bytes: ("link", rows) or ("not-a-link", reason). A link needs exactly one 2.28.0
+    interpretation-evidence manifest whose carried Mimir files are byte-equal to the files chain 1 received (and whose JCS
+    digests hold), whose carried input manifest is Mimir's pinned file and names chain 1's export hash, whose targets are
+    the proposal's entries, and whose submission workspace is the submission's."""
+    import publication as pub
+    folder = Path(folder)
+    try: pub.file_pins(folder)
+    except ValueError as e: return "not-a-link", f"bundle hashes do not hold: {e}"
+    p = load(folder/"proposal.json"); sub = load(folder/"submission.json")
+    found = [e for e in p["files"] if e["kind"] == "interpretation-evidence"]
+    if p["schemaVersion"] != "2.28.0" or len(found) != 1:
+        return "not-a-link", f"proposal {p['schemaVersion']} carries {len(found)} interpretation-evidence manifests"
+    m = load(folder/found[0]["path"]); arts = {(e["id"], e["version"]): load(folder/e["path"]) for e in p["files"] if e["kind"] == "evidence-artifact"}
+
+    def carried(pin):
+        a = arts.get((pin["evidence"]["id"], pin["evidence"]["version"]))
+        if a is None: raise Miss(f"{pin['evidence']['id']} {pin['evidence']['version']} is not in the bundle")
+        raw = (folder/a["file"]["path"]).read_bytes()
+        if not sha(raw) == pin["sha256"] == a["file"]["sha256"]: raise Miss(f"{a['file']['path']} is not the pinned file")
+        return a["file"]["path"], raw
+    rows = []
+    try:
+        for role, name in MIMIR_ROLES:
+            pin = m["mimir"][role]; path, raw = carried(pin); doc = ii.parse(raw.decode("utf-8"))
+            ok = sha(raw) == fsha(Path(inbox)/name) and ii.digest(doc) == doc["digest"] == pin["document"]["digest"]
+            rows.append(("mimir-" + role, path, sha(raw), ok))
+            if role == "snapshot": snapshot = doc
+        path, raw = carried(m["inputManifest"]); im = json.loads(raw)
+        rows.append(("input-manifest", path, sha(raw), raw == input_manifest))
+        entry = [{"artifactId": im["artifactId"], "sha256": source_sha}]
+        rows.append(("export-source", "inputManifest.sha256", im["sha256"],
+                     im["sha256"] == source_sha and m["inputManifest"]["entries"] == entry == snapshot["body"]["inputManifest"]))
+        entries = {(e["kind"], e["id"], e["version"]): e["sha256"] for e in p["files"]}
+        t = m["targets"]
+        rows.append(("wire-targets", "proposal entries", t["mappingSet"]["sha256"],
+                     all(entries.get((kind, t[k]["id"], t[k]["version"])) == t[k]["sha256"] for k, kind in WIRE_KINDS)))
+        rows.append(("manifest", found[0]["path"], found[0]["sha256"], fsha(folder/found[0]["path"]) == found[0]["sha256"]))
+        rows.append(("submission-workspace", "submission.json", sub["workspaceSha256"], m["submissionWorkspaceSha256"] == sub["workspaceSha256"]))
+    except (Miss, KeyError, TypeError, ValueError, ii.Violation) as e:
+        return "not-a-link", f"manifest does not hold: {e}"
+    missing = [r[0] for r in rows if not r[3]]
+    return ("not-a-link", "mismatch at " + ", ".join(missing)) if missing else ("link", rows)
+
+
+def judge(folder, ctx):
+    verdict, detail = interpretation_link(folder, ctx["accepted"], ctx["input_manifest"], ctx["source_sha256"])
+    if verdict != "link":
+        hits = string_hits(folder, ctx["snapshot"])
+        if hits: detail = f"files {hits} name the snapshot, but a name is not a link ({detail})"
+    return verdict, detail
+
+
+class Reseal:
+    """Tyr's counterpart of Bifrost's test helper InterpretationBundle.reseal, for Tyr's bundle layout. Created before an
+    edit (it remembers the hash of each wire document and each evidence file); reseal() then recomputes the JCS digests of the carried Mimir and editor
+    documents (unless raw_only) and every raw hash, replacing each old value wherever it appears, until nothing changes,
+    and re-pins the proposal entries and the submission's proposalSha256. A re-sealed edit is caught only by a check of
+    meaning, not by a stale hash."""
+    def __init__(self, root, tracked=None):
+        self.root = Path(root); p = load(self.root/"proposal.json")
+        interp = sorted(x.relative_to(self.root).as_posix() for x in (self.root/"data/interp").rglob("*") if x.is_file()) if (self.root/"data/interp").exists() else []
+        self.digested = [x for x in interp if x.startswith(("data/interp/mimir/", "data/interp/editor/")) and not x.endswith("input-manifest.json")]
+        wire = [e["path"] for e in p["files"] if e["kind"] in {k for _, k in WIRE_KINDS}]
+        data = [load(self.root/e["path"])["file"]["path"] for e in p["files"] if e["kind"] == "evidence-artifact"]
+        self.sealed = {rel: fsha(self.root/rel) for rel in (tracked if tracked is not None else wire + data)}
+
+    def replace(self, old, new):
+        for f in self.root.rglob("*"):
+            if f.is_file() and old.encode() in f.read_bytes(): f.write_bytes(f.read_bytes().replace(old.encode(), new.encode()))
+
+    def digests(self):
+        changed = False
+        for rel in self.digested:
+            doc = ii.parse((self.root/rel).read_bytes().decode("utf-8")); now = ii.digest(doc)
+            if now != doc["digest"]: self.replace(doc["digest"], now); changed = True
+        return changed
+
+    def raw(self):
+        for rel, old in self.sealed.items():
+            now = fsha(self.root/rel)
+            if now != old: self.sealed[rel] = now; self.replace(old, now); return True
+        return False
+
+    def reseal(self, raw_only=False):
+        while (False if raw_only else self.digests()) | self.raw(): pass
+        p = load(self.root/"proposal.json")
+        for e in p["files"]: e["sha256"] = fsha(self.root/e["path"])
+        save(self.root/"proposal.json", p)
+        s = load(self.root/"submission.json"); s["proposalSha256"] = fsha(self.root/"proposal.json"); save(self.root/"submission.json", s)
+
+
+def chain3(g, a, tmp_root):
+    if not {"accepted", "bifrost_jar", "source_sha256", "snapshot"} <= set(g.ctx): return  # main() reports the cases as not run
+    import test_p4f_d0_adoption as d0, test_ty02_publication as ty, interpretation_adoption as ia, publication as pub, sample_quality as sq, server
+    inbox = Path(g.ctx["accepted"]); im_raw = g.ctx["input_manifest"]; src = g.ctx["source_sha256"]; snap = g.ctx["snapshot"]
+    received = {d: fsha(inbox/d) for d in DOCS}; plan_ws = load(D0_PLAN)["body"]["workspace"]
+    inputs = dict({"received/" + d: h for d, h in received.items()}, inputManifest=sha(im_raw), exportSource=src, bifrostJar=fsha(g.ctx["bifrost_jar"]))
+    t = tempfile.TemporaryDirectory(dir=tmp_root); g.ctx.setdefault("tmp", []).append(t); work = Path(t.name); s = {}
+
+    def validate(folder):
+        rc, report = ty.java("mapping", "validate", folder)
+        return {"exit": rc, "accepted": report.get("accepted"), "codes": [f["ruleCode"] for f in report.get("findings", [])]}
+
+    def resealed(folder):
+        try: pub.file_pins(Path(folder)); return True
+        except ValueError: return False
+
+    def adoption():
+        w = d0.World(work/"world"); s["w"] = w; before = w.store.read()
+        check((before["revision"], sq.digest(before["workspace"])) == (plan_ws["revision"], plan_ws["sha256"]),
+              "the fresh workspace is not the one the D0 plan pins", {"revision": before["revision"], "sha256": sq.digest(before["workspace"])})
+        req = d0.request(inbox, im_raw, key=D0_KEY, revision=before["revision"])
+        r = ia.adopt(w.store, req, server.Conflict); again = ia.adopt(w.store, req, server.Conflict); after = w.store.read(); rec = r["record"]
+        got = {"revisions": [before["revision"], r["revision"], after["revision"]], "replayEqual": r == again, "records": len(after["workspace"][ia.SECTION]),
+               "storage": rec["storage"], "mimirSha256": {role: rec["mimir"][role]["sha256"] for role, _ in MIMIR_ROLES},
+               "inputManifestSha256": rec["inputManifest"]["sha256"], "exportSha256": rec["inputManifest"]["sourceSha256"],
+               "before": rec["before"], "generated": [g_["kind"] + ":" + g_["id"] for g_ in rec["generated"]]}
+        check(r == again and got["revisions"] == [before["revision"], before["revision"] + 1, before["revision"] + 1] and got["records"] == 1,
+              "adoption is not one idempotent revision", got)
+        check(all(rec["mimir"][role]["sha256"] == received[name] for role, name in MIMIR_ROLES), "the record does not pin the files chain 1 received", got)
+        check((rec["inputManifest"]["sha256"], rec["inputManifest"]["sourceSha256"]) == (sha(im_raw), src), "the record does not pin Mimir's input manifest and export", got)
+        check(rec["before"] == {"revision": plan_ws["revision"], "workspaceSha256": plan_ws["sha256"]}, "the record's pre-adoption workspace is not the plan's", got)
+        s["adoption"] = r
+        return got, inputs
+    g.case("E02-XLINK-ADOPTION", "chain3", "Tyr adopts Line1/Counter from the files chain 1 received into a fresh workspace: one revision, the same result on retry, the record pins the received bytes", adoption)
+    if "adoption" not in s: return
+
+    def submission():
+        w = s["w"]; r = w.export("e02-d0", s["adoption"]["revision"]); folder = Path(r["path"]); s["record"], s["folder"] = r, folder
+        p = load(folder/"proposal.json"); verdict, detail = judge(folder, g.ctx)
+        got = {"proposalVersion": p["schemaVersion"], "preflightFindings": r["preflightFindings"], "link": verdict, "detail": detail if verdict != "link" else None,
+               "workspaceRevision": r["workspaceRevision"], "workspaceSha256": r["workspaceSha256"]}
+        check(p["schemaVersion"] == "2.28.0" and r["preflightFindings"] == [], "the export is not a clean 2.28.0 proposal", got)
+        check(verdict == "link", f"the submission is not a link: {detail}", got)
+        check(r["workspaceSha256"] == s["adoption"]["workspaceSha256"], "the submission is not of the adopted workspace", got)
+        return got, dict(inputs, proposalSha256=r["proposalSha256"], bundleSha256=r["bundleSha256"])
+    g.case("E02-XLINK-SUBMISSION", "chain3", "the adopted workspace exports a 2.28.0 submission whose manifest carries the received Mimir files, Mimir's input manifest and the wire targets", submission)
+    if "record" not in s: return
+
+    def xlink():
+        w = s["w"]; r = s["record"]; folder = s["folder"]
+        v = w.refresh("e02-d0")["validation"]
+        rc_a, ap = w.approve(folder, "approval-d0"); approved = w.refresh("e02-d0")
+        rc_p, rel = w.publish(folder, "rel-d0", "approval-d0"); st = w.status(); published = w.refresh("e02-d0")
+        payload = w.reg/"mappings/releases/rel-d0/1.0.0/payload"; release = st.get("release") or {}; ap_p = ap.get("payload", {})
+        check(v["accepted"], f"Bifrost refused the submission: {v.get('findings')}", v)
+        check((rc_a, ap.get("kind"), ap_p.get("proposedBy"), ap_p.get("approvedBy"), approved["publicationState"]) == (0, "mapping-approval", "proposer", "approver", "approved"),
+              "no separate approval", ap)
+        check(rc_p == 0 and "error" not in rel and published["publicationState"] == "published", "publish failed", rel)
+        verdict, links = judge(payload, g.ctx)
+        check(verdict == "link", f"the published release is not a link: {links}")
+        stages = [("submission-record", "Tyr export", r["proposalSha256"], r["bundleSha256"]),
+                  ("submission-files", "submission folder", load(folder/"submission.json")["proposalSha256"], ty.inventory_digest(folder)),
+                  ("validation", "Bifrost validate", v["proposalSha256"], v["bundleSha256"]),
+                  ("approval", "approval-d0", ap_p.get("proposalSha256"), ap_p.get("bundleSha256")),
+                  ("release", "release rel-d0 (status)", release.get("proposalSha256"), release.get("bundleSha256")),
+                  ("published-files", "rel-d0/1.0.0/payload", fsha(payload/"proposal.json"), ty.inventory_digest(payload))]
+        table = [{"link": n, "at": at, "sha256": h, "ok": ok} for n, at, h, ok in links]
+        table += [{"link": n, "at": at, "sha256": b, "ok": (p_, b) == (r["proposalSha256"], r["bundleSha256"])} for n, at, p_, b in stages]
+        for row in table: print(f"[E02]   {'ok  ' if row['ok'] else 'MISS'} {row['link']:<20} {row['at']:<46} {row['sha256']}")
+        missing = [x["link"] for x in table if not x["ok"]]
+        check(not missing, f"missing links: {missing}", table)
+        return {"links": table, "missing": 0, "releaseFiles": len([f for f in payload.rglob("*") if f.is_file()])}, dict(inputs, bundleSha256=r["bundleSha256"])
+    g.case(XLINK, "chain3", "the received Mimir snapshot, bundle, profile and input manifest are found by structure in the published release, byte-equal, with proposalSha256 and bundleSha256 equal across submission, validation, approval and release", xlink)
+
+    def copy_of(folder, name):
+        dest = work/name; shutil.copytree(folder, dest); return dest
+
+    def neg_digest():
+        root = copy_of(s["folder"], "neg-digest"); rs = Reseal(root)
+        old = load(root/"data/interp/mimir/interpretation-snapshot.json")["digest"]; rs.replace(old, sha(b"forged")); rs.reseal(raw_only=True)
+        got = dict(validate(root), resealed=resealed(root))
+        check(got["resealed"], "the forged copy is not re-sealed", got)
+        check(got["accepted"] is False and got["codes"][:1] == ["interpretation.document-digest"], "Bifrost did not refuse the forged snapshot digest", got)
+        return got, inputs
+    g.case("E02-XLINK-NEG-SNAPSHOT-DIGEST", "chain3", "a forged snapshot digest agreed by every pin, raw hashes re-sealed: Bifrost refuses (interpretation.document-digest)", neg_digest)
+
+    def neg_mode():
+        root = copy_of(s["folder"], "neg-mode"); rs = Reseal(root)
+        src_rel = next(e["path"] for e in load(root/"proposal.json")["files"] if e["kind"] == "source-definition")
+        d = load(root/src_rel); d["access"]["tagPath"] = "Line1/Mode"; d["rawAddressText"] = "solution-tag:Line1/Mode"; save(root/src_rel, d); rs.reseal()
+        verdict, _ = judge(root, g.ctx)
+        got = dict(validate(root), resealed=resealed(root), gateHashLink=verdict)
+        check(got["resealed"], "the swapped copy is not re-sealed", got)
+        check(got["accepted"] is False and got["codes"][:1] == ["interpretation.tag-path"], "Bifrost did not refuse Line1/Mode for the Line1/Counter endpoint", got)
+        return got, inputs
+    g.case("E02-XLINK-NEG-COUNTER-TO-MODE", "chain3", "Line1/Counter swapped for Line1/Mode with every digest and hash re-sealed: Bifrost refuses (interpretation.tag-path)", neg_mode)
+
+    def neg_unrelated():
+        folder = Path(g.ctx["submission"]); verdict, detail = judge(folder, g.ctx)
+        got = dict(validate(folder), link=verdict, detail=detail)
+        check(got["accepted"] is True, "the unrelated TY-02 submission should be a valid Bifrost bundle", got)
+        check(verdict == "not-a-link" and "interpretation-evidence manifests" in detail, "the unrelated submission was taken as a link", got)
+        return got, dict(inputs, submission=ty.inventory_digest(folder))
+    g.case("E02-XLINK-NEG-UNRELATED-WORKSPACE", "chain3", "chain 2's command-binding submission (an unrelated workspace) is a valid bundle, and the gate says it is not a link", neg_unrelated, needs=("submission",))
+
+    def neg_pasted():
+        root = copy_of(g.ctx["submission"], "neg-pasted"); rel = "data/manual-0.txt"
+        check((root/rel).is_file(), "chain 2's submission has no manual evidence text to paste into")
+        rs = Reseal(root, tracked=[rel])
+        with open(root/rel, "a", encoding="utf-8", newline="\n") as f: f.write(f"Mimir interpretation snapshot {snap['id']} digest {snap['digest']}\n")
+        rs.reseal(raw_only=True)
+        hits = string_hits(root, snap); verdict, detail = judge(root, g.ctx)
+        got = dict(validate(root), resealed=resealed(root), hits=hits, link=verdict, detail=detail)
+        check(got["resealed"] and got["accepted"] is True and hits, "the pasted copy is not a re-sealed valid bundle naming the snapshot", got)
+        check(verdict == "not-a-link" and "a name is not a link" in detail, "a pasted id was taken as a link", got)
+        return got, inputs
+    g.case("E02-XLINK-NEG-PASTED-ID", "chain3", "the snapshot id and digest pasted into a re-sealed manifest-less bundle: valid for Bifrost, and the gate says a name is not a link", neg_pasted, needs=("submission",))
+
+    def neg_manifest_less():
+        w = s["w"]; snap_ = w.store.read(); got = {}
         try:
-            server.check_state(state); refusal = None
-        except ValueError as e:
-            refusal = str(e)
-        if refusal is None:
-            raise Fail("Tyr's workspace accepted an interpretation-snapshot section; extend E02 to follow it into the submission")
-        g.ctx["xlink"] = ({"submissionFilesNamingSnapshot": 0, "workspaceRefusal": refusal}, inputs)
-        raise Blocked(XLINK_REASON)
-    g.case(XLINK, "cross-link", "the accepted Mimir snapshot is named by a Tyr submission's evidence", fn)
-    c = g.cases[-1]
-    if "xlink" in g.ctx: c["actual"], c["inputHashes"] = g.ctx["xlink"]
+            pub.build(snap_["workspace"], work/"manifest-less", "manifest-less", d0.STREAM, "proposer", None, [d0.MAPPING_SET], False, server.build_package)
+            got["build"] = None
+        except ValueError as e: got["build"] = str(e)
+        got["buildFolderCreated"] = (work/"manifest-less").exists()
+        dropped = copy.deepcopy(snap_["workspace"]); del dropped[ia.SECTION]
+        try: w.store.save(snap_["revision"], dropped); got["dropSection"] = None
+        except ValueError as e: got["dropSection"] = str(e)
+        db = work/"copy.sqlite3"; shutil.copyfile(w.store.path, db); st = server.Store(db)
+        with st.connect() as c: c.execute(f"DELETE FROM {ia.EVIDENCE}"); before = c.execute("SELECT COUNT(*) FROM mapping_submissions").fetchone()[0]
+        try:
+            pub.export(st, {"revision": snap_["revision"], "id": "manifest-less", "streamId": d0.STREAM, "proposedBy": "proposer", "mappingSetIds": [d0.MAPPING_SET],
+                            "includeWrites": False}, server.Conflict, server.build_package, pub.Adapter())
+            got["exportWithoutEvidence"] = None
+        except ValueError as e: got["exportWithoutEvidence"] = str(e)
+        with st.connect() as c: got["submissionRows"] = c.execute("SELECT COUNT(*) FROM mapping_submissions").fetchone()[0] - before
+        sub_root = st.path.resolve().with_suffix(".submissions"); got["submissionFolders"] = len(list(sub_root.iterdir())) if sub_root.exists() else 0
+        got["revision"] = w.store.read()["revision"]
+        check(got["build"] and "2.28.0" in got["build"] and not got["buildFolderCreated"], "a manifest-less build of adopted documents was not refused before building", got)
+        check(got["dropSection"] and "immutable" in got["dropSection"], "the adoption section could be dropped by a normal save", got)
+        check(got["exportWithoutEvidence"] and "evidence" in got["exportWithoutEvidence"] and got["submissionRows"] == 0 and got["submissionFolders"] == 0,
+              "an export without the stored evidence was not refused", got)
+        check(got["revision"] == snap_["revision"], "a refused path changed the workspace", got)
+        return got, inputs
+    g.case("E02-XLINK-NEG-MANIFEST-LESS-EXPORT", "chain3", "a manifest-less export of the adopted documents: Tyr refuses before building (no evidence, section dropped, evidence rows gone)", neg_manifest_less)
 
 
 # ---- Verdict and reports ----------------------------------------------------------------------------------
@@ -496,7 +733,7 @@ def main():
     try:
         chain1(g, a, work)
         chain2(g, a, tmp_root)
-        xlink(g)
+        chain3(g, a, tmp_root)
     finally:
         for t in g.ctx.get("tmp", []): t.cleanup()
         shutil.rmtree(tmp_root, ignore_errors=True)  # holds the per-run Bifrost keys
