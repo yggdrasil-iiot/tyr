@@ -18,9 +18,18 @@ chain helpers of scripts/test_ty02_publication.py.
 
 Cross-link. Tyr has no path that adopts a Mimir interpretation snapshot into a submission (P4-F D is not
 implemented). The case E02-XLINK-SNAPSHOT-TO-SUBMISSION probes for one and reports BLOCKED; it is listed in
-scripts/e02-known-blocked.json.
+scripts/e02-known-blocked.json. The probe is diagnostic only. A submission file that merely contains the snapshot's
+id or digest is not a link: it FAILs the case, so the known-blocked entry cannot be removed on that evidence. Before
+the entry is removed, the case has to check a structured evidence manifest in the submission that names the Mimir
+snapshot, bundle and profile digests and the input manifest hash (the Mimir interpretation snapshot, not Tyr's
+workspace snapshot of chain 2), recompute those hashes through the same submission's proposal, approval and
+publication, require Bifrost's receiving check of that manifest, and refuse a tampered snapshot digest, a submission
+from an unrelated workspace and an id pasted into an unrelated file. The interpretationSnapshots refusal below only
+shows that the existing workspace schema refuses the field, which stays true with or without P4-F D; it goes with
+the replacement.
 
-Exit codes: 0 when every case is PASS or a listed known-blocked case reporting BLOCKED with the listed reason;
+Exit codes: 0 when every case is PASS or a listed known-blocked case reporting BLOCKED with the listed reason
+(the integration release candidate still counts such a run as BLOCKED);
 1 when any case FAILs, including a known-blocked case that reports anything other than BLOCKED (remove its entry);
 3 when a case is BLOCKED and not listed (a missing prerequisite is never a pass).
 
@@ -43,7 +52,9 @@ TYR_MI02 = R/"fixtures/mi02"
 DOCS = ("interpretation-snapshot.json", "source-bundle.json", "interpretation-profile.json")
 KNOWN = R/"scripts/e02-known-blocked.json"
 XLINK = "E02-XLINK-SNAPSHOT-TO-SUBMISSION"
-XLINK_REASON = "Tyr P4-F D (adoption and submission of interpretation snapshots) not implemented; see docs/P4-F-A2-INTAKE.md section 5"
+XLINK_REASON = ("Tyr has no path that adopts a Mimir interpretation snapshot into a submission: P4-F D (opt-in evidence "
+                "contract, Bifrost receiving check, explicit adoption) is not implemented; see MVP-PLAN.md P4-F and docs/"
+                "P4-F-A2-INTAKE.md section 5")
 # Every case the gate reports, in order. A case that did not run because an earlier step stopped is BLOCKED.
 CASES = ("E02-PIN-MIMIR", "MI02-SOURCE-PIN", "MI02-CLI-RUN", "MI02-INPUT-MANIFEST", "MI02-DOC-DIGESTS", "MI02-CLI-EQUALS-PIN",
          "MI02-HANDOFF-VALID", "MI02-HANDOFF-BODY-TAMPERED", "MI02-HANDOFF-REF-BROKEN", "MI02-SOURCE-ONLY-CONTROL",
@@ -418,7 +429,10 @@ def xlink(g):
         hits = [p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()
                 and (fsha(p) == snap["fileSha256"] or snap["digest"].encode() in p.read_bytes() or snap["id"].encode() in p.read_bytes())]
         inputs = {"snapshotDigest": snap["digest"], "snapshotFile": snap["fileSha256"]}
-        if hits: return {"linkedBy": hits}, inputs
+        if hits:
+            # Naming the snapshot is not linking it (see the module docstring): never a PASS.
+            raise Fail("submission files %s name the snapshot, but a name is not a link; replace this probe with the "
+                       "structured evidence check before removing the known-blocked entry" % hits)
         import server, test_ty02_publication as ty
         snapshot, bundle, profile = load_docs(g.ctx["accepted"])
         state = dict(server.contracts.load(ty.WORKSPACE), interpretationSnapshots=[snapshot, bundle, profile])
