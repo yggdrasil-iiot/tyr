@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: yggdrasil-iiot/vor
-          ref: 53b78c421a6a8c67e617ecdafa427158f248f44b
+          ref: b34749231b114fa746083d69228c34e99c8bd0d1
           path: vor
 
       - name: TY-01 Vor expectations still match their pinned source files

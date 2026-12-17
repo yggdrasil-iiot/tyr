@@ -5,10 +5,10 @@
   "policy": {"timestampBasis": "source", "maxAgeMs": 5000, "maxSkewMs": 0, "uncertainInput": "reject", "missingInput": "reject", "badInput": "propagate", "assembly": "latest"},
   "vor": {
     "repository": "yggdrasil-iiot/vor",
-    "commit": "53b78c421a6a8c67e617ecdafa427158f248f44b",
+    "commit": "b34749231b114fa746083d69228c34e99c8bd0d1",
     "files": {
       "tests/test_refusal_table.py": "ecb77bbe0fcf84c9631fb50c00ac662a44c517880180eda1060a36f1d9b57ac4",
-      "src/vor/verdict.py": "7a766fe4afa6742c6ff7ce503a2238493ebfc8502820c35d5b2518bf43e217a7",
+      "src/vor/verdict.py": "8e538365eac46257a9ef9557358725391760d2300cf3d32e0b5f2848aca494cf",
       "src/vor/release.py": "aacfe9427ecdbf8269bf5ca1f51d1bc5f34d1868187f1480fb216e6623e3031b",
       "tests/fixtures/registries/active/mappings/releases/vor-read/1.0.0/payload/mappings/0.json": "0cfbc62562b703d2f4272ddec191b22dfa377ebea33f583668e45ee2bfe414df"
     },
