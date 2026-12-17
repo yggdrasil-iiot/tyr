@@ -26,6 +26,7 @@ NUMERIC={"Int16","UInt16","Int32","UInt32","Int64","Float32","Float64","Double",
 INTEGER={"Int16":16,"UInt16":16,"Int32":32,"UInt32":32,"Int64":64}
 def schema_errors(kind,doc):
     v=doc.get("schemaVersion")
+    if v=='2.28.0' and kind in ('mapping-proposal','interpretation-evidence'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v=='2.27.0' and kind in ('mapping-proposal','attribution-rule','impact-rule','source-definition'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v in ('2.25.0','2.26.0') and kind in ('mapping-proposal','command-binding'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v=='2.24.0' and kind in ('mapping-proposal','metric-definition'):return list(vc.schema_validator(kind,v).iter_errors(doc))
@@ -45,6 +46,23 @@ def schema_errors(kind,doc):
     if (kind in ("mapping-proposal","import-batch") and v=="2.6.0") or (kind in NEW and v=="2.0.0") or (kind in ("value-graph","mapping-set") and v=="2.2.0") or (kind=="mapping-set" and v=="2.3.0") or (kind in ("mapping-set","value-graph") and v=="2.4.0") or (kind=="value-graph" and v in ("2.5.0","2.11.0","2.13.0","2.15.0","2.17.0")):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if kind in OLD and (v in ("1.0.0","1.1.0") or (kind=="source-definition" and v=="2.1.0") or (kind in ("source-definition","semantic-definition") and v=="2.2.0") or (kind=="source-definition" and v in ("2.4.0","2.7.0","2.10.0"))):return vc.validate_schema(kind,doc)
     return ["unsupported kind/schemaVersion"]
+def interpretation_evidence(proposal,docs,add):
+    """Tyr's preflight for the 2.28.0 manifest: one per proposal; every evidence-artifact it names is present with the
+    pinned file hash and an interp- id; every target it names is a proposal entry with the pinned hash. Bifrost's
+    receiving check (P4-F D0) judges the content; this only keeps Tyr from exporting a dangling manifest."""
+    found=[d for d in docs.values() if d['kind']=='interpretation-evidence']
+    if len(found)!=1:add('interpretation-evidence.cardinality','proposal.json');return
+    m=found[0];path='interpretation-evidence:'+m['id']
+    art={(d['id'],d['version']):d for d in docs.values() if d['kind']=='evidence-artifact'}
+    pins=[*(m['mimir'][k] for k in ('snapshot','bundle','profile')),m['inputManifest'],m['editor']['assessment'],*m['editor']['decisions'],
+          *(m['editor'][k] for k in ('semanticContext','generationContract','conversionPlan')),m['equivalence']['oracle']]
+    for p in pins:
+        a=art.get((p['evidence']['id'],p['evidence']['version']))
+        if a is None or a.get('schemaVersion')!='1.1.0' or a['file']['sha256']!=p['sha256']:add('interpretation-evidence.evidence',path)
+    entries={(e['kind'],e['id'],e['version']):e['sha256'] for e in proposal['files']}
+    for key,kind in (('sourceDefinition','source-definition'),('semanticDefinition','semantic-definition'),('targetInstance','target-instance'),('mappingSet','mapping-set')):
+        t=m['targets'][key]
+        if entries.get((kind,t['id'],t['version']))!=t['sha256']:add('interpretation-evidence.target',path)
 def validate_package(root):
     root=Path(root);errors=[];signatures={};lineage={}
     def add(rule,path=None):errors.append({"ruleCode":rule,"path":path})
@@ -66,16 +84,18 @@ def validate_package(root):
             docs[key]=d
         except (OSError,ValueError):add("bundle.unreadable",e["path"])
     if any(d.get('schemaVersion')=='2.21.0' for d in docs.values()):
-        if proposal['schemaVersion'] not in ('2.21.0','2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0'):add('record-field.envelope','proposal.json')
+        if proposal['schemaVersion'] not in ('2.21.0','2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0'):add('record-field.envelope','proposal.json')
         try:
             import record_fields
             record_fields.validate(docs.values())
         except ValueError as e:add(str(e),'record-field')
-    if any(d.get('schemaVersion')=='2.22.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0'):add('broadcast.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.22.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0'):add('broadcast.envelope','proposal.json')
     # As Bifrost: a 2.26.0 document travels only in a 2.26.0 proposal, whose links all name their server.
-    if any(d.get('schemaVersion')=='2.26.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.26.0','2.27.0'):add('command-binding.envelope','proposal.json')
-    # As Bifrost (rule.envelope): a 2.27.0 document, rule or source definition, travels only in a 2.27.0 proposal.
-    if any(d.get('schemaVersion')=='2.27.0' for d in docs.values()) and proposal['schemaVersion']!='2.27.0':add('rule.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.26.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.26.0','2.27.0','2.28.0'):add('command-binding.envelope','proposal.json')
+    # As Bifrost (rule.envelope): a 2.27.0 document, rule or source definition, travels only in a 2.27.0 or 2.28.0 proposal.
+    if any(d.get('schemaVersion')=='2.27.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.27.0','2.28.0'):add('rule.envelope','proposal.json')
+    # P4-F D0: a 2.28.0 proposal carries exactly one interpretation-evidence manifest, and what it names is in the bundle.
+    if proposal['schemaVersion']=='2.28.0':interpretation_evidence(proposal,docs,add)
     if errors:return errors,{}
     def resolve(kind,ref,path):
         d=docs.get((kind,ref["id"],ref["version"]))

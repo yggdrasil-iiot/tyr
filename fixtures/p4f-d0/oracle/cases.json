@@ -1,0 +1,52 @@
+{
+  "about": "Independent oracle for the P4-F D0 endpoint Line1/Counter (snapshot node n.4) carried as a typed Int32 solution-tag source mapped one-to-one (transform rule int4-to-int32: no transform step) to an Int32 member with unit 1. Written by hand from the contract and preview documents named in ORACLE-NOTES.md before the preview was run; never regenerated from preview output. Scope: Tyr's virtual mapping preview of a typed Int32 input only; it says nothing about the Ignition product's own value, timing or event script.",
+  "oracle": "p4f-d0/counter-int32",
+  "harnessVersion": "1.0.0",
+  "sourceId": "d0-line1-counter",
+  "evaluationContext": {
+    "at": "2026-12-18T00:00:01Z",
+    "triggerSequence": null
+  },
+  "cases": [
+    {
+      "caseId": "zero",
+      "sample": { "value": { "typedValue": "0" }, "quality": "good", "sourceTimestamp": "2026-12-18T00:00:00.500Z", "serverTimestamp": "2026-12-18T00:00:00.500Z", "sequence": null },
+      "expected": { "quality": "good", "value": 0, "valueType": "Int32", "unit": { "status": "known", "code": "1" } }
+    },
+    {
+      "caseId": "one",
+      "sample": { "value": { "typedValue": "1" }, "quality": "good", "sourceTimestamp": "2026-12-18T00:00:00.500Z", "serverTimestamp": "2026-12-18T00:00:00.500Z", "sequence": null },
+      "expected": { "quality": "good", "value": 1, "valueType": "Int32", "unit": { "status": "known", "code": "1" } }
+    },
+    {
+      "caseId": "int32-max",
+      "sample": { "value": { "typedValue": "2147483647" }, "quality": "good", "sourceTimestamp": "2026-12-18T00:00:00.500Z", "serverTimestamp": "2026-12-18T00:00:00.500Z", "sequence": null },
+      "expected": { "quality": "good", "value": 2147483647, "valueType": "Int32", "unit": { "status": "known", "code": "1" } }
+    },
+    {
+      "caseId": "int32-min",
+      "sample": { "value": { "typedValue": "-2147483648" }, "quality": "good", "sourceTimestamp": "2026-12-18T00:00:00.500Z", "serverTimestamp": "2026-12-18T00:00:00.500Z", "sequence": null },
+      "expected": { "quality": "good", "value": -2147483648, "valueType": "Int32", "unit": { "status": "known", "code": "1" } }
+    },
+    {
+      "caseId": "missing",
+      "sample": null,
+      "expected": { "quality": "bad", "value": null }
+    },
+    {
+      "caseId": "bad-quality",
+      "sample": { "value": { "typedValue": "5" }, "quality": "bad", "sourceTimestamp": "2026-12-18T00:00:00.500Z", "serverTimestamp": "2026-12-18T00:00:00.500Z", "sequence": null },
+      "expected": { "quality": "bad", "value": null }
+    },
+    {
+      "caseId": "above-int32",
+      "sample": { "value": { "typedValue": "2147483648" }, "quality": "good", "sourceTimestamp": "2026-12-18T00:00:00.500Z", "serverTimestamp": "2026-12-18T00:00:00.500Z", "sequence": null },
+      "expected": { "quality": "bad", "value": null }
+    },
+    {
+      "caseId": "below-int32",
+      "sample": { "value": { "typedValue": "-2147483649" }, "quality": "good", "sourceTimestamp": "2026-12-18T00:00:00.500Z", "serverTimestamp": "2026-12-18T00:00:00.500Z", "sequence": null },
+      "expected": { "quality": "bad", "value": null }
+    }
+  ]
+}
