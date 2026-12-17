@@ -3,7 +3,7 @@
   "cases": [
     {
       "caseId": "E02-XLINK-SNAPSHOT-TO-SUBMISSION",
-      "reason": "Tyr P4-F D (adoption and submission of interpretation snapshots) not implemented; see docs/P4-F-A2-INTAKE.md section 5"
+      "reason": "Tyr has no path that adopts a Mimir interpretation snapshot into a submission: P4-F D (opt-in evidence contract, Bifrost receiving check, explicit adoption) is not implemented; see MVP-PLAN.md P4-F and docs/P4-F-A2-INTAKE.md section 5"
     }
   ]
 }
