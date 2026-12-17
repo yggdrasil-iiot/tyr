@@ -68,7 +68,7 @@
     "scripts/p4ab/run.ps1": "21cb3721daf107d5bbe838373a81b1ae7ec9e548f777b948d0b4a2cd538787f2",
     "scripts/p6r/accept.py": "e19215675991ac4ee0e3d8276c5ea78477fc7aac5de59d7ae207d86a7c9dd0bd",
     "scripts/p6r/run.ps1": "46915beaf60c4230f71c00bb2c93c0120d6ae62a1010338301f49ab56a6b6a10",
-    "contracts/README.md": "33bef2e15abaeff7dfe5e3bf7267f5da925d2167c53e830be69184194849506b",
+    "contracts/README.md": "e7781accb5f8c35f2503718aef35271da1b170d55429e1231ff6323cef2b93e3",
     "contracts/1.0.0/common.schema.json": "fb21d90d39963b7ef246ad1eb6bbd27d9e3bd0e862727a564c584a4a1d962228",
     "contracts/1.0.0/evidence-artifact.schema.json": "62b58df54019233db5b52dbaba6759bf4e980471589c4cb74375d5c1bf303237",
     "contracts/1.0.0/governance-assessment.schema.json": "4bfd55fd837c1824e7bddbd6c82e565b02dbc6bf5904682d74b9b08d3506e760",

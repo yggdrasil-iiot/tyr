@@ -1,0 +1,160 @@
+{
+  "workspaceVersion": "2.0.0",
+  "equipment": [
+    {
+      "id": "d0-line1",
+      "label": "Line1 (synthetic D0 fixture)"
+    }
+  ],
+  "connections": [],
+  "sources": [
+    {
+      "definition": {
+        "kind": "source-definition",
+        "schemaVersion": "2.7.0",
+        "id": "d0-line1-counter",
+        "version": "1.0.0",
+        "sourceKind": "solution-tag",
+        "accessMode": "read",
+        "equipmentInstanceId": "d0-line1",
+        "connectionProfileRef": null,
+        "accessProfileRef": "solution-tag-v1",
+        "status": "ready",
+        "rawAddressText": "solution-tag:Line1/Counter",
+        "addressRadix": null,
+        "access": {
+          "kind": "solution-tag",
+          "solutionInstanceRef": "mi02-dev-1",
+          "solutionName": "ignition",
+          "solutionVersion": "8.3.10",
+          "tagPath": "Line1/Counter"
+        },
+        "rawRepresentation": {
+          "mode": "typed",
+          "valueType": "Int32"
+        },
+        "inputStage": "raw",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "evidenceRefs": [
+          {
+            "artifactId": "manual-d0-line1-counter",
+            "locator": {
+              "kind": "text-line",
+              "line": 1
+            }
+          }
+        ],
+        "viewOf": null
+      },
+      "label": "Line1/Counter",
+      "note": "Ignition tag Line1/Counter, MI-02 snapshot node n.4 (synthetic D0 fixture; no live gateway)",
+      "origin": "synthetic",
+      "capturedAt": "2026-12-16T00:00:00Z"
+    }
+  ],
+  "semantics": [
+    {
+      "kind": "semantic-definition",
+      "schemaVersion": "2.2.0",
+      "id": "d0-line1-counter-model",
+      "version": "1.0.0",
+      "members": [
+        {
+          "memberId": "count",
+          "name": "count",
+          "semanticId": "urn:tyr:concept:d0.line1-counter-value",
+          "description": "Integer value of Ignition tag Line1/Counter as read. Whether it is cumulative or resets is not confirmed. Synthetic D0 fixture.",
+          "valueType": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "role": "measurement",
+          "range": null
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "kind": "target-instance",
+      "schemaVersion": "2.0.0",
+      "id": "d0-line1",
+      "version": "1.0.0",
+      "equipmentInstanceId": "d0-line1",
+      "label": "Line1 counter (synthetic D0 fixture)",
+      "semanticDefinitionRef": {
+        "id": "d0-line1-counter-model",
+        "version": "1.0.0"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "manual-d0-line1-counter",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ],
+  "graphs": [],
+  "mappings": [
+    {
+      "kind": "mapping-set",
+      "schemaVersion": "2.3.0",
+      "id": "d0-line1-counter-mapping",
+      "version": "1.0.0",
+      "equipmentInstanceId": "d0-line1",
+      "targetInstanceRef": {
+        "id": "d0-line1",
+        "version": "1.0.0"
+      },
+      "mappings": [
+        {
+          "mappingId": "counter",
+          "valueRef": {
+            "kind": "source",
+            "sourceRef": {
+              "id": "d0-line1-counter",
+              "version": "1.0.0"
+            }
+          },
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "count"
+            }
+          ],
+          "transform": [],
+          "outputUnit": {
+            "status": "known",
+            "code": "1"
+          },
+          "invalidValuePolicy": "bad-quality",
+          "evidenceRefs": [
+            {
+              "artifactId": "manual-d0-line1-counter",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ],
+          "temporalPolicy": {
+            "timestampBasis": "source",
+            "maxAgeMs": 5000,
+            "maxSkewMs": 0,
+            "uncertainInput": "reject",
+            "missingInput": "reject",
+            "badInput": "propagate",
+            "assembly": "latest"
+          }
+        }
+      ]
+    }
+  ]
+}
