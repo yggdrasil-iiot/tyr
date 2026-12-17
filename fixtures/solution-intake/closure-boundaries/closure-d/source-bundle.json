@@ -1,0 +1,42 @@
+{
+  "kind": "source-bundle",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/closure-d/bundle",
+  "version": "1.0.0",
+  "body": {
+    "origin": "synthetic",
+    "captureScope": "unknown",
+    "artifacts": [
+      {
+        "artifactId": "cfg",
+        "path": "artifacts/config.txt",
+        "sha256": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd1",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      },
+      {
+        "artifactId": "cfg2",
+        "path": "artifacts/config-2.txt",
+        "sha256": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd2",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      }
+    ],
+    "productClaims": [
+      {
+        "subject": "product",
+        "value": "synthetic-closure-d",
+        "basis": "stated-by-provider"
+      }
+    ]
+  },
+  "digest": "43e916ced5b114d5df62c620ee25285ce09dfbae9d08f35f3d409e1e599d69a5"
+}

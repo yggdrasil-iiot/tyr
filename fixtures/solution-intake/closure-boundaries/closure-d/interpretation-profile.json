@@ -1,0 +1,36 @@
+{
+  "kind": "interpretation-profile",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/closure-d/profile",
+  "version": "1.0.0",
+  "body": {
+    "interpreter": {
+      "name": "synthetic-closure-interpreter",
+      "version": "0.1.0",
+      "implementationDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "supports": [
+      {
+        "product": "synthetic-closure-d",
+        "versions": [
+          "1"
+        ],
+        "inputFormats": [
+          "synthetic"
+        ]
+      }
+    ],
+    "unknownVersionPolicy": "reject",
+    "rules": [],
+    "limits": {
+      "maxArtifacts": 10,
+      "maxTotalBytes": 1048576,
+      "maxReferenceDepth": 3,
+      "maxNodes": 1000
+    },
+    "knownGaps": [
+      "synthetic closure fixture written by Tyr; no artifact bytes are shipped and no interpreter ran"
+    ]
+  },
+  "digest": "c028ec771b3fc92fefef295e53451ed253d130a8341cf0594600a1e7d4bea70b"
+}
