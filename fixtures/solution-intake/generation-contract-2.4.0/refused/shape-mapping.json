@@ -1,0 +1,235 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.4.0",
+  "id": "synthetic/gc24/contract-temp",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-calc-like/snapshot",
+      "version": "1.0.0",
+      "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-calc-like/bundle",
+      "version": "1.0.0",
+      "digest": "1b21b10d19034198137616a43378328e5d43d3881a6494c9450de076bc2c203d"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-calc-like/profile",
+      "version": "1.0.0",
+      "digest": "c853c27d0b19632aef078dc88af7193be3101bc08efebc5d9d67aef6296a9b3f"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/gc24/context-temp",
+      "version": "1.0.0",
+      "digest": "e76285c5d9b9a0fa4e9fec1f9879920aa515dc26caa67c89d7ba53594a67f303",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.c-temp",
+      "nodeKey": {
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.Temp"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.c-plc",
+        "n.c-temp",
+        "n.c-temp-raw"
+      ],
+      "edgeIds": [
+        "e.c-temp-raw",
+        "e.c-temp-raw-plc"
+      ],
+      "digest": "0f372c4d08147133f0bbe0d2b6c8db22ca5a527514e232c0bf7bc0bdf03c5c7f"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "mapping",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-c-temp-raw",
+          "version": "1.0.0",
+          "sha256": "4a7c3dc1f3ed713be3dd1593d6d37c5e1cb22bb1b0b556cfa980966e1dca6d48"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-calc-temp",
+          "version": "1.0.0",
+          "sha256": "8afa0e79511b4507f8d23c90cb1c63099e01e4e2537abbf585e3cb49a40fcf2f"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-calc-line1-model",
+        "version": "1.0.0",
+        "sha256": "4b7f52365715458819e751568433857606d60f684b547894ffe56b553ce6f8cc"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-calc-line1",
+        "version": "1.0.0",
+        "sha256": "52ca750cf47654c5f584723c625ee03d167110948d7b13f9ed9b34a77eab7a03"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-calc-line1-mapping",
+        "version": "1.0.0",
+        "sha256": "11d0ae4a08e3578a75736c8eb5faa308ec56b3639a212a3e60de0cb6852e89c3"
+      },
+      "mappingId": "temp",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-c-temp-raw",
+        "nativeNodeId": "n.c-temp-raw"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-temp-raw"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [
+          "c.c-temp-raw-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.c-temp-raw-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-temp-raw"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc24/decision-temp-raw-unit",
+            "version": "1.0.0",
+            "digest": "cb2f826d447d4b6cc653a0251e254f552581425aa47ccc6fa03ae760319b86a3"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc24/decision-temp-type",
+            "version": "1.0.0",
+            "digest": "1f435b3d8cb273d6d13dfca78797589314e0e4b15ed0066c86a86dd7a44cef36"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [
+          "c.c-temp-unit"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.c-temp-unit"
+          ]
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.c-temp",
+        "account": "represented-by-graph",
+        "reason": "the linear node applies the 0.1 scale",
+        "graphNodes": [
+          {
+            "graphId": "syn-calc-temp",
+            "nodeId": "temp"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc24/decision-temp-node",
+          "version": "1.0.0",
+          "digest": "2f4e38d321aad3f7c1c85715faa89825594e4c84bb4590c47108a821fcb2b77a"
+        }
+      },
+      {
+        "nodeId": "n.c-temp-raw",
+        "account": "source-input",
+        "reason": "read as Line1.TempRaw"
+      },
+      {
+        "nodeId": "n.c-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/gc24/decision-temp-fit",
+        "version": "1.0.0",
+        "digest": "6c21935c1bbd404fdf5169f6362fde914ff3567c535da9be8169323e4ee45d5b"
+      }
+    },
+    "interpretationLoss": "none",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "74b75fb8801186ac5eabd9259662840bc1545386294edb1587869bf673eed4e8"
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-calc-drop-l2",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-calc-line1",
+  "nodes": [
+    {
+      "nodeId": "drop",
+      "op": "subtract",
+      "inputs": {
+        "left": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-c-l2-press-in",
+            "version": "1.0.0"
+          }
+        },
+        "right": {
+          "kind": "graph",
+          "graphRef": {
+            "id": "syn-calc-common",
+            "version": "1.0.0"
+          },
+          "nodeId": "out"
+        }
+      },
+      "valueType": "Decimal",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ]
+}

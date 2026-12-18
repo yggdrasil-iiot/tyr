@@ -1,0 +1,43 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-calc-decode",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-calc-line1",
+  "nodes": [
+    {
+      "nodeId": "temp",
+      "op": "decode-u32-words",
+      "inputs": {
+        "low": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-c-temp-raw",
+            "version": "1.0.0"
+          }
+        },
+        "high": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-c-temp-raw",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "UInt32",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ]
+}

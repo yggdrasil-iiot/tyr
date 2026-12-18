@@ -1,0 +1,21 @@
+{
+  "kind": "target-instance",
+  "schemaVersion": "2.0.0",
+  "id": "syn-calc-line1",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-calc-line1",
+  "label": "Synthetic calc Line1 (generation contract fixture)",
+  "semanticDefinitionRef": {
+    "id": "syn-calc-line1-model",
+    "version": "1.0.0"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-calc-like-manual",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}

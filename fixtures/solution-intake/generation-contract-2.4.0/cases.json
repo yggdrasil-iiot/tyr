@@ -1,0 +1,175 @@
+{
+  "note": "Synthetic editor 2.4.0 generation-contract cases (graph shape). Every case uses set/ (the snapshot, bundle and profile), decisions.json, wire/manifest.json and no earlier context. Expected results are in oracle.json.",
+  "cases": [
+    {
+      "case": "drop",
+      "contract": "valid/drop.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "temp",
+      "contract": "valid/temp.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "version-2-3-0",
+      "contract": "../generation-contract-2.3.0/valid/temp.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "digest-not-restamped",
+      "contract": "refused/digest-not-restamped.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "shape-mapping",
+      "contract": "refused/shape-mapping.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "direct-source-mapping",
+      "contract": "refused/direct-source-mapping.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "mapping-transform-linear",
+      "contract": "refused/mapping-transform-linear.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "graph-pin-missing",
+      "contract": "refused/graph-pin-missing.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "graph-pin-unused",
+      "contract": "refused/graph-pin-unused.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "source-pin-missing",
+      "contract": "refused/source-pin-missing.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "source-pin-unused",
+      "contract": "refused/source-pin-unused.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "graph-op-unsupported",
+      "contract": "refused/graph-op-unsupported.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "input-other-line",
+      "contract": "refused/input-other-line.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-nested",
+      "contract": "refused/input-nested.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-binding-wrong-node",
+      "contract": "refused/input-binding-wrong-node.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-binding-missing",
+      "contract": "refused/input-binding-missing.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "scaled-input-raw-stage",
+      "contract": "refused/scaled-input-raw-stage.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "scaled-input-rescaled",
+      "contract": "refused/scaled-input-rescaled.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "scale-not-represented",
+      "contract": "refused/scale-not-represented.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "after-read-computed-by-product",
+      "contract": "refused/after-read-computed-by-product.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "before-read-represented",
+      "contract": "refused/before-read-represented.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "represented-without-decision",
+      "contract": "refused/represented-without-decision.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "represented-decision-other-node",
+      "contract": "refused/represented-decision-other-node.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "represented-graph-node-unused",
+      "contract": "refused/represented-graph-node-unused.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-node-not-source-input",
+      "contract": "refused/input-node-not-source-input.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "claim-considered-invented",
+      "contract": "refused/claim-considered-invented.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "node-account-missing",
+      "contract": "refused/node-account-missing.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-fact-missing",
+      "contract": "refused/input-fact-missing.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-fact-claims-unaccounted",
+      "contract": "refused/input-fact-claims-unaccounted.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-fact-wire-mismatch",
+      "contract": "refused/input-fact-wire-mismatch.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "input-fact-decision-other-node",
+      "contract": "refused/input-fact-decision-other-node.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "output-fact-other-input-claim",
+      "contract": "refused/output-fact-other-input-claim.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "output-type-ignores-cast",
+      "contract": "refused/output-type-ignores-cast.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "loss-none-over-lossy",
+      "contract": "refused/loss-none-over-lossy.json",
+      "context": "contexts/press-drop.json"
+    }
+  ]
+}

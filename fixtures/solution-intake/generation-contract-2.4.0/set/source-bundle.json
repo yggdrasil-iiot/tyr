@@ -1,0 +1,31 @@
+{
+  "kind": "source-bundle",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-calc-like/bundle",
+  "version": "1.0.0",
+  "body": {
+    "origin": "synthetic",
+    "captureScope": "declared-complete",
+    "artifacts": [
+      {
+        "artifactId": "calc",
+        "path": "artifacts/calc.txt",
+        "sha256": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc1",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      }
+    ],
+    "productClaims": [
+      {
+        "subject": "product",
+        "value": "synthetic-calc-like",
+        "basis": "stated-by-provider"
+      }
+    ]
+  },
+  "digest": "1b21b10d19034198137616a43378328e5d43d3881a6494c9450de076bc2c203d"
+}

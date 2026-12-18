@@ -1,0 +1,116 @@
+[
+  {
+    "file": "semantic.json",
+    "kind": "semantic-definition",
+    "id": "syn-calc-line1-model",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target.json",
+    "kind": "target-instance",
+    "id": "syn-calc-line1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set.json",
+    "kind": "mapping-set",
+    "id": "syn-calc-line1-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-in.json",
+    "kind": "source-definition",
+    "id": "syn-c-press-in",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-out.json",
+    "kind": "source-definition",
+    "id": "syn-c-press-out",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-temp-raw.json",
+    "kind": "source-definition",
+    "id": "syn-c-temp-raw",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-l2-in.json",
+    "kind": "source-definition",
+    "id": "syn-c-l2-press-in",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-in-raw-stage.json",
+    "kind": "source-definition",
+    "id": "syn-c-press-in-raw-stage",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-in-raw.json",
+    "kind": "source-definition",
+    "id": "syn-c-press-in-raw",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-common.json",
+    "kind": "value-graph",
+    "id": "syn-calc-common",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-drop.json",
+    "kind": "value-graph",
+    "id": "syn-calc-drop",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-temp.json",
+    "kind": "value-graph",
+    "id": "syn-calc-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-temp-noscale.json",
+    "kind": "value-graph",
+    "id": "syn-calc-temp-noscale",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-drop-rescaled.json",
+    "kind": "value-graph",
+    "id": "syn-calc-drop-rescaled",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-drop-l2.json",
+    "kind": "value-graph",
+    "id": "syn-calc-drop-l2",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-drop-nested.json",
+    "kind": "value-graph",
+    "id": "syn-calc-drop-nested",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-drop-raw-stage.json",
+    "kind": "value-graph",
+    "id": "syn-calc-drop-raw-stage",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-decode.json",
+    "kind": "value-graph",
+    "id": "syn-calc-decode",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-unused.json",
+    "kind": "value-graph",
+    "id": "syn-calc-unused",
+    "version": "1.0.0"
+  }
+]
