@@ -51,3 +51,4 @@ When every step passes: `{"closure": completeness, "staticFit": {"type", "unit"}
 - The source must read the endpoint's own tag; reading an upstream raw register instead (and applying the scale in Tyr) is a later shape.
 - The `synthetic-pio-like` snapshot has no contained node that writes into its container's closure, so the structural precondition of `not-in-value` is exercised only by fault injection, not by a fixture.
 - Static fit does not infer types through a transform; it reports `not-checked`.
+- Scale checks look only for claims whose field is named `scale`. A profile that writes its scale under another field name (the `synthetic-kepware-like` set writes `scaling`) passes them unchecked; editor 2.7.0 checks by the scale role a reviewer gives the claim (`generation-contract-2.7.0/RULES.md`).

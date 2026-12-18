@@ -1,5 +1,5 @@
 {
-  "about": "Which stage A part of each SI (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) these sets cover on Tyr's side, and what is left to other stages or to Mimir. SI02, SI04 and the verdict part of SI09 come with the general semantic and generation contracts; SI11 is covered by test_p4f_transfer; SI13 to SI15 and SI18 are B and D.",
+  "about": "Which stage A part of each SI (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) these sets cover on Tyr's side, and what is left to other stages or to Mimir. SI02 and SI04 come with the general semantic and generation contracts, and the verdict part of SI09 with editor 2.7.0; SI11 is covered by test_p4f_transfer; SI13 to SI15 and SI18 are B and D.",
   "rows": [
     {
       "si": "SI01",
@@ -200,9 +200,10 @@
         }
       ],
       "tests": [
-        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle",
+        "test_p4f_generation27.Oracle.test_matches_the_oracle"
       ],
-      "elsewhere": "Representable, lossy or unsupported verdicts for scaling: stage A SI02/SI04/SI09 pull request. Boundary values: C."
+      "elsewhere": "Editor 2.7.0 (generation-contract-2.7.0) gives the representable, conditional, lossy or unsupported verdict, the unit relation and the scale role for these endpoints; no scale value is compared with a graph coefficient. Boundary values and value comparison: C."
     },
     {
       "si": "SI10",

@@ -37,3 +37,4 @@ As in 2.4.0.
 - A generated document that fails its wire schema cannot be produced from a template that passes the workspace's own checks, so step 6 is not exercised by a fixture.
 - Source views (`viewOf`) and non-solution-tag slots are refused as in 2.4.0 (`editor.assembly-shape-unsupported`) when the value depends on them; no 2.5.0 fixture has one (the shared check is exercised by the 2.4.0 case `source-plc-register`).
 - Fixtures are synthetic and imply no product support.
+- Scale checks look only for claims whose field is named `scale`. A profile that writes its scale under another field name (the `synthetic-kepware-like` set writes `scaling`) passes them unchecked; editor 2.7.0 checks by the scale role a reviewer gives the claim (`generation-contract-2.7.0/RULES.md`).
