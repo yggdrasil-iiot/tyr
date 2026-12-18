@@ -1,0 +1,259 @@
+{
+  "note": "Hand-derived from RULES.md (2.4.0 and 2.3.0), the semantic-context rules, closure docs, snapshot set, wire files, contexts and decisions; no repository code read or run. Only SHA-256 and JCS digests were computed by script, to confirm pins.",
+  "cases": [
+    {
+      "case": "drop",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.c-in",
+            "n.c-out"
+          ],
+          "after-read": [
+            "n.c-drop",
+            "n.c-filter",
+            "n.c-op"
+          ],
+          "before-read": [
+            "n.c-in-raw",
+            "n.c-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "node-not-represented:n.c-filter",
+          "interpretation-loss:lossy",
+          "virtual-equivalence-not-run"
+        ]
+      }
+    },
+    {
+      "case": "temp",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.c-temp-raw"
+          ],
+          "after-read": [
+            "n.c-temp"
+          ],
+          "before-read": [
+            "n.c-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ]
+      }
+    },
+    {
+      "case": "version-2-3-0",
+      "expected": {
+        "refused": "contract.version-unsupported"
+      }
+    },
+    {
+      "case": "digest-not-restamped",
+      "expected": {
+        "refused": "digest.mismatch"
+      }
+    },
+    {
+      "case": "shape-mapping",
+      "expected": {
+        "refused": "contract.schema"
+      }
+    },
+    {
+      "case": "direct-source-mapping",
+      "expected": {
+        "refused": "editor.assembly-shape-unsupported"
+      }
+    },
+    {
+      "case": "mapping-transform-linear",
+      "expected": {
+        "refused": "editor.assembly-shape-unsupported"
+      }
+    },
+    {
+      "case": "graph-pin-missing",
+      "expected": {
+        "refused": "editor.graph-pins-mismatch"
+      }
+    },
+    {
+      "case": "graph-pin-unused",
+      "expected": {
+        "refused": "editor.graph-pins-mismatch"
+      }
+    },
+    {
+      "case": "source-pin-missing",
+      "expected": {
+        "refused": "editor.input-pins-mismatch"
+      }
+    },
+    {
+      "case": "source-pin-unused",
+      "expected": {
+        "refused": "editor.input-pins-mismatch"
+      }
+    },
+    {
+      "case": "graph-op-unsupported",
+      "expected": {
+        "refused": "editor.graph-op-unsupported"
+      }
+    },
+    {
+      "case": "input-other-line",
+      "expected": {
+        "refused": "editor.input-outside-closure"
+      }
+    },
+    {
+      "case": "input-nested",
+      "expected": {
+        "refused": "editor.input-nested"
+      }
+    },
+    {
+      "case": "input-binding-wrong-node",
+      "expected": {
+        "refused": "editor.input-bindings-mismatch"
+      }
+    },
+    {
+      "case": "input-binding-missing",
+      "expected": {
+        "refused": "editor.input-bindings-mismatch"
+      }
+    },
+    {
+      "case": "scaled-input-raw-stage",
+      "expected": {
+        "refused": "editor.scale-applied-twice"
+      }
+    },
+    {
+      "case": "scaled-input-rescaled",
+      "expected": {
+        "refused": "editor.scale-applied-twice"
+      }
+    },
+    {
+      "case": "scale-not-represented",
+      "expected": {
+        "refused": "editor.scale-not-represented"
+      }
+    },
+    {
+      "case": "after-read-computed-by-product",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "before-read-represented",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "represented-without-decision",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "represented-decision-other-node",
+      "expected": {
+        "refused": "editor.decision-endpoint-mismatch"
+      }
+    },
+    {
+      "case": "represented-graph-node-unused",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "input-node-not-source-input",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "claim-considered-invented",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "node-account-missing",
+      "expected": {
+        "refused": "editor.node-accounts-mismatch"
+      }
+    },
+    {
+      "case": "input-fact-missing",
+      "expected": {
+        "refused": "editor.value-fact-missing"
+      }
+    },
+    {
+      "case": "input-fact-claims-unaccounted",
+      "expected": {
+        "refused": "editor.claims-unaccounted"
+      }
+    },
+    {
+      "case": "input-fact-wire-mismatch",
+      "expected": {
+        "refused": "editor.value-fact-wire-mismatch"
+      }
+    },
+    {
+      "case": "input-fact-decision-other-node",
+      "expected": {
+        "refused": "editor.decision-endpoint-mismatch"
+      }
+    },
+    {
+      "case": "output-fact-other-input-claim",
+      "expected": {
+        "refused": "editor.claims-unaccounted"
+      }
+    },
+    {
+      "case": "output-type-ignores-cast",
+      "expected": {
+        "refused": "editor.value-fact-wire-mismatch"
+      }
+    },
+    {
+      "case": "loss-none-over-lossy",
+      "expected": {
+        "refused": "editor.loss-overclaimed"
+      }
+    }
+  ]
+}
