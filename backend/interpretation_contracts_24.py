@@ -103,29 +103,12 @@ def _cast_only(transform): return all(t["op"] == "cast" for t in transform)
 def check_generation_contract_24(contract, snapshot, bundle, profile, decisions, context, wire, previous_contexts=()):
     """One 2.4.0 generation contract (graph shape). Refuses with one code; otherwise returns verdicts and blockers."""
     _own(contract); b = contract["body"]
-    if not isinstance(snapshot, dict) or snapshot.get("contractVersion") not in c23.SNAPSHOT_VERSIONS:
-        raise Violation("editor.snapshot-version-unsupported", str(snapshot.get("contractVersion") if isinstance(snapshot, dict) else None))
-    ii.check_pinned(snapshot, bundle, profile); ii.check_decisions(decisions, snapshot)
-    ii._ref(b["snapshotRef"], snapshot, "pin.snapshot-mismatch"); ii._ref(b["bundleRef"], bundle, "pin.bundle-mismatch"); ii._ref(b["profileRef"], profile, "pin.profile-mismatch")
+    side = snapshot_side(b, snapshot, bundle, profile, decisions)
     r = b["semanticContextRef"]
     if not isinstance(context, dict) or [r[k] for k in ("kind", "contractVersion", "id", "version", "digest")] != [context.get(k) for k in ("kind", "contractVersion", "id", "version", "digest")]:
         raise Violation("pin.semantic-context-mismatch", r["id"])
     meaning = c23.check_semantic_context_23(context, wire, previous_contexts)
-
-    sb = snapshot["body"]; nodes = {n["nodeId"]: n for n in sb["nativeNodes"]}; claims = {c["claimId"]: c for c in sb["claims"]}
-    endpoint = b["endpoint"]["nativeNodeId"]
-    if endpoint not in nodes: raise Violation("editor.target-missing", endpoint)
-    node = nodes[endpoint]; key = (node["namespace"], node["nativeId"])
-    if b["endpoint"]["nodeKey"] != {"namespace": key[0], "nativeId": key[1]}: raise Violation("editor.node-key-mismatch", endpoint)
-    if sum((n["namespace"], n["nativeId"]) == key for n in nodes.values()) > 1: raise Violation("editor.native-key-ambiguous", endpoint)
-    computed = interpretation_closure.closure(snapshot, endpoint, profile["body"]["limits"]["maxReferenceDepth"])
-    c = b["closure"]
-    if (sorted(c["nodeIds"]), sorted(c["edgeIds"])) != (computed["nodeIds"], computed["edgeIds"]): raise Violation("editor.closure-mismatch", endpoint)
-    if c["digest"] != ii.closure_digest(snapshot["digest"], endpoint, c["nodeIds"], c["edgeIds"]): raise Violation("editor.closure-digest-mismatch", endpoint)
-    if b["captureScope"] != sb["coverage"]["capture"]: raise Violation("editor.capture-mismatch", b["captureScope"])
-    pairs = lambda xs: sorted((x["unresolvedId"], x["relation"]) for x in xs)
-    if pairs(b["exclusions"]) != pairs(ii.exclusions(snapshot, computed, endpoint)): raise Violation("editor.exclusions-mismatch", endpoint)
-    inside = set(computed["nodeIds"])
+    side = side()
 
     # The assembly: wire documents, then the graph dependencies of the mapping's value.
     a = b["assembly"]; cb = context["body"]
@@ -139,18 +122,60 @@ def check_generation_contract_24(contract, snapshot, bundle, profile, decisions,
     for p in a["sources"]:
         if _key(p) in sources: raise Violation("editor.input-pins-mismatch", f"{p['id']}:{p['version']}")
         sources[_key(p)] = c23.wire_document(p, wire)
-    found = [m for m in mapping_set["mappings"] if m["mappingId"] == a["mappingId"]]
-    if len(found) != 1: raise Violation("wire.mapping-missing", a["mappingId"])
+    return assess(b, side, snapshot, profile, decisions, meaning, semantic, target, mapping_set, graphs, sources, a["mappingId"], a["memberPath"], exact_pins=True, direct=False)
+
+
+def snapshot_side(b, snapshot, bundle, profile, decisions):
+    """Steps 2 to 4 that need only the snapshot side. Pins and decisions are checked now; the endpoint and closure
+    checks run when the returned function is called, after the semantic context."""
+    if not isinstance(snapshot, dict) or snapshot.get("contractVersion") not in c23.SNAPSHOT_VERSIONS:
+        raise Violation("editor.snapshot-version-unsupported", str(snapshot.get("contractVersion") if isinstance(snapshot, dict) else None))
+    ii.check_pinned(snapshot, bundle, profile); ii.check_decisions(decisions, snapshot)
+    ii._ref(b["snapshotRef"], snapshot, "pin.snapshot-mismatch"); ii._ref(b["bundleRef"], bundle, "pin.bundle-mismatch"); ii._ref(b["profileRef"], profile, "pin.profile-mismatch")
+    return lambda: _endpoint_side(b, snapshot, profile)
+
+
+def _endpoint_side(b, snapshot, profile):
+    sb = snapshot["body"]; nodes = {n["nodeId"]: n for n in sb["nativeNodes"]}; claims = {c["claimId"]: c for c in sb["claims"]}
+    endpoint = b["endpoint"]["nativeNodeId"]
+    if endpoint not in nodes: raise Violation("editor.target-missing", endpoint)
+    node = nodes[endpoint]; key = (node["namespace"], node["nativeId"])
+    if b["endpoint"]["nodeKey"] != {"namespace": key[0], "nativeId": key[1]}: raise Violation("editor.node-key-mismatch", endpoint)
+    if sum((n["namespace"], n["nativeId"]) == key for n in nodes.values()) > 1: raise Violation("editor.native-key-ambiguous", endpoint)
+    computed = interpretation_closure.closure(snapshot, endpoint, profile["body"]["limits"]["maxReferenceDepth"])
+    c = b["closure"]
+    if (sorted(c["nodeIds"]), sorted(c["edgeIds"])) != (computed["nodeIds"], computed["edgeIds"]): raise Violation("editor.closure-mismatch", endpoint)
+    if c["digest"] != ii.closure_digest(snapshot["digest"], endpoint, c["nodeIds"], c["edgeIds"]): raise Violation("editor.closure-digest-mismatch", endpoint)
+    if b["captureScope"] != sb["coverage"]["capture"]: raise Violation("editor.capture-mismatch", b["captureScope"])
+    pairs = lambda xs: sorted((x["unresolvedId"], x["relation"]) for x in xs)
+    if pairs(b["exclusions"]) != pairs(ii.exclusions(snapshot, computed, endpoint)): raise Violation("editor.exclusions-mismatch", endpoint)
+    return {"sb": sb, "nodes": nodes, "claims": claims, "endpoint": endpoint, "key": key, "computed": computed, "inside": set(computed["nodeIds"])}
+
+
+def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, mapping_set, graphs, sources, mapping_id, member_path, exact_pins, direct):
+    """Step 5 from the mapping on, and steps 6 to 13. exact_pins: the pinned graphs and sources must be exactly the
+    ones the value needs (2.4.0); otherwise they are a pool the value draws from (a template application's output).
+    direct: a mapping may read one source with no graph (cast steps only)."""
+    sb, nodes, claims, endpoint, key, computed, inside = (side[k] for k in ("sb", "nodes", "claims", "endpoint", "key", "computed", "inside"))
+    found = [m for m in mapping_set["mappings"] if m["mappingId"] == mapping_id]
+    if len(found) != 1: raise Violation("wire.mapping-missing", mapping_id)
     m = found[0]
-    if m["valueRef"]["kind"] != "graph": raise Violation("editor.assembly-shape-unsupported", m["valueRef"]["kind"])
+    if m["valueRef"]["kind"] not in (("graph", "source") if direct else ("graph",)): raise Violation("editor.assembly-shape-unsupported", m["valueRef"]["kind"])
     if not _cast_only(m["transform"]): raise Violation("editor.assembly-shape-unsupported", "transform")
-    if m["memberPath"] != a["memberPath"]: raise Violation("wire.member-path-mismatch", a["mappingId"])
+    if m["memberPath"] != member_path: raise Violation("wire.member-path-mismatch", mapping_id)
     if mapping_set["targetInstanceRef"] != {"id": target["id"], "version": target["version"]}: raise Violation("wire.target-mismatch", mapping_set["id"])
     if target["semanticDefinitionRef"] != {"id": semantic["id"], "version": semantic["version"]}: raise Violation("wire.target-mismatch", target["id"])
-    result = _key(m["valueRef"]["graphRef"])
-    if graph_dependencies(graphs, result) != set(graphs): raise Violation("editor.graph-pins-mismatch", f"{result[0]}:{result[1]}")
-    dep_nodes, dep_sources, upstream = output_dependencies(graphs, result, m["valueRef"]["nodeId"])
-    if dep_sources != set(sources): raise Violation("editor.input-pins-mismatch", ",".join(sorted(i for i, _ in dep_sources ^ set(sources))))
+    if m["valueRef"]["kind"] == "graph":
+        result = _key(m["valueRef"]["graphRef"])
+        reachable = graph_dependencies(graphs, result)
+        if exact_pins and reachable != set(graphs): raise Violation("editor.graph-pins-mismatch", f"{result[0]}:{result[1]}")
+        dep_nodes, dep_sources, upstream = output_dependencies(graphs, result, m["valueRef"]["nodeId"])
+    else:
+        result, dep_nodes, dep_sources, upstream = None, set(), {_key(m["valueRef"]["sourceRef"])}, {}
+    if exact_pins and dep_sources != set(sources): raise Violation("editor.input-pins-mismatch", ",".join(sorted(i for i, _ in dep_sources ^ set(sources))))
+    if not exact_pins:
+        if not dep_sources <= set(sources): raise Violation("editor.input-pins-mismatch", ",".join(sorted(i for i, _ in dep_sources - set(sources))))
+        sources = {k: v for k, v in sources.items() if k in dep_sources}
     docs = [mapping_set, target, *graphs.values(), *sources.values()]
     if len({d["equipmentInstanceId"] for d in docs}) != 1: raise Violation("wire.equipment-mismatch", mapping_set["id"])
     for k in sorted(sources):
@@ -160,7 +185,7 @@ def check_generation_contract_24(contract, snapshot, bundle, profile, decisions,
         if not any(s["product"] == src["access"]["solutionName"] and src["access"]["solutionVersion"] in s["versions"] for s in profile["body"]["supports"]):
             raise Violation("wire.solution-unsupported", src["access"]["solutionName"])
         if src["status"] != "ready": raise Violation("wire.source-not-ready", src["id"])
-    member = c23.resolve_member(semantic, a["memberPath"])
+    member = c23.resolve_member(semantic, member_path)
 
     # Inputs: each source reads exactly one snapshot node of the endpoint's namespace, inside the closure.
     binding = {}
@@ -181,9 +206,11 @@ def check_generation_contract_24(contract, snapshot, bundle, profile, decisions,
     # for the output, the final type and the mapping's unit against claims about the nodes after the read.
     known = {d["digest"]: d for d in decisions}
     by_id = {s["id"]: s for s in sources.values()}
-    out_node = next(n for n in graphs[result]["nodes"] if n["nodeId"] == m["valueRef"]["nodeId"])
     casts = [t for t in m["transform"] if t["op"] == "cast"]
-    out_type = casts[-1]["to"] if casts else out_node["valueType"]
+    if result is None: out_type = casts[-1]["to"] if casts else sources[next(iter(dep_sources))]["rawRepresentation"]["valueType"]
+    else:
+        out_node = next(n for n in graphs[result]["nodes"] if n["nodeId"] == m["valueRef"]["nodeId"])
+        out_type = casts[-1]["to"] if casts else out_node["valueType"]
     wanted = {}
     for sid, nid in binding.items():
         src = by_id[sid]

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "template.json",
+    "kind": "mapping-template",
+    "id": "syn-calc-line-kit",
+    "version": "1.0.0"
+  },
+  {
+    "file": "application-line1.json",
+    "kind": "template-application",
+    "id": "application-line1-r1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "application-bad-ref.json",
+    "kind": "template-application",
+    "id": "application-line1-bad-ref-r1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "application-drift.json",
+    "kind": "template-application",
+    "id": "application-line1-drift-r1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "application-incompatible.json",
+    "kind": "template-application",
+    "id": "application-line1-incompatible-r1",
+    "version": "1.0.0"
+  }
+]

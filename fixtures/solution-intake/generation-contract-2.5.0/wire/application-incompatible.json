@@ -1,0 +1,401 @@
+{
+  "kind": "template-application",
+  "schemaVersion": "2.19.0",
+  "id": "application-line1-incompatible-r1",
+  "version": "1.0.0",
+  "applicationId": "line1-incompatible",
+  "revision": 1,
+  "previousApplicationRef": null,
+  "templateRef": {
+    "id": "syn-calc-line-kit",
+    "version": "1.0.0",
+    "sha256": "2dd132a6c463bbc3c7118a61c08bad3bf2897b83b26cde6cdd73c5d9dfabc017"
+  },
+  "equipmentInstanceId": "syn-calc-line1",
+  "targetLabel": "Synthetic calc Line1",
+  "bindings": [
+    {
+      "slotId": "input-1",
+      "sourceRef": {
+        "id": "syn-c-press-in",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "slotId": "input-2",
+      "sourceRef": {
+        "id": "syn-c-press-in-raw",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "slotId": "input-3",
+      "sourceRef": {
+        "id": "syn-c-temp",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.7.0",
+      "id": "syn-c-press-in",
+      "version": "1.0.0",
+      "sourceKind": "solution-tag",
+      "accessMode": "read",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": null,
+      "accessProfileRef": "solution-tag-v1",
+      "status": "ready",
+      "rawAddressText": "solution-tag:Line1.PressIn",
+      "addressRadix": null,
+      "access": {
+        "kind": "solution-tag",
+        "solutionInstanceRef": "syn-calc-1",
+        "solutionName": "synthetic-calc-like",
+        "solutionVersion": "1",
+        "tagPath": "Line1.PressIn"
+      },
+      "rawRepresentation": {
+        "mode": "typed",
+        "valueType": "Double"
+      },
+      "inputStage": "already-engineered",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    },
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.7.0",
+      "id": "syn-c-press-in-raw",
+      "version": "1.0.0",
+      "sourceKind": "solution-tag",
+      "accessMode": "read",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": null,
+      "accessProfileRef": "solution-tag-v1",
+      "status": "ready",
+      "rawAddressText": "solution-tag:Line1.PressInRaw",
+      "addressRadix": null,
+      "access": {
+        "kind": "solution-tag",
+        "solutionInstanceRef": "syn-calc-1",
+        "solutionName": "synthetic-calc-like",
+        "solutionVersion": "1",
+        "tagPath": "Line1.PressInRaw"
+      },
+      "rawRepresentation": {
+        "mode": "typed",
+        "valueType": "Int32"
+      },
+      "inputStage": "raw",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    },
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.7.0",
+      "id": "syn-c-temp",
+      "version": "1.0.0",
+      "sourceKind": "solution-tag",
+      "accessMode": "read",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": null,
+      "accessProfileRef": "solution-tag-v1",
+      "status": "ready",
+      "rawAddressText": "solution-tag:Line1.Temp",
+      "addressRadix": null,
+      "access": {
+        "kind": "solution-tag",
+        "solutionInstanceRef": "syn-calc-1",
+        "solutionName": "synthetic-calc-like",
+        "solutionVersion": "1",
+        "tagPath": "Line1.Temp"
+      },
+      "rawRepresentation": {
+        "mode": "typed",
+        "valueType": "Double"
+      },
+      "inputStage": "already-engineered",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    }
+  ],
+  "authoredBy": "synthetic-author",
+  "authoredAt": "2026-12-18T12:00:00Z",
+  "generated": [
+    {
+      "kind": "semantic-definition",
+      "schemaVersion": "2.12.0",
+      "id": "reuse-line1-r1-model",
+      "version": "1.0.0",
+      "members": [
+        {
+          "memberId": "press-drop",
+          "name": "press-drop",
+          "semanticId": "urn:tyr:concept:syn-calc.press-drop",
+          "description": "Synthetic Line1 pressure drop.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "role": "measurement",
+          "range": null
+        },
+        {
+          "memberId": "temp",
+          "name": "temp",
+          "semanticId": "urn:tyr:concept:syn-calc.temp",
+          "description": "Synthetic Line1 temperature.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "role": "measurement",
+          "range": null
+        }
+      ]
+    },
+    {
+      "kind": "target-instance",
+      "schemaVersion": "2.0.0",
+      "id": "reuse-line1-target",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "label": "Synthetic calc Line1",
+      "semanticDefinitionRef": {
+        "id": "reuse-line1-r1-model",
+        "version": "1.0.0"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    },
+    {
+      "kind": "value-graph",
+      "schemaVersion": "2.17.0",
+      "id": "reuse-line1-r1-g0",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "nodes": [
+        {
+          "nodeId": "out",
+          "op": "identity",
+          "inputs": {
+            "value": {
+              "kind": "source",
+              "sourceRef": {
+                "id": "syn-c-press-out",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-calc-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "value-graph",
+      "schemaVersion": "2.17.0",
+      "id": "reuse-line1-r1-g1",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "nodes": [
+        {
+          "nodeId": "drop",
+          "op": "subtract",
+          "inputs": {
+            "left": {
+              "kind": "source",
+              "sourceRef": {
+                "id": "syn-c-press-in",
+                "version": "1.0.0"
+              }
+            },
+            "right": {
+              "kind": "graph",
+              "graphRef": {
+                "id": "reuse-line1-r1-g0",
+                "version": "1.0.0"
+              },
+              "nodeId": "out"
+            }
+          },
+          "valueType": "Decimal",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-calc-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "mapping-set",
+      "schemaVersion": "2.12.0",
+      "id": "reuse-line1-mapping",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "targetInstanceRef": {
+        "id": "reuse-line1-target",
+        "version": "1.0.0"
+      },
+      "mappings": [
+        {
+          "mappingId": "reuse-line1-be26759d468a8",
+          "valueRef": {
+            "kind": "graph",
+            "graphRef": {
+              "id": "reuse-line1-r1-g1",
+              "version": "1.0.0"
+            },
+            "nodeId": "drop"
+          },
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "press-drop"
+            }
+          ],
+          "transform": [
+            {
+              "op": "cast",
+              "to": "Double",
+              "overflow": "error",
+              "rounding": "half-even"
+            }
+          ],
+          "outputUnit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "invalidValuePolicy": "bad-quality",
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-calc-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ],
+          "temporalPolicy": {
+            "timestampBasis": "source",
+            "maxAgeMs": 5000,
+            "maxSkewMs": 0,
+            "uncertainInput": "reject",
+            "missingInput": "reject",
+            "badInput": "propagate",
+            "assembly": "latest"
+          }
+        },
+        {
+          "mappingId": "reuse-line1-b4509c19b2ecd",
+          "valueRef": {
+            "kind": "source",
+            "sourceRef": {
+              "id": "syn-c-temp",
+              "version": "1.0.0"
+            }
+          },
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "temp"
+            }
+          ],
+          "transform": [],
+          "outputUnit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "invalidValuePolicy": "bad-quality",
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-calc-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ],
+          "temporalPolicy": {
+            "timestampBasis": "source",
+            "maxAgeMs": 5000,
+            "maxSkewMs": 0,
+            "uncertainInput": "reject",
+            "missingInput": "reject",
+            "badInput": "propagate",
+            "assembly": "latest"
+          }
+        }
+      ]
+    }
+  ]
+}
