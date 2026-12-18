@@ -1,0 +1,340 @@
+{
+  "kind": "record-mapping",
+  "schemaVersion": "2.22.0",
+  "id": "syn-calc-record",
+  "version": "1.0.0",
+  "label": "Synthetic calc rows",
+  "equipmentInstanceId": "syn-calc-line1",
+  "templateRef": {
+    "id": "syn-calc-record-kit",
+    "version": "1.0.0",
+    "sha256": "d05fd0741d485ae8595409412884682c6e1a34a172adf7d802e18f68ceab0079"
+  },
+  "semanticDefinitionRef": {
+    "id": "syn-calc-record-model",
+    "version": "1.0.0"
+  },
+  "previousMappingRef": null,
+  "resultSchema": {
+    "id": "syn-calc-rows",
+    "version": "1.0.0",
+    "providerRef": "synthetic-db",
+    "valueKey": "calc-rows",
+    "query": {
+      "language": "none",
+      "text": null
+    },
+    "fields": [
+      {
+        "fieldId": "asset",
+        "name": "asset",
+        "valueType": "String",
+        "unit": {
+          "status": "not-applicable"
+        },
+        "inputStage": "already-engineered",
+        "nullable": false
+      },
+      {
+        "fieldId": "target",
+        "name": "target",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "inputStage": "raw",
+        "nullable": false
+      }
+    ],
+    "keyFields": [
+      "asset"
+    ],
+    "unknownFields": "reject"
+  },
+  "bindings": [
+    {
+      "slotId": "input-4",
+      "fieldId": "target",
+      "nullPolicy": "reject",
+      "defaultValue": null
+    }
+  ],
+  "commonBindings": [
+    {
+      "slotId": "input-1",
+      "sourceRef": {
+        "id": "syn-c-press-in",
+        "version": "1.0.0",
+        "sha256": "34354cba45681e2d6db5a40d27d2c65e28d1735ee738879015c10460a98cde4f"
+      }
+    },
+    {
+      "slotId": "input-2",
+      "sourceRef": {
+        "id": "syn-c-press-out",
+        "version": "1.0.0",
+        "sha256": "5b7b4c2236f6fde9ec201453bb353d6b831400869bf4153e27b945274dc453db"
+      }
+    },
+    {
+      "slotId": "input-3",
+      "sourceRef": {
+        "id": "syn-c-temp",
+        "version": "1.0.0",
+        "sha256": "7bfa9d73955a6a9ccdab9b19bc989f31b1866216d208462f0958d8a352b7209a"
+      }
+    },
+    {
+      "slotId": "input-5",
+      "sourceRef": {
+        "id": "syn-c-baseline",
+        "version": "1.0.0",
+        "sha256": "703991ed4865a82dc0ceedf57708ab6c4039cc8f8c763b35d85d73d7ee46b169"
+      }
+    },
+    {
+      "slotId": "input-6",
+      "sourceRef": {
+        "id": "syn-c-plc-press",
+        "version": "1.0.0",
+        "sha256": "a087cbb07e165929cf19baed890e57bd5edfe99e38eb84e5523ae57a63ab304b"
+      }
+    }
+  ],
+  "commonSources": [
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.7.0",
+      "id": "syn-c-press-in",
+      "version": "1.0.0",
+      "sourceKind": "solution-tag",
+      "accessMode": "read",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": null,
+      "accessProfileRef": "solution-tag-v1",
+      "status": "ready",
+      "rawAddressText": "solution-tag:Line1.PressIn",
+      "addressRadix": null,
+      "access": {
+        "kind": "solution-tag",
+        "solutionInstanceRef": "syn-calc-1",
+        "solutionName": "synthetic-calc-like",
+        "solutionVersion": "1",
+        "tagPath": "Line1.PressIn"
+      },
+      "rawRepresentation": {
+        "mode": "typed",
+        "valueType": "Double"
+      },
+      "inputStage": "already-engineered",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    },
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.7.0",
+      "id": "syn-c-press-out",
+      "version": "1.0.0",
+      "sourceKind": "solution-tag",
+      "accessMode": "read",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": null,
+      "accessProfileRef": "solution-tag-v1",
+      "status": "ready",
+      "rawAddressText": "solution-tag:Line1.PressOut",
+      "addressRadix": null,
+      "access": {
+        "kind": "solution-tag",
+        "solutionInstanceRef": "syn-calc-1",
+        "solutionName": "synthetic-calc-like",
+        "solutionVersion": "1",
+        "tagPath": "Line1.PressOut"
+      },
+      "rawRepresentation": {
+        "mode": "typed",
+        "valueType": "Double"
+      },
+      "inputStage": "raw",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    },
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.7.0",
+      "id": "syn-c-temp",
+      "version": "1.0.0",
+      "sourceKind": "solution-tag",
+      "accessMode": "read",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": null,
+      "accessProfileRef": "solution-tag-v1",
+      "status": "ready",
+      "rawAddressText": "solution-tag:Line1.Temp",
+      "addressRadix": null,
+      "access": {
+        "kind": "solution-tag",
+        "solutionInstanceRef": "syn-calc-1",
+        "solutionName": "synthetic-calc-like",
+        "solutionVersion": "1",
+        "tagPath": "Line1.Temp"
+      },
+      "rawRepresentation": {
+        "mode": "typed",
+        "valueType": "Double"
+      },
+      "inputStage": "already-engineered",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    },
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.7.0",
+      "id": "syn-c-baseline",
+      "version": "1.0.0",
+      "sourceKind": "constant",
+      "accessMode": "read",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": null,
+      "accessProfileRef": "constant-v1",
+      "status": "ready",
+      "rawAddressText": "constant:syn-c-baseline",
+      "addressRadix": null,
+      "access": {
+        "kind": "constant",
+        "value": "100"
+      },
+      "rawRepresentation": {
+        "mode": "typed",
+        "valueType": "Double"
+      },
+      "inputStage": "already-engineered",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    },
+    {
+      "kind": "source-definition",
+      "schemaVersion": "2.2.0",
+      "id": "syn-c-plc-press",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "connectionProfileRef": "syn-melsec",
+      "accessProfileRef": "melsec-device-v1",
+      "status": "ready",
+      "rawAddressText": "D1000",
+      "addressRadix": 10,
+      "access": {
+        "kind": "device-register",
+        "deviceArea": "D",
+        "addressIndex": 1000,
+        "addressUnit": "word16",
+        "wordCount": 1,
+        "bitOffset": null
+      },
+      "rawRepresentation": {
+        "mode": "bytes",
+        "valueType": "UInt16",
+        "byteOrder": "little",
+        "wordOrder": "low-first"
+      },
+      "inputStage": "raw",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "viewOf": null
+    }
+  ],
+  "commonPolicy": {
+    "mode": "single-virtual-frame",
+    "maxAgeMs": 1000,
+    "maxSkewMs": 500,
+    "uncertainInput": "propagate"
+  },
+  "rowErrorPolicy": "reject-all",
+  "output": {
+    "mode": "array",
+    "zeroPolicy": "empty",
+    "manyPolicy": "all",
+    "maxRows": 16,
+    "order": "canonical-key-utf8"
+  },
+  "selection": {
+    "kind": "all",
+    "key": []
+  },
+  "authoredBy": "synthetic-author",
+  "authoredAt": "2026-12-18T15:00:00Z",
+  "reason": "Synthetic record fixture",
+  "provenance": {
+    "origin": "synthetic",
+    "capturedAt": "2026-12-18T15:00:00Z",
+    "note": "Offline only"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "record-syn-calc-record-1-0-0",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}

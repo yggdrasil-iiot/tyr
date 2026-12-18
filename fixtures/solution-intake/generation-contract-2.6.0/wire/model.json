@@ -1,0 +1,86 @@
+{
+  "kind": "semantic-definition",
+  "schemaVersion": "2.12.0",
+  "id": "syn-calc-record-model",
+  "version": "1.0.0",
+  "members": [
+    {
+      "memberId": "press-drop",
+      "name": "press-drop",
+      "semanticId": "urn:tyr:concept:syn-calc.press-drop",
+      "description": "Synthetic pressure drop, inlet minus outlet",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "temp",
+      "name": "temp",
+      "semanticId": "urn:tyr:concept:syn-calc.temp",
+      "description": "Synthetic line temperature",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "target",
+      "name": "target",
+      "semanticId": "urn:tyr:concept:syn-calc.target",
+      "description": "Synthetic per-row target pressure",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "gap",
+      "name": "gap",
+      "semanticId": "urn:tyr:concept:syn-calc.gap",
+      "description": "Synthetic inlet minus per-row target",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "baseline",
+      "name": "baseline",
+      "semanticId": "urn:tyr:concept:syn-calc.baseline",
+      "description": "Synthetic constant baseline",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "plc-press",
+      "name": "plc-press",
+      "semanticId": "urn:tyr:concept:syn-calc.plc-press",
+      "description": "Synthetic PLC register pressure",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "role": "measurement",
+      "range": null
+    }
+  ]
+}

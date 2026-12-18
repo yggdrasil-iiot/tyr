@@ -1,0 +1,134 @@
+{
+  "kind": "semantic-context",
+  "contractVersion": "2.3.0",
+  "id": "synthetic/gc26/context-press-drop-generated-model",
+  "version": "1.0.0",
+  "body": {
+    "semanticDefinition": {
+      "kind": "semantic-definition",
+      "id": "reuse-record-86c0dd229582d71ccab39170-r1-model",
+      "version": "1.0.0",
+      "sha256": "8e6ad25ece769f3badf68bb9a6c95b4d35ccf83e76d43858874e48aa81d92f0b"
+    },
+    "memberPath": [
+      {
+        "kind": "member",
+        "memberId": "press-drop"
+      }
+    ],
+    "previousContextRef": null,
+    "businessDefinition": {
+      "text": "Pressure drop across Line1's filter, inlet minus outlet.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic line notes",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "identityBasis": {
+      "text": "One synthetic line.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "one model per line",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "workScope": {
+      "value": "unscoped",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "not tied to work",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "observation": {
+      "value": "instantaneous",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "as read",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "period": {
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "quantityCategory": {
+      "value": "not-a-quantity",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "not a count",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "validity": {
+      "absent": {
+        "value": "error",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "missing is an error",
+          "decidedAt": "2026-12-18T10:00:00Z",
+          "evidenceRefs": [
+            "synthetic line notes"
+          ]
+        }
+      },
+      "undefinedCode": {
+        "value": "not-applicable",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "as stated",
+          "decidedAt": "2026-12-18T10:00:00Z",
+          "evidenceRefs": [
+            "synthetic line notes"
+          ]
+        }
+      }
+    },
+    "codeDictionary": {
+      "entries": [],
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic code table",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    }
+  },
+  "digest": "9a3211e23e578c57aca46359cc8f2fbe6b01f9589224e3e4c996bebf6fd90980"
+}

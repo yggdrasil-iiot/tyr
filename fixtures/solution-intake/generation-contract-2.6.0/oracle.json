@@ -1,0 +1,183 @@
+{
+  "note": "Hand-derived from RULES.md (2.6.0, 2.5.0, 2.4.0, 2.3.0), the semantic-context rules, P4-C/P4-E/P6 docs, P4-F-CLOSURE, the 2.4.0 snapshot set and decisions, the wire files, contexts and contracts; no repository code read or run. Scripts only computed SHA-256, canonical-JSON digests and JSON diffs. The first comparison matched in 16 of 18 cases; in drop and temp, record.members was written as the lists of memberAccounts entries by class (RULES section 3 then said \"<entries of class ...>\"). The rule was clarified to counts and those two values were replaced by the lengths of the oracle's own lists; nothing else was changed.",
+  "cases": [
+    {
+      "case": "drop",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.c-in",
+            "n.c-out"
+          ],
+          "after-read": [
+            "n.c-drop",
+            "n.c-filter",
+            "n.c-op"
+          ],
+          "before-read": [
+            "n.c-in-raw",
+            "n.c-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "node-not-represented:n.c-filter",
+          "record-selection-origin-unverified",
+          "record-object-context-not-checked",
+          "interpretation-loss:lossy",
+          "virtual-equivalence-not-run"
+        ],
+        "record": {
+          "declaration": "wire-consistent",
+          "objectContext": "not-checked",
+          "members": {
+            "commonSolutionTag": 2,
+            "noSnapshotBasis": 4
+          }
+        }
+      }
+    },
+    {
+      "case": "temp",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.c-temp"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.c-plc",
+            "n.c-temp-raw"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "record-selection-origin-unverified",
+          "record-object-context-not-checked",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "record": {
+          "declaration": "wire-consistent",
+          "objectContext": "not-checked",
+          "members": {
+            "commonSolutionTag": 2,
+            "noSnapshotBasis": 4
+          }
+        }
+      }
+    },
+    {
+      "case": "version-2-5-0",
+      "expected": {
+        "refused": "contract.version-unsupported"
+      }
+    },
+    {
+      "case": "record-2-20-0",
+      "expected": {
+        "refused": "editor.record-version-unsupported"
+      }
+    },
+    {
+      "case": "template-ref-mismatch",
+      "expected": {
+        "refused": "editor.template-pin-mismatch"
+      }
+    },
+    {
+      "case": "other-semantic-definition",
+      "expected": {
+        "refused": "editor.record-semantic-mismatch"
+      }
+    },
+    {
+      "case": "common-source-tampered",
+      "expected": {
+        "refused": "editor.record-invalid"
+      }
+    },
+    {
+      "case": "record-bytes-changed",
+      "expected": {
+        "refused": "pin.wire-mismatch"
+      }
+    },
+    {
+      "case": "context-pins-generated-model",
+      "expected": {
+        "refused": "pin.wire-missing"
+      }
+    },
+    {
+      "case": "member-accounts-missing",
+      "expected": {
+        "refused": "editor.record-members-mismatch"
+      }
+    },
+    {
+      "case": "member-accounts-misclassified",
+      "expected": {
+        "refused": "editor.record-members-mismatch"
+      }
+    },
+    {
+      "case": "row-member",
+      "expected": {
+        "refused": "editor.record-member-row-bound"
+      }
+    },
+    {
+      "case": "mixed-member",
+      "expected": {
+        "refused": "editor.record-member-row-bound"
+      }
+    },
+    {
+      "case": "constant-member",
+      "expected": {
+        "refused": "editor.assembly-shape-unsupported"
+      }
+    },
+    {
+      "case": "plc-member",
+      "expected": {
+        "refused": "editor.assembly-shape-unsupported"
+      }
+    },
+    {
+      "case": "selection-not-applicable",
+      "expected": {
+        "refused": "editor.policy-invalid"
+      }
+    },
+    {
+      "case": "time-references-temporal-policy",
+      "expected": {
+        "refused": "editor.policy-invalid"
+      }
+    },
+    {
+      "case": "loss-none",
+      "expected": {
+        "refused": "editor.loss-overclaimed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "semantic-definition",
+  "schemaVersion": "2.12.0",
+  "id": "syn-calc-line1-model",
+  "version": "1.0.0",
+  "members": [
+    {
+      "memberId": "press-drop",
+      "name": "press-drop",
+      "semanticId": "urn:tyr:concept:syn-calc.press-drop",
+      "description": "Synthetic Line1 pressure drop.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "temp",
+      "name": "temp",
+      "semanticId": "urn:tyr:concept:syn-calc.temp",
+      "description": "Synthetic Line1 temperature.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "role": "measurement",
+      "range": null
+    }
+  ]
+}

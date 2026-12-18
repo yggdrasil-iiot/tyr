@@ -1,0 +1,97 @@
+{
+  "note": "Synthetic editor 2.6.0 generation-contract cases (record-mapping shape). Every case uses the snapshot set ../generation-contract-2.4.0/set, the decisions ../generation-contract-2.4.0/decisions.json, wire/manifest.json and no earlier context. Expected results are in oracle.json.",
+  "set": "../generation-contract-2.4.0/set",
+  "decisions": "../generation-contract-2.4.0/decisions.json",
+  "cases": [
+    {
+      "case": "drop",
+      "contract": "valid/drop.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "temp",
+      "contract": "valid/temp.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "version-2-5-0",
+      "contract": "../generation-contract-2.5.0/valid/drop.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "record-2-20-0",
+      "contract": "refused/record-2-20-0.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "template-ref-mismatch",
+      "contract": "refused/template-ref-mismatch.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "other-semantic-definition",
+      "contract": "refused/other-semantic-definition.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "common-source-tampered",
+      "contract": "refused/common-source-tampered.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "record-bytes-changed",
+      "contract": "refused/record-bytes-changed.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "context-pins-generated-model",
+      "contract": "refused/context-pins-generated-model.json",
+      "context": "contexts/press-drop-generated-model.json"
+    },
+    {
+      "case": "member-accounts-missing",
+      "contract": "refused/member-accounts-missing.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "member-accounts-misclassified",
+      "contract": "refused/member-accounts-misclassified.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "row-member",
+      "contract": "refused/row-member.json",
+      "context": "contexts/target.json"
+    },
+    {
+      "case": "mixed-member",
+      "contract": "refused/mixed-member.json",
+      "context": "contexts/gap.json"
+    },
+    {
+      "case": "constant-member",
+      "contract": "refused/constant-member.json",
+      "context": "contexts/baseline.json"
+    },
+    {
+      "case": "plc-member",
+      "contract": "refused/plc-member.json",
+      "context": "contexts/plc-press.json"
+    },
+    {
+      "case": "selection-not-applicable",
+      "contract": "refused/selection-not-applicable.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "time-references-temporal-policy",
+      "contract": "refused/time-references-temporal-policy.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "loss-none",
+      "contract": "refused/loss-none.json",
+      "context": "contexts/temp.json"
+    }
+  ]
+}
