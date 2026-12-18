@@ -157,10 +157,14 @@ def _endpoint_side(b, snapshot, profile):
     return {"sb": sb, "nodes": nodes, "claims": claims, "endpoint": endpoint, "key": key, "computed": computed, "inside": set(computed["nodeIds"])}
 
 
-def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, mapping_set, graphs, sources, mapping_id, member_path, exact_pins, direct):
+def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, mapping_set, graphs, sources, mapping_id, member_path, exact_pins, direct,
+           selection_statuses=("not-applicable",), policy_holders=None, pre_loss_blockers=(), extra=None):
     """Step 5 from the mapping on, and steps 6 to 13. exact_pins: the pinned graphs and sources must be exactly the
     ones the value needs (2.4.0); otherwise they are a pool the value draws from (a template application's output).
-    direct: a mapping may read one source with no graph (cast steps only)."""
+    direct: a mapping may read one source with no graph (cast steps only). selection_statuses: the statuses the selection
+    policy may take. policy_holders: for each policy, the wire fields a `referenced` status may name and the document
+    holding each (default: the 2.3.0 fields, all on the mapping). pre_loss_blockers: blockers counted before the
+    interpretation-loss check. extra: fields added to the result."""
     sb, nodes, claims, endpoint, key, computed, inside = (side[k] for k in ("sb", "nodes", "claims", "endpoint", "key", "computed", "inside"))
     found = [m for m in mapping_set["mappings"] if m["mappingId"] == mapping_id]
     if len(found) != 1: raise Violation("wire.mapping-missing", mapping_id)
@@ -296,12 +300,13 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     writes = c23.inbound_writes(snapshot, inside)
     if sorted(b["inboundWrites"]) != writes or len(set(b["inboundWrites"])) != len(b["inboundWrites"]): raise Violation("editor.inbound-writes-mismatch", endpoint)
 
+    holders = policy_holders if policy_holders is not None else {name: {f: m for f in fs} for name, fs in c23.POLICY_FIELDS.items()}
     for name, p in b["policies"].items():
-        if name == "selection" and p["status"] != "not-applicable": raise Violation("editor.policy-invalid", name)
+        if name == "selection" and p["status"] not in selection_statuses: raise Violation("editor.policy-invalid", name)
         if name == "condition" and p["status"] not in c23.CONDITION_ALLOWED: raise Violation("editor.policy-invalid", name)
         if p["status"] == "referenced":
-            if p["field"] not in c23.POLICY_FIELDS[name]: raise Violation("editor.policy-invalid", name)
-            if p["field"] not in m: raise Violation("editor.policy-reference-missing", name)
+            if p["field"] not in holders[name]: raise Violation("editor.policy-invalid", name)
+            if p["field"] not in holders[name][p["field"]]: raise Violation("editor.policy-reference-missing", name)
 
     fit = b["businessFit"]
     if fit["status"] != "unknown":
@@ -320,10 +325,11 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     blockers += [f"node-not-represented:{n}" for n in sorted(accounts) if accounts[n]["account"] == "not-represented"]
     blockers += [f"policy:{n}:{p['status']}" for n, p in sorted(b["policies"].items()) if p["status"] in ("unsupported", "unknown")]
     blockers += [f"static-fit:{k}:{v}" for k, v in sorted(static.items()) if v == "mismatch"]
+    blockers += list(pre_loss_blockers)
     if b["interpretationLoss"] == "none" and blockers: raise Violation("editor.loss-overclaimed", blockers[0])
     if fit["status"] != "confirmed": blockers.append(f"business-fit:{fit['status']}")
     if b["interpretationLoss"] != "none": blockers.append(f"interpretation-loss:{b['interpretationLoss']}")
     blockers.append("virtual-equivalence-not-run")
     return {"closure": computed["completeness"], "zones": {z: sorted(n for n in zone if zone[n] == z) for z in ("input", "after-read", "before-read")},
             "staticFit": static, "businessContextFit": fit["status"], "contextStatus": meaning["businessStatus"],
-            "interpretationLoss": b["interpretationLoss"], "virtualEquivalence": "not-run", "blockers": blockers}
+            "interpretationLoss": b["interpretationLoss"], "virtualEquivalence": "not-run", "blockers": blockers, **(extra or {})}
