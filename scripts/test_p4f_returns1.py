@@ -80,7 +80,7 @@ def run_case(case, tmp, raw=False):
                         doc = json.loads(reply["content"])
                         for d in doc["decisions"]: d["digest"] = marks[d["digest"]]
                         out["json"] = doc
-                    else:
+                    elif body["format"] == "html":
                         out["html"] = parse(reply["content"]).sections
                 seen.append(out); continue
             assert code == 200, step

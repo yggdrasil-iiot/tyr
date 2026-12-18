@@ -3,13 +3,16 @@
 The JSON report and the static HTML definition document are projections of one model; the HTML names the JSON report's
 SHA-256. Read only. Every text from the model is escaped; the HTML has no script and loads nothing.
 """
-import hashlib, json
+import base64, hashlib, io, json, re, zipfile
 from html import escape
+from xml.sax.saxutils import escape as xml_escape
 import interpretation_explore as ex
 import interpretation_review as rv
 import interpretation_sidecar as sc
 
-FORMATS = {"json": "application/json", "html": "text/html; charset=utf-8"}
+FORMATS = {"json": "application/json", "html": "text/html; charset=utf-8",
+           "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+STATEMENT = "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 미판단 쟁점과 미해석 항목은 확정값이 아니다."
 AXES = ("capture", "structure", "representation", "virtualEquivalence", "meaning", "approval")
 SUMMARY = ("endpoints", "noIssues", "open", "held", "settled", "unresolved", "unresolvedOpen", "decisions")
 
@@ -77,7 +80,7 @@ def to_html(m, json_sha):
     s = m["snapshot"]
     out = ['<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>설정 기반 데이터 정의서 · ', escape(s["id"]),
            '</title><style>', STYLE, '</style></head><body><h1>설정 기반 데이터 정의서</h1>',
-           '<p>이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 미판단 쟁점과 미해석 항목은 확정값이 아니다.</p>',
+           f'<p>{STATEMENT}</p>',
            f'<p>snapshot {escape(s["id"])} @ {escape(s["version"])} · sidecar revision {m["sidecarRevision"]} · coverage {escape(m["coverage"]["capture"])}</p>',
            f'<p>JSON 보고서 sha256 {json_sha}</p>']
     for sid, title, head, rows in _rows(m):
@@ -88,13 +91,67 @@ def to_html(m, json_sha):
     return "".join(out)
 
 
+NOT_XML = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+STAMP = (1980, 1, 1, 0, 0, 0)
+NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+RNS = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+
+
+def _column(i):
+    s = ""
+    while True:
+        i, r = divmod(i, 26); s = chr(65 + r) + s
+        if i == 0: return s
+        i -= 1
+
+
+def _sheet(rows):
+    out = [f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet {NS}><sheetData>']
+    for n, row in enumerate(rows, 1):
+        out.append(f'<row r="{n}">' + "".join(
+            f'<c r="{_column(i)}{n}" t="inlineStr"><is><t xml:space="preserve">{xml_escape(NOT_XML.sub(chr(0xFFFD), _cell(v)))}</t></is></c>'
+            for i, v in enumerate(row)) + "</row>")
+    out.append("</sheetData></worksheet>")
+    return "".join(out)
+
+
+def to_xlsx(m, json_sha):
+    s = m["snapshot"]
+    sheets = [("info", [["항목", "값"], ["문서", "설정 기반 데이터 정의서 대조표"], ["상태", STATEMENT], ["snapshot", f'{s["id"]} @ {s["version"]}'],
+                        ["snapshot digest", s["digest"]], ["sidecar revision", m["sidecarRevision"]], ["JSON 보고서 sha256", json_sha]])]
+    sheets += [(sid, [list(head)] + rows) for sid, _, head, rows in _rows(m)]
+    parts = [("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+              '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+              '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+              + "".join(f'<Override PartName="/xl/worksheets/sheet{i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' for i in range(1, len(sheets) + 1))
+              + "</Types>"),
+             ("_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+              '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'),
+             ("xl/workbook.xml", f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook {NS} {RNS}><sheets>'
+              + "".join(f'<sheet name="{name}" sheetId="{i}" r:id="rId{i}"/>' for i, (name, _) in enumerate(sheets, 1)) + "</sheets></workbook>"),
+             ("xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+              + "".join(f'<Relationship Id="rId{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{i}.xml"/>'
+                        for i in range(1, len(sheets) + 1)) + "</Relationships>")]
+    parts += [(f"xl/worksheets/sheet{i}.xml", _sheet(rows)) for i, (_, rows) in enumerate(sheets, 1)]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for name, text in parts:
+            info = zipfile.ZipInfo(name, STAMP); info.compress_type = zipfile.ZIP_DEFLATED; info.external_attr = 0o644 << 16
+            z.writestr(info, text.encode("utf-8"))
+    return buf.getvalue()
+
+
 def returned(store, value):
     sc._ready(store.path)
     if not isinstance(value, dict) or set(value) != {"snapshotDigest", "format"} or not isinstance(value["snapshotDigest"], str) \
             or value["format"] not in FORMATS:
         raise sc.Refused(422, "sidecar.request", "keys")
     m = model(*rv.load(store, value["snapshotDigest"]))
-    text = to_json(m)
-    if value["format"] == "html": text = to_html(m, hashlib.sha256(text.encode("utf-8")).hexdigest())
-    return {"fileName": f'interpretation-{m["snapshot"]["digest"][:12]}-r{m["sidecarRevision"]}.{value["format"]}',
-            "mediaType": FORMATS[value["format"]], "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "content": text}
+    text = to_json(m); json_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    name = f'interpretation-{m["snapshot"]["digest"][:12]}-r{m["sidecarRevision"]}.{value["format"]}'
+    if value["format"] == "xlsx":
+        raw = to_xlsx(m, json_sha)
+        return {"fileName": name, "mediaType": FORMATS["xlsx"], "sha256": hashlib.sha256(raw).hexdigest(),
+                "contentBase64": base64.b64encode(raw).decode("ascii")}
+    if value["format"] == "html": text = to_html(m, json_sha)
+    return {"fileName": name, "mediaType": FORMATS[value["format"]], "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "content": text}
