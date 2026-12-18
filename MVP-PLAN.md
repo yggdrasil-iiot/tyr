@@ -851,7 +851,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 
 - [ ] 기존 계약으로 표현 가능한 input/operation/policy의 명시적 변환 규칙과 전환 계획. 다중 주소 객체·low/high·배열·참조 그래프·단위/스케일/cast를 지원 범위 안에서 재사용. [C2b-1](docs/P4-F-C2B1-STRUCTURE.md)에서 editor 2.11.0에 PLC 워드·배열 요소·분산 멤버 조립과 값 흐름 검사를 넣었으며, 선택기와 단계별 가상 실행은 C2b-2와 C2b-3으로 이어진다. [C2b-2](docs/P4-F-C2B2-SELECTOR.md)는 editor 2.12.0에서 후보 순서와 범위 밖 정책을 선언하는 `bounded-selector`를 더하고, 이전 인덱스 입력은 제품 상태로 거부했다.
 - [ ] 의존 설정 완전성/구조 해석/표현 가능성/가상 시험/의미 확인/승인 상태를 별도로 표시. 수동 예외로 손실·미해결 blocker를 해제하지 않음.
-- [ ] 독립 oracle과 단계별 preview·경계값/overflow/결측·정책 차이 검증. 상태/스크립트 등 미지원 동작은 opaque 보존·전환 차단. [C2a](docs/P4-F-C2A-VIRTUAL-RUNS.md)에서 2.3.0~2.5.0과 2.7.0 생성 계약을 기존 preview 엔진으로 실행해 독립 oracle과 비교했고, 여기서 찾은 raw 값 환산 단위 불일치는 C2b에서 다룬다.
+- [x] 독립 oracle과 단계별 preview·경계값/overflow/결측·정책 차이 검증. 상태/스크립트 등 미지원 동작은 opaque 보존·전환 차단. [C2a](docs/P4-F-C2A-VIRTUAL-RUNS.md)에서 2.3.0~2.5.0과 2.7.0 생성 계약을 기존 preview 엔진으로 실행해 독립 oracle과 비교했고, 여기서 찾은 raw 값 환산 단위 불일치는 C2b에서 다룬다. [C2b-3](docs/P4-F-C2B3-VIRTUAL-RUNS.md)은 2.11.0과 2.12.0 생성 계약을 editor 2.13.0 가상 실행으로 돌려 경계값·오버플로·결측·범위 밖 정책 사례의 정확한 오류 코드, 손실, 선택을 독립 oracle과 비교했다.
 - [ ] workspace revision/hash·closure/profile/결정 pin을 가진 dry-run plan, stale 거부·결과 대응/receipt 및 중단 재시도 설계·시험. SI02~SI09·SI12·SI15·SI16 검증.
 
 종료 조건: 합성 범위의 전환 후보와 손실/차단을 재현한다. **D 수신 검증 준비 전까지 새 경로의 채택·제출은 비활성**이다. C의 preview 통과를 제품 동등성 또는 승인으로 표시하지 않는다.

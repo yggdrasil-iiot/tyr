@@ -71,7 +71,7 @@ class Boundaries(unittest.TestCase):
         with self.assertRaises(ii.Violation) as e: ii.check(valid("g23-temp"))
         self.assertEqual(e.exception.code, "contract.kind-unknown")
         for p in (R/"backend").glob("*.py"):
-            if p.name not in ("interpretation_virtual_runs_210.py", "interpretation_intake.py"):
+            if p.name not in ("interpretation_virtual_runs_210.py", "interpretation_virtual_runs_213.py", "interpretation_intake.py"):
                 with self.subTest(p.name): self.assertNotIn("virtual-run", p.read_text(encoding="utf-8"))
 
     def test_the_engine_is_called_as_it_is(self):

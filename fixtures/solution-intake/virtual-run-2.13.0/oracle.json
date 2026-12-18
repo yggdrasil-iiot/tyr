@@ -1,0 +1,354 @@
+{
+  "about": "Expected results for editor 2.13.0 virtual runs, written by a separate reviewer from RULES.md (2.13.0, 2.10.0), cases.json, the wire documents and the published docs, without reading the engine or its results. One entry was corrected afterwards from a published doc; see ORACLE-NOTES.md.",
+  "runs": {
+    "g211-count": {
+      "normal": {
+        "outcome": "value",
+        "value": "70196",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "zero": {
+        "outcome": "value",
+        "value": "0",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "max": {
+        "outcome": "value",
+        "value": "4294967295",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "high-bad": {
+        "outcome": "blocked",
+        "codes": [
+          "quality.bad-input"
+        ]
+      },
+      "high-missing": {
+        "outcome": "blocked",
+        "codes": [
+          "sample.missing"
+        ]
+      }
+    },
+    "g211-slot-2": {
+      "normal": {
+        "outcome": "value",
+        "value": "20",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "max": {
+        "outcome": "value",
+        "value": "65535",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      }
+    },
+    "g211-recipe-a": {
+      "min": {
+        "outcome": "value",
+        "value": "-32768",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "max": {
+        "outcome": "value",
+        "value": "32767",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      }
+    },
+    "g211-temp-scaled": {
+      "normal": {
+        "outcome": "value",
+        "value": "21.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "tenths": {
+        "outcome": "value",
+        "value": "0.299999999999999988897769753748434595763683319091796875",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [
+          "loss.precision"
+        ],
+        "selections": []
+      },
+      "min": {
+        "outcome": "value",
+        "value": "-3276.8000000000001818989403545856475830078125",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [
+          "loss.precision"
+        ],
+        "selections": []
+      }
+    },
+    "v213-count-int": {
+      "normal": {
+        "outcome": "value",
+        "value": 70196,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "int32-max": {
+        "outcome": "value",
+        "value": 2147483647,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "int32-max-plus-one": {
+        "outcome": "blocked",
+        "codes": [
+          "value.overflow"
+        ]
+      },
+      "max": {
+        "outcome": "blocked",
+        "codes": [
+          "value.overflow"
+        ]
+      }
+    },
+    "v213-temp-int": {
+      "whole": {
+        "outcome": "value",
+        "value": 22,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "half-even-down": {
+        "outcome": "value",
+        "value": 22,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [
+          "loss.rounding"
+        ],
+        "selections": []
+      },
+      "half-even-up": {
+        "outcome": "value",
+        "value": 22,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [
+          "loss.rounding"
+        ],
+        "selections": []
+      },
+      "negative-half": {
+        "outcome": "value",
+        "value": -2,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [
+          "loss.rounding"
+        ],
+        "selections": []
+      }
+    },
+    "v213-temp-int-exact": {
+      "whole": {
+        "outcome": "value",
+        "value": 22,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "losses": [],
+        "selections": []
+      },
+      "half": {
+        "outcome": "blocked",
+        "codes": [
+          "value.inexact"
+        ]
+      }
+    },
+    "g212-select": {
+      "first": {
+        "outcome": "value",
+        "value": "100",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": [
+          {
+            "selector": "syn-g212-select/force",
+            "requestedIndex": 0,
+            "selectedIndex": 0,
+            "defaultUsed": false
+          }
+        ]
+      },
+      "last": {
+        "outcome": "value",
+        "value": "300",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": [
+          {
+            "selector": "syn-g212-select/force",
+            "requestedIndex": 2,
+            "selectedIndex": 2,
+            "defaultUsed": false
+          }
+        ]
+      },
+      "past-last": {
+        "outcome": "blocked",
+        "codes": [
+          "mapping.input-invalid",
+          "selector.out-of-range"
+        ]
+      },
+      "negative": {
+        "outcome": "blocked",
+        "codes": [
+          "mapping.input-invalid",
+          "selector.out-of-range"
+        ]
+      }
+    },
+    "g212-select-default": {
+      "last": {
+        "outcome": "value",
+        "value": "300",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": [
+          {
+            "selector": "syn-g212-select-default/force",
+            "requestedIndex": 2,
+            "selectedIndex": 2,
+            "defaultUsed": false
+          }
+        ]
+      },
+      "past-last": {
+        "outcome": "value",
+        "value": "100",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": [
+          {
+            "selector": "syn-g212-select-default/force",
+            "requestedIndex": 3,
+            "selectedIndex": 0,
+            "defaultUsed": true
+          }
+        ]
+      },
+      "negative": {
+        "outcome": "value",
+        "value": "100",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "losses": [],
+        "selections": [
+          {
+            "selector": "syn-g212-select-default/force",
+            "requestedIndex": -1,
+            "selectedIndex": 0,
+            "defaultUsed": true
+          }
+        ]
+      }
+    }
+  }
+}

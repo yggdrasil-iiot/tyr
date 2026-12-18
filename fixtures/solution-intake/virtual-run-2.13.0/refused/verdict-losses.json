@@ -1,0 +1,218 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.13.0",
+  "id": "syn-v213.v213-temp-int",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.11.0",
+      "id": "synthetic/v213/contract-temp-int",
+      "version": "1.0.0",
+      "digest": "2157d66c0fbe246f6f254be26bc27b40f44c2707e38dddb54bf15104599f3107"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "whole",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-temp": {
+            "value": {
+              "bytesHex": "dc00"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": 22,
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "losses": [],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "22",
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "quality": "good",
+          "losses": [],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "half-even-down",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-temp": {
+            "value": {
+              "bytesHex": "e100"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": 22,
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "losses": [
+            "loss.rounding"
+          ],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "22",
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "quality": "uncertain",
+          "losses": [
+            "loss.rounding"
+          ],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "half-even-up",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-temp": {
+            "value": {
+              "bytesHex": "d700"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": 22,
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "losses": [],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "22",
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "quality": "uncertain",
+          "losses": [
+            "loss.rounding"
+          ],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "negative-half",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-temp": {
+            "value": {
+              "bytesHex": "f1ff"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": -2,
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "losses": [
+            "loss.rounding"
+          ],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "-2",
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "quality": "uncertain",
+          "losses": [
+            "loss.rounding"
+          ],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 4,
+      "matched": 4,
+      "mismatched": 0,
+      "valueOutcomes": 4,
+      "blockedOutcomes": 0,
+      "lossyOutcomes": 3
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text",
+      "product-overflow",
+      "product-out-of-range-index",
+      "unselected-candidates"
+    ]
+  },
+  "digest": "f5c2edb9d1d53751e4271eec5b448d9506c38f3e113b1f415d185981bf6e6ada"
+}

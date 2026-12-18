@@ -1,0 +1,75 @@
+{
+  "about": "Refused virtual runs, the run each was made from, and the code of its single violation.",
+  "checks": [
+    {
+      "document": "refused/case-duplicate.json",
+      "run": "v213-temp-int",
+      "code": "run.case-duplicate"
+    },
+    {
+      "document": "refused/codes-tampered.json",
+      "run": "v213-count-int",
+      "code": "run.actual-mismatch"
+    },
+    {
+      "document": "refused/contract-other.json",
+      "run": "v213-temp-int",
+      "code": "run.contract-mismatch"
+    },
+    {
+      "document": "refused/earlier-contract.json",
+      "run": "v213-temp-int",
+      "code": "contract.schema"
+    },
+    {
+      "document": "refused/expected-blocked-without-codes.json",
+      "run": "v213-count-int",
+      "code": "contract.schema"
+    },
+    {
+      "document": "refused/expected-without-losses.json",
+      "run": "v213-temp-int",
+      "code": "contract.schema"
+    },
+    {
+      "document": "refused/losses-tampered.json",
+      "run": "v213-temp-int",
+      "code": "run.actual-mismatch"
+    },
+    {
+      "document": "refused/not-covered-trimmed.json",
+      "run": "v213-temp-int",
+      "code": "contract.schema"
+    },
+    {
+      "document": "refused/selection-tampered.json",
+      "run": "g212-select",
+      "code": "run.actual-mismatch"
+    },
+    {
+      "document": "refused/status-tampered.json",
+      "run": "v213-temp-int",
+      "code": "run.status-mismatch"
+    },
+    {
+      "document": "refused/summary-lossy.json",
+      "run": "v213-temp-int",
+      "code": "run.summary-mismatch"
+    },
+    {
+      "document": "refused/verdict-codes.json",
+      "run": "v213-count-int",
+      "code": "run.verdict-mismatch"
+    },
+    {
+      "document": "refused/verdict-losses.json",
+      "run": "v213-temp-int",
+      "code": "run.verdict-mismatch"
+    },
+    {
+      "document": "refused/version-unsupported.json",
+      "run": "v213-temp-int",
+      "code": "contract.version-unsupported"
+    }
+  ]
+}

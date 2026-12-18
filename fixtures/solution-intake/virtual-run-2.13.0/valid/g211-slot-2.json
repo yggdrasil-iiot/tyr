@@ -1,0 +1,122 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.13.0",
+  "id": "syn-v213.g211-slot-2",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.11.0",
+      "id": "synthetic/g211/contract-slot-2",
+      "version": "1.0.0",
+      "digest": "f0fb4c25c0ab91bba4ed392cb342b74d551017a7fa55a7c604cdb7f8231eda9e"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-arr": {
+            "value": {
+              "bytesHex": "0a00 1400 1e00 2800"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "20",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "losses": [],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "20",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "good",
+          "losses": [],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "max",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-arr": {
+            "value": {
+              "bytesHex": "0000 ffff 0000 0000"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "65535",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "losses": [],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "65535",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "good",
+          "losses": [],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 2,
+      "matched": 2,
+      "mismatched": 0,
+      "valueOutcomes": 2,
+      "blockedOutcomes": 0,
+      "lossyOutcomes": 0
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text",
+      "product-overflow",
+      "product-out-of-range-index",
+      "unselected-candidates"
+    ]
+  },
+  "digest": "6c4ebbc8015ff59f0815cfc6d90b7c20399a9c5b247657827c7e916e8fee6bfc"
+}

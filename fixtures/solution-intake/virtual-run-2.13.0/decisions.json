@@ -1,0 +1,954 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-low-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-low"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D700 is the register the address claim of Press2.Count.Low names.",
+      "decidedAt": "2026-12-19T13:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "0bf909fa591b2723e93b6336780166b9e9323e67b630040c7d12e80563c9f57d"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-high-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-high"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D701 is the register the address claim of Press2.Count.High names.",
+      "decidedAt": "2026-12-19T13:00:01Z",
+      "previousDecisionDigest": "0bf909fa591b2723e93b6336780166b9e9323e67b630040c7d12e80563c9f57d",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "3e23601db56879d3270b31b5304aa9209743ae6d5104d443959fd61f39642310"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-low-word",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-low"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Count.Low is the low word of the count.",
+      "decidedAt": "2026-12-19T13:00:02Z",
+      "previousDecisionDigest": "3e23601db56879d3270b31b5304aa9209743ae6d5104d443959fd61f39642310",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "3cea9be07159ba6df263619286538f8c82e5e17adb5294d52db92254e038d2c9"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-high-word",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-high"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Count.High is the high word of the count.",
+      "decidedAt": "2026-12-19T13:00:03Z",
+      "previousDecisionDigest": "3cea9be07159ba6df263619286538f8c82e5e17adb5294d52db92254e038d2c9",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "7d7b6ddf6ebf5c3c00b8579a14057f4946cef9db47703b9919611ae8cfbf2199"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-low-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-low"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Count.Low is a raw word without a unit.",
+      "decidedAt": "2026-12-19T13:00:04Z",
+      "previousDecisionDigest": "7d7b6ddf6ebf5c3c00b8579a14057f4946cef9db47703b9919611ae8cfbf2199",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "0f4ee7125922f5728396de74746b312caa7f3c0b537224760a313375cf47312a"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-high-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-high"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Count.High is a raw word without a unit.",
+      "decidedAt": "2026-12-19T13:00:05Z",
+      "previousDecisionDigest": "0f4ee7125922f5728396de74746b312caa7f3c0b537224760a313375cf47312a",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "e998b299d5389e02155ba78cd4f0e1813782a314464ab6e90632ce45cc5399b3"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-count-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-count"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Count is read as Int32 without a unit.",
+      "decidedAt": "2026-12-19T13:00:06Z",
+      "previousDecisionDigest": "e998b299d5389e02155ba78cd4f0e1813782a314464ab6e90632ce45cc5399b3",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "9048a74ddaf81b763d2558e41343f0b7e0cad79d22229ff7d45f7ffe49e94d59"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-count-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-count"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Count is the pressed-part count the context describes.",
+      "decidedAt": "2026-12-19T13:00:07Z",
+      "previousDecisionDigest": "9048a74ddaf81b763d2558e41343f0b7e0cad79d22229ff7d45f7ffe49e94d59",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "23a7a750e6e8634e5214b804eea2cd0a2c9679859fac4bf42ae3d07801d1172b"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-count-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-count"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Count is the joined words; the graph's decode node stands for it.",
+      "decidedAt": "2026-12-19T13:00:08Z",
+      "previousDecisionDigest": "23a7a750e6e8634e5214b804eea2cd0a2c9679859fac4bf42ae3d07801d1172b",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "5b916dc4fc5f06f58703d1717cba24608bda00bbed60bb201da7b27ad4114db5"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-join-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-join"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The joining step reads both words; the graph's decode node stands for it.",
+      "decidedAt": "2026-12-19T13:00:09Z",
+      "previousDecisionDigest": "5b916dc4fc5f06f58703d1717cba24608bda00bbed60bb201da7b27ad4114db5",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "0d97fc96b6057973221dbd45804b3434d932de7b582ac0d709f31d6cf0d4b187"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-low-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.r-low-word"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The word-role claim says which word this register is: a structure.",
+      "decidedAt": "2026-12-19T13:00:10Z",
+      "previousDecisionDigest": "0d97fc96b6057973221dbd45804b3434d932de7b582ac0d709f31d6cf0d4b187",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "bff47026ea304c1d34da68ed6083506a7f7b42fc4587831929917e1ab129b14d"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-high-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.r-high-word"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The word-role claim says which word this register is: a structure.",
+      "decidedAt": "2026-12-19T13:00:11Z",
+      "previousDecisionDigest": "bff47026ea304c1d34da68ed6083506a7f7b42fc4587831929917e1ab129b14d",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "c725a7e69a470a5753f7e86c439ac67fc773ff2fe59c51893de5e882d1fe3e7a"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-order-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.r-join-order"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The word-order claim states how the words are joined: a structure.",
+      "decidedAt": "2026-12-19T13:00:12Z",
+      "previousDecisionDigest": "c725a7e69a470a5753f7e86c439ac67fc773ff2fe59c51893de5e882d1fe3e7a",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "43723a4b41025cb4a561a95bdf5559252595ca5ba39679ed01d097542ad3f921"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-arr-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-arr"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Registers D800 to D803 are the array the address claim of Press2.Slots names.",
+      "decidedAt": "2026-12-19T13:00:13Z",
+      "previousDecisionDigest": "43723a4b41025cb4a561a95bdf5559252595ca5ba39679ed01d097542ad3f921",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "e33c9348204aa3c07aae9cc80247b07a557ff49a5532a934c722d617ab912e3e"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-arr-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-arr"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The slots are counts without a unit.",
+      "decidedAt": "2026-12-19T13:00:14Z",
+      "previousDecisionDigest": "e33c9348204aa3c07aae9cc80247b07a557ff49a5532a934c722d617ab912e3e",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "5e99af69857efaba2fcd82bfc5abbf17b144cd39a621cc8603d7a29e970f10f6"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-e2-element",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-arr-e2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Slots[2] is element 2 of the array read from D800, whose lower bound is 1.",
+      "decidedAt": "2026-12-19T13:00:15Z",
+      "previousDecisionDigest": "5e99af69857efaba2fcd82bfc5abbf17b144cd39a621cc8603d7a29e970f10f6",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "32bae2d9e148c2d82f4ee9281a69c20e68862440ac0076eee5f2b70e6f1a8a40"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-e2-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-arr-e2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Slots[2] is read as Double without a unit.",
+      "decidedAt": "2026-12-19T13:00:16Z",
+      "previousDecisionDigest": "32bae2d9e148c2d82f4ee9281a69c20e68862440ac0076eee5f2b70e6f1a8a40",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "839521a728e0f2df04676f0a8ba1b586adb9607e51b97534c14843f8ece69643"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-e2-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-arr-e2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Slot 2 is the slot value the context describes.",
+      "decidedAt": "2026-12-19T13:00:17Z",
+      "previousDecisionDigest": "839521a728e0f2df04676f0a8ba1b586adb9607e51b97534c14843f8ece69643",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "16b3241fe5bd5abcd953fee758bda79d3981dbdcce36161f3a296b973c2e450e"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-e2-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-arr-e2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The graph's element node stands for Press2.Slots[2].",
+      "decidedAt": "2026-12-19T13:00:18Z",
+      "previousDecisionDigest": "16b3241fe5bd5abcd953fee758bda79d3981dbdcce36161f3a296b973c2e450e",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "bb8a922920f8b88563a1f5baa3f926255f95a01db8439e8f64757d285ba24aea"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-lower-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.r-arr-lower"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The lower-bound claim states where the array starts: a structure.",
+      "decidedAt": "2026-12-19T13:00:19Z",
+      "previousDecisionDigest": "bb8a922920f8b88563a1f5baa3f926255f95a01db8439e8f64757d285ba24aea",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "3f32b0b05feb3d35a863a1e6b0afc7f12ca553ed3659a13a44c63af7f241f3ed"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-length-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.r-arr-length"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The length claim states how many slots there are: a structure.",
+      "decidedAt": "2026-12-19T13:00:20Z",
+      "previousDecisionDigest": "3f32b0b05feb3d35a863a1e6b0afc7f12ca553ed3659a13a44c63af7f241f3ed",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "b75d1b3dd8c9a6f7e7db9bd28b292c22084990a5b69f7e248381b105972824cf"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-index-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.r-arr-e2-index"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The index claim says which slot this is: a structure.",
+      "decidedAt": "2026-12-19T13:00:21Z",
+      "previousDecisionDigest": "b75d1b3dd8c9a6f7e7db9bd28b292c22084990a5b69f7e248381b105972824cf",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "b03d31a1de5baf13f351bd8e17b0bb1888c7d40ae7459625c88bff086a3324f4"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-a-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-obj-a"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D1000 is the register the address claim of Press2.Recipe.A names.",
+      "decidedAt": "2026-12-19T13:00:22Z",
+      "previousDecisionDigest": "b03d31a1de5baf13f351bd8e17b0bb1888c7d40ae7459625c88bff086a3324f4",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "fb86c06cdaa69f134418aec790e7b1fc23d71f4b2d84a969f79e79f3322b0b86"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-a-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-obj-a"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Recipe.A is an engineered value without a unit, read as Double.",
+      "decidedAt": "2026-12-19T13:00:23Z",
+      "previousDecisionDigest": "fb86c06cdaa69f134418aec790e7b1fc23d71f4b2d84a969f79e79f3322b0b86",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "0f145afb0881091ad905c6f7ad7909b271a0ee2332baf83aa20032ec8a2a4a77"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-a-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-obj-a"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Recipe.A is the recipe parameter the context describes.",
+      "decidedAt": "2026-12-19T13:00:24Z",
+      "previousDecisionDigest": "0f145afb0881091ad905c6f7ad7909b271a0ee2332baf83aa20032ec8a2a4a77",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "4177130bb460f40abb228873a15651216bc81ed4b38066bd5499c0b1e5c3dbcb"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-b-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-obj-b"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D5000 is the register the address claim of Press2.Recipe.B names.",
+      "decidedAt": "2026-12-19T13:00:25Z",
+      "previousDecisionDigest": "4177130bb460f40abb228873a15651216bc81ed4b38066bd5499c0b1e5c3dbcb",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "c4e66772bc4d9617eed59eeff26089c51a2d382abc71a3de149e6f0d7b2067e1"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-b-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-obj-b"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Recipe.B is an engineered value without a unit, read as Double.",
+      "decidedAt": "2026-12-19T13:00:26Z",
+      "previousDecisionDigest": "c4e66772bc4d9617eed59eeff26089c51a2d382abc71a3de149e6f0d7b2067e1",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "4e2daf186378dd5c2fa3403bf836f7df641a2053504c5285469bf9c97c2247bd"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-b-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-obj-b"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Recipe.B is the recipe parameter the context describes.",
+      "decidedAt": "2026-12-19T13:00:27Z",
+      "previousDecisionDigest": "4e2daf186378dd5c2fa3403bf836f7df641a2053504c5285469bf9c97c2247bd",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "c3beb16a73bb8a49bbaf9da042fa385babd0a4b59c52149aad7292b4b2890cc7"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-temp-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-temp-raw"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D900 is the register the address claim of Press2.TempRaw names.",
+      "decidedAt": "2026-12-19T13:00:28Z",
+      "previousDecisionDigest": "c3beb16a73bb8a49bbaf9da042fa385babd0a4b59c52149aad7292b4b2890cc7",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "96425686a1e50e0d1e90b64bdfd6f0f22c4755904ea53ce3da6d7321d99000b0"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-temp-raw-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-temp-raw"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.TempRaw holds tenths of a degree Celsius: after its scale step the unit is Cel.",
+      "decidedAt": "2026-12-19T13:00:29Z",
+      "previousDecisionDigest": "96425686a1e50e0d1e90b64bdfd6f0f22c4755904ea53ce3da6d7321d99000b0",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "8b8aa88feb31433957fb674e3ba5b175d0f687429b46df9d39c756903a193a33"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-temp-raw-count",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-temp-raw"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.TempRaw is a raw count without a unit.",
+      "decidedAt": "2026-12-19T13:00:30Z",
+      "previousDecisionDigest": "8b8aa88feb31433957fb674e3ba5b175d0f687429b46df9d39c756903a193a33",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "baf78868c600c3466c68213b015ff26445267898909a33c79ecf2d783ee7fb13"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-temp-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Temp is read as Int32, in whole degrees.",
+      "decidedAt": "2026-12-19T13:00:31Z",
+      "previousDecisionDigest": "baf78868c600c3466c68213b015ff26445267898909a33c79ecf2d783ee7fb13",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "238c5a9f330970e272116db6fa261cc2ef7599162ff69948e02d4325a0582f66"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-temp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Temp is the press temperature the context describes.",
+      "decidedAt": "2026-12-19T13:00:32Z",
+      "previousDecisionDigest": "238c5a9f330970e272116db6fa261cc2ef7599162ff69948e02d4325a0582f66",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "88e753b7610060b315b1d314c67db9e18b340d9e604c9fbf889c2abb7cd1d1e8"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/v213/decision-temp-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.r-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press2.Temp is the scaled raw value; the graph's linear node stands for it.",
+      "decidedAt": "2026-12-19T13:00:33Z",
+      "previousDecisionDigest": "88e753b7610060b315b1d314c67db9e18b340d9e604c9fbf889c2abb7cd1d1e8",
+      "evidenceRefs": [
+        "synthetic press 2 notes"
+      ]
+    },
+    "digest": "5447e19aabae0eeb17d95c19096cc6706409a8cee409b3c249fffbecfeec17b3"
+  }
+]

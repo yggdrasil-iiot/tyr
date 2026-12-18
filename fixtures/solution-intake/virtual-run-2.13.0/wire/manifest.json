@@ -1,0 +1,50 @@
+[
+  {
+    "file": "semantic.json",
+    "kind": "semantic-definition",
+    "id": "syn-v213-press",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target.json",
+    "kind": "target-instance",
+    "id": "syn-v213-press2",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set.json",
+    "kind": "mapping-set",
+    "id": "syn-v213-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-low.json",
+    "kind": "source-definition",
+    "id": "syn-g211-low",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-high.json",
+    "kind": "source-definition",
+    "id": "syn-g211-high",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-temp.json",
+    "kind": "source-definition",
+    "id": "syn-g211-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-count.json",
+    "kind": "value-graph",
+    "id": "syn-g211-count",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-temp.json",
+    "kind": "value-graph",
+    "id": "syn-g211-temp",
+    "version": "1.0.0"
+  }
+]
