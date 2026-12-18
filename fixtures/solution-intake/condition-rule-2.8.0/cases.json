@@ -1,0 +1,712 @@
+{
+  "about": "Cases for editor 2.8.0 condition rules; expected results are in oracle.json.",
+  "checks": [
+    {
+      "id": "refused-compare-operator",
+      "document": "refused/compare-operator.json"
+    },
+    {
+      "id": "refused-compare-types",
+      "document": "refused/compare-types.json"
+    },
+    {
+      "id": "refused-const-type",
+      "document": "refused/const-type.json"
+    },
+    {
+      "id": "refused-cycle",
+      "document": "refused/cycle.json"
+    },
+    {
+      "id": "refused-digest-mismatch",
+      "document": "refused/digest-mismatch.json"
+    },
+    {
+      "id": "refused-input-duplicate",
+      "document": "refused/input-duplicate.json"
+    },
+    {
+      "id": "refused-input-unused",
+      "document": "refused/input-unused.json"
+    },
+    {
+      "id": "refused-kind-unknown",
+      "document": "refused/kind-unknown.json"
+    },
+    {
+      "id": "refused-logic-type",
+      "document": "refused/logic-type.json"
+    },
+    {
+      "id": "refused-node-duplicate",
+      "document": "refused/node-duplicate.json"
+    },
+    {
+      "id": "refused-node-unused",
+      "document": "refused/node-unused.json"
+    },
+    {
+      "id": "refused-non-integer-number",
+      "document": "refused/non-integer-number.json"
+    },
+    {
+      "id": "refused-not-an-object",
+      "document": "refused/not-an-object.json"
+    },
+    {
+      "id": "refused-output-type",
+      "document": "refused/output-type.json"
+    },
+    {
+      "id": "refused-reference-unknown-input",
+      "document": "refused/reference-unknown-input.json"
+    },
+    {
+      "id": "refused-reference-unknown",
+      "document": "refused/reference-unknown.json"
+    },
+    {
+      "id": "refused-required-unknown",
+      "document": "refused/required-unknown.json"
+    },
+    {
+      "id": "refused-selector-op",
+      "document": "refused/selector-op.json"
+    },
+    {
+      "id": "refused-state-previous-value",
+      "document": "refused/state-previous-value.json"
+    },
+    {
+      "id": "refused-too-deep",
+      "document": "refused/too-deep.json"
+    },
+    {
+      "id": "refused-too-many-branches",
+      "document": "refused/too-many-branches.json"
+    },
+    {
+      "id": "refused-version-unsupported",
+      "document": "refused/version-unsupported.json"
+    },
+    {
+      "id": "refused-when-type",
+      "document": "refused/when-type.json"
+    },
+    {
+      "id": "valid-count-band",
+      "document": "valid/count-band.json"
+    },
+    {
+      "id": "valid-not-or",
+      "document": "valid/not-or.json"
+    },
+    {
+      "id": "valid-op-state-eager",
+      "document": "valid/op-state-eager.json"
+    },
+    {
+      "id": "valid-op-state-frame",
+      "document": "valid/op-state-frame.json"
+    },
+    {
+      "id": "valid-op-state-lazy",
+      "document": "valid/op-state-lazy.json"
+    },
+    {
+      "id": "valid-threshold",
+      "document": "valid/threshold.json"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "lazy-alarm",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-run",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-stop",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-alarm-bad",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-alarm-missing",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-alarm-running-bad",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-running-stale",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-17T23:59:59.900Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-alarm-future",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:01.200Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-skew",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.300Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.900Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-skew-unread",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.300Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.900Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-alarm-type",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": 1,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "lazy-unknown-input",
+      "rule": "valid/op-state-lazy.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "speed": {
+            "value": 5,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "eager-alarm",
+      "rule": "valid/op-state-eager.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "eager-alarm-running-bad",
+      "rule": "valid/op-state-eager.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "eager-both-bad",
+      "rule": "valid/op-state-eager.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-17T23:59:59.900Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "frame-alarm-running-bad",
+      "rule": "valid/op-state-frame.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "frame-alarm",
+      "rule": "valid/op-state-frame.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "threshold-high",
+      "rule": "valid/threshold.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "temperature": {
+            "value": "80.5",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "limit": {
+            "value": "80.0",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "mode": {
+            "value": "auto",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "threshold-manual",
+      "rule": "valid/threshold.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "temperature": {
+            "value": "80.5",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "limit": {
+            "value": "80.0",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "mode": {
+            "value": "manual",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "threshold-equal",
+      "rule": "valid/threshold.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "temperature": {
+            "value": "80",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "limit": {
+            "value": "80.00",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "mode": {
+            "value": "auto",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "threshold-temp-bad",
+      "rule": "valid/threshold.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "temperature": {
+            "value": "95.0",
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "limit": {
+            "value": "80.0",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "mode": {
+            "value": "auto",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "threshold-mode-missing",
+      "rule": "valid/threshold.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "temperature": {
+            "value": "95.0",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "limit": {
+            "value": "80.0",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "threshold-float-sample",
+      "rule": "valid/threshold.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "temperature": {
+            "value": 95,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "limit": {
+            "value": "80.0",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "mode": {
+            "value": "auto",
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "count-negative",
+      "rule": "valid/count-band.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "count": {
+            "value": -5,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "count-inside",
+      "rule": "valid/count-band.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "count": {
+            "value": 42,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "count-edge",
+      "rule": "valid/count-band.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "count": {
+            "value": 100,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "count-above",
+      "rule": "valid/count-band.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "count": {
+            "value": 101,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "count-overflow",
+      "rule": "valid/count-band.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "count": {
+            "value": 2147483648,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "not-or-false",
+      "rule": "valid/not-or.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "a": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "b": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "not-or-not-a",
+      "rule": "valid/not-or.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "a": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "b": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "not-or-b",
+      "rule": "valid/not-or.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "inputs": {
+          "a": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "b": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        }
+      }
+    }
+  ]
+}

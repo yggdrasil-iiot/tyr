@@ -1,0 +1,490 @@
+{
+  "about": "Expected results for editor 2.8.0 condition rules, written by a separate reviewer from RULES.md, cases.json and the fixture documents without reading the implementation. See ORACLE-NOTES.md.",
+  "checks": {
+    "refused-compare-operator": {
+      "code": "condition.compare-operator"
+    },
+    "refused-compare-types": {
+      "code": "condition.compare-types"
+    },
+    "refused-const-type": {
+      "code": "condition.const-type"
+    },
+    "refused-cycle": {
+      "code": "condition.cycle"
+    },
+    "refused-digest-mismatch": {
+      "code": "digest.mismatch"
+    },
+    "refused-input-duplicate": {
+      "code": "condition.input-duplicate"
+    },
+    "refused-input-unused": {
+      "code": "condition.input-unused"
+    },
+    "refused-kind-unknown": {
+      "code": "contract.kind-unknown"
+    },
+    "refused-logic-type": {
+      "code": "condition.logic-type"
+    },
+    "refused-node-duplicate": {
+      "code": "condition.node-duplicate"
+    },
+    "refused-node-unused": {
+      "code": "condition.node-unused"
+    },
+    "refused-non-integer-number": {
+      "code": "jcs.non-integer-number"
+    },
+    "refused-not-an-object": {
+      "code": "contract.not-an-object"
+    },
+    "refused-output-type": {
+      "code": "condition.output-type"
+    },
+    "refused-reference-unknown-input": {
+      "code": "condition.reference-unknown"
+    },
+    "refused-reference-unknown": {
+      "code": "condition.reference-unknown"
+    },
+    "refused-required-unknown": {
+      "code": "condition.required-unknown"
+    },
+    "refused-selector-op": {
+      "code": "contract.schema"
+    },
+    "refused-state-previous-value": {
+      "code": "contract.schema"
+    },
+    "refused-too-deep": {
+      "code": "condition.too-deep"
+    },
+    "refused-too-many-branches": {
+      "code": "contract.schema"
+    },
+    "refused-version-unsupported": {
+      "code": "contract.version-unsupported"
+    },
+    "refused-when-type": {
+      "code": "condition.when-type"
+    },
+    "valid-count-band": {
+      "ok": true,
+      "inputs": [
+        "count"
+      ],
+      "nodes": 6,
+      "depth": 2,
+      "branches": 2
+    },
+    "valid-not-or": {
+      "ok": true,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "nodes": 6,
+      "depth": 3,
+      "branches": 1
+    },
+    "valid-op-state-eager": {
+      "ok": true,
+      "inputs": [
+        "alarmActive",
+        "running"
+      ],
+      "nodes": 5,
+      "depth": 1,
+      "branches": 2
+    },
+    "valid-op-state-frame": {
+      "ok": true,
+      "inputs": [
+        "alarmActive",
+        "running"
+      ],
+      "nodes": 5,
+      "depth": 1,
+      "branches": 2
+    },
+    "valid-op-state-lazy": {
+      "ok": true,
+      "inputs": [
+        "alarmActive",
+        "running"
+      ],
+      "nodes": 5,
+      "depth": 1,
+      "branches": 2
+    },
+    "valid-threshold": {
+      "ok": true,
+      "inputs": [
+        "limit",
+        "mode",
+        "temperature"
+      ],
+      "nodes": 9,
+      "depth": 3,
+      "branches": 1
+    }
+  },
+  "evaluations": {
+    "lazy-alarm": {
+      "status": "value",
+      "value": 2,
+      "type": "Int32",
+      "branch": 0,
+      "evaluated": [
+        "alarmActive"
+      ],
+      "reasons": []
+    },
+    "lazy-run": {
+      "status": "value",
+      "value": 1,
+      "type": "Int32",
+      "branch": 1,
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": []
+    },
+    "lazy-stop": {
+      "status": "value",
+      "value": 0,
+      "type": "Int32",
+      "branch": "otherwise",
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": []
+    },
+    "lazy-alarm-bad": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive"
+      ],
+      "reasons": [
+        "input-bad:alarmActive"
+      ]
+    },
+    "lazy-alarm-missing": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive"
+      ],
+      "reasons": [
+        "input-missing:alarmActive"
+      ]
+    },
+    "lazy-alarm-running-bad": {
+      "status": "value",
+      "value": 2,
+      "type": "Int32",
+      "branch": 0,
+      "evaluated": [
+        "alarmActive"
+      ],
+      "reasons": []
+    },
+    "lazy-running-stale": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": [
+        "input-stale:running"
+      ]
+    },
+    "lazy-alarm-future": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive"
+      ],
+      "reasons": [
+        "input-future:alarmActive"
+      ]
+    },
+    "lazy-skew": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": [
+        "skew-exceeded"
+      ]
+    },
+    "lazy-skew-unread": {
+      "status": "value",
+      "value": 2,
+      "type": "Int32",
+      "branch": 0,
+      "evaluated": [
+        "alarmActive"
+      ],
+      "reasons": []
+    },
+    "lazy-alarm-type": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive"
+      ],
+      "reasons": [
+        "input-type:alarmActive"
+      ]
+    },
+    "lazy-unknown-input": {
+      "status": "refused",
+      "code": "case.input-unknown"
+    },
+    "eager-alarm": {
+      "status": "value",
+      "value": 2,
+      "type": "Int32",
+      "branch": 0,
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": []
+    },
+    "eager-alarm-running-bad": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": [
+        "input-bad:running"
+      ]
+    },
+    "eager-both-bad": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": [
+        "input-bad:alarmActive",
+        "input-stale:running"
+      ]
+    },
+    "frame-alarm-running-bad": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "running"
+      ],
+      "reasons": [
+        "input-bad:running"
+      ]
+    },
+    "frame-alarm": {
+      "status": "value",
+      "value": 2,
+      "type": "Int32",
+      "branch": 0,
+      "evaluated": [
+        "alarmActive",
+        "running"
+      ],
+      "reasons": []
+    },
+    "threshold-high": {
+      "status": "value",
+      "value": "HIGH",
+      "type": "String",
+      "branch": 0,
+      "evaluated": [
+        "limit",
+        "mode",
+        "temperature"
+      ],
+      "reasons": []
+    },
+    "threshold-manual": {
+      "status": "value",
+      "value": "NORMAL",
+      "type": "String",
+      "branch": "otherwise",
+      "evaluated": [
+        "limit",
+        "mode",
+        "temperature"
+      ],
+      "reasons": []
+    },
+    "threshold-equal": {
+      "status": "value",
+      "value": "NORMAL",
+      "type": "String",
+      "branch": "otherwise",
+      "evaluated": [
+        "limit",
+        "mode",
+        "temperature"
+      ],
+      "reasons": []
+    },
+    "threshold-temp-bad": {
+      "status": "blocked",
+      "value": null,
+      "type": "String",
+      "branch": null,
+      "evaluated": [
+        "limit",
+        "mode",
+        "temperature"
+      ],
+      "reasons": [
+        "input-bad:temperature"
+      ]
+    },
+    "threshold-mode-missing": {
+      "status": "blocked",
+      "value": null,
+      "type": "String",
+      "branch": null,
+      "evaluated": [
+        "limit",
+        "mode",
+        "temperature"
+      ],
+      "reasons": [
+        "input-missing:mode"
+      ]
+    },
+    "threshold-float-sample": {
+      "status": "blocked",
+      "value": null,
+      "type": "String",
+      "branch": null,
+      "evaluated": [
+        "limit",
+        "mode",
+        "temperature"
+      ],
+      "reasons": [
+        "input-type:temperature"
+      ]
+    },
+    "count-negative": {
+      "status": "value",
+      "value": -1,
+      "type": "Int32",
+      "branch": 0,
+      "evaluated": [
+        "count"
+      ],
+      "reasons": []
+    },
+    "count-inside": {
+      "status": "value",
+      "value": 42,
+      "type": "Int32",
+      "branch": 1,
+      "evaluated": [
+        "count"
+      ],
+      "reasons": []
+    },
+    "count-edge": {
+      "status": "value",
+      "value": 100,
+      "type": "Int32",
+      "branch": 1,
+      "evaluated": [
+        "count"
+      ],
+      "reasons": []
+    },
+    "count-above": {
+      "status": "value",
+      "value": 100,
+      "type": "Int32",
+      "branch": "otherwise",
+      "evaluated": [
+        "count"
+      ],
+      "reasons": []
+    },
+    "count-overflow": {
+      "status": "blocked",
+      "value": null,
+      "type": "Int32",
+      "branch": null,
+      "evaluated": [
+        "count"
+      ],
+      "reasons": [
+        "input-type:count"
+      ]
+    },
+    "not-or-false": {
+      "status": "value",
+      "value": false,
+      "type": "Boolean",
+      "branch": "otherwise",
+      "evaluated": [
+        "a",
+        "b"
+      ],
+      "reasons": []
+    },
+    "not-or-not-a": {
+      "status": "value",
+      "value": true,
+      "type": "Boolean",
+      "branch": 0,
+      "evaluated": [
+        "a",
+        "b"
+      ],
+      "reasons": []
+    },
+    "not-or-b": {
+      "status": "value",
+      "value": true,
+      "type": "Boolean",
+      "branch": 0,
+      "evaluated": [
+        "a",
+        "b"
+      ],
+      "reasons": []
+    }
+  }
+}

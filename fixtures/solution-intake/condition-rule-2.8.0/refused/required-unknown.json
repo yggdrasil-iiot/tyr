@@ -1,0 +1,71 @@
+{
+  "kind": "condition-rule",
+  "contractVersion": "2.8.0",
+  "id": "syn-c28.op-state-lazy",
+  "version": "1.0.0",
+  "body": {
+    "inputs": [
+      {
+        "name": "alarmActive",
+        "type": "Boolean"
+      },
+      {
+        "name": "running",
+        "type": "Boolean"
+      }
+    ],
+    "output": {
+      "type": "Int32"
+    },
+    "evaluation": "lazy",
+    "required": [
+      "speed"
+    ],
+    "time": {
+      "maxAgeMs": 1000,
+      "maxSkewMs": 500
+    },
+    "nodes": [
+      {
+        "id": "in-alarm",
+        "op": "input",
+        "input": "alarmActive"
+      },
+      {
+        "id": "in-running",
+        "op": "input",
+        "input": "running"
+      },
+      {
+        "id": "c-fault",
+        "op": "const",
+        "type": "Int32",
+        "value": 2
+      },
+      {
+        "id": "c-run",
+        "op": "const",
+        "type": "Int32",
+        "value": 1
+      },
+      {
+        "id": "c-stop",
+        "op": "const",
+        "type": "Int32",
+        "value": 0
+      }
+    ],
+    "branches": [
+      {
+        "when": "in-alarm",
+        "then": "c-fault"
+      },
+      {
+        "when": "in-running",
+        "then": "c-run"
+      }
+    ],
+    "otherwise": "c-stop"
+  },
+  "digest": "5923b0760cd679be2d77b505dc736472ee05274747f3a8c03e5ff31d5e4b320a"
+}

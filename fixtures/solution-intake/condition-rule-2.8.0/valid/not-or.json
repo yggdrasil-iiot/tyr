@@ -1,0 +1,72 @@
+{
+  "kind": "condition-rule",
+  "contractVersion": "2.8.0",
+  "id": "syn-c28.not-or",
+  "version": "1.0.0",
+  "body": {
+    "inputs": [
+      {
+        "name": "a",
+        "type": "Boolean"
+      },
+      {
+        "name": "b",
+        "type": "Boolean"
+      }
+    ],
+    "output": {
+      "type": "Boolean"
+    },
+    "evaluation": "lazy",
+    "required": [],
+    "time": {
+      "maxAgeMs": 1000,
+      "maxSkewMs": 500
+    },
+    "nodes": [
+      {
+        "id": "in-a",
+        "op": "input",
+        "input": "a"
+      },
+      {
+        "id": "in-b",
+        "op": "input",
+        "input": "b"
+      },
+      {
+        "id": "not-a",
+        "op": "not",
+        "arg": "in-a"
+      },
+      {
+        "id": "either",
+        "op": "or",
+        "args": [
+          "not-a",
+          "in-b"
+        ]
+      },
+      {
+        "id": "c-true",
+        "op": "const",
+        "type": "Boolean",
+        "value": true
+      },
+      {
+        "id": "c-false",
+        "op": "const",
+        "type": "Boolean",
+        "value": false
+      }
+    ],
+    "branches": [
+      {
+        "when": "either",
+        "then": "c-true"
+      }
+    ],
+    "otherwise": "c-false"
+  },
+  "digest": "60a9d61eae9f9272cc24c4787ffb6142e2ace43983c8ad771f0e6cd96b3ca0a6"
+}
