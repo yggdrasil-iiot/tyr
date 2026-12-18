@@ -110,8 +110,18 @@ MAPPING_SET = {"kind": "mapping-set", "schemaVersion": "2.12.0", "id": "syn-calc
     mapping("drop-mapping-linear", "syn-calc-drop", "drop", "press-drop", "kPa", transform=(CAST, {"op": "linear", "factor": "0.1", "offset": "0"})),
     {"mappingId": "temp-direct", "valueRef": {"kind": "source", "sourceRef": {"id": SOURCES["temp-raw"]["id"], "version": "1.0.0"}},
      "memberPath": [{"kind": "member", "memberId": "temp"}], "transform": [], "outputUnit": KNOWN("1"), "invalidValuePolicy": "bad-quality", "evidenceRefs": EVIDENCE}]}
+# A PLC register source (no sourceKind) read through a graph, kept out of SOURCES, GRAPHS and MAPPING_SET so the other cases' pins stay as they were.
+PLC = g23.plc_source("syn-c-temp-plc", EQ, KNOWN("Cel"))
+PLC_GRAPH = graph("syn-calc-temp-plc", [node("temp", "identity", {"value": {"kind": "source", "sourceRef": {"id": PLC["id"], "version": "1.0.0"}}}, vt="UInt16", unit="Cel")])
+PLC_MAPPING_SET = dict(MAPPING_SET, id="syn-calc-line1-plc-mapping", mappings=[mapping("temp-plc", "syn-calc-temp-plc", "temp", "temp", "Cel")])
+# A solution-tag source whose tag path names the connection node (PLC1), likewise kept apart.
+CONN = source("syn-c-plc-node", "PLC1", "Double", KNOWN("Cel"), "already-engineered")
+CONN_GRAPH = graph("syn-calc-temp-conn", [node("temp", "identity", {"value": {"kind": "source", "sourceRef": {"id": CONN["id"], "version": "1.0.0"}}}, vt="Double", unit="Cel")])
+CONN_MAPPING_SET = dict(MAPPING_SET, id="syn-calc-line1-conn-mapping", mappings=[mapping("temp-conn", "syn-calc-temp-conn", "temp", "temp", "Cel")])
 WIRE = {"semantic.json": SEMANTIC, "target.json": TARGET, "mapping-set.json": MAPPING_SET,
-        **{f"source-{k}.json": v for k, v in SOURCES.items()}, **{f"graph-{k}.json": v for k, v in GRAPHS.items()}}
+        **{f"source-{k}.json": v for k, v in SOURCES.items()}, **{f"graph-{k}.json": v for k, v in GRAPHS.items()},
+        "source-plc.json": PLC, "graph-plc.json": PLC_GRAPH, "mapping-set-plc.json": PLC_MAPPING_SET,
+        "source-connection.json": CONN, "graph-connection.json": CONN_GRAPH, "mapping-set-connection.json": CONN_MAPPING_SET}
 
 
 # ---- contexts and decisions ----
@@ -238,6 +248,9 @@ def variants(v, ds):
     var("direct-source-mapping", "temp", assembly("temp-direct", ["temp-raw"], ["temp"]))
     var("mapping-transform-linear", "drop", put("assembly", "mappingId", "drop-mapping-linear"))
     var("graph-pin-missing", "drop", assembly("drop", ["in", "out"], ["drop"]))
+    var("input-node-connection", "temp", lambda b: (b["assembly"].update(mappingSet=wpin(CONN_MAPPING_SET), mappingId="temp-conn", sources=[wpin(CONN)], graphs=[wpin(CONN_GRAPH)]),
+                                                    b.update(inputBindings=[{"sourceId": CONN["id"], "nativeNodeId": "n.c-plc"}])))
+    var("source-plc-register", "temp", lambda b: b["assembly"].update(mappingSet=wpin(PLC_MAPPING_SET), mappingId="temp-plc", sources=[wpin(PLC)], graphs=[wpin(PLC_GRAPH)]))
     var("graph-pin-unused", "drop", assembly("drop", ["in", "out"], ["drop", "common", "unused"]))
     var("source-pin-missing", "drop", assembly("drop", ["in"], ["drop", "common"]))
     var("source-pin-unused", "temp", assembly("temp", ["temp-raw", "out"], ["temp"]))

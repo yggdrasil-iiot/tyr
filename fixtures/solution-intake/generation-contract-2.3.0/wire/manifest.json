@@ -58,5 +58,11 @@
     "kind": "source-definition",
     "id": "syn-l1-temp-eq2",
     "version": "1.0.0"
+  },
+  {
+    "file": "source-plc.json",
+    "kind": "source-definition",
+    "id": "syn-l1-temp-plc",
+    "version": "1.0.0"
   }
 ]

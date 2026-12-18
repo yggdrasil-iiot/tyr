@@ -35,5 +35,5 @@ As in 2.4.0.
 
 - One template, one revision. Revision chains are not checked.
 - A generated document that fails its wire schema cannot be produced from a template that passes the workspace's own checks, so step 6 is not exercised by a fixture.
-- Source views (`viewOf`) and non-solution-tag slots are refused as in 2.4.0 (`editor.assembly-shape-unsupported`) when the value depends on them; no fixture has one.
+- Source views (`viewOf`) and non-solution-tag slots are refused as in 2.4.0 (`editor.assembly-shape-unsupported`) when the value depends on them; no 2.5.0 fixture has one (the shared check is exercised by the 2.4.0 case `source-plc-register`).
 - Fixtures are synthetic and imply no product support.

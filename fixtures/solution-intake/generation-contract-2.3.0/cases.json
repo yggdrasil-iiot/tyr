@@ -110,6 +110,12 @@
       "context": "contexts/temp.json"
     },
     {
+      "case": "source-plc-register",
+      "contract": "refused/source-plc-register.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
       "case": "other-equipment",
       "contract": "refused/other-equipment.json",
       "set": "../synthetic-1.1.0/synthetic-pio-like",

@@ -23,7 +23,7 @@ Status: rules for the implementer and the independent oracle writer. Schema: `ed
 5. **Assembly.**
    - The assembly's semantic definition pin and member path must equal the context's (`pin.semantic-context-mismatch`).
    - The four wire pins are each checked as in the context RULES step 2 (`pin.wire-missing`, `pin.wire-mismatch`, `pin.wire-identity`, `wire.schema-version-unsupported`, `wire.schema`), in the order source definition, semantic definition, target instance, mapping set.
-   - The source must be `sourceKind` `solution-tag` with `access.kind` `solution-tag` and a `typed` raw representation, else `editor.assembly-shape-unsupported`.
+   - The source must be `sourceKind` `solution-tag` with `access.kind` `solution-tag` and a `typed` raw representation, else `editor.assembly-shape-unsupported`. A source with no `sourceKind` (a 2.2.0 PLC register source) fails this test and is refused the same way (case `source-plc-register`).
    - Exactly one mapping with the assembly's `mappingId` (`wire.mapping-missing`); its `valueRef` must be `{"kind": "source", "sourceRef": {source id, source version}}` (`wire.mapping-source-mismatch`); its `memberPath` must equal the assembly's (`wire.member-path-mismatch`); the mapping set's `targetInstanceRef` must name the target, and the target's `semanticDefinitionRef` the semantic definition (`wire.target-mismatch`); source, target and mapping set must share one `equipmentInstanceId` (`wire.equipment-mismatch`).
    - The source's `access.tagPath` must equal the endpoint node's `nativeId` (`wire.tag-path-mismatch`): a tag of the same name on another line is another tag. The profile must support the source's `solutionName` and `solutionVersion` (`wire.solution-unsupported`); the source `status` must be `ready` (`wire.source-not-ready`). The member path must name a leaf of the semantic definition (`context.member-path`).
 6. **Value facts.** There must be one fact for each of `valueType`, `unit`, `transform`: a field given twice is `editor.value-fact-duplicate`, a missing one `editor.value-fact-missing`. Then for the fields in the order `transform`, `unit`, `valueType`:
@@ -46,6 +46,7 @@ When every step passes: `{"closure": completeness, "staticFit": {"type", "unit"}
 
 ## 3. Known limits of this set
 
+- The endpoint's node kind is not checked: a source whose tag path names a `connection`, `group`, `policy` or `opaque` node is not refused here (2.4.0 and later refuse such an input with `editor.input-node-kind-unsupported`).
 - One assembly shape. A contract whose value needs a graph, a template, an application or a record mapping is out of scope (`editor.assembly-shape-unsupported` covers a source that is not a typed solution tag).
 - The source must read the endpoint's own tag; reading an upstream raw register instead (and applying the scale in Tyr) is a later shape.
 - The `synthetic-pio-like` snapshot has no contained node that writes into its container's closure, so the structural precondition of `not-in-value` is exercised only by fault injection, not by a fixture.

@@ -274,8 +274,8 @@ def check_generation_contract_23(contract, snapshot, bundle, profile, decisions,
     a = b["assembly"]; cb = context["body"]
     if (a["semanticDefinition"], a["memberPath"]) != (cb["semanticDefinition"], cb["memberPath"]): raise Violation("pin.semantic-context-mismatch", "semanticDefinition/memberPath")
     src, semantic, target, mapping_set = (wire_document(a[k], wire) for k in ("sourceDefinition", "semanticDefinition", "targetInstance", "mappingSet"))
-    if (src["sourceKind"], src["access"]["kind"], src["rawRepresentation"]["mode"]) != ("solution-tag", "solution-tag", "typed"):
-        raise Violation("editor.assembly-shape-unsupported", src["sourceKind"])
+    if (src.get("sourceKind"), (src.get("access") or {}).get("kind"), (src.get("rawRepresentation") or {}).get("mode")) != ("solution-tag", "solution-tag", "typed"):  # a PLC source has no sourceKind
+        raise Violation("editor.assembly-shape-unsupported", src["id"])
     found = [m for m in mapping_set["mappings"] if m["mappingId"] == a["mappingId"]]
     if len(found) != 1: raise Violation("wire.mapping-missing", a["mappingId"])
     m = found[0]

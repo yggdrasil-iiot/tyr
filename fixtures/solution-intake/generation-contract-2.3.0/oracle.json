@@ -162,6 +162,12 @@
       }
     },
     {
+      "case": "source-plc-register",
+      "expected": {
+        "refused": "editor.assembly-shape-unsupported"
+      }
+    },
+    {
       "case": "other-equipment",
       "expected": {
         "refused": "wire.equipment-mismatch"
