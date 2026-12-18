@@ -1,0 +1,68 @@
+{
+  "kind": "template-diff",
+  "contractVersion": "2.15.0",
+  "id": "syn-c215.kind-unknown",
+  "version": "1.0.0",
+  "body": {
+    "from": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t215.mes",
+      "version": "1.0.0",
+      "digest": "0556a4d2200ec3981dae78b0da1afcc150fde6374e989c30d8941c9f6cb4ab03"
+    },
+    "to": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t215.mes",
+      "version": "1.1.0",
+      "digest": "e6b92404b6c41f8f5672301cd1a39c3edbfc6ee13e22e3a2fa90bf5b5291c0ca"
+    },
+    "rename": {
+      "completedCount": "doneCount"
+    },
+    "declared": {
+      "equipmentId": "kept",
+      "workOrderId": "kept",
+      "productCode": "kept",
+      "goodCount": "kept",
+      "operationState": "kept"
+    },
+    "members": [
+      {
+        "member": "equipmentId",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": null
+      },
+      {
+        "member": "workOrderId",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": null
+      },
+      {
+        "member": "productCode",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": null
+      },
+      {
+        "member": "goodCount",
+        "change": "address",
+        "requires": [
+          "new-application-pin",
+          "virtual-test"
+        ],
+        "equivalence": null
+      },
+      {
+        "member": "operationState",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": "table"
+      }
+    ]
+  },
+  "digest": "2032ee49296b0d835a005f97007e84079e9f1aa65fb278d06c6b59212dd995e5"
+}

@@ -1,0 +1,153 @@
+{
+  "kind": "object-template",
+  "contractVersion": "2.14.0",
+  "id": "syn-t215.mes",
+  "version": "2.0.0",
+  "body": {
+    "object": {
+      "name": "equipmentProductionContext",
+      "basis": "the production context of the equipment and work order named at evaluation"
+    },
+    "members": [
+      {
+        "name": "equipmentId",
+        "type": "String",
+        "unit": "none",
+        "semanticId": "urn:example:mes:equipmentId",
+        "meaning": "the stable business identifier of the equipment this object stands for"
+      },
+      {
+        "name": "workOrderId",
+        "type": "String",
+        "unit": "none",
+        "semanticId": "urn:example:mes:workOrderId",
+        "meaning": "the work order explicitly selected for this context"
+      },
+      {
+        "name": "goodCount",
+        "type": "Int32",
+        "unit": "1",
+        "semanticId": "urn:example:mes:goodCount",
+        "meaning": "completed minus rejected of the same work order; not a rate and not a lifetime total"
+      },
+      {
+        "name": "operationState",
+        "type": "Int32",
+        "unit": "1",
+        "semanticId": "urn:example:mes:operationState",
+        "meaning": "0 STOP, 1 RUN, 2 FAULT; an active alarm wins over the run bit"
+      }
+    ],
+    "slots": [
+      {
+        "name": "completedCount",
+        "type": "UInt16",
+        "role": "completed count of the work order",
+        "scope": "work-order"
+      },
+      {
+        "name": "running",
+        "type": "Boolean",
+        "role": "run bit",
+        "scope": "instant"
+      },
+      {
+        "name": "alarmActive",
+        "type": "Boolean",
+        "role": "alarm bit",
+        "scope": "instant"
+      }
+    ],
+    "record": {
+      "context": {
+        "kind": "record-context",
+        "contractVersion": "2.9.0",
+        "id": "syn-r29.work-order",
+        "version": "1.0.0",
+        "digest": "a07c58dcc448fd20fa6c6b98220be68c230f4fe6e7b060b57790c877a4049d53"
+      }
+    },
+    "conditions": [
+      {
+        "name": "opState",
+        "rule": {
+          "kind": "condition-rule",
+          "contractVersion": "2.8.0",
+          "id": "syn-c28.op-state-lazy",
+          "version": "1.0.0",
+          "digest": "8133df59efe0283d48dfa511687cc365b502a6b416e00ee98deecd6ea714193c"
+        },
+        "inputs": {
+          "alarmActive": "alarmActive",
+          "running": "running"
+        }
+      }
+    ],
+    "derive": [
+      {
+        "member": "equipmentId",
+        "from": "constant",
+        "constant": "equipmentIdentity"
+      },
+      {
+        "member": "workOrderId",
+        "from": "record-field",
+        "field": "workOrderId"
+      },
+      {
+        "member": "goodCount",
+        "from": "difference",
+        "minuend": {
+          "slot": "completedCount"
+        },
+        "subtrahend": {
+          "field": "rejectedCount"
+        },
+        "cast": "Int32",
+        "rounding": "exact"
+      },
+      {
+        "member": "operationState",
+        "from": "condition",
+        "condition": "opState"
+      }
+    ],
+    "frame": {
+      "maxSkewMs": 500
+    },
+    "facts": [
+      {
+        "id": "f-equipment",
+        "statement": "equipmentIdentity is bound per application to the equipment identifier",
+        "source": "reviewer-declaration"
+      },
+      {
+        "id": "f-counter",
+        "statement": "completedCount counts the selected work order",
+        "source": "reviewer-declaration"
+      },
+      {
+        "id": "f-db",
+        "statement": "the work-order result set and its rows are virtual inputs written by Tyr",
+        "source": "synthetic"
+      },
+      {
+        "id": "f-plc",
+        "statement": "the PLC slot values are virtual inputs written by Tyr",
+        "source": "synthetic"
+      },
+      {
+        "id": "f-tags",
+        "statement": "the alarm and run tags exist in the PLC program as Boolean tags",
+        "source": "mimir-fact"
+      },
+      {
+        "id": "f-eval",
+        "statement": "how the product evaluates the alarm and run conditions is not known",
+        "source": "product-unverified"
+      }
+    ],
+    "unsupported": []
+  },
+  "digest": "a180cd2610f4cc42ccc28bed5df2f1765b098b351d58668e5ee4ebec39ccb06d"
+}

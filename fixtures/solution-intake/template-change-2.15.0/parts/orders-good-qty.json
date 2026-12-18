@@ -1,0 +1,88 @@
+{
+  "kind": "record-context",
+  "contractVersion": "2.9.0",
+  "id": "syn-t215.orders-good-qty",
+  "version": "1.0.0",
+  "body": {
+    "fields": [
+      {
+        "name": "workOrderId",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "equipmentId",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "productCode",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "rejectedCount",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "goodQty",
+        "type": "Int32",
+        "nullable": false
+      }
+    ],
+    "keyFields": [
+      "workOrderId"
+    ],
+    "select": {
+      "by": [
+        "workOrderId"
+      ]
+    },
+    "constants": [
+      {
+        "name": "equipmentIdentity",
+        "role": "identity",
+        "type": "String",
+        "binding": "application"
+      },
+      {
+        "name": "stopCode",
+        "role": "business-rule",
+        "type": "Int32",
+        "value": 0,
+        "binding": "fixed"
+      },
+      {
+        "name": "runCode",
+        "role": "business-rule",
+        "type": "Int32",
+        "value": 1,
+        "binding": "fixed"
+      },
+      {
+        "name": "faultCode",
+        "role": "business-rule",
+        "type": "Int32",
+        "value": 2,
+        "binding": "fixed"
+      }
+    ],
+    "scope": [
+      {
+        "kind": "field-equals",
+        "field": "equipmentId",
+        "constant": "equipmentIdentity"
+      },
+      {
+        "kind": "declared",
+        "id": "counter-scope",
+        "statement": "completedCount counts the selected work order"
+      }
+    ],
+    "time": {
+      "maxAgeMs": 1000
+    }
+  },
+  "digest": "429a5fe72df1a2ad2ed481a1c9e0a96f30870a53fd9b1c459dcbcebd41151366"
+}

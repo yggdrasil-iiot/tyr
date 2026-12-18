@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tyr:editor:2.15.0:object-application.schema.json",
+  "title": "ObjectApplication 2.15.0: one 2.14.0 object template, pinned by digest, bound to one equipment with its identity and calibration bindings, record key and slot addresses. A new template revision never reaches it. An editor document only; no device or database is read.",
+  "type": "object",
+  "required": [
+    "kind",
+    "contractVersion",
+    "id",
+    "version",
+    "body",
+    "digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "object-application"
+    },
+    "contractVersion": {
+      "const": "2.15.0"
+    },
+    "id": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+    },
+    "version": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "template",
+        "equipment",
+        "bindings",
+        "key",
+        "addresses"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "$ref": "#/$defs/pin"
+        },
+        "equipment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "bindings": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "boolean"
+            ]
+          }
+        },
+        "key": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 4,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "addresses": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "digest": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "pin": {
+      "type": "object",
+      "required": [
+        "kind",
+        "contractVersion",
+        "id",
+        "version",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "object-template"
+        },
+        "contractVersion": {
+          "const": "2.14.0"
+        },
+        "id": {
+          "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+        },
+        "version": {
+          "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+        },
+        "digest": {
+          "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+        }
+      }
+    }
+  }
+}
