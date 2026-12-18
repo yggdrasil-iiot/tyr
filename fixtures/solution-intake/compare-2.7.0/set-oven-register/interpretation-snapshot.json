@@ -1,0 +1,182 @@
+{
+  "kind": "interpretation-snapshot",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-oven-register-like/snapshot",
+  "version": "1.0.0",
+  "body": {
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-oven-register-like/bundle",
+      "version": "1.0.0",
+      "digest": "66cc5e4e096af8c2e38a71430e6bd4c6999b4e857269642244a2c426b1534f58"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-oven-register-like/profile",
+      "version": "1.0.0",
+      "digest": "cc853cadf961c8ff7c439a54c2e8c6642b34ec9c97f19a4df396e8b37dbfb5fa"
+    },
+    "inputManifest": [
+      {
+        "artifactId": "oven-register",
+        "sha256": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1"
+      }
+    ],
+    "context": [],
+    "nativeNodes": [
+      {
+        "nodeId": "n.b-ch1",
+        "namespace": "synthetic-oven-register-like",
+        "nativeId": "Ch1",
+        "kind": "connection",
+        "locator": {
+          "artifactId": "oven-register",
+          "at": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      },
+      {
+        "nodeId": "n.b-oven1-reg",
+        "namespace": "synthetic-oven-register-like",
+        "nativeId": "Ch1.Oven1.TempReg",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "oven-register",
+          "at": {
+            "kind": "text-line",
+            "line": 3
+          }
+        }
+      },
+      {
+        "nodeId": "n.b-oven1-temp",
+        "namespace": "synthetic-oven-register-like",
+        "nativeId": "Ch1.Oven1.Temperature",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "oven-register",
+          "at": {
+            "kind": "text-line",
+            "line": 5
+          }
+        }
+      }
+    ],
+    "referenceEdges": [
+      {
+        "edgeId": "e.b-oven1-reg-ch1",
+        "owner": {
+          "nodeId": "n.b-oven1-reg",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.b-ch1",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.b-ch1"
+      },
+      {
+        "edgeId": "e.b-oven1-temp-reg",
+        "owner": {
+          "nodeId": "n.b-oven1-temp",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.b-oven1-reg",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.b-oven1-reg"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c.b-ch1-address",
+        "subject": {
+          "nodeId": "n.b-ch1",
+          "field": "address"
+        },
+        "value": "192.0.2.41",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "oven-register",
+            "at": {
+              "kind": "text-line",
+              "line": 2
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.b-oven1-reg-address",
+        "subject": {
+          "nodeId": "n.b-oven1-reg",
+          "field": "address"
+        },
+        "value": "400501",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "oven-register",
+            "at": {
+              "kind": "text-line",
+              "line": 4
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.b-oven1-temp-scale",
+        "subject": {
+          "nodeId": "n.b-oven1-temp",
+          "field": "scale"
+        },
+        "value": "0.1",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "oven-register",
+            "at": {
+              "kind": "text-line",
+              "line": 6
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.b-oven1-temp-unit",
+        "subject": {
+          "nodeId": "n.b-oven1-temp",
+          "field": "unit"
+        },
+        "value": "Cel",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "oven-register",
+            "at": {
+              "kind": "text-line",
+              "line": 7
+            }
+          }
+        ]
+      }
+    ],
+    "unresolved": [],
+    "coverage": {
+      "capture": "declared-complete",
+      "artifactsRead": 1,
+      "artifactsSkipped": 0
+    },
+    "diagnostics": []
+  },
+  "digest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740"
+}

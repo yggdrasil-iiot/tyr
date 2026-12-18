@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/b-decision-reg-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-register-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.b-oven1-reg"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Ch1.Oven1.TempReg is a raw Int32 count without unit.",
+      "decidedAt": "2026-12-18T13:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "5152f1f26c280e8ba76f6cd9d28edbd72ce863cf241b9173fe57fb4e14e83e1b"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/b-decision-temp-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-register-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.b-oven1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Ch1.Oven1.Temperature is published as Double in Cel.",
+      "decidedAt": "2026-12-18T13:00:01Z",
+      "previousDecisionDigest": "5152f1f26c280e8ba76f6cd9d28edbd72ce863cf241b9173fe57fb4e14e83e1b",
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "d44628d2ac6154f595468a78a6c0ea485ce508a86c0ab3f532a1a48e5be49211"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/b-decision-temp-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-register-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.b-oven1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Ch1.Oven1.Temperature is the register times 0.1; the graph's linear node carries the scale.",
+      "decidedAt": "2026-12-18T13:00:02Z",
+      "previousDecisionDigest": "d44628d2ac6154f595468a78a6c0ea485ce508a86c0ab3f532a1a48e5be49211",
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "d3393be115f502555a70c978938851b96041e8ec7d2a842fa473e6bc27ea2606"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/b-decision-temp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-register-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.b-oven1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Ch1.Oven1.Temperature is the oven temperature the context describes.",
+      "decidedAt": "2026-12-18T13:00:03Z",
+      "previousDecisionDigest": "d3393be115f502555a70c978938851b96041e8ec7d2a842fa473e6bc27ea2606",
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "3c614d5792b86d764c76909356a258b3f5bf495841a74902526db958e82e3b65"
+  }
+]

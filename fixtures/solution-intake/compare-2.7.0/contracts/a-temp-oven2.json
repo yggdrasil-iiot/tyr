@@ -1,0 +1,230 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/cmp27/contract-a-temp-oven2",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-oven-tag-like/snapshot",
+      "version": "1.0.0",
+      "digest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-oven-tag-like/bundle",
+      "version": "1.0.0",
+      "digest": "981d1c5380c4110c20b5a142f1c866575c6a42ebd27610d621a6ab380228ed88"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-oven-tag-like/profile",
+      "version": "1.0.0",
+      "digest": "a64b43349c00b8a379c6d3ca5ab5a0d8458a9bd1aad0f7d413f8d5fc263ac29d"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/cmp27/context-temp",
+      "version": "1.0.0",
+      "digest": "bedb77f2190c31512ea7f0a881a5ed45f6bcb5056cff355a366bc45b8b526453",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.a-oven1-temp",
+      "nodeKey": {
+        "namespace": "synthetic-oven-tag-like",
+        "nativeId": "Oven1.Temp"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.a-oven1-temp",
+        "n.a-plc"
+      ],
+      "edgeIds": [
+        "e.a-oven1-temp-plc"
+      ],
+      "digest": "bf0ccf819450a9adf584ffdae73a7ea9a4590f75a98e451652925e90ef31c99a"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "source",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-cmp27-a2-temp",
+          "version": "1.0.0",
+          "sha256": "21df84bbd9ac67c07c98a3673b638663c3f287e53821a1923c47963d17ba4e3a"
+        }
+      ],
+      "graphs": [],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-cmp27-oven",
+        "version": "1.0.0",
+        "sha256": "0d722fdc633c526d2e755f34b0cb425773c5627314c32336bedffc1a4459aa34"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-cmp27-oven2",
+        "version": "1.0.0",
+        "sha256": "84325a6df438d189ccee477bbd09943dd30bf416d9e381efa3bb6f2274942d44"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-cmp27-a-oven2",
+        "version": "1.0.0",
+        "sha256": "da05ebc50613a672572f0b56a34be4e4e3ae4971c6cdc5bf9a33d821b82ed8d9"
+      },
+      "mappingId": "temp",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-cmp27-a2-temp",
+        "nativeNodeId": "n.a-oven1-temp"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-cmp27-a2-temp"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/a-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "1f40c69e77058b6525989b8e1fe7c85edb58e3f9249807f222587ca038886293"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-cmp27-a2-temp"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [
+          "c.a-oven1-temp-unit"
+        ],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/a-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "1f40c69e77058b6525989b8e1fe7c85edb58e3f9249807f222587ca038886293"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/a-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "1f40c69e77058b6525989b8e1fe7c85edb58e3f9249807f222587ca038886293"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/a-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "1f40c69e77058b6525989b8e1fe7c85edb58e3f9249807f222587ca038886293"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.a-oven1-temp",
+        "account": "source-input",
+        "reason": "read as the published tag"
+      },
+      {
+        "nodeId": "n.a-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.a-oven1-temp-unit",
+        "role": "unit",
+        "reason": "published unit"
+      },
+      {
+        "claimId": "c.a-oven1-temp-address",
+        "role": "address",
+        "reason": "register address"
+      },
+      {
+        "claimId": "c.a-plc-address",
+        "role": "address",
+        "reason": "PLC address"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/cmp27/a-decision-temp-fit",
+        "version": "1.0.0",
+        "digest": "5d661fe5801351947f576d2b589cac0d3312522fdeb6a61b85d1fff568c45b1f"
+      }
+    },
+    "interpretationLoss": "none",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "294253cf40c50d31aa8d392c84f683f535b033379336532722870dbb80e4a5db"
+}

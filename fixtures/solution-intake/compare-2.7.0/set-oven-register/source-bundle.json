@@ -1,0 +1,31 @@
+{
+  "kind": "source-bundle",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-oven-register-like/bundle",
+  "version": "1.0.0",
+  "body": {
+    "origin": "synthetic",
+    "captureScope": "declared-complete",
+    "artifacts": [
+      {
+        "artifactId": "oven-register",
+        "path": "artifacts/oven-register.txt",
+        "sha256": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      }
+    ],
+    "productClaims": [
+      {
+        "subject": "product",
+        "value": "synthetic-oven-register-like",
+        "basis": "stated-by-provider"
+      }
+    ]
+  },
+  "digest": "66cc5e4e096af8c2e38a71430e6bd4c6999b4e857269642244a2c426b1534f58"
+}

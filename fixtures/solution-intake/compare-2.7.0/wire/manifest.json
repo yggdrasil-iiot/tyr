@@ -1,0 +1,68 @@
+[
+  {
+    "file": "semantic.json",
+    "kind": "semantic-definition",
+    "id": "syn-cmp27-oven",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target-oven1.json",
+    "kind": "target-instance",
+    "id": "syn-cmp27-oven1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target-oven2.json",
+    "kind": "target-instance",
+    "id": "syn-cmp27-oven2",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-a-oven1.json",
+    "kind": "mapping-set",
+    "id": "syn-cmp27-a-oven1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-b-oven1.json",
+    "kind": "mapping-set",
+    "id": "syn-cmp27-b-oven1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-a-oven2.json",
+    "kind": "mapping-set",
+    "id": "syn-cmp27-a-oven2",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-a-temp.json",
+    "kind": "source-definition",
+    "id": "syn-cmp27-a-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-a-sp.json",
+    "kind": "source-definition",
+    "id": "syn-cmp27-a-sp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-a2-temp.json",
+    "kind": "source-definition",
+    "id": "syn-cmp27-a2-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-b-reg.json",
+    "kind": "source-definition",
+    "id": "syn-cmp27-b-reg",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-b-temp.json",
+    "kind": "value-graph",
+    "id": "syn-cmp27-b-temp",
+    "version": "1.0.0"
+  }
+]

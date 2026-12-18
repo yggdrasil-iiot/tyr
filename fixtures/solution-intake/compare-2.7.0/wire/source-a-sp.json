@@ -1,0 +1,40 @@
+{
+  "kind": "source-definition",
+  "schemaVersion": "2.7.0",
+  "id": "syn-cmp27-a-sp",
+  "version": "1.0.0",
+  "sourceKind": "solution-tag",
+  "accessMode": "read",
+  "equipmentInstanceId": "syn-cmp27-oven1",
+  "connectionProfileRef": null,
+  "accessProfileRef": "solution-tag-v1",
+  "status": "ready",
+  "rawAddressText": "solution-tag:Oven1.Setpoint",
+  "addressRadix": null,
+  "access": {
+    "kind": "solution-tag",
+    "solutionInstanceRef": "syn-cmp27-site1",
+    "solutionName": "synthetic-oven-tag-like",
+    "solutionVersion": "1",
+    "tagPath": "Oven1.Setpoint"
+  },
+  "rawRepresentation": {
+    "mode": "typed",
+    "valueType": "Double"
+  },
+  "inputStage": "already-engineered",
+  "unit": {
+    "status": "known",
+    "code": "Cel"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-cmp27-notes",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ],
+  "viewOf": null
+}

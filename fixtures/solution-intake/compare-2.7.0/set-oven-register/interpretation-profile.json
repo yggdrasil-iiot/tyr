@@ -1,0 +1,36 @@
+{
+  "kind": "interpretation-profile",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-oven-register-like/profile",
+  "version": "1.0.0",
+  "body": {
+    "interpreter": {
+      "name": "tyr-synthetic-fixture",
+      "version": "0.1.0",
+      "implementationDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "supports": [
+      {
+        "product": "synthetic-oven-register-like",
+        "versions": [
+          "1"
+        ],
+        "inputFormats": [
+          "synthetic"
+        ]
+      }
+    ],
+    "unknownVersionPolicy": "reject",
+    "rules": [],
+    "limits": {
+      "maxArtifacts": 10,
+      "maxTotalBytes": 1048576,
+      "maxReferenceDepth": 4,
+      "maxNodes": 1000
+    },
+    "knownGaps": [
+      "virtual profile written by Tyr as a test fixture; not the export format of any product; no artifact bytes are shipped and no interpreter ran"
+    ]
+  },
+  "digest": "cc853cadf961c8ff7c439a54c2e8c6642b34ec9c97f19a4df396e8b37dbfb5fa"
+}

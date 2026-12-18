@@ -1,0 +1,34 @@
+{
+  "kind": "semantic-definition",
+  "schemaVersion": "2.12.0",
+  "id": "syn-cmp27-oven",
+  "version": "1.0.0",
+  "members": [
+    {
+      "memberId": "temp",
+      "name": "temp",
+      "semanticId": "urn:tyr:concept:syn-cmp27.temp",
+      "description": "Synthetic oven temp.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "setpoint",
+      "name": "setpoint",
+      "semanticId": "urn:tyr:concept:syn-cmp27.setpoint",
+      "description": "Synthetic oven setpoint.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "role": "measurement",
+      "range": null
+    }
+  ]
+}
