@@ -1,0 +1,270 @@
+{
+  "about": "Expected results for the editor 2.11.0 cases, written by a separate reviewer from RULES.md (2.11.0, 2.7.0, 2.4.0, 2.3.0), the fixtures and the published docs, without reading the checker or its results. See ORACLE-NOTES.md.",
+  "cases": [
+    {
+      "case": "count",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.r-high",
+            "n.r-low"
+          ],
+          "after-read": [
+            "n.r-count",
+            "n.r-join"
+          ],
+          "before-read": [
+            "n.r-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:conditional",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "conditional",
+          "reasons": [
+            "word-signedness-unverified:syn-g211-count:count"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": [],
+        "valueFlow": "consistent",
+        "structure": {
+          "words": 2,
+          "arrayElements": 0
+        }
+      }
+    },
+    {
+      "case": "slot-2",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.r-arr"
+          ],
+          "after-read": [
+            "n.r-arr-e2"
+          ],
+          "before-read": [
+            "n.r-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:conditional",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "conditional",
+          "reasons": [
+            "index-range-unverified:syn-g211-element:value"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": [],
+        "valueFlow": "consistent",
+        "structure": {
+          "words": 0,
+          "arrayElements": 1
+        }
+      }
+    },
+    {
+      "case": "recipe-a",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.r-obj-a"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.r-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": [],
+        "valueFlow": "consistent",
+        "structure": {
+          "words": 0,
+          "arrayElements": 0
+        }
+      }
+    },
+    {
+      "case": "recipe-b",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.r-obj-b"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.r-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": [],
+        "valueFlow": "consistent",
+        "structure": {
+          "words": 0,
+          "arrayElements": 0
+        }
+      }
+    },
+    {
+      "case": "temp-scaled",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.r-temp-raw"
+          ],
+          "after-read": [
+            "n.r-temp"
+          ],
+          "before-read": [
+            "n.r-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:lossy",
+          "interpretation-loss:lossy",
+          "scale-value-not-compared:c.r-temp-scale",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "lossy",
+          "reasons": [
+            "precision:Decimal->Double"
+          ]
+        },
+        "unitRelation": "same",
+        "scaleValues": [
+          {
+            "claimId": "c.r-temp-scale",
+            "compared": "not-compared"
+          }
+        ],
+        "valueFlow": "consistent",
+        "structure": {
+          "words": 0,
+          "arrayElements": 0
+        }
+      }
+    },
+    {
+      "case": "count-roles-swapped",
+      "expected": {
+        "refused": "editor.word-role-mismatch"
+      }
+    },
+    {
+      "case": "count-high-undeclared",
+      "expected": {
+        "refused": "editor.word-role-mismatch"
+      }
+    },
+    {
+      "case": "count-words-with-unit",
+      "expected": {
+        "refused": "editor.graph-flow-invalid"
+      }
+    },
+    {
+      "case": "count-low-reads-join",
+      "expected": {
+        "refused": "editor.address-unclaimed"
+      }
+    },
+    {
+      "case": "slot-other-index",
+      "expected": {
+        "refused": "editor.array-index-mismatch"
+      }
+    },
+    {
+      "case": "recipe-a-address-undecided",
+      "expected": {
+        "refused": "editor.address-undecided"
+      }
+    },
+    {
+      "case": "recipe-a-address-of-b",
+      "expected": {
+        "refused": "editor.decision-endpoint-mismatch"
+      }
+    },
+    {
+      "case": "recipe-a-reads-plc",
+      "expected": {
+        "refused": "editor.input-node-kind-unsupported"
+      }
+    },
+    {
+      "case": "temp-linear-changes-unit",
+      "expected": {
+        "refused": "editor.graph-flow-invalid"
+      }
+    }
+  ]
+}

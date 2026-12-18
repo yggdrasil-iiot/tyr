@@ -849,7 +849,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 - [ ] MG01~MG07: PLC 완료 수량/운전·알람 + 가상 DB 작업/제품/불량 수량 + 설비 상수로 MES 문맥 생성. 정상/조건 우선순위/0·1·N/키·NULL/결측/bad·시간/범위/cast·업무 문맥 오류, 의미 유지/변경·불변 템플릿/적용본·미지원 차단을 검증한다. 독립 oracle 명세와 구현 결과를 구분한다.
 - [ ] 주소/동등 표현 변경과 총량→양품·작업 범위·상태 코드 우선순위 변경을 분리한다. 의미 변경은 새 URI/계약과 기존 lifecycle·영향 검토, 규칙 변경은 새 생성/템플릿 pin·가상 시험을 요구한다. 구 signature의 기계 검증 범위를 과장하지 않는다.
 
-- [ ] 기존 계약으로 표현 가능한 input/operation/policy의 명시적 변환 규칙과 전환 계획. 다중 주소 객체·low/high·배열·참조 그래프·단위/스케일/cast를 지원 범위 안에서 재사용.
+- [ ] 기존 계약으로 표현 가능한 input/operation/policy의 명시적 변환 규칙과 전환 계획. 다중 주소 객체·low/high·배열·참조 그래프·단위/스케일/cast를 지원 범위 안에서 재사용. [C2b-1](docs/P4-F-C2B1-STRUCTURE.md)에서 editor 2.11.0에 PLC 워드·배열 요소·분산 멤버 조립과 값 흐름 검사를 넣었으며, 선택기와 단계별 가상 실행은 C2b-2와 C2b-3으로 이어진다.
 - [ ] 의존 설정 완전성/구조 해석/표현 가능성/가상 시험/의미 확인/승인 상태를 별도로 표시. 수동 예외로 손실·미해결 blocker를 해제하지 않음.
 - [ ] 독립 oracle과 단계별 preview·경계값/overflow/결측·정책 차이 검증. 상태/스크립트 등 미지원 동작은 opaque 보존·전환 차단. [C2a](docs/P4-F-C2A-VIRTUAL-RUNS.md)에서 2.3.0~2.5.0과 2.7.0 생성 계약을 기존 preview 엔진으로 실행해 독립 oracle과 비교했고, 여기서 찾은 raw 값 환산 단위 불일치는 C2b에서 다룬다.
 - [ ] workspace revision/hash·closure/profile/결정 pin을 가진 dry-run plan, stale 거부·결과 대응/receipt 및 중단 재시도 설계·시험. SI02~SI09·SI12·SI15·SI16 검증.

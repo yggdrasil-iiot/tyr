@@ -45,8 +45,8 @@ def graph_dependencies(graphs, result):
     return seen
 
 
-def output_dependencies(graphs, result_graph, result_node):
-    """Graph nodes the result node depends on, and the sources each of them reads, transitively."""
+def output_dependencies(graphs, result_graph, result_node, ops=OPS):
+    """Graph nodes the result node depends on, and the sources each of them reads, transitively (ops: the operations allowed)."""
     nodes, sources, memo, active = set(), set(), {}, set()
 
     def walk(g, nid):
@@ -56,7 +56,7 @@ def output_dependencies(graphs, result_graph, result_node):
         found = [n for n in graphs[g]["nodes"] if n["nodeId"] == nid]
         if len(found) != 1: raise Violation("wire.graph-node-missing", f"{g[0]}:{nid}")
         node = found[0]
-        if node["op"] not in OPS: raise Violation("editor.graph-op-unsupported", f"{g[0]}:{nid}:{node['op']}")
+        if node["op"] not in ops: raise Violation("editor.graph-op-unsupported", f"{g[0]}:{nid}:{node['op']}")
         active.add(k); nodes.add(k); up = set()
         for v in node["inputs"].values():
             if v["kind"] == "source": s = _key(v["sourceRef"]); sources.add(s); up.add(s)
@@ -158,7 +158,8 @@ def _endpoint_side(b, snapshot, profile):
 
 
 def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, mapping_set, graphs, sources, mapping_id, member_path, exact_pins, direct,
-           selection_statuses=("not-applicable",), policy_holders=None, pre_loss_blockers=(), extra=None, scale_claims=None, hook=None):
+           selection_statuses=("not-applicable",), policy_holders=None, pre_loss_blockers=(), extra=None, scale_claims=None, hook=None,
+           ops=OPS, source_rule=None, bind_rule=None):
     """Step 5 from the mapping on, and steps 6 to 13. exact_pins: the pinned graphs and sources must be exactly the
     ones the value needs (2.4.0); otherwise they are a pool the value draws from (a template application's output).
     direct: a mapping may read one source with no graph (cast steps only). selection_statuses: the statuses the selection
@@ -167,7 +168,8 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     interpretation-loss check. extra: fields added to the result. scale_claims: the claim ids that state a scale (default:
     the asserted claims whose field is `scale`). hook: called after the scale checks with the working values; it may
     refuse, and returns blockers counted before ("pre") and after ("post") the interpretation-loss check and result fields
-    ("extra")."""
+    ("extra"). ops: the graph operations allowed. source_rule(src, profile): checks one source in place of the solution-tag
+    rule. bind_rule(src, nodes, key, inside): the snapshot node a source reads, in place of the tagPath rule (2.11.0)."""
     sb, nodes, claims, endpoint, key, computed, inside = (side[k] for k in ("sb", "nodes", "claims", "endpoint", "key", "computed", "inside"))
     if scale_claims is None: scale_claims = {i for i, cl in claims.items() if cl["status"] == "asserted" and cl["subject"]["field"] == SCALE}
     scaled = {claims[i]["subject"]["nodeId"] for i in scale_claims}
@@ -183,7 +185,7 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
         result = _key(m["valueRef"]["graphRef"])
         reachable = graph_dependencies(graphs, result)
         if exact_pins and reachable != set(graphs): raise Violation("editor.graph-pins-mismatch", f"{result[0]}:{result[1]}")
-        dep_nodes, dep_sources, upstream = output_dependencies(graphs, result, m["valueRef"]["nodeId"])
+        dep_nodes, dep_sources, upstream = output_dependencies(graphs, result, m["valueRef"]["nodeId"], ops)
     else:
         result, dep_nodes, dep_sources, upstream = None, set(), {_key(m["valueRef"]["sourceRef"])}, {}
     if exact_pins and dep_sources != set(sources): raise Violation("editor.input-pins-mismatch", ",".join(sorted(i for i, _ in dep_sources ^ set(sources))))
@@ -194,6 +196,7 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     if len({d["equipmentInstanceId"] for d in docs}) != 1: raise Violation("wire.equipment-mismatch", mapping_set["id"])
     for k in sorted(sources):
         src = sources[k]
+        if source_rule is not None: source_rule(src, profile); continue
         if (src.get("sourceKind"), (src.get("access") or {}).get("kind"), (src.get("rawRepresentation") or {}).get("mode")) != ("solution-tag", "solution-tag", "typed"):  # a PLC source has no sourceKind
             raise Violation("editor.assembly-shape-unsupported", src["id"])
         if not any(s["product"] == src["access"]["solutionName"] and src["access"]["solutionVersion"] in s["versions"] for s in profile["body"]["supports"]):
@@ -204,7 +207,9 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     # Inputs: each source reads exactly one snapshot node of the endpoint's namespace, inside the closure.
     binding = {}
     for k in sorted(sources):
-        src = sources[k]; hits = [n for n in nodes.values() if (n["namespace"], n["nativeId"]) == (key[0], src["access"]["tagPath"])]
+        src = sources[k]
+        if bind_rule is not None: binding[src["id"]] = bind_rule(src, nodes, key, inside); continue
+        hits = [n for n in nodes.values() if (n["namespace"], n["nativeId"]) == (key[0], src["access"]["tagPath"])]
         if not hits: raise Violation("wire.tag-path-mismatch", src["access"]["tagPath"])
         if len(hits) > 1: raise Violation("editor.native-key-ambiguous", src["access"]["tagPath"])
         if hits[0]["kind"] in NOT_READABLE: raise Violation("editor.input-node-kind-unsupported", src["access"]["tagPath"])

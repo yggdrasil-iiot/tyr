@@ -1,0 +1,77 @@
+{
+  "note": "Synthetic cases judged by the editor 2.11.0 rules. Every case uses set/, decisions.json and wire/manifest.json, and the context it names. Expected results are in oracle.json.",
+  "set": "set",
+  "decisions": "decisions.json",
+  "cases": [
+    {
+      "case": "count",
+      "contract": "valid/count.json",
+      "context": "contexts/count.json"
+    },
+    {
+      "case": "slot-2",
+      "contract": "valid/slot-2.json",
+      "context": "contexts/e2.json"
+    },
+    {
+      "case": "recipe-a",
+      "contract": "valid/recipe-a.json",
+      "context": "contexts/a.json"
+    },
+    {
+      "case": "recipe-b",
+      "contract": "valid/recipe-b.json",
+      "context": "contexts/b.json"
+    },
+    {
+      "case": "temp-scaled",
+      "contract": "valid/temp-scaled.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "count-roles-swapped",
+      "contract": "refused/count-roles-swapped.json",
+      "context": "contexts/count.json"
+    },
+    {
+      "case": "count-high-undeclared",
+      "contract": "refused/count-high-undeclared.json",
+      "context": "contexts/count.json"
+    },
+    {
+      "case": "count-words-with-unit",
+      "contract": "refused/count-words-with-unit.json",
+      "context": "contexts/count.json"
+    },
+    {
+      "case": "count-low-reads-join",
+      "contract": "refused/count-low-reads-join.json",
+      "context": "contexts/count.json"
+    },
+    {
+      "case": "slot-other-index",
+      "contract": "refused/slot-other-index.json",
+      "context": "contexts/e2.json"
+    },
+    {
+      "case": "recipe-a-address-undecided",
+      "contract": "refused/recipe-a-address-undecided.json",
+      "context": "contexts/a.json"
+    },
+    {
+      "case": "recipe-a-address-of-b",
+      "contract": "refused/recipe-a-address-of-b.json",
+      "context": "contexts/a.json"
+    },
+    {
+      "case": "recipe-a-reads-plc",
+      "contract": "refused/recipe-a-reads-plc.json",
+      "context": "contexts/a.json"
+    },
+    {
+      "case": "temp-linear-changes-unit",
+      "contract": "refused/temp-linear-changes-unit.json",
+      "context": "contexts/temp.json"
+    }
+  ]
+}
