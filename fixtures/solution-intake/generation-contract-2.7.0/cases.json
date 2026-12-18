@@ -1,0 +1,152 @@
+{
+  "note": "Synthetic editor 2.7.0 generation-contract cases. Each case names its snapshot set, its review decisions and its context; every case uses wire/manifest.json and no earlier context. Expected results are in oracle.json.",
+  "cases": [
+    {
+      "case": "p-temp",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "decisions": "decisions-pio.json",
+      "contract": "valid/p-temp.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "p-temp-raw",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "decisions": "decisions-pio.json",
+      "contract": "valid/p-temp-raw.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "p-motor",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "decisions": "decisions-pio.json",
+      "contract": "valid/p-motor.json",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "k-speed",
+      "set": "../synthetic-1.1.0/synthetic-kepware-like",
+      "decisions": "decisions-kep.json",
+      "contract": "valid/k-speed.json",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "x-temp",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "valid/x-temp.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "x-temp-int",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "valid/x-temp-int.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "x-temp-int-exact",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "valid/x-temp-int-exact.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "x-coefficient",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "valid/x-coefficient.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "y-count",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "valid/y-count.json",
+      "context": "contexts/count.json"
+    },
+    {
+      "case": "kep-scaling-as-other",
+      "set": "../synthetic-1.1.0/synthetic-kepware-like",
+      "decisions": "decisions-kep.json",
+      "contract": "valid/kep-scaling-as-other.json",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "version-2-4-0",
+      "set": "../generation-contract-2.4.0/set",
+      "decisions": "../generation-contract-2.4.0/decisions.json",
+      "contract": "../generation-contract-2.4.0/valid/temp.json",
+      "context": "../generation-contract-2.4.0/contexts/temp.json"
+    },
+    {
+      "case": "kep-scaling-applied-twice",
+      "set": "../synthetic-1.1.0/synthetic-kepware-like",
+      "decisions": "decisions-kep.json",
+      "contract": "refused/kep-scaling-applied-twice.json",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "kep-scaling-unaccounted",
+      "set": "../synthetic-1.1.0/synthetic-kepware-like",
+      "decisions": "decisions-kep.json",
+      "contract": "refused/kep-scaling-unaccounted.json",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "kep-scaling-scale-undecided",
+      "set": "../synthetic-1.1.0/synthetic-kepware-like",
+      "decisions": "decisions-kep.json",
+      "contract": "refused/kep-scaling-scale-undecided.json",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "kep-scaling-wrong-decision",
+      "set": "../synthetic-1.1.0/synthetic-kepware-like",
+      "decisions": "decisions-kep.json",
+      "contract": "refused/kep-scaling-wrong-decision.json",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "pio-scale-as-other",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "decisions": "decisions-pio.json",
+      "contract": "refused/pio-scale-as-other.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "pio-address-with-decision",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "decisions": "decisions-pio.json",
+      "contract": "refused/pio-address-with-decision.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "chain-order-swapped",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "refused/chain-order-swapped.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "chain-loss-none",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "refused/chain-loss-none.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "chain-structure-represented",
+      "set": "set-chain",
+      "decisions": "decisions-chain.json",
+      "contract": "refused/chain-structure-represented.json",
+      "context": "contexts/count.json"
+    },
+    {
+      "case": "shape-mismatch",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "decisions": "decisions-pio.json",
+      "contract": "refused/shape-mismatch.json",
+      "context": "contexts/temp.json"
+    }
+  ]
+}

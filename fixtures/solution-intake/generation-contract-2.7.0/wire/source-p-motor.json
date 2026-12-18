@@ -1,0 +1,40 @@
+{
+  "kind": "source-definition",
+  "schemaVersion": "2.7.0",
+  "id": "syn-p-motor",
+  "version": "1.0.0",
+  "sourceKind": "solution-tag",
+  "accessMode": "read",
+  "equipmentInstanceId": "syn-gc27-pio",
+  "connectionProfileRef": null,
+  "accessProfileRef": "solution-tag-v1",
+  "status": "ready",
+  "rawAddressText": "solution-tag:Line1.Motor1.Speed",
+  "addressRadix": null,
+  "access": {
+    "kind": "solution-tag",
+    "solutionInstanceRef": "syn-gc27-pio-1",
+    "solutionName": "synthetic-pio-like",
+    "solutionVersion": "1",
+    "tagPath": "Line1.Motor1.Speed"
+  },
+  "rawRepresentation": {
+    "mode": "typed",
+    "valueType": "Double"
+  },
+  "inputStage": "already-engineered",
+  "unit": {
+    "status": "known",
+    "code": "rpm"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-gc27-notes",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ],
+  "viewOf": null
+}

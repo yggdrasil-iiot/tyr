@@ -1,0 +1,38 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-gc27-p-temp",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-gc27-pio",
+  "nodes": [
+    {
+      "nodeId": "temp",
+      "op": "linear",
+      "inputs": {
+        "value": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-p-temp-raw",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Decimal",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "factor": "0.1",
+      "offset": "0"
+    }
+  ]
+}

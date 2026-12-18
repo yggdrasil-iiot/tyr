@@ -1,0 +1,279 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/gc27/contract-p-temp-raw",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-pio-like/snapshot",
+      "version": "1.0.0",
+      "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-pio-like/bundle",
+      "version": "1.0.0",
+      "digest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-pio-like/profile",
+      "version": "1.0.0",
+      "digest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/gc27/context-temp",
+      "version": "1.0.0",
+      "digest": "d5cbf666d173fcf7281676b9e5f47d86781bc5a3b83d80f1ba5508d200f59ac2",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.p-l1-temp",
+      "nodeKey": {
+        "namespace": "synthetic-pio-like",
+        "nativeId": "Line1.Temp"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.p-l1-raw",
+        "n.p-l1-temp",
+        "n.p-plc1"
+      ],
+      "edgeIds": [
+        "e.p-l1-raw-plc",
+        "e.p-l1-temp-raw"
+      ],
+      "digest": "01ed660fc6faf93f393793d2c6d40b2e70867d4c268e9c2e76e3b7323aa02ef4"
+    },
+    "captureScope": "partial",
+    "exclusions": [
+      {
+        "unresolvedId": "u.p-avg-temp",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-ext",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-sub",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-fmt",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-blob",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-note",
+        "relation": "outside-closure"
+      }
+    ],
+    "assembly": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-p-temp-raw",
+          "version": "1.0.0",
+          "sha256": "bee9579e4619e3438d6eb4ac01ee4cd16be76b7f3f2937d185e92dd79f691f86"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-gc27-p-temp",
+          "version": "1.0.0",
+          "sha256": "e0eb737975c1bc070794f3e3d97a7513b3ff6fdc762e8cd840265e837837f179"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-gc27-model",
+        "version": "1.0.0",
+        "sha256": "dcf4cdf878f5d823bedf475d2d52a2e196c8d1c44e7f0eb1a96883b45e51d875"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-gc27-pio",
+        "version": "1.0.0",
+        "sha256": "44d096f52d299c9ffa4cc9b4c8e3fe9086ced69f953b4ce5fd3c7e6fe695e7c7"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-gc27-pio-mapping",
+        "version": "1.0.0",
+        "sha256": "367c09ef506144b8ba7fa459bd5477f6965d6ba2fc2786178e2a8d5cb6f0e283"
+      },
+      "mappingId": "temp-raw",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-p-temp-raw",
+        "nativeNodeId": "n.p-l1-raw"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-p-temp-raw"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/pio-decision-raw-facts",
+            "version": "1.0.0",
+            "digest": "5672e1e6b1185b7e32c646f6a7fccb07b3a53b75060e641087d9930cbcc65611"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-p-temp-raw"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/pio-decision-raw-facts",
+            "version": "1.0.0",
+            "digest": "5672e1e6b1185b7e32c646f6a7fccb07b3a53b75060e641087d9930cbcc65611"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/pio-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "07c3daaf103b7cbfe21e5e0fa24fa8348a7f3aefa93868866ec64794ff309238"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/pio-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "07c3daaf103b7cbfe21e5e0fa24fa8348a7f3aefa93868866ec64794ff309238"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.p-l1-temp",
+        "account": "represented-by-graph",
+        "reason": "the linear node is the scale",
+        "graphNodes": [
+          {
+            "graphId": "syn-gc27-p-temp",
+            "nodeId": "temp"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc27/pio-decision-temp-node",
+          "version": "1.0.0",
+          "digest": "55d262a84903613365ff5a29637a6576dfb62a879b057289bf1275289b58cafe"
+        }
+      },
+      {
+        "nodeId": "n.p-l1-raw",
+        "account": "source-input",
+        "reason": "read as Line1.TempRaw"
+      },
+      {
+        "nodeId": "n.p-plc1",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.p-l1-temp-scale",
+        "role": "other",
+        "reason": "the product's scale of Line1.Temp"
+      },
+      {
+        "claimId": "c.p-l1-raw-address",
+        "role": "address",
+        "reason": "register address"
+      },
+      {
+        "claimId": "c.p-plc1-address",
+        "role": "address",
+        "reason": "PLC address"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/gc27/pio-decision-temp-fit",
+        "version": "1.0.0",
+        "digest": "fbbf4b8a647268d08e9125b7ce75d2bfcc62e93b66a7c118e8af04204fe95c23"
+      }
+    },
+    "interpretationLoss": "lossy",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "c1e68f4113b280da092306d28f18993b26ff7dcd203d79dac1d0317b111275b3"
+}

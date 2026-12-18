@@ -1,0 +1,310 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-raw-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.x-raw"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.TempRaw is a raw Int32 count without unit.",
+      "decidedAt": "2026-12-18T12:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "45f7e258a506d91b4f0e1af2233016bb0e01402ba62bc84c5dde0420d7058b1e"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-temp-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.x-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is published as Double in Cel.",
+      "decidedAt": "2026-12-18T12:00:01Z",
+      "previousDecisionDigest": "45f7e258a506d91b4f0e1af2233016bb0e01402ba62bc84c5dde0420d7058b1e",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "51d55e0bb1b51e72f40ecfc524811779eac47146edc908bde8bb3edc82a98efa"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-scaled-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.x-scaled"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The scale step is TempRaw times 0.1 in K; the graph's linear node carries it.",
+      "decidedAt": "2026-12-18T12:00:02Z",
+      "previousDecisionDigest": "51d55e0bb1b51e72f40ecfc524811779eac47146edc908bde8bb3edc82a98efa",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "1711ba29a9e3d384e9ffa5acc4d37319d31068f663e0b6ce014eb54f7bfbf25c"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-temp-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.x-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp converts K to Cel; the graph's unit-convert node carries it.",
+      "decidedAt": "2026-12-18T12:00:03Z",
+      "previousDecisionDigest": "1711ba29a9e3d384e9ffa5acc4d37319d31068f663e0b6ce014eb54f7bfbf25c",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "3985d8cca37b9a483a07d29140e45c452ec0b34cdacb1e4f47a218514630e546"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-temp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.x-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is the line temperature the context describes.",
+      "decidedAt": "2026-12-18T12:00:04Z",
+      "previousDecisionDigest": "3985d8cca37b9a483a07d29140e45c452ec0b34cdacb1e4f47a218514630e546",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "93af78fdb290b6685b9d5b2f1f69289c138b3eea608402b812d7d86069391760"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-count-raw-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.y-raw"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.CountRaw is a raw Int32 count.",
+      "decidedAt": "2026-12-18T12:00:05Z",
+      "previousDecisionDigest": "93af78fdb290b6685b9d5b2f1f69289c138b3eea608402b812d7d86069391760",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "3a598f421af9cedce5874d56b505496d5e2c4cc661b573c1f69e8136b1110f9c"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-count-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.y-count"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Count is published as Double.",
+      "decidedAt": "2026-12-18T12:00:06Z",
+      "previousDecisionDigest": "3a598f421af9cedce5874d56b505496d5e2c4cc661b573c1f69e8136b1110f9c",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "b10945ad826221745bd538c5e59d2693025a73c43b643e57329dd1197447ae1a"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-count-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.y-count"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Count is the combined words; the graph's identity node stands for it.",
+      "decidedAt": "2026-12-18T12:00:07Z",
+      "previousDecisionDigest": "b10945ad826221745bd538c5e59d2693025a73c43b643e57329dd1197447ae1a",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "e54766caf9afe58f51eb3ef22ee48c9ab1d5b7490ac032649ed5d64cfdfa62bd"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-pair-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.y-pair"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The word step combines two registers; the graph's identity node stands for it.",
+      "decidedAt": "2026-12-18T12:00:08Z",
+      "previousDecisionDigest": "e54766caf9afe58f51eb3ef22ee48c9ab1d5b7490ac032649ed5d64cfdfa62bd",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "c0f65c29e7fbb91055982dd30424c445393053cee6341ee3136eb3934a4a659b"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-order-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.y-pair-order"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The word-order claim states how the product combines the registers: a structure.",
+      "decidedAt": "2026-12-18T12:00:09Z",
+      "previousDecisionDigest": "c0f65c29e7fbb91055982dd30424c445393053cee6341ee3136eb3934a4a659b",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "19b8a92d9d8894186ca12dbfa09464a96731d06c6381f622aef52b97d6b1d1fe"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/chain-decision-count-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-chain-like/snapshot",
+        "version": "1.0.0",
+        "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.y-count"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Count is the part count the context describes.",
+      "decidedAt": "2026-12-18T12:00:10Z",
+      "previousDecisionDigest": "19b8a92d9d8894186ca12dbfa09464a96731d06c6381f622aef52b97d6b1d1fe",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "37246fe61bc2a8fa72664c83bf83f7b2a3d15bf77ec8418d48141cb72618a413"
+  }
+]

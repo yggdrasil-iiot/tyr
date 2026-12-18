@@ -1,0 +1,38 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-gc27-k-speed",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-gc27-kep",
+  "nodes": [
+    {
+      "nodeId": "speed",
+      "op": "linear",
+      "inputs": {
+        "value": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-k-speed-raw",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Decimal",
+      "unit": {
+        "status": "known",
+        "code": "rpm"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "factor": "0.375",
+      "offset": "0"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/gc27/contract-k-speed",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-kepware-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-kepware-like/bundle",
+      "version": "1.0.0",
+      "digest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-kepware-like/profile",
+      "version": "1.0.0",
+      "digest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/gc27/context-speed",
+      "version": "1.0.0",
+      "digest": "b2e71e4f9e50aa838297b387a506831c87d555c21fb01bd2e6dd281c46e539ca",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.k-d1-speed",
+      "nodeKey": {
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Speed"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.k-ch1",
+        "n.k-d1-speed",
+        "n.k-dev1"
+      ],
+      "edgeIds": [
+        "e.k-d1-speed-dev",
+        "e.k-dev1-ch1"
+      ],
+      "digest": "1572d2616d8c4f7b1bca2b9b503151bc9955dd03be98214d1f54123355cdf49a"
+    },
+    "captureScope": "unknown",
+    "exclusions": [
+      {
+        "unresolvedId": "u.k-alias",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.k-pick",
+        "relation": "outside-closure"
+      }
+    ],
+    "assembly": {
+      "shape": "source",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-k-speed",
+          "version": "1.0.0",
+          "sha256": "1ef537c6b08ab5f1cd9852ced7a507d956f76ec58c4ae6239a8128dd26bd6af2"
+        }
+      ],
+      "graphs": [],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-gc27-model",
+        "version": "1.0.0",
+        "sha256": "dcf4cdf878f5d823bedf475d2d52a2e196c8d1c44e7f0eb1a96883b45e51d875"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-gc27-kep",
+        "version": "1.0.0",
+        "sha256": "996fe7ce872e45958a1d560740c7e51e9e53db92ea7b7ff796deab472003750f"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-gc27-kep-mapping",
+        "version": "1.0.0",
+        "sha256": "36b8421204e1b12b418dbacdd1d855c6310b82b9b753ee87e951b859afa60ce2"
+      },
+      "mappingId": "speed",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "speed"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-k-speed",
+        "nativeNodeId": "n.k-d1-speed"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-k-speed"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/kep-decision-speed-facts",
+            "version": "1.0.0",
+            "digest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-k-speed"
+        },
+        "field": "unit",
+        "wireValue": "rpm",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/kep-decision-speed-facts",
+            "version": "1.0.0",
+            "digest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/kep-decision-speed-facts",
+            "version": "1.0.0",
+            "digest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "rpm",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/kep-decision-speed-facts",
+            "version": "1.0.0",
+            "digest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.k-d1-speed",
+        "account": "source-input",
+        "reason": "read as Ch1.Dev1.Speed"
+      },
+      {
+        "nodeId": "n.k-dev1",
+        "account": "computed-by-product",
+        "reason": "the device the product reads"
+      },
+      {
+        "nodeId": "n.k-ch1",
+        "account": "computed-by-product",
+        "reason": "the channel the product reads"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.k-d1-speed-scale",
+        "role": "scale",
+        "reason": "the product's scaling of Dev1.Speed",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc27/kep-decision-scaling-role",
+          "version": "1.0.0",
+          "digest": "db557e065313550276fec984f790b508e340abcff49fb225c0a2a0ce5dc67697"
+        }
+      },
+      {
+        "claimId": "c.k-d1-speed-address",
+        "role": "address",
+        "reason": "register address"
+      },
+      {
+        "claimId": "c.k-d1-speed-state",
+        "role": "state",
+        "reason": "stateless tag"
+      },
+      {
+        "claimId": "c.k-ch1-driver",
+        "role": "other",
+        "reason": "channel driver",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc27/kep-decision-driver-role",
+          "version": "1.0.0",
+          "digest": "7da64d5e87ce0fa1383140300e7d027415f7aa43e06944dfb77007e784699097"
+        }
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/gc27/kep-decision-speed-fit",
+        "version": "1.0.0",
+        "digest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d"
+      }
+    },
+    "interpretationLoss": "none",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "9eedb69d39e63bf44f25400bc527e81417f1de8126551950de97f4ba87df8773"
+}

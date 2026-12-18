@@ -1,0 +1,36 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-gc27-y-count",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-gc27-chain",
+  "nodes": [
+    {
+      "nodeId": "count",
+      "op": "identity",
+      "inputs": {
+        "value": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-y-count-raw",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Int32",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ]
+}
