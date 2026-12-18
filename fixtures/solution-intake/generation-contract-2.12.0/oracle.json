@@ -1,0 +1,175 @@
+{
+  "about": "Expected results for the editor 2.12.0 cases, written by a separate reviewer from RULES.md (2.12.0, 2.11.0, 2.7.0, 2.4.0, 2.3.0), the fixtures and the published docs, without reading the checker or its results. See ORACLE-NOTES.md.",
+  "cases": [
+    {
+      "case": "select",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.t-c0",
+            "n.t-c1",
+            "n.t-c2",
+            "n.t-idx"
+          ],
+          "after-read": [
+            "n.t-force",
+            "n.t-sel"
+          ],
+          "before-read": [
+            "n.t-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:conditional",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "conditional",
+          "reasons": [
+            "selector-out-of-range-unverified:syn-g212-select:force",
+            "selector-unselected-not-evaluated:syn-g212-select:force"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": [],
+        "valueFlow": "consistent",
+        "structure": {
+          "words": 0,
+          "arrayElements": 0,
+          "selectors": 1
+        }
+      }
+    },
+    {
+      "case": "select-default",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.t-c0",
+            "n.t-c1",
+            "n.t-c2",
+            "n.t-idx"
+          ],
+          "after-read": [
+            "n.t-force",
+            "n.t-sel"
+          ],
+          "before-read": [
+            "n.t-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:conditional",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "conditional",
+          "reasons": [
+            "selector-out-of-range-unverified:syn-g212-select-default:force",
+            "selector-unselected-not-evaluated:syn-g212-select-default:force"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": [],
+        "valueFlow": "consistent",
+        "structure": {
+          "words": 0,
+          "arrayElements": 0,
+          "selectors": 1
+        }
+      }
+    },
+    {
+      "case": "select-previous-index",
+      "expected": {
+        "refused": {
+          "code": "editor.selector-previous-index",
+          "ref": "syn-g212-select-previous:force"
+        }
+      }
+    },
+    {
+      "case": "select-candidates-swapped",
+      "expected": {
+        "refused": {
+          "code": "editor.selector-mismatch",
+          "ref": "syn-g212-select:force"
+        }
+      }
+    },
+    {
+      "case": "select-policy-not-referenced",
+      "expected": {
+        "refused": {
+          "code": "editor.policy-invalid",
+          "ref": "selection"
+        }
+      }
+    },
+    {
+      "case": "select-declared-default",
+      "expected": {
+        "refused": {
+          "code": "editor.selector-mismatch",
+          "ref": "syn-g212-select:force"
+        }
+      }
+    },
+    {
+      "case": "select-undeclared",
+      "expected": {
+        "refused": {
+          "code": "editor.selector-mismatch",
+          "ref": "syn-g212-select:force"
+        }
+      }
+    },
+    {
+      "case": "select-index-from-candidate",
+      "expected": {
+        "refused": {
+          "code": "editor.selector-mismatch",
+          "ref": "syn-g212-select:force"
+        }
+      }
+    },
+    {
+      "case": "select-wide-candidate",
+      "expected": {
+        "refused": {
+          "code": "editor.graph-flow-invalid",
+          "ref": "syn-g212-select-wide:force:selector.candidate-type"
+        }
+      }
+    },
+    {
+      "case": "select-index-with-unit",
+      "expected": {
+        "refused": {
+          "code": "editor.graph-flow-invalid",
+          "ref": "syn-g212-select-index-unit:force:selector.index-type"
+        }
+      }
+    }
+  ]
+}

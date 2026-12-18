@@ -1,0 +1,31 @@
+{
+  "kind": "source-bundle",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-selector-raw/bundle",
+  "version": "1.0.0",
+  "body": {
+    "origin": "synthetic",
+    "captureScope": "declared-complete",
+    "artifacts": [
+      {
+        "artifactId": "selector-raw",
+        "path": "artifacts/selector-raw.txt",
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      }
+    ],
+    "productClaims": [
+      {
+        "subject": "product",
+        "value": "synthetic-selector-raw",
+        "basis": "stated-by-provider"
+      }
+    ]
+  },
+  "digest": "dee25d7dedf367ba3d6f8da198c20134cd08574730e1c300107c858bc5ece9f3"
+}

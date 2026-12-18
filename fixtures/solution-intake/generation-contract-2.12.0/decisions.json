@@ -1,0 +1,478 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-idx-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-idx"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D600 is the register the address claim of Press3.RecipeNo names.",
+      "decidedAt": "2026-12-19T12:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "7527f01ec853d69fb1dd09bce98f7d31d5bda66e804df22befd2fb3ee46964ee"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-idx-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-idx"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The recipe number is a raw integer without a unit.",
+      "decidedAt": "2026-12-19T12:00:01Z",
+      "previousDecisionDigest": "7527f01ec853d69fb1dd09bce98f7d31d5bda66e804df22befd2fb3ee46964ee",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "427424843e539f3578683b5fe4708d05aa564f9cedf0433015a7fd83a63acfba"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-c0-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-c0"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D610 is the register the address claim of Press3.Recipe0.Force names.",
+      "decidedAt": "2026-12-19T12:00:02Z",
+      "previousDecisionDigest": "427424843e539f3578683b5fe4708d05aa564f9cedf0433015a7fd83a63acfba",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "2aa97f5bc819d9f22bc06ef627bc4fa675007e2a76db9533b1ff516128b50354"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-c1-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-c1"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D620 is the register the address claim of Press3.Recipe1.Force names.",
+      "decidedAt": "2026-12-19T12:00:03Z",
+      "previousDecisionDigest": "2aa97f5bc819d9f22bc06ef627bc4fa675007e2a76db9533b1ff516128b50354",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "5eebf28889ac37d3a3abb8a258f01700c4df1bbd956715ff98c12a1a4675fbf2"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-c2-address",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-c2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Register D630 is the register the address claim of Press3.Recipe2.Force names.",
+      "decidedAt": "2026-12-19T12:00:04Z",
+      "previousDecisionDigest": "5eebf28889ac37d3a3abb8a258f01700c4df1bbd956715ff98c12a1a4675fbf2",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "fdd404bc3553f29141ba2ff0d408bf73b2196f45bec6ee116fd5ab2d39e670e3"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-c0-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-c0"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press3.Recipe0.Force is an engineered force set point without a unit.",
+      "decidedAt": "2026-12-19T12:00:05Z",
+      "previousDecisionDigest": "fdd404bc3553f29141ba2ff0d408bf73b2196f45bec6ee116fd5ab2d39e670e3",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "3dbb689fb4de613889329de65739bb93a8dc832b5b5918b7fcb2ca894f70bbed"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-c1-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-c1"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press3.Recipe1.Force is an engineered force set point without a unit.",
+      "decidedAt": "2026-12-19T12:00:06Z",
+      "previousDecisionDigest": "3dbb689fb4de613889329de65739bb93a8dc832b5b5918b7fcb2ca894f70bbed",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "d32b8561710e93f37805e06009489594178b99212629b27e89108198e9bbc869"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-c2-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-c2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press3.Recipe2.Force is an engineered force set point without a unit.",
+      "decidedAt": "2026-12-19T12:00:07Z",
+      "previousDecisionDigest": "d32b8561710e93f37805e06009489594178b99212629b27e89108198e9bbc869",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "44c1f3725fcb806163f43e8680f8b5163ce1097323eb988eeb6501ad35a9ec70"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-c2-wide-type",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-c2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press3.Recipe2.Force is read as Int32 over two words from D630.",
+      "decidedAt": "2026-12-19T12:00:08Z",
+      "previousDecisionDigest": "44c1f3725fcb806163f43e8680f8b5163ce1097323eb988eeb6501ad35a9ec70",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "47c157dbc34f68dcab227b397ba105c8d52889170b5232fda74b985c90d6cb28"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-select",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-sel"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The product step picks the force of recipe 0, 1 or 2 by the recipe number read from D600, and refuses other numbers.",
+      "decidedAt": "2026-12-19T12:00:09Z",
+      "previousDecisionDigest": "47c157dbc34f68dcab227b397ba105c8d52889170b5232fda74b985c90d6cb28",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "8a5a630c01b3c1289c095f5bb1535aef4c9cd9c2fb6484f47570186a446b878d"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-select-default",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-sel"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The product step picks the force of recipe 0, 1 or 2 by the recipe number, and recipe 0 for other numbers.",
+      "decidedAt": "2026-12-19T12:00:10Z",
+      "previousDecisionDigest": "8a5a630c01b3c1289c095f5bb1535aef4c9cd9c2fb6484f47570186a446b878d",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "ad772095000275014180261e14adb10b64a75a80d3d66a45b28b26e08f1d665f"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-order-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.t-sel-order"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The candidate-order claim states how the candidates are numbered: a structure.",
+      "decidedAt": "2026-12-19T12:00:11Z",
+      "previousDecisionDigest": "ad772095000275014180261e14adb10b64a75a80d3d66a45b28b26e08f1d665f",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "f0b38eb5aebeda1cf393df2278239d41da25c1bacf2146177e9de47a02560d55"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-range-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.t-sel-range"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The out-of-range claim states what happens to other numbers: a structure.",
+      "decidedAt": "2026-12-19T12:00:12Z",
+      "previousDecisionDigest": "f0b38eb5aebeda1cf393df2278239d41da25c1bacf2146177e9de47a02560d55",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "6b2e1193230247a4e9a7a07145fc588ec870fc1324540c002b49d62a3fe3ea91"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-sel-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-sel"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The graph's selector node stands for the selecting step.",
+      "decidedAt": "2026-12-19T12:00:13Z",
+      "previousDecisionDigest": "6b2e1193230247a4e9a7a07145fc588ec870fc1324540c002b49d62a3fe3ea91",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "41dfcb7a17d03e6f15088cf9b251b3f7e3aa29e4ab5f5018af49b09d0386a768"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-force-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-force"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press3.Force is the selected value; the graph's selector node stands for it.",
+      "decidedAt": "2026-12-19T12:00:14Z",
+      "previousDecisionDigest": "41dfcb7a17d03e6f15088cf9b251b3f7e3aa29e4ab5f5018af49b09d0386a768",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "15aabd19352581d5ddf8c79dd1376b08fa727199f7f40140d8ddc11b94db8cdf"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-force-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-force"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press3.Force is read as Double without a unit.",
+      "decidedAt": "2026-12-19T12:00:15Z",
+      "previousDecisionDigest": "15aabd19352581d5ddf8c79dd1376b08fa727199f7f40140d8ddc11b94db8cdf",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "aa0cdb448838cbeb7ce510f5f29c1935c1565b5c161ecdc445e2c12b91b027d0"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/g212/decision-force-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-selector-raw/snapshot",
+        "version": "1.0.0",
+        "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.t-force"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press3.Force is the force set point the context describes.",
+      "decidedAt": "2026-12-19T12:00:16Z",
+      "previousDecisionDigest": "aa0cdb448838cbeb7ce510f5f29c1935c1565b5c161ecdc445e2c12b91b027d0",
+      "evidenceRefs": [
+        "synthetic press 3 notes"
+      ]
+    },
+    "digest": "6e8cd492a1096bce3ead430a19d5ee8c1898ff5ae738ef507d100d5a498c31d8"
+  }
+]

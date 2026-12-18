@@ -1,0 +1,86 @@
+[
+  {
+    "file": "semantic.json",
+    "kind": "semantic-definition",
+    "id": "syn-g212-press",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target.json",
+    "kind": "target-instance",
+    "id": "syn-g212-press3",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set.json",
+    "kind": "mapping-set",
+    "id": "syn-g212-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-idx.json",
+    "kind": "source-definition",
+    "id": "syn-g212-idx",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-idx-unit.json",
+    "kind": "source-definition",
+    "id": "syn-g212-idx-unit",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-c0.json",
+    "kind": "source-definition",
+    "id": "syn-g212-c0",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-c1.json",
+    "kind": "source-definition",
+    "id": "syn-g212-c1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-c2.json",
+    "kind": "source-definition",
+    "id": "syn-g212-c2",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-c2-wide.json",
+    "kind": "source-definition",
+    "id": "syn-g212-c2-wide",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-select.json",
+    "kind": "value-graph",
+    "id": "syn-g212-select",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-select-default.json",
+    "kind": "value-graph",
+    "id": "syn-g212-select-default",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-select-previous.json",
+    "kind": "value-graph",
+    "id": "syn-g212-select-previous",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-select-wide.json",
+    "kind": "value-graph",
+    "id": "syn-g212-select-wide",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-select-index-unit.json",
+    "kind": "value-graph",
+    "id": "syn-g212-select-index-unit",
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "kind": "target-instance",
+  "schemaVersion": "2.0.0",
+  "id": "syn-g212-press3",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-g212-press3",
+  "label": "Synthetic press 3 (selector fixture)",
+  "semanticDefinitionRef": {
+    "id": "syn-g212-press",
+    "version": "1.0.0"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-g212-notes",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}

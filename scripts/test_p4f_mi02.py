@@ -226,7 +226,7 @@ class Contracts(unittest.TestCase):
         self.assertEqual(new["$defs"]["transformRuleId"]["enum"], ["int4-to-int32"])
 
     def test_editor_registration(self):
-        self.assertEqual(ii.EDITOR_VERSIONS, ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0"))  # 2.3.0 to 2.11.0 are loaded for their own checks; VERSIONS below keeps check() off it
+        self.assertEqual(ii.EDITOR_VERSIONS, ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0"))  # 2.3.0 to 2.12.0 are loaded for their own checks; VERSIONS below keeps check() off it
         self.assertNotIn("condition-rule", ii.VERSIONS)  # 2.8.0 condition rules are checked only by interpretation_conditions_28
         self.assertNotIn("record-context", ii.VERSIONS)  # 2.9.0 record contexts are checked only by interpretation_records_29
         self.assertNotIn("virtual-run", ii.VERSIONS)  # 2.10.0 virtual runs are checked only by interpretation_virtual_runs_210
