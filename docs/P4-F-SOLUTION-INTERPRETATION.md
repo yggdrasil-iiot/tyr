@@ -189,7 +189,7 @@ sidecar 읽기/실패가 기존 작성 기능을 막지 않는다. 원본/관측
 
 ## 10 가상 fixture 계획과 수용 기준
 
-아래는 **작성 예정인 독립 fixture 명세**다. 현재 실행/통과한 fixture가 아니다. synthetic-pio-like와 synthetic-kepware-like는 공통 모델 테스트용 가상 프로파일이며 실제 제품 export와 파일명/문법이 같다고 주장하지 않는다. `fixtures/solution-intake/` 아래 synthetic 입력·기대 native graph/closure·판정·전환 대응·가상 기대 출력·manifest를 별도로 둘 계획이다. oracle은 시험 대상 parser 출력으로 생성하지 않는다.
+아래는 **작성 예정인 독립 fixture 명세**다. 현재 실행/통과한 fixture가 아니다. 이 가운데 closure oracle(`docs/P4-F-CLOSURE.md` §5, §7, §8), SI11(`docs/P4-F-SI11-TRANSFER.md`), 합성 시나리오 세트와 SI 추적(`docs/P4-F-SYNTHETIC-SCENARIOS.md`)은 이제 실행되며 아래 나머지는 아직 계획이다. synthetic-pio-like와 synthetic-kepware-like는 공통 모델 테스트용 가상 프로파일이며 실제 제품 export와 파일명/문법이 같다고 주장하지 않는다. `fixtures/solution-intake/` 아래 synthetic 입력·기대 native graph/closure·판정·전환 대응·가상 기대 출력·manifest를 별도로 둘 계획이다. oracle은 시험 대상 parser 출력으로 생성하지 않는다.
 
 | ID | 가상 사례 | 기대 결과 |
 |---|---|---|
