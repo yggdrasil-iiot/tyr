@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tyr:editor:2.15.0:template-change.schema.json",
+  "title": "TemplateChange 2.15.0: a member-by-member classification of a new revision of a 2.14.0 object template against the one in use, with what each change requires. An editor document only; it writes no URI lifecycle event and nothing adopts or submits it.",
+  "type": "object",
+  "required": [
+    "kind",
+    "contractVersion",
+    "id",
+    "version",
+    "body",
+    "digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "template-change"
+    },
+    "contractVersion": {
+      "const": "2.15.0"
+    },
+    "id": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+    },
+    "version": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "rename",
+        "declared",
+        "members"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/pin"
+        },
+        "to": {
+          "$ref": "#/$defs/pin"
+        },
+        "rename": {
+          "type": "object",
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "declared": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 16,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "enum": [
+              "kept",
+              "changed"
+            ]
+          }
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "member",
+              "change",
+              "requires",
+              "equivalence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "member": {
+                "$ref": "#/$defs/name"
+              },
+              "change": {
+                "enum": [
+                  "new-meaning",
+                  "meaning-change",
+                  "rule-change",
+                  "address",
+                  "unchanged"
+                ]
+              },
+              "requires": {
+                "type": "array",
+                "maxItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "impact-review",
+                    "new-uri",
+                    "new-template-pin",
+                    "new-application-pin",
+                    "virtual-test"
+                  ]
+                }
+              },
+              "equivalence": {
+                "enum": [
+                  "table",
+                  "not-computed",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "digest": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "pin": {
+      "type": "object",
+      "required": [
+        "kind",
+        "contractVersion",
+        "id",
+        "version",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "object-template"
+        },
+        "contractVersion": {
+          "const": "2.14.0"
+        },
+        "id": {
+          "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+        },
+        "version": {
+          "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+        },
+        "digest": {
+          "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

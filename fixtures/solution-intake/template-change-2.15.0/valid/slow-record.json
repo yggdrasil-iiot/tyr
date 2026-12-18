@@ -1,0 +1,75 @@
+{
+  "kind": "template-change",
+  "contractVersion": "2.15.0",
+  "id": "syn-c215.slow-record",
+  "version": "1.0.0",
+  "body": {
+    "from": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t215.mes",
+      "version": "1.0.0",
+      "digest": "0556a4d2200ec3981dae78b0da1afcc150fde6374e989c30d8941c9f6cb4ab03"
+    },
+    "to": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t215.mes",
+      "version": "1.9.0",
+      "digest": "9455a2b3f1db0521d0a7c078610b847b2f9a0362c8ceed794ce4de6101bf875f"
+    },
+    "rename": {},
+    "declared": {
+      "equipmentId": "kept",
+      "workOrderId": "kept",
+      "productCode": "kept",
+      "goodCount": "kept",
+      "operationState": "kept"
+    },
+    "members": [
+      {
+        "member": "equipmentId",
+        "change": "rule-change",
+        "requires": [
+          "new-template-pin",
+          "virtual-test"
+        ],
+        "equivalence": null
+      },
+      {
+        "member": "workOrderId",
+        "change": "rule-change",
+        "requires": [
+          "new-template-pin",
+          "virtual-test"
+        ],
+        "equivalence": null
+      },
+      {
+        "member": "productCode",
+        "change": "rule-change",
+        "requires": [
+          "new-template-pin",
+          "virtual-test"
+        ],
+        "equivalence": null
+      },
+      {
+        "member": "goodCount",
+        "change": "rule-change",
+        "requires": [
+          "new-template-pin",
+          "virtual-test"
+        ],
+        "equivalence": null
+      },
+      {
+        "member": "operationState",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": "table"
+      }
+    ]
+  },
+  "digest": "59b249939309460657a9e00283a5f913341b7127a5b2f4adf5338f467420f51d"
+}

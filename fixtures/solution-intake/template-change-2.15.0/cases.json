@@ -1,0 +1,493 @@
+{
+  "about": "Cases for editor 2.15.0 template changes and object applications; parts/, templates/ and templates-invalid/ hold every pinned document; templates-invalid/ fails the 2.14.0 check. Expected results are in oracle.json.",
+  "changes": [
+    {
+      "id": "valid-unchanged",
+      "document": "valid/unchanged.json"
+    },
+    {
+      "id": "valid-address",
+      "document": "valid/address.json"
+    },
+    {
+      "id": "valid-equivalent-rule",
+      "document": "valid/equivalent-rule.json"
+    },
+    {
+      "id": "valid-eager",
+      "document": "valid/eager.json"
+    },
+    {
+      "id": "valid-priority-new-uri",
+      "document": "valid/priority-new-uri.json"
+    },
+    {
+      "id": "valid-derivation-new-uri",
+      "document": "valid/derivation-new-uri.json"
+    },
+    {
+      "id": "valid-slow-record",
+      "document": "valid/slow-record.json"
+    },
+    {
+      "id": "valid-address-without-rename",
+      "document": "valid/address-without-rename.json"
+    },
+    {
+      "id": "refused-not-an-object",
+      "document": "refused/not-an-object.json"
+    },
+    {
+      "id": "refused-kind-unknown",
+      "document": "refused/kind-unknown.json"
+    },
+    {
+      "id": "refused-version-unsupported",
+      "document": "refused/version-unsupported.json"
+    },
+    {
+      "id": "refused-schema-change-unknown",
+      "document": "refused/schema-change-unknown.json"
+    },
+    {
+      "id": "refused-digest-mismatch",
+      "document": "refused/digest-mismatch.json"
+    },
+    {
+      "id": "refused-pin-digest",
+      "document": "refused/pin-digest.json"
+    },
+    {
+      "id": "refused-same-template",
+      "document": "refused/same-template.json"
+    },
+    {
+      "id": "refused-other-template",
+      "document": "refused/other-template.json"
+    },
+    {
+      "id": "refused-members-differ",
+      "document": "refused/members-differ.json"
+    },
+    {
+      "id": "refused-declared-missing",
+      "document": "refused/declared-missing.json"
+    },
+    {
+      "id": "refused-classification-tampered",
+      "document": "refused/classification-tampered.json"
+    },
+    {
+      "id": "refused-requires-tampered",
+      "document": "refused/requires-tampered.json"
+    },
+    {
+      "id": "refused-equivalence-tampered",
+      "document": "refused/equivalence-tampered.json"
+    },
+    {
+      "id": "refused-priority-same-uri",
+      "document": "refused/priority-same-uri.json"
+    },
+    {
+      "id": "refused-scope-same-uri",
+      "document": "refused/scope-same-uri.json"
+    },
+    {
+      "id": "refused-derivation-same-uri",
+      "document": "refused/derivation-same-uri.json"
+    },
+    {
+      "id": "refused-declared-changed-address",
+      "document": "refused/declared-changed-address.json"
+    },
+    {
+      "id": "refused-declared-kept-new-uri",
+      "document": "refused/declared-kept-new-uri.json"
+    },
+    {
+      "id": "refused-unit-same-uri",
+      "document": "refused/unit-same-uri.json"
+    },
+    {
+      "id": "refused-to-invalid-template",
+      "document": "refused/to-invalid-template.json"
+    }
+  ],
+  "applications": [
+    {
+      "id": "valid-eq01-1.0.0",
+      "document": "applications/eq01-1.0.0.json"
+    },
+    {
+      "id": "valid-eq01-1.0.1-rewired",
+      "document": "applications/eq01-1.0.1-rewired.json"
+    },
+    {
+      "id": "valid-eq01-1.1.0-address",
+      "document": "applications/eq01-1.1.0-address.json"
+    },
+    {
+      "id": "valid-eq01-1.2.0-moved",
+      "document": "applications/eq01-1.2.0-moved.json"
+    },
+    {
+      "id": "valid-eq01-1.3.0-run-first",
+      "document": "applications/eq01-1.3.0-run-first.json"
+    },
+    {
+      "id": "valid-eq02-1.0.0",
+      "document": "applications/eq02-1.0.0.json"
+    },
+    {
+      "id": "refused-binding-missing",
+      "document": "applications-refused/binding-missing.json"
+    },
+    {
+      "id": "refused-binding-fixed",
+      "document": "applications-refused/binding-fixed.json"
+    },
+    {
+      "id": "refused-binding-type",
+      "document": "applications-refused/binding-type.json"
+    },
+    {
+      "id": "refused-key-field",
+      "document": "applications-refused/key-field.json"
+    },
+    {
+      "id": "refused-key-empty",
+      "document": "applications-refused/key-empty.json"
+    },
+    {
+      "id": "refused-address-missing",
+      "document": "applications-refused/address-missing.json"
+    },
+    {
+      "id": "refused-template-stale",
+      "document": "applications-refused/template-stale.json"
+    },
+    {
+      "id": "refused-digest-mismatch",
+      "document": "applications-refused/digest-mismatch.json"
+    }
+  ],
+  "runs": [
+    {
+      "id": "eq01-alarm-and-run",
+      "application": "applications/eq01-1.0.0.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-200",
+              "equipmentId": "EQ-02",
+              "productCode": "PRODUCT-B",
+              "rejectedCount": 4
+            }
+          ]
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "eq01-run-first-alarm-and-run",
+      "application": "applications/eq01-1.3.0-run-first.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-200",
+              "equipmentId": "EQ-02",
+              "productCode": "PRODUCT-B",
+              "rejectedCount": 4
+            }
+          ]
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "eq01-address-renamed-slot",
+      "application": "applications/eq01-1.1.0-address.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "doneCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-200",
+              "equipmentId": "EQ-02",
+              "productCode": "PRODUCT-B",
+              "rejectedCount": 4
+            }
+          ]
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "eq01-address-old-slot-name",
+      "application": "applications/eq01-1.1.0-address.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-200",
+              "equipmentId": "EQ-02",
+              "productCode": "PRODUCT-B",
+              "rejectedCount": 4
+            }
+          ]
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "eq02-own-order",
+      "application": "applications/eq02-1.0.0.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 50,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-200",
+              "equipmentId": "EQ-02",
+              "productCode": "PRODUCT-B",
+              "rejectedCount": 4
+            }
+          ]
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    }
+  ],
+  "compares": [
+    {
+      "id": "rewired",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq01-1.0.1-rewired.json",
+      "change": null
+    },
+    {
+      "id": "address-template",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq01-1.1.0-address.json",
+      "change": "valid/address.json"
+    },
+    {
+      "id": "address-template-without-change",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq01-1.1.0-address.json",
+      "change": null
+    },
+    {
+      "id": "address-template-wrong-change",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq01-1.1.0-address.json",
+      "change": "valid/eager.json"
+    },
+    {
+      "id": "moved",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq01-1.2.0-moved.json",
+      "change": null
+    },
+    {
+      "id": "new-uri-template",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq01-1.3.0-run-first.json",
+      "change": "valid/priority-new-uri.json"
+    },
+    {
+      "id": "same-version",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq01-1.0.0.json",
+      "change": null
+    },
+    {
+      "id": "backwards",
+      "old": "applications/eq01-1.1.0-address.json",
+      "new": "applications/eq01-1.0.0.json",
+      "change": null
+    },
+    {
+      "id": "other-application",
+      "old": "applications/eq01-1.0.0.json",
+      "new": "applications/eq02-1.0.0.json",
+      "change": null
+    }
+  ]
+}

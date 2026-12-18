@@ -1,0 +1,66 @@
+{
+  "kind": "template-change",
+  "contractVersion": "2.15.0",
+  "id": "syn-c215.to-invalid-template",
+  "version": "1.0.0",
+  "body": {
+    "from": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t215.mes",
+      "version": "1.0.0",
+      "digest": "0556a4d2200ec3981dae78b0da1afcc150fde6374e989c30d8941c9f6cb4ab03"
+    },
+    "to": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t215.mes",
+      "version": "1.11.0",
+      "digest": "1f7c2ccb9bcd6ef8adc1f33940c3f8200f7bb676dbb0b0e5e73c1c52c4a8887d"
+    },
+    "rename": {},
+    "declared": {
+      "equipmentId": "kept",
+      "workOrderId": "kept",
+      "productCode": "kept",
+      "goodCount": "kept",
+      "operationState": "kept"
+    },
+    "members": [
+      {
+        "member": "equipmentId",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": null
+      },
+      {
+        "member": "workOrderId",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": null
+      },
+      {
+        "member": "productCode",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": null
+      },
+      {
+        "member": "goodCount",
+        "change": "meaning-change",
+        "requires": [
+          "impact-review",
+          "new-uri"
+        ],
+        "equivalence": null
+      },
+      {
+        "member": "operationState",
+        "change": "unchanged",
+        "requires": [],
+        "equivalence": "table"
+      }
+    ]
+  },
+  "digest": "13a8aa6e956e4112350b4dd4c36c94d44113a9e19461cf958c474a00345aa924"
+}

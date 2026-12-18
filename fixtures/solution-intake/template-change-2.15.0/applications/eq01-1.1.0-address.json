@@ -1,0 +1,28 @@
+{
+  "kind": "object-application",
+  "contractVersion": "2.15.0",
+  "id": "syn-a215.eq01",
+  "version": "1.1.0",
+  "body": {
+    "template": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t215.mes",
+      "version": "1.1.0",
+      "digest": "e6b92404b6c41f8f5672301cd1a39c3edbfc6ee13e22e3a2fa90bf5b5291c0ca"
+    },
+    "equipment": "virtual press EQ-01",
+    "bindings": {
+      "equipmentIdentity": "EQ-01"
+    },
+    "key": {
+      "workOrderId": "WO-100"
+    },
+    "addresses": {
+      "doneCount": "PLC1/DB10.DBW4",
+      "running": "PLC1/DB10.DBX0.0",
+      "alarmActive": "PLC1/DB10.DBX0.1"
+    }
+  },
+  "digest": "9be441145c17e21416d92825bda59108e9f8a950620bbf6779b0a16f9cb74fac"
+}
