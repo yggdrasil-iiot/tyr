@@ -1,0 +1,1124 @@
+{
+  "cases": [
+    {
+      "id": "absent-status",
+      "steps": [
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "absent",
+          "fileExists": false,
+          "revisionAfter": null
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "start-twice",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "import-before-start",
+      "steps": [
+        {
+          "op": "import",
+          "http": 409,
+          "code": "sidecar.absent",
+          "fileExists": false,
+          "revisionAfter": null
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "absent",
+          "fileExists": false,
+          "revisionAfter": null
+        }
+      ]
+    },
+    {
+      "id": "import-one",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 1,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "retry-same-key",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1,
+          "note": "Stored reply of the first import is returned verbatim, so imported is true (not false)."
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 1,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "key-reused",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 409,
+          "code": "sidecar.key-reused",
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 1,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "stale",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 409,
+          "code": "sidecar.stale",
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 1,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "two-sets",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 2,
+          "set": {
+            "snapshotDigest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954",
+            "bundleDigest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb",
+            "profileDigest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf",
+            "sidecarRevision": 2,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 2
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 2,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            },
+            {
+              "snapshotDigest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954",
+              "bundleDigest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb",
+              "profileDigest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf",
+              "sidecarRevision": 2,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 2
+        }
+      ]
+    },
+    {
+      "id": "same-set-new-key",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": false,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": false,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1,
+          "note": "Repeat of k2 with identical request returns the stored reply (imported false, rev 1)."
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 1,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "same-id-version-other-digest",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e",
+            "bundleDigest": "9dd704632567d51dd1b55ba710d8b335c3dd5c277496a4b41570da7eaadafc4a",
+            "profileDigest": "ba5081c1c2c9d65b4d768ceddf912f0e4c788f77e60a920a830142be98797517",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 2,
+          "set": {
+            "snapshotDigest": "21ab61743141df89d9abbc4eda47a927db91393fa5fe42fb4054c03e900d5508",
+            "bundleDigest": "764cba1c19a7bdc427a35caf88e8753d0a311a4150bf1a8de0dcbf50b81081b6",
+            "profileDigest": "ba5081c1c2c9d65b4d768ceddf912f0e4c788f77e60a920a830142be98797517",
+            "sidecarRevision": 2,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 2
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 3,
+          "set": {
+            "snapshotDigest": "41c69c7e2e43de65411bc9b4ab131fa77e5c311975d9043f4cca54639453fe23",
+            "bundleDigest": "18dab8a776a54e07ea5e2defc6937fcb6bcc737d702e45d356c316fb05b521a7",
+            "profileDigest": "b165fc2f3fd77e3c70d52f62c69b24afd588c6a8819733526a34b72a337ccdae",
+            "sidecarRevision": 3,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 3
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 3,
+          "sets": [
+            {
+              "snapshotDigest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e",
+              "bundleDigest": "9dd704632567d51dd1b55ba710d8b335c3dd5c277496a4b41570da7eaadafc4a",
+              "profileDigest": "ba5081c1c2c9d65b4d768ceddf912f0e4c788f77e60a920a830142be98797517",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            },
+            {
+              "snapshotDigest": "21ab61743141df89d9abbc4eda47a927db91393fa5fe42fb4054c03e900d5508",
+              "bundleDigest": "764cba1c19a7bdc427a35caf88e8753d0a311a4150bf1a8de0dcbf50b81081b6",
+              "profileDigest": "ba5081c1c2c9d65b4d768ceddf912f0e4c788f77e60a920a830142be98797517",
+              "sidecarRevision": 2,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            },
+            {
+              "snapshotDigest": "41c69c7e2e43de65411bc9b4ab131fa77e5c311975d9043f4cca54639453fe23",
+              "bundleDigest": "18dab8a776a54e07ea5e2defc6937fcb6bcc737d702e45d356c316fb05b521a7",
+              "profileDigest": "b165fc2f3fd77e3c70d52f62c69b24afd588c6a8819733526a34b72a337ccdae",
+              "sidecarRevision": 3,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 3
+        }
+      ]
+    },
+    {
+      "id": "wrong-sidecar-id",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 409,
+          "code": "sidecar.id-mismatch",
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "bad-key",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "sidecar.request",
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "bad-base64",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "sidecar.request",
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "too-large",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "sidecar.request",
+          "fileExists": true,
+          "revisionAfter": 0,
+          "note": "bundle = 801 + 524288 bytes > 524288 limit, so step 2 refuses before any content check."
+        }
+      ]
+    },
+    {
+      "id": "not-json",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "json.invalid",
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "duplicate-key",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "json.duplicate-key",
+          "fileExists": true,
+          "revisionAfter": 0,
+          "note": "Assumes the replaced '\"kind\"' occurs as a top-level key so a duplicate is detected before the role/kind check."
+        }
+      ]
+    },
+    {
+      "id": "role-swapped",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "sidecar.role-mismatch",
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "digest-changed",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "digest.mismatch",
+          "fileExists": true,
+          "revisionAfter": 0,
+          "note": "Changed bundle bytes make the bundle digest differ from its recorded one (digest.mismatch); it would also fail the snapshot's bundle pin (pin.bundle-mismatch). RULES lists digests-match and pins in one parenthesis without an order; chose digest.mismatch per the rules' own description of that code."
+        }
+      ]
+    },
+    {
+      "id": "other-profile",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "pin.profile-mismatch",
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        }
+      ]
+    },
+    {
+      "id": "other-bundle",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "pin.bundle-mismatch",
+          "fileExists": true,
+          "revisionAfter": 0,
+          "note": "pio bundle is self-consistent, so only the snapshot pin fails."
+        }
+      ]
+    },
+    {
+      "id": "refused-then-retry",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 422,
+          "code": "pin.profile-mismatch",
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 1,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "garbage-file",
+      "steps": [
+        {
+          "op": "write-garbage",
+          "http": null,
+          "code": null,
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "damaged",
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "start",
+          "http": 409,
+          "code": "sidecar.damaged",
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "import",
+          "http": 409,
+          "code": "sidecar.damaged",
+          "fileExists": true,
+          "revisionAfter": null
+        }
+      ]
+    },
+    {
+      "id": "newer-schema",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "set-schema-version",
+          "http": null,
+          "code": null,
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "newer",
+          "schemaVersion": 2,
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "start",
+          "http": 409,
+          "code": "sidecar.newer",
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "import",
+          "http": 409,
+          "code": "sidecar.newer",
+          "fileExists": true,
+          "revisionAfter": null
+        }
+      ]
+    },
+    {
+      "id": "moved-pair",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "move-pair",
+          "http": null,
+          "code": null,
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "foreign",
+          "fileExists": true,
+          "revisionAfter": null,
+          "note": "Rules say foreign reply also carries schemaVersion (1); the shape here asks for state only.",
+          "schemaVersion": 1
+        },
+        {
+          "op": "start",
+          "http": 409,
+          "code": "sidecar.foreign",
+          "fileExists": true,
+          "revisionAfter": null
+        },
+        {
+          "op": "import",
+          "http": 409,
+          "code": "sidecar.foreign",
+          "fileExists": true,
+          "revisionAfter": null
+        }
+      ]
+    },
+    {
+      "id": "tampered-bytes",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 0,
+          "sets": [],
+          "fileExists": true,
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 1,
+          "set": {
+            "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+            "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+            "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+            "sidecarRevision": 1,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 1
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "imported": true,
+          "revision": 2,
+          "set": {
+            "snapshotDigest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954",
+            "bundleDigest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb",
+            "profileDigest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf",
+            "sidecarRevision": 2,
+            "workspaceRevision": 0,
+            "integrity": "ok"
+          },
+          "fileExists": true,
+          "revisionAfter": 2
+        },
+        {
+          "op": "tamper-stored",
+          "http": null,
+          "code": null,
+          "fileExists": true,
+          "revisionAfter": 2
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "state": "ready",
+          "revision": 2,
+          "sets": [
+            {
+              "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+              "bundleDigest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd",
+              "profileDigest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21",
+              "sidecarRevision": 1,
+              "workspaceRevision": 0,
+              "integrity": "damaged"
+            },
+            {
+              "snapshotDigest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954",
+              "bundleDigest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb",
+              "profileDigest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf",
+              "sidecarRevision": 2,
+              "workspaceRevision": 0,
+              "integrity": "ok"
+            }
+          ],
+          "fileExists": true,
+          "revisionAfter": 2,
+          "note": "Status lists set 0 with integrity damaged, set 1 ok; revision unchanged (2). Which set/role is tampered does not alter digests reported."
+        }
+      ]
+    }
+  ]
+}

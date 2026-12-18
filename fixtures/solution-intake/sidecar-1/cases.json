@@ -1,0 +1,50 @@
+{
+  "about": "Operation sequences for the sidecar rules in RULES.md. Each case starts from a fresh, empty workspace database (workspace revision 0) with no sidecar. Paths are relative to fixtures/solution-intake. A set path names a folder holding interpretation-snapshot.json, source-bundle.json and interpretation-profile.json; 'roles' replaces one role's file with the same role's file of another folder; 'mutate' changes the bytes of one role before base64. Harness operations (write-garbage, set-schema-version, move-pair, tamper-stored) act on files directly and have no HTTP reply.",
+  "sets": {
+    "kepware": "synthetic-1.1.0/synthetic-kepware-like",
+    "pio": "synthetic-1.1.0/synthetic-pio-like",
+    "reorder": "revision-1.1.0/01-reorder/s2",
+    "address": "revision-1.1.0/02-address-change/s2",
+    "profile-change": "revision-1.1.0/07-profile-change/s2"
+  },
+  "mutations": {
+    "truncate": "keep only the first half of the bytes of the file",
+    "append-spaces": "append N ASCII spaces (count) to the file",
+    "replace-text": "replace the first occurrence of 'old' with 'new' in the UTF-8 text of the file",
+    "bad-base64": "send the string '!!!' instead of base64 for the role"
+  },
+  "harness": {
+    "write-garbage": "write 64 bytes that are not a SQLite database at the sidecar path",
+    "set-schema-version": "rewrite the schema version recorded inside the sidecar to value",
+    "move-pair": "copy the workspace database and its sidecar, under the same file names, into a new empty folder; later steps act on the copy",
+    "tamper-stored": "change one byte of the stored bytes of the given role of the set at the given 0-based import position, inside the sidecar"
+  },
+  "cases": [
+    {"id": "absent-status", "steps": [{"op": "status"}]},
+    {"id": "start", "steps": [{"op": "start"}, {"op": "status"}]},
+    {"id": "start-twice", "steps": [{"op": "start"}, {"op": "start"}]},
+    {"id": "import-before-start", "steps": [{"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "status"}]},
+    {"id": "import-one", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "status"}]},
+    {"id": "retry-same-key", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "status"}]},
+    {"id": "key-reused", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "import", "key": "k1", "expectedRevision": 1, "set": "pio"}, {"op": "status"}]},
+    {"id": "stale", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "import", "key": "k2", "expectedRevision": 0, "set": "pio"}, {"op": "status"}]},
+    {"id": "two-sets", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "pio"}, {"op": "status"}]},
+    {"id": "same-set-new-key", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "kepware"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "kepware"}, {"op": "status"}]},
+    {"id": "same-id-version-other-digest", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "reorder"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "address"}, {"op": "import", "key": "k3", "expectedRevision": 2, "set": "profile-change"}, {"op": "status"}]},
+    {"id": "wrong-sidecar-id", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "sidecarId": "not-this-sidecar"}, {"op": "status"}]},
+    {"id": "bad-key", "steps": [{"op": "start"}, {"op": "import", "key": "K1", "expectedRevision": 0, "set": "kepware"}]},
+    {"id": "bad-base64", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "mutate": {"role": "profile", "kind": "bad-base64"}}]},
+    {"id": "too-large", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "mutate": {"role": "bundle", "kind": "append-spaces", "count": 524288}}]},
+    {"id": "not-json", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "mutate": {"role": "snapshot", "kind": "truncate"}}, {"op": "status"}]},
+    {"id": "duplicate-key", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "mutate": {"role": "snapshot", "kind": "replace-text", "old": "\"kind\": \"interpretation-snapshot\",", "new": "\"kind\": \"interpretation-snapshot\", \"kind\": \"interpretation-snapshot\","}}]},
+    {"id": "role-swapped", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "roles": {"snapshot": "kepware:bundle"}}]},
+    {"id": "digest-changed", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "mutate": {"role": "bundle", "kind": "replace-text", "old": "\"captureScope\": \"unknown\"", "new": "\"captureScope\": \"partial\""}}]},
+    {"id": "other-profile", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "roles": {"profile": "pio:profile"}}, {"op": "status"}]},
+    {"id": "other-bundle", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "roles": {"bundle": "pio:bundle"}}]},
+    {"id": "refused-then-retry", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "roles": {"profile": "pio:profile"}}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "status"}]},
+    {"id": "garbage-file", "steps": [{"op": "write-garbage"}, {"op": "status"}, {"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}]},
+    {"id": "newer-schema", "steps": [{"op": "start"}, {"op": "set-schema-version", "value": 2}, {"op": "status"}, {"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}]},
+    {"id": "moved-pair", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "move-pair"}, {"op": "status"}, {"op": "start"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "pio"}]},
+    {"id": "tampered-bytes", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "pio"}, {"op": "tamper-stored", "set": 0, "role": "snapshot"}, {"op": "status"}]}
+  ]
+}
