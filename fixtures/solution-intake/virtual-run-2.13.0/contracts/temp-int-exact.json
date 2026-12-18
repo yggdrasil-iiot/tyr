@@ -1,0 +1,272 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.11.0",
+  "id": "synthetic/v213/contract-temp-int-exact",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-structure-raw/snapshot",
+      "version": "1.0.0",
+      "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-structure-raw/bundle",
+      "version": "1.0.0",
+      "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-structure-raw/profile",
+      "version": "1.0.0",
+      "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/v213/context-temp-exact",
+      "version": "1.0.0",
+      "digest": "9f8b4d249f30b3895d0e21a183f5679bbc787ce1ad56215840e4a91c558c29e3",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.r-temp",
+      "nodeKey": {
+        "namespace": "synthetic-structure-raw",
+        "nativeId": "Press2.Temp"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.r-plc",
+        "n.r-temp",
+        "n.r-temp-raw"
+      ],
+      "edgeIds": [
+        "e.r-temp-raw",
+        "e.r-temp-raw-plc"
+      ],
+      "digest": "c5f7ae946a6493b8abbc1a68aab8b2c1830600a965e07ea62b46b6d6446f8ee8"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-g211-temp",
+          "version": "1.0.0",
+          "sha256": "bc3c54257e3a11e834dbfae2a3a308240f2a120f27379c463b393b4b02f46b11"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-g211-temp",
+          "version": "1.0.0",
+          "sha256": "76b5f4916df1a80283b52c06b7a21b8e1201b461c668069c543d4213f20e59ce"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-v213-press",
+        "version": "1.0.0",
+        "sha256": "dc87bfb3a2d142793034b421eee4803fb0357c04f1eea097f9e19bc85ac09a8c"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-v213-press2",
+        "version": "1.0.0",
+        "sha256": "85fda706d694d699cf1fcb722d635577a5782c55f2c83135cd4d1f20225e7296"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-v213-mapping",
+        "version": "1.0.0",
+        "sha256": "13502b614f8b7d30e3b7287ce16f46d0b5503439dde24bb25f2b44328a2e52a1"
+      },
+      "mappingId": "temp-exact",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp-exact"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-g211-temp",
+        "nativeNodeId": "n.r-temp-raw",
+        "addressDecisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/v213/decision-temp-address",
+          "version": "1.0.0",
+          "digest": "96425686a1e50e0d1e90b64bdfd6f0f22c4755904ea53ce3da6d7321d99000b0"
+        }
+      }
+    ],
+    "structure": {
+      "words": [],
+      "arrayElements": []
+    },
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g211-temp"
+        },
+        "field": "valueType",
+        "wireValue": "Int16",
+        "claimsConsidered": [
+          "c.r-temp-raw-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.r-temp-raw-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g211-temp"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/v213/decision-temp-raw-unit",
+            "version": "1.0.0",
+            "digest": "8b8aa88feb31433957fb674e3ba5b175d0f687429b46df9d39c756903a193a33"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/v213/decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "238c5a9f330970e272116db6fa261cc2ef7599162ff69948e02d4325a0582f66"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [
+          "c.r-temp-unit"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.r-temp-unit"
+          ]
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.r-temp",
+        "account": "represented-by-graph",
+        "reason": "the linear node scales the raw value",
+        "graphNodes": [
+          {
+            "graphId": "syn-g211-temp",
+            "nodeId": "temp"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/v213/decision-temp-node",
+          "version": "1.0.0",
+          "digest": "5447e19aabae0eeb17d95c19096cc6706409a8cee409b3c249fffbecfeec17b3"
+        }
+      },
+      {
+        "nodeId": "n.r-temp-raw",
+        "account": "source-input",
+        "reason": "read as the raw register"
+      },
+      {
+        "nodeId": "n.r-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.r-temp-scale",
+        "role": "scale",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.r-temp-unit",
+        "role": "unit",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.r-temp-raw-address",
+        "role": "address",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.r-temp-raw-type",
+        "role": "dataType",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.r-plc-address",
+        "role": "address",
+        "reason": "as stated"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/v213/decision-temp-fit",
+        "version": "1.0.0",
+        "digest": "88e753b7610060b315b1d314c67db9e18b340d9e604c9fbf889c2abb7cd1d1e8"
+      }
+    },
+    "interpretationLoss": "lossy",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "332774df22edbba74478f4ac545f4a340b8805d13a4ed88d7c3872d9e047f82e"
+}

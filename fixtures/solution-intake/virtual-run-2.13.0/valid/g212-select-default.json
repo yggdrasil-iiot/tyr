@@ -1,0 +1,292 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.13.0",
+  "id": "syn-v213.g212-select-default",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.12.0",
+      "id": "synthetic/g212/contract-select-default",
+      "version": "1.0.0",
+      "digest": "a3ea3fc2675c325ce685a538ff2f9916f22e469f5cf4fae2d892e10f0f57334d"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "last",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g212-idx": {
+            "value": {
+              "bytesHex": "0200"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c0": {
+            "value": {
+              "bytesHex": "6400"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c1": {
+            "value": {
+              "bytesHex": "c800"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c2": {
+            "value": {
+              "bytesHex": "2c01"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "300",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "losses": [],
+          "selections": [
+            {
+              "selector": "syn-g212-select-default/force",
+              "requestedIndex": 2,
+              "selectedIndex": 2,
+              "defaultUsed": false
+            }
+          ]
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "300",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "good",
+          "losses": [],
+          "warnings": [],
+          "selections": [
+            {
+              "selector": "syn-g212-select-default/force",
+              "requestedIndex": 2,
+              "selectedIndex": 2,
+              "defaultUsed": false
+            }
+          ]
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "past-last",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g212-idx": {
+            "value": {
+              "bytesHex": "0300"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c0": {
+            "value": {
+              "bytesHex": "6400"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c1": {
+            "value": {
+              "bytesHex": "c800"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c2": {
+            "value": {
+              "bytesHex": "2c01"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "100",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "losses": [],
+          "selections": [
+            {
+              "selector": "syn-g212-select-default/force",
+              "requestedIndex": 3,
+              "selectedIndex": 0,
+              "defaultUsed": true
+            }
+          ]
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "100",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "uncertain",
+          "losses": [],
+          "warnings": [
+            "selector.default-used"
+          ],
+          "selections": [
+            {
+              "selector": "syn-g212-select-default/force",
+              "requestedIndex": 3,
+              "selectedIndex": 0,
+              "defaultUsed": true
+            }
+          ]
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "negative",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g212-idx": {
+            "value": {
+              "bytesHex": "ffff"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c0": {
+            "value": {
+              "bytesHex": "6400"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c1": {
+            "value": {
+              "bytesHex": "c800"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g212-c2": {
+            "value": {
+              "bytesHex": "2c01"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "100",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "losses": [],
+          "selections": [
+            {
+              "selector": "syn-g212-select-default/force",
+              "requestedIndex": -1,
+              "selectedIndex": 0,
+              "defaultUsed": true
+            }
+          ]
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "100",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "uncertain",
+          "losses": [],
+          "warnings": [
+            "selector.default-used"
+          ],
+          "selections": [
+            {
+              "selector": "syn-g212-select-default/force",
+              "requestedIndex": -1,
+              "selectedIndex": 0,
+              "defaultUsed": true
+            }
+          ]
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 3,
+      "matched": 3,
+      "mismatched": 0,
+      "valueOutcomes": 3,
+      "blockedOutcomes": 0,
+      "lossyOutcomes": 0
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text",
+      "product-overflow",
+      "product-out-of-range-index",
+      "unselected-candidates"
+    ]
+  },
+  "digest": "2452ec2b0f1417eaa64017edfde969a7aae6227ed0678bf9ddb7deb442dac9fc"
+}

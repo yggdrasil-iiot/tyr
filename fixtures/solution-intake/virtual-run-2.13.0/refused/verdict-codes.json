@@ -1,0 +1,227 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.13.0",
+  "id": "syn-v213.v213-count-int",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.11.0",
+      "id": "synthetic/v213/contract-count-int",
+      "version": "1.0.0",
+      "digest": "7873aa1535763dc8a522dac1ccf53c262da03d7ea35c07e8f70adab503b4b991"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-low": {
+            "value": {
+              "bytesHex": "3412"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g211-high": {
+            "value": {
+              "bytesHex": "0100"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": 70196,
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "losses": [],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "70196",
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "good",
+          "losses": [],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "int32-max",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-low": {
+            "value": {
+              "bytesHex": "ffff"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g211-high": {
+            "value": {
+              "bytesHex": "ff7f"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": 2147483647,
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "losses": [],
+          "selections": []
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "2147483647",
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "good",
+          "losses": [],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "int32-max-plus-one",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-low": {
+            "value": {
+              "bytesHex": "0000"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g211-high": {
+            "value": {
+              "bytesHex": "0080"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked",
+          "codes": [
+            "mapping.input-invalid",
+            "value.overflow"
+          ]
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "value.overflow"
+          ],
+          "losses": [],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "max",
+        "evaluation": {
+          "at": "2026-12-19T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-g211-low": {
+            "value": {
+              "bytesHex": "ffff"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-g211-high": {
+            "value": {
+              "bytesHex": "ffff"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-19T00:00:00.500Z",
+            "serverTimestamp": "2026-12-19T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked",
+          "codes": [
+            "value.overflow"
+          ]
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "value.overflow"
+          ],
+          "losses": [],
+          "warnings": [],
+          "selections": []
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 4,
+      "matched": 4,
+      "mismatched": 0,
+      "valueOutcomes": 2,
+      "blockedOutcomes": 2,
+      "lossyOutcomes": 0
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text",
+      "product-overflow",
+      "product-out-of-range-index",
+      "unselected-candidates"
+    ]
+  },
+  "digest": "d2aaa6723131179820c5f5a61853ad991a638b1586119353382230f5e01207c6"
+}
