@@ -19,7 +19,7 @@ import interpretation_closure
 R = Path(__file__).resolve().parents[1]
 MIMIR = R/"vendor-contracts"/"mimir"/"interpretation"
 EDITOR = R/"editor-contracts"/"2.0.0"
-EDITOR_VERSIONS = ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0")  # schema registry only; check() takes no 2.3.0 or 2.4.0 document (see interpretation_contracts_23, _24)
+EDITOR_VERSIONS = ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0")  # schema registry only; check() takes no 2.3.0 to 2.5.0 document (see interpretation_contracts_23, _24, _25)
 SNAPSHOT_KINDS = {"source-bundle", "interpretation-profile", "interpretation-snapshot", "interpret-request", "interpret-result"}
 EDITOR_KINDS = {"review-decision", "endpoint-assessment", "conversion-plan"}
 TRANSFER_KINDS = {"review-transfer"}  # editor 2.1.0 (SI11); the 2.0.0 kinds stay on 2.0.0

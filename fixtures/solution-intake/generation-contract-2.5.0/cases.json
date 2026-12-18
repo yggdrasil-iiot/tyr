@@ -1,0 +1,77 @@
+{
+  "note": "Synthetic editor 2.5.0 generation-contract cases (template-application shape). Every case uses the snapshot set ../generation-contract-2.4.0/set, the decisions ../generation-contract-2.4.0/decisions.json, wire/manifest.json and no earlier context. Expected results are in oracle.json.",
+  "set": "../generation-contract-2.4.0/set",
+  "decisions": "../generation-contract-2.4.0/decisions.json",
+  "cases": [
+    {
+      "case": "drop",
+      "contract": "valid/drop.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "temp",
+      "contract": "valid/temp.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "version-2-4-0",
+      "contract": "../generation-contract-2.4.0/valid/drop.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "template-ref-mismatch",
+      "contract": "refused/template-ref-mismatch.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "materialization-drift",
+      "contract": "refused/materialization-drift.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "slot-incompatible",
+      "contract": "refused/slot-incompatible.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "template-bytes-changed",
+      "contract": "refused/template-bytes-changed.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "context-pins-standalone-model",
+      "contract": "refused/context-pins-standalone-model.json",
+      "context": "../generation-contract-2.4.0/contexts/press-drop.json"
+    },
+    {
+      "case": "prototype-mapping-id",
+      "contract": "refused/prototype-mapping-id.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "prototype-graph-id",
+      "contract": "refused/prototype-graph-id.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "member-path-other",
+      "contract": "refused/member-path-other.json",
+      "context": "contexts/press-drop.json"
+    },
+    {
+      "case": "direct-input-not-source-input",
+      "contract": "refused/direct-input-not-source-input.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "direct-input-binding-raw",
+      "contract": "refused/direct-input-binding-raw.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "loss-none-over-lossy",
+      "contract": "refused/loss-none-over-lossy.json",
+      "context": "contexts/press-drop.json"
+    }
+  ]
+}
