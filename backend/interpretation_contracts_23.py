@@ -18,7 +18,7 @@ from interpretation_intake import Violation
 
 R = Path(__file__).resolve().parents[1]
 VERSION = "2.3.0"
-KINDS = {"semantic-context"}
+KINDS = {"semantic-context", "generation-contract"}
 ENUM_FIELDS = ("workScope", "observation", "quantityCategory")
 TEXT_FIELDS = ("businessDefinition", "identityBasis", "period")
 VALIDITY_FIELDS = ("absent", "undefinedCode")
@@ -200,3 +200,163 @@ def check_semantic_context_23(context, wire, previous=()):
     if chain: raise Violation("context.previous-unexpected", chain[0]["id"])
     return {"memberId": member["memberId"], "semanticId": member["semanticId"], "businessStatus": business_status(context, member),
             "unconfirmed": unconfirmed(context), "changes": changes}
+
+
+# ---- GenerationContract 2.3.0: one shape, a mapping whose value is one solution-tag source ----
+
+SNAPSHOT_VERSIONS = ("1.1.0",)  # 1.0.0 marks no access or state, so a write or a state cannot be ruled out
+FACT_CLAIM_FIELD = {"valueType": "dataType", "unit": "unit", "transform": "scale"}
+POLICY_FIELDS = {"selection": set(), "condition": set(), "time": {"temporalPolicy"}, "error": {"invalidValuePolicy"}, "quality": {"temporalPolicy"}}
+CONDITION_ALLOWED = {"not-applicable", "unsupported"}
+
+
+def risky_contained(snapshot, endpoint, closure_nodes):
+    """Nodes the endpoint contains, outside the closure, that could change the value unseen: opaque, stateful or
+    state-unknown, owning a write or unknown-access edge, or carrying an unresolved item."""
+    b = snapshot["body"]; nodes = {n["nodeId"]: n for n in b["nativeNodes"]}
+    owns = {}
+    for e in b["referenceEdges"]: owns.setdefault(e["owner"]["nodeId"], []).append(e)
+    flagged = {u.get("nodeId") for u in b["unresolved"]} | {a for u in b["unresolved"] for a in u["affectedNodeIds"]}
+    def risky(n):
+        node = nodes[n]
+        return (node["kind"] == "opaque" or node.get("state") in ("stateful", "unknown") or n in flagged
+                or any(e.get("access") in ("write", "unknown") for e in owns.get(n, [])))
+    return sorted(n for n in ii._contained(snapshot, endpoint) - set(closure_nodes) if risky(n))
+
+
+def inbound_writes(snapshot, closure_nodes):
+    """Write edges anywhere in the snapshot that land on a closure node, or whose target is not resolved."""
+    inside = set(closure_nodes)
+    return sorted(e["edgeId"] for e in snapshot["body"]["referenceEdges"]
+                  if e.get("access") == "write" and (e["resolution"] != "resolved" or e["targetNodeId"] in inside))
+
+
+def _decided_about(ref, known, snapshot, node):
+    d = ii._decision(ref, known)
+    if (d["body"]["decision"], d["body"]["evidenceBasis"]) != ("confirm", "declared-by-reviewer"): raise Violation("editor.declaration-not-confirmed", d["id"])
+    if not ii._about(d, snapshot, node): raise Violation("editor.decision-endpoint-mismatch", d["id"])
+    return d
+
+
+def _unit_text(u): return u["code"] if u["status"] == "known" else u["status"]
+
+
+def check_generation_contract_23(contract, snapshot, bundle, profile, decisions, context, wire, previous_contexts=()):
+    """One 2.3.0 generation contract. Refuses with one code; otherwise returns the computed verdicts and blockers.
+
+    A valid contract can still be blocked: it records what is unknown, unsupported or lossy instead of hiding it.
+    Nothing here runs the mapping, a preview or a virtual case, so virtual equivalence is always not-run."""
+    _own(contract); b = contract["body"]
+    if not isinstance(snapshot, dict) or snapshot.get("contractVersion") not in SNAPSHOT_VERSIONS:
+        raise Violation("editor.snapshot-version-unsupported", str(snapshot.get("contractVersion") if isinstance(snapshot, dict) else None))
+    ii.check_pinned(snapshot, bundle, profile); ii.check_decisions(decisions, snapshot)
+    ii._ref(b["snapshotRef"], snapshot, "pin.snapshot-mismatch"); ii._ref(b["bundleRef"], bundle, "pin.bundle-mismatch"); ii._ref(b["profileRef"], profile, "pin.profile-mismatch")
+    r = b["semanticContextRef"]
+    if not isinstance(context, dict) or [r[k] for k in ("kind", "contractVersion", "id", "version", "digest")] != [context.get(k) for k in ("kind", "contractVersion", "id", "version", "digest")]:
+        raise Violation("pin.semantic-context-mismatch", r["id"])
+    meaning = check_semantic_context_23(context, wire, previous_contexts)
+
+    sb = snapshot["body"]; nodes = {n["nodeId"]: n for n in sb["nativeNodes"]}; claims = {c["claimId"]: c for c in sb["claims"]}
+    endpoint = b["endpoint"]["nativeNodeId"]
+    if endpoint not in nodes: raise Violation("editor.target-missing", endpoint)
+    node = nodes[endpoint]; key = (node["namespace"], node["nativeId"])
+    if b["endpoint"]["nodeKey"] != {"namespace": key[0], "nativeId": key[1]}: raise Violation("editor.node-key-mismatch", endpoint)
+    if sum((n["namespace"], n["nativeId"]) == key for n in nodes.values()) > 1: raise Violation("editor.native-key-ambiguous", endpoint)
+    computed = ii.interpretation_closure.closure(snapshot, endpoint, profile["body"]["limits"]["maxReferenceDepth"])
+    c = b["closure"]
+    if (sorted(c["nodeIds"]), sorted(c["edgeIds"])) != (computed["nodeIds"], computed["edgeIds"]): raise Violation("editor.closure-mismatch", endpoint)
+    if c["digest"] != ii.closure_digest(snapshot["digest"], endpoint, c["nodeIds"], c["edgeIds"]): raise Violation("editor.closure-digest-mismatch", endpoint)
+    if b["captureScope"] != sb["coverage"]["capture"]: raise Violation("editor.capture-mismatch", b["captureScope"])
+    pairs = lambda xs: sorted((x["unresolvedId"], x["relation"]) for x in xs)
+    if pairs(b["exclusions"]) != pairs(ii.exclusions(snapshot, computed, endpoint)): raise Violation("editor.exclusions-mismatch", endpoint)
+    inside = set(computed["nodeIds"])
+
+    a = b["assembly"]; cb = context["body"]
+    if (a["semanticDefinition"], a["memberPath"]) != (cb["semanticDefinition"], cb["memberPath"]): raise Violation("pin.semantic-context-mismatch", "semanticDefinition/memberPath")
+    src, semantic, target, mapping_set = (wire_document(a[k], wire) for k in ("sourceDefinition", "semanticDefinition", "targetInstance", "mappingSet"))
+    if (src["sourceKind"], src["access"]["kind"], src["rawRepresentation"]["mode"]) != ("solution-tag", "solution-tag", "typed"):
+        raise Violation("editor.assembly-shape-unsupported", src["sourceKind"])
+    found = [m for m in mapping_set["mappings"] if m["mappingId"] == a["mappingId"]]
+    if len(found) != 1: raise Violation("wire.mapping-missing", a["mappingId"])
+    m = found[0]
+    if m["valueRef"] != {"kind": "source", "sourceRef": {"id": src["id"], "version": src["version"]}}: raise Violation("wire.mapping-source-mismatch", a["mappingId"])
+    if m["memberPath"] != a["memberPath"]: raise Violation("wire.member-path-mismatch", a["mappingId"])
+    if mapping_set["targetInstanceRef"] != {"id": target["id"], "version": target["version"]}: raise Violation("wire.target-mismatch", mapping_set["id"])
+    if target["semanticDefinitionRef"] != {"id": semantic["id"], "version": semantic["version"]}: raise Violation("wire.target-mismatch", target["id"])
+    if len({src["equipmentInstanceId"], target["equipmentInstanceId"], mapping_set["equipmentInstanceId"]}) != 1: raise Violation("wire.equipment-mismatch", src["id"])
+    if src["access"]["tagPath"] != node["nativeId"]: raise Violation("wire.tag-path-mismatch", src["access"]["tagPath"])
+    if not any(s["product"] == src["access"]["solutionName"] and src["access"]["solutionVersion"] in s["versions"] for s in profile["body"]["supports"]):
+        raise Violation("wire.solution-unsupported", src["access"]["solutionName"])
+    if src["status"] != "ready": raise Violation("wire.source-not-ready", src["id"])
+    member = resolve_member(semantic, a["memberPath"])
+
+    known = {d["digest"]: d for d in decisions}
+    wire_value = {"valueType": src["rawRepresentation"]["valueType"], "unit": _unit_text(m["outputUnit"]), "transform": ii.jcs(m["transform"])}
+    facts = {}
+    for f in b["valueFacts"]:
+        if f["field"] in facts: raise Violation("editor.value-fact-duplicate", f["field"])
+        facts[f["field"]] = f
+    if set(facts) != set(FACT_CLAIM_FIELD): raise Violation("editor.value-fact-missing", ",".join(sorted(set(FACT_CLAIM_FIELD) - set(facts))))
+    considered_subjects = set()
+    for field in sorted(FACT_CLAIM_FIELD):
+        f = facts[field]
+        if f["wireValue"] != wire_value[field]: raise Violation("editor.value-fact-wire-mismatch", field)
+        expected = sorted(i for i, cl in claims.items() if cl["status"] == "asserted" and cl["subject"]["nodeId"] in inside and cl["subject"]["field"] == FACT_CLAIM_FIELD[field])
+        if sorted(f["claimsConsidered"]) != expected or len(set(f["claimsConsidered"])) != len(f["claimsConsidered"]): raise Violation("editor.claims-unaccounted", field)
+        considered_subjects |= {claims[i]["subject"]["nodeId"] for i in expected}
+        if "claimIds" in f["basis"]:
+            ids = f["basis"]["claimIds"]
+            if (field == "transform" or not set(ids) <= set(expected) or len({claims[i]["value"] for i in expected}) != 1
+                    or claims[ids[0]]["value"] != f["wireValue"]): raise Violation("editor.value-fact-basis-invalid", field)
+        else: _decided_about(f["basis"]["decisionRef"], known, snapshot, endpoint)
+    if any(claims[i]["subject"]["nodeId"] == endpoint for i in facts["transform"]["claimsConsidered"]):
+        if src["inputStage"] != "already-engineered" or any(t["op"] == "linear" for t in m["transform"]): raise Violation("editor.scale-applied-twice", endpoint)
+
+    accounts = [x["nodeId"] for x in b["nodeAccounts"]]
+    if sorted(accounts) != sorted(inside - {endpoint}) or len(set(accounts)) != len(accounts): raise Violation("editor.node-accounts-mismatch", endpoint)
+    for x in b["nodeAccounts"]:
+        if x["account"] == "claim-considered" and x["nodeId"] not in considered_subjects: raise Violation("editor.node-account-invalid", x["nodeId"])
+
+    risky = risky_contained(snapshot, endpoint, inside); listed = [x["nodeId"] for x in b["containedNodes"]]
+    if sorted(listed) != risky or len(set(listed)) != len(listed): raise Violation("editor.contained-mismatch", endpoint)
+    for x in b["containedNodes"]:
+        if x["involvement"] != "not-in-value": continue
+        if "decisionRef" not in x: raise Violation("editor.contained-claim-invalid", x["nodeId"])
+        _decided_about(x["decisionRef"], known, snapshot, x["nodeId"])
+        for e in sb["referenceEdges"]:
+            if e["owner"]["nodeId"] == x["nodeId"] and e.get("access") == "write" and (e["resolution"] != "resolved" or e["targetNodeId"] in inside):
+                raise Violation("editor.contained-claim-invalid", x["nodeId"])
+    writes = inbound_writes(snapshot, inside)
+    if sorted(b["inboundWrites"]) != writes or len(set(b["inboundWrites"])) != len(b["inboundWrites"]): raise Violation("editor.inbound-writes-mismatch", endpoint)
+
+    for name, p in b["policies"].items():
+        if name == "selection" and p["status"] != "not-applicable": raise Violation("editor.policy-invalid", name)
+        if name == "condition" and p["status"] not in CONDITION_ALLOWED: raise Violation("editor.policy-invalid", name)
+        if p["status"] == "referenced":
+            if p["field"] not in POLICY_FIELDS[name]: raise Violation("editor.policy-invalid", name)
+            if p["field"] not in m: raise Violation("editor.policy-reference-missing", name)
+
+    fit = b["businessFit"]
+    if fit["status"] != "unknown":
+        if "decisionRef" not in fit: raise Violation("editor.business-fit-overclaimed", fit["status"])
+        if fit["status"] == "confirmed": _decided_about(fit["decisionRef"], known, snapshot, endpoint)
+        else:
+            d = ii._decision(fit["decisionRef"], known)
+            if not ii._about(d, snapshot, endpoint): raise Violation("editor.decision-endpoint-mismatch", d["id"])
+    if fit["status"] == "confirmed" and meaning["businessStatus"] != "confirmed": raise Violation("editor.business-fit-overclaimed", meaning["businessStatus"])
+
+    static = {"type": ("match" if src["rawRepresentation"]["valueType"] == member["valueType"] else "mismatch") if not m["transform"] else "not-checked",
+              "unit": "match" if m["outputUnit"] == member["unit"] else "mismatch"}
+    blockers = [f"closure:{x['code']}:{x['ref']}" for x in computed["reasons"]]
+    blockers += [f"{k}:{ref}" for k, ref in ii.interpretation_closure.conversion_blockers(computed)]
+    blockers += [f"contained:{x['involvement']}:{x['nodeId']}" for x in b["containedNodes"] if x["involvement"] != "not-in-value"]
+    blockers += [f"inbound-write:{e}" for e in writes]
+    blockers += [f"node-not-represented:{x['nodeId']}" for x in b["nodeAccounts"] if x["account"] == "not-represented"]
+    blockers += [f"policy:{n}:{p['status']}" for n, p in sorted(b["policies"].items()) if p["status"] in ("unsupported", "unknown")]
+    blockers += [f"static-fit:{k}:{v}" for k, v in sorted(static.items()) if v == "mismatch"]
+    if b["interpretationLoss"] == "none" and blockers: raise Violation("editor.loss-overclaimed", blockers[0])
+    if fit["status"] != "confirmed": blockers.append(f"business-fit:{fit['status']}")
+    if b["interpretationLoss"] != "none": blockers.append(f"interpretation-loss:{b['interpretationLoss']}")
+    blockers.append("virtual-equivalence-not-run")
+    return {"closure": computed["completeness"], "staticFit": static, "businessContextFit": fit["status"], "contextStatus": meaning["businessStatus"],
+            "interpretationLoss": b["interpretationLoss"], "virtualEquivalence": "not-run", "blockers": blockers}

@@ -11,8 +11,8 @@
 MVP-PLAN 단계 A의 `SemanticContextContract`/`GenerationContract` 항목은 PR 세 건으로 나누어 진행한다.
 
 1. 이번 작업: 의미 문맥.
-2. 매핑 조립 생성 계약(`source-definition`, `semantic-definition`, `target-instance`, `mapping-set`, `value-graph`).
-3. 템플릿과 레코드 조립 생성 계약(`mapping-template`, `template-application`, `record-mapping` 2.20~2.22).
+2. 매핑 조립 생성 계약(`source-definition`, `semantic-definition`, `target-instance`, `mapping-set`): [P4-F 2.3.0 생성 계약](P4-F-GENERATION-2.3.0.md).
+3. 그래프, 템플릿, 레코드 조립 생성 계약(`value-graph`, `mapping-template`, `template-application`, `record-mapping`).
 
 이 항목은 세 번째 PR을 병합한 뒤에 체크한다. 별도 AI 검토자 두 명의 읽기 전용 설계 검토에서 snapshot에 묶이지 않는 문맥, 인라인 확인 기록, wire 파일의 바이트 단위 검사, 2.2.0을 그대로 두는 별도 진입점, 선언 대신 검사기가 계산하는 검사 결과라는 방향에 합의했다.
 
