@@ -173,11 +173,11 @@ ConvertPlanRequest는 선택 endpoint, 고정된 snapshot/closure, 목적지 설
 
 ## 9 저장·버전·Bifrost 호환성
 
-**이번 변경은 문서만이며 DB·Schema·코드·fixture를 바꾸지 않는다.** 기존 workspaceVersion2.0과 imports2.6/2.14, 모든 기존 API·proposal builder·Bifrost 계약을 그대로 둔다. 현재 workspace validator는 허용된 컬렉션 외 필드를 거부하므로 임의 interpretation 필드를 추가하지 않는다.
+이 절을 처음 쓸 때는 문서만 다루는 변경이었다. 그 뒤 D0에서 선택형 workspace 구역 `interpretationAdoptions`와 workspace DB의 근거 테이블 두 개를 추가했고, B1a에서 별도 sidecar 파일을 더했다. D0의 2.28.0 제출 경로를 빼면 기존 `workspaceVersion` 2.0, 2.6/2.14 반입, 기존 API, 제안 빌더, Bifrost 계약은 그대로 유지된다. 현재 상태는 [B1a sidecar](P4-F-B1A-SIDECAR.md)를 참고한다.
 
 원본 bytes는 기본적으로 Tyr로 넘기지 않는다. 스냅샷 패키지는 manifest와 hash만 담고, 원문 위치 표시에 필요한 원본은 비밀 값을 제거한 비식별 사본을 별도 artifact로 선택해 받는다. 비식별 사본의 보존을 원본 전체 보존으로 표시하지 않는다(§4).
 
-첫 저장 구현은 opt-in **별도 sidecar SQLite** `<workspace-stem>.interpretations.sqlite3`를 계획한다. Mimir에서 **수신한** SourceBundle manifest/snapshot과 Tyr의 decision/assessment/plan 및 안전한 locator 인덱스를 이 DB에 보관하며(가져올 때 hash·pin을 재검증한다) workspace 식별/당시 revision·hash와 결합한다. sidecar 내부 table/schema 버전은 A/B에서 확정한다. 기존 SQLite를 여는 것만으로 파일 생성·DDL·body/revision 변경을 하지 않는다. 사용자가 기능을 시작할 때 생성하고 구 편집기는 sidecar를 읽거나 삭제하지 않는다. 새 sidecar 버전도 명시 migration/backup/CAS를 사용한다.
+첫 저장 구현은 opt-in **별도 sidecar SQLite** `<workspace-stem>.interpretations.sqlite3`를 계획한다. Mimir에서 **수신한** SourceBundle manifest/snapshot과 Tyr의 decision/assessment/plan 및 안전한 locator 인덱스를 이 DB에 보관하며(가져올 때 hash·pin을 재검증한다) workspace 식별/당시 revision·hash와 결합한다. sidecar 내부 table/schema 버전은 A/B에서 확정한다. 기존 SQLite를 여는 것만으로 파일 생성·DDL·body/revision 변경을 하지 않는다. 사용자가 기능을 시작할 때 생성하고 구 편집기는 sidecar를 읽거나 삭제하지 않는다. 새 sidecar 버전도 명시 migration/backup/CAS를 사용한다. B1a에서는 snapshot 묶음만 담는 schema 버전 1과 경로 연결 방식을 확정했다. 검토 판단, 평가, 백업·복원은 schema 버전 2에서 들어오며, 그 이유는 [B1a sidecar](P4-F-B1A-SIDECAR.md)에 정리했다.
 
 sidecar 읽기/실패가 기존 작성 기능을 막지 않는다. 원본/관측은 불변이며 결정은 추가 이력, 인덱스는 재생성 가능하다. 메모리 preview와 승인 증거를 섞지 않는다. snapshot·검토·전환 plan은 각각 revision/hash를 재검사한다.
 

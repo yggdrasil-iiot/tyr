@@ -3,8 +3,10 @@
 D0 interim storage. The adoption's authority is the workspace CAS: one Store.save writes the generated wire documents,
 appends an immutable record to the opt-in workspace section `interpretationAdoptions`, and, in the same SQLite
 transaction, stores the evidence bytes (the three Mimir documents as received, the external input manifest, the
-editor documents and the oracle result) in tables of the same database. P4-F B moves this to a sidecar; nothing here
-checks a B item. A database that never adopts gets no table and no section.
+editor documents and the oracle result) in tables of the same database. This stays here in P4-F B: the design
+(docs/P4-F-SOLUTION-INTERPRETATION.md section 9) copies and pins adoption evidence inside the workspace transaction,
+and the B sidecar (interpretation_sidecar) holds documents under review, never adoption evidence. STORAGE keeps its
+value, which is part of the stored immutable records. A database that never adopts gets no table and no section.
 
 Input: the bytes actually received, never a parsed copy. The plan and its companions are checked again here with
 interpretation_intake.check_plan_d0 (status candidate required) and the external input manifest against the

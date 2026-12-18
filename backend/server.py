@@ -42,6 +42,7 @@ import broadcast_preview
 import mixed_object_authoring
 import expression_authoring
 import interpretation_adoption
+import interpretation_sidecar
 import pov_evaluation
 
 EMPTY = {"equipment": [], "connections": [], "sources": [], "semantics": [], "mappings": []}
@@ -345,6 +346,7 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
                 if self.path == "/api/expressions":return self.reply(200,expression_authoring.listing(store))
                 if self.path == "/api/semantic-catalog":return self.reply(200,semantic_catalog.report(store,publication_adapter))
                 if self.path == "/api/submissions":return self.reply(200,publication.listing(store,publication_adapter))
+                if self.path == "/api/interpretations":return self.reply(200,interpretation_sidecar.status(store.path))
                 assets = {"/empty-start.js": ("empty-start.js","text/javascript; charset=utf-8"),"/hierarchy.js": ("hierarchy.js","text/javascript; charset=utf-8"),"/command-binding.js": ("command-binding.js","text/javascript; charset=utf-8"),"/attribution-rule.js": ("attribution-rule.js","text/javascript; charset=utf-8"),"/operator-ux.js": ("operator-ux.js","text/javascript; charset=utf-8"), "/workflow.js": ("workflow.js","text/javascript; charset=utf-8"),"/result-schemas.js": ("result-schemas.js","text/javascript; charset=utf-8"),"/broadcast.js": ("broadcast.js","text/javascript; charset=utf-8"),"/mixed-objects.js": ("mixed-objects.js","text/javascript; charset=utf-8"),"/records.js": ("records.js","text/javascript; charset=utf-8"),"/templates.js": ("templates.js","text/javascript; charset=utf-8"),"/lifecycle.js": ("lifecycle.js","text/javascript; charset=utf-8"),"/expressions.js": ("expressions.js","text/javascript; charset=utf-8"),"/pov.js": ("pov.js","text/javascript; charset=utf-8"),"/structures.js": ("structures.js","text/javascript; charset=utf-8"),"/views.js": ("views.js","text/javascript; charset=utf-8"),"/publication.js": ("publication.js","text/javascript; charset=utf-8"),"/review.js": ("review.js", "text/javascript; charset=utf-8"),"/mixed.js": ("mixed.js", "text/javascript; charset=utf-8"),"/imports.js": ("imports.js", "text/javascript; charset=utf-8"),"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"), "/v2.js": ("v2.js", "text/javascript; charset=utf-8"), "/preview.js": ("preview.js", "text/javascript; charset=utf-8"), "/quality.js": ("quality.js", "text/javascript; charset=utf-8"), "/arrays.js": ("arrays.js", "text/javascript; charset=utf-8"), "/style.css": ("style.css", "text/css; charset=utf-8")}
                 if self.path in assets:
                     name, mime = assets[self.path]
@@ -355,7 +357,7 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
         def do_PUT(self):
             if not self.origin_ok() or self.headers.get("X-Tyr-Editor") != "1":
                 return self.reply(403, {"error": "Local editor request required"})
-            if self.path not in ("/api/equipment-hierarchy-plan","/api/equipment-hierarchy-apply","/api/command-binding-plan","/api/command-binding-apply","/api/attribution-rule-plan","/api/attribution-rule-apply","/api/server-certificate-import","/api/result-schema-plan","/api/result-schema-apply","/api/broadcast-compose","/api/broadcast-preview","/api/broadcast-scenarios","/api/mixed-object-compose","/api/mixed-object-apply","/api/record-compose","/api/record-plan","/api/record-apply","/api/record-preview","/api/record-scenarios","/api/template-capture","/api/template-save","/api/template-choices","/api/template-plan","/api/template-apply","/api/semantic-lifecycle-apply","/api/expression-compile","/api/expression-apply","/api/workspace","/api/migrate","/api/preview","/api/logical-preview","/api/scenarios","/api/array-index","/api/import-review","/api/import-adopt-reviewed","/api/import-merge-preview","/api/import-merge-apply","/api/import-preview","/api/import-apply","/api/review-baselines","/api/review-diff","/api/reviews","/api/interpretation-adoption","/api/submissions","/api/submission-refresh","/api/submission-download","/api/submission-maintenance","/api/pov-template","/api/pov-evaluate"):
+            if self.path not in ("/api/equipment-hierarchy-plan","/api/equipment-hierarchy-apply","/api/command-binding-plan","/api/command-binding-apply","/api/attribution-rule-plan","/api/attribution-rule-apply","/api/server-certificate-import","/api/result-schema-plan","/api/result-schema-apply","/api/broadcast-compose","/api/broadcast-preview","/api/broadcast-scenarios","/api/mixed-object-compose","/api/mixed-object-apply","/api/record-compose","/api/record-plan","/api/record-apply","/api/record-preview","/api/record-scenarios","/api/template-capture","/api/template-save","/api/template-choices","/api/template-plan","/api/template-apply","/api/semantic-lifecycle-apply","/api/expression-compile","/api/expression-apply","/api/workspace","/api/migrate","/api/preview","/api/logical-preview","/api/scenarios","/api/array-index","/api/import-review","/api/import-adopt-reviewed","/api/import-merge-preview","/api/import-merge-apply","/api/import-preview","/api/import-apply","/api/review-baselines","/api/review-diff","/api/reviews","/api/interpretation-adoption","/api/interpretations-start","/api/interpretations-import","/api/submissions","/api/submission-refresh","/api/submission-download","/api/submission-maintenance","/api/pov-template","/api/pov-evaluate"):
                 return self.reply(404, {"error": "Not found"})
             try:
                 length = int(self.headers.get("Content-Length", "-1"))
@@ -404,6 +406,8 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
                     if self.path=="/api/pov-template":return self.reply(200,dict(pov_evaluation.template(snap["workspace"],value["mappingSetIds"]),revision=snap["revision"],persisted=False))
                     return self.reply(200,pov_evaluation.evaluate(snap["workspace"],value["pack"],snap["revision"]))
                 if self.path=="/api/interpretation-adoption":return self.reply(200,interpretation_adoption.adopt(store,value,Conflict))
+                if self.path=="/api/interpretations-start":return self.reply(200,interpretation_sidecar.start(store,value))
+                if self.path=="/api/interpretations-import":return self.reply(200,interpretation_sidecar.import_set(store,value))
                 if self.path=="/api/submissions":return self.reply(200,publication.export(store,value,Conflict,build_package,publication_adapter))
                 if self.path=="/api/submission-refresh":return self.reply(200,publication.refresh(store,value,Conflict,publication_adapter))
                 if self.path=="/api/submission-maintenance":return self.reply(200,publication.maintenance(store,value))
@@ -491,6 +495,8 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
                     return self.reply(200,store.migrate(value["revision"],value["assignments"]))
                 exact(value, ("revision", "workspace"), "request")
                 return self.reply(200, store.save(value["revision"], value["workspace"]))
+            except interpretation_sidecar.Refused as e:
+                return self.reply(e.status, {"error": str(e), "code": e.code})
             except Conflict as e:
                 return self.reply(409, {"error": str(e)})
             except (Invalid, ValueError, TypeError, KeyError, UnicodeError, RecursionError) as e:
