@@ -1,0 +1,24 @@
+{
+  "about": "Exploration requests for RULES.md. Each case starts from a fresh, empty workspace database, starts the sidecar and runs its setup steps (as defined by ../sidecar-1 and ../sidecar-2), then the explore requests. 'set' names a snapshot set of 'sets' (paths relative to fixtures/solution-intake); 'doc' names a file of ../sidecar-2. A request's 'snapshot' names the set whose snapshot digest is sent. Harness 'tamper-set' changes one byte of the stored snapshot bytes of the first set; 'tamper-decision' changes one byte of the stored bytes of the first decision of the first set.",
+  "sets": {
+    "closure-c": "closure-1.1.0/closure-c",
+    "kepware": "synthetic-1.1.0/synthetic-kepware-like",
+    "pio": "synthetic-1.1.0/synthetic-pio-like",
+    "mimir-pio": "mimir-1.1.0/valid/pio-like"
+  },
+  "cases": [
+    {"id": "closure-c-overview", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c"}]},
+    {"id": "closure-c-read", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c", "endpoint": "n.c-read"}]},
+    {"id": "closure-c-chain", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c", "endpoint": "n.c-chain"}]},
+    {"id": "closure-c-vague", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c", "endpoint": "n.c-vague"}]},
+    {"id": "closure-c-out", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c", "endpoint": "n.c-out"}]},
+    {"id": "closure-c-blind", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c", "endpoint": "n.c-blind"}]},
+    {"id": "kepware-reviewed", "setup": [{"import": "kepware"}, {"decision": "decisions/d1.json"}, {"decision": "decisions/d2.json"}, {"decision": "decisions/d3.json"}, {"decision": "decisions/d4.json"}, {"assessment": "assessments/a1.json"}, {"assessment": "assessments/a2.json"}], "requests": [{"snapshot": "kepware", "endpoint": "n.k-d1-speed"}, {"snapshot": "kepware", "endpoint": "n.k-d2-speed"}]},
+    {"id": "kepware-review-damaged", "setup": [{"import": "kepware"}, {"decision": "decisions/d1.json"}, {"assessment": "assessments/a1.json"}, {"harness": "tamper-decision"}], "requests": [{"snapshot": "kepware", "endpoint": "n.k-d1-speed"}]},
+    {"id": "endpoint-unknown", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c", "endpoint": "n.nowhere"}]},
+    {"id": "set-unknown", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "pio"}]},
+    {"id": "set-damaged", "setup": [{"import": "closure-c"}, {"harness": "tamper-set"}], "requests": [{"snapshot": "closure-c"}]},
+    {"id": "mimir-pio-tempavg", "setup": [{"import": "mimir-pio"}], "requests": [{"snapshot": "mimir-pio", "endpoint": "n.line1-tempavg"}, {"snapshot": "mimir-pio"}]},
+    {"id": "bad-request", "setup": [{"import": "closure-c"}], "requests": [{"snapshot": "closure-c", "extra": "x"}]}
+  ]
+}
