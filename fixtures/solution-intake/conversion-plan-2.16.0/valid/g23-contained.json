@@ -1,0 +1,93 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g23-contained",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.3.0",
+      "id": "synthetic/gc23/contract-mode",
+      "version": "1.0.0",
+      "digest": "dc4e5a5b76d0dcc188a8c46a901dd8ee04f631365f24cc47de3229b509a66faf"
+    },
+    "run": null,
+    "basis": {
+      "resultDigest": "0aeb4958d4002ad9c873cdcd69cee5f1c629681559e278ac55e8845b897113d9",
+      "workspace": null
+    },
+    "target": {
+      "shape": "mapping",
+      "sourceDefinition": {
+        "kind": "source-definition",
+        "id": "syn-l1-mode",
+        "version": "1.0.0",
+        "sha256": "bcf4271b3e45776da69ee8952644d15ea19af67fa07a26ba8c67bd800e062a46"
+      },
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-pio-line1-model",
+        "version": "1.0.0",
+        "sha256": "7052d3e284080703b38861de37fdb799577c167162e681d3996de36f01195a21"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-pio-line1",
+        "version": "1.0.0",
+        "sha256": "b9ff1323d87bd349853d9a7d1e98ea988bf4e0c6292bc0f0ab47a34b0a5ecfb1"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-pio-line1-mapping",
+        "version": "1.0.0",
+        "sha256": "b195a9b2ca27355174a4a811cbdcb18b715c43ac914a4f1309f6c92f9ce73b09"
+      },
+      "mappingId": "mode",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "mode"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "blocked",
+        "reasons": [
+          "contained:in-value:n.p-mode-script"
+        ]
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "interpretation-loss:unknown"
+        ]
+      },
+      "virtualTest": {
+        "status": "not-run",
+        "reasons": [
+          "virtual-equivalence-not-run"
+        ]
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "contained:in-value:n.p-mode-script",
+      "interpretation-loss:unknown",
+      "virtual-equivalence-not-run"
+    ]
+  },
+  "digest": "26c8ee1618401d947ce519bdfff1d354c5e4a95fe4fb59ec371791b187f3fb5a"
+}

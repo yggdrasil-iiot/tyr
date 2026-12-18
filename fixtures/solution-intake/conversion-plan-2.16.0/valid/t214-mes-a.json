@@ -1,0 +1,64 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-t214-mes-a",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "object-template",
+      "contractVersion": "2.14.0",
+      "id": "syn-t214.mes-a",
+      "version": "1.0.0",
+      "digest": "f09aa928c0d774197625f62bb3e0168fe895bb6e1b25c2e0019a3c73f26b3296"
+    },
+    "run": null,
+    "basis": {
+      "resultDigest": "fedfa976c083ea02731295c114700ae0e2b9d78539861b7ec33c295c86422eb9",
+      "workspace": null
+    },
+    "target": null,
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "interpreted",
+        "reasons": []
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "editor-only:condition-rule",
+          "editor-only:object-template",
+          "editor-only:record-context"
+        ]
+      },
+      "virtualTest": {
+        "status": "not-run",
+        "reasons": [
+          "virtual-equivalence-not-run"
+        ]
+      },
+      "meaning": {
+        "status": "unknown",
+        "reasons": [
+          "business-fit:unknown"
+        ]
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "business-fit:unknown",
+      "editor-only:condition-rule",
+      "editor-only:object-template",
+      "editor-only:record-context",
+      "virtual-equivalence-not-run"
+    ]
+  },
+  "digest": "01837a945f4ad00c7e01edffdd7cd279bf358204831f3f2589902362809fcc04"
+}

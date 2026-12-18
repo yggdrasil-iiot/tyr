@@ -1,0 +1,180 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g26-drop",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.6.0",
+      "id": "synthetic/gc26/contract-drop",
+      "version": "1.0.0",
+      "digest": "0dcf879ee39e283e8895f4644ea0364fb8fcbed4ea3b297f4fd96d12457a28cb"
+    },
+    "run": null,
+    "basis": {
+      "resultDigest": "c7537038d47e4839f129649de7c4778105758568e1bfc27bc65cc0b70ee37d59",
+      "workspace": null
+    },
+    "target": {
+      "shape": "record-mapping",
+      "recordMapping": {
+        "kind": "record-mapping",
+        "id": "syn-calc-record",
+        "version": "1.0.0",
+        "sha256": "7557c34c5b9f3c190915a48c52afb804b62676ec150c9e7c47436558a0a40c38"
+      },
+      "template": {
+        "kind": "mapping-template",
+        "id": "syn-calc-record-kit",
+        "version": "1.0.0",
+        "sha256": "1754c7027aea821333b89362b972c27a3b8954b6faa9b389b514b70be1623f9e"
+      },
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-calc-record-model",
+        "version": "1.0.0",
+        "sha256": "028f2c721d4ef4d04942ef16e20cb3105b8ad1fca6bfadf3df994b320772df29"
+      },
+      "mappingId": "reuse-record-86c0dd229582d71ccab39170-be26759d468a8",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "press-drop"
+        }
+      ],
+      "memberAccounts": [
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-b4509c19b2ecd",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "temp"
+            }
+          ],
+          "class": "common-solution-tag",
+          "commonSources": [
+            "syn-c-temp"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-b7dfc2e801b69",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "gap"
+            }
+          ],
+          "class": "mixed",
+          "commonSources": [
+            "syn-c-press-in"
+          ],
+          "rowFields": [
+            "target"
+          ]
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bac2da24f7c00",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "target"
+            }
+          ],
+          "class": "row",
+          "commonSources": [],
+          "rowFields": [
+            "target"
+          ]
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bd6ea5358d3d6",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "plc-press"
+            }
+          ],
+          "class": "common-other",
+          "commonSources": [
+            "syn-c-plc-press"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-be26759d468a8",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "press-drop"
+            }
+          ],
+          "class": "common-solution-tag",
+          "commonSources": [
+            "syn-c-press-in",
+            "syn-c-press-out"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bf93caca65abc",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "baseline"
+            }
+          ],
+          "class": "common-other",
+          "commonSources": [
+            "syn-c-baseline"
+          ],
+          "rowFields": []
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "blocked",
+        "reasons": [
+          "node-not-represented:n.c-filter"
+        ]
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "interpretation-loss:lossy",
+          "record-object-context-not-checked",
+          "record-selection-origin-unverified"
+        ]
+      },
+      "virtualTest": {
+        "status": "not-run",
+        "reasons": [
+          "virtual-equivalence-not-run"
+        ]
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "interpretation-loss:lossy",
+      "node-not-represented:n.c-filter",
+      "record-object-context-not-checked",
+      "record-selection-origin-unverified",
+      "virtual-equivalence-not-run"
+    ]
+  },
+  "digest": "aacbbe4f580cf2acf6c5d5ad93dc33b9b2b75f8bda797012309ff28460e413ce"
+}

@@ -1,0 +1,474 @@
+{
+  "about": "Cases for editor 2.16.0 conversion plans. `given` names the documents as they are now: a generation contract case of its own fixture folder (with `context` replacing its context `extraWire` adding one wire document no contract pins, `editReason` appending \" (edited)\" to the reason of the contract's first claim account and `editRun` setting the expected value of the run's first case to \"0\", each restamped) or the C3a template with its parts, and the virtual run, if any. Expected results are in oracle.json.",
+  "cases": [
+    {
+      "id": "valid-g211-recipe-a-run",
+      "plan": "valid/g211-recipe-a-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "valid-g211-recipe-a",
+      "plan": "valid/g211-recipe-a.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": null
+      }
+    },
+    {
+      "id": "valid-g211-recipe-b",
+      "plan": "valid/g211-recipe-b.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-b",
+        "run": null
+      }
+    },
+    {
+      "id": "valid-g211-count-run",
+      "plan": "valid/g211-count-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "count",
+        "run": "virtual-run-2.13.0/valid/g211-count.json"
+      }
+    },
+    {
+      "id": "valid-g211-count",
+      "plan": "valid/g211-count.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "count",
+        "run": null
+      }
+    },
+    {
+      "id": "valid-g211-temp-scaled-run",
+      "plan": "valid/g211-temp-scaled-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "temp-scaled",
+        "run": "virtual-run-2.13.0/valid/g211-temp-scaled.json"
+      }
+    },
+    {
+      "id": "valid-g212-select-run",
+      "plan": "valid/g212-select-run.json",
+      "given": {
+        "folder": "generation-contract-2.12.0",
+        "case": "select",
+        "run": "virtual-run-2.13.0/valid/g212-select.json"
+      }
+    },
+    {
+      "id": "valid-g23-temp-run",
+      "plan": "valid/g23-temp-run.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "temp",
+        "run": "virtual-run-2.10.0/valid/g23-temp.json"
+      }
+    },
+    {
+      "id": "valid-g23-speed-run",
+      "plan": "valid/g23-speed-run.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "speed",
+        "run": "virtual-run-2.10.0/valid/g23-speed.json"
+      }
+    },
+    {
+      "id": "valid-g23-reset",
+      "plan": "valid/g23-reset.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "reset",
+        "run": null
+      }
+    },
+    {
+      "id": "valid-g23-contained",
+      "plan": "valid/g23-contained.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "contained-in-value",
+        "run": null
+      }
+    },
+    {
+      "id": "valid-g24-temp-failed",
+      "plan": "valid/g24-temp-failed.json",
+      "given": {
+        "folder": "generation-contract-2.4.0",
+        "case": "temp",
+        "run": "virtual-run-2.10.0/valid/g24-temp.json"
+      }
+    },
+    {
+      "id": "valid-g26-drop",
+      "plan": "valid/g26-drop.json",
+      "given": {
+        "folder": "generation-contract-2.6.0",
+        "case": "drop",
+        "run": null
+      }
+    },
+    {
+      "id": "valid-g27-y-count-run",
+      "plan": "valid/g27-y-count-run.json",
+      "given": {
+        "folder": "generation-contract-2.7.0",
+        "case": "y-count",
+        "run": "virtual-run-2.10.0/valid/g27-y-count.json"
+      }
+    },
+    {
+      "id": "valid-g27-x-temp-int-run",
+      "plan": "valid/g27-x-temp-int-run.json",
+      "given": {
+        "folder": "generation-contract-2.7.0",
+        "case": "x-temp-int",
+        "run": "virtual-run-2.10.0/valid/g27-x-temp-int.json"
+      }
+    },
+    {
+      "id": "valid-t214-mes-a",
+      "plan": "valid/t214-mes-a.json",
+      "given": {
+        "template": "object-template-2.14.0/valid/mes-a.json",
+        "parts": "object-template-2.14.0/parts",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-kind-unknown",
+      "plan": "refused/kind-unknown.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "refused-version-unsupported",
+      "plan": "refused/version-unsupported.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "refused-approval-granted",
+      "plan": "refused/approval-granted.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "refused-subject-kind",
+      "plan": "refused/subject-kind.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "refused-digest-mismatch",
+      "plan": "refused/digest-mismatch.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "refused-run-of-other-contract",
+      "plan": "refused/run-of-other-contract.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-count.json"
+      }
+    },
+    {
+      "id": "refused-template-with-run",
+      "plan": "refused/template-with-run.json",
+      "given": {
+        "template": "object-template-2.14.0/valid/mes-a.json",
+        "parts": "object-template-2.14.0/parts",
+        "run": "virtual-run-2.13.0/valid/g211-count.json"
+      }
+    },
+    {
+      "id": "refused-result-digest",
+      "plan": "refused/result-digest.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "reset",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-workspace-on-blocked",
+      "plan": "refused/workspace-on-blocked.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "reset",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-workspace-missing",
+      "plan": "refused/workspace-missing.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "refused-target-changed",
+      "plan": "refused/target-changed.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "count",
+        "run": "virtual-run-2.13.0/valid/g211-count.json"
+      }
+    },
+    {
+      "id": "refused-target-on-template",
+      "plan": "refused/target-on-template.json",
+      "given": {
+        "template": "object-template-2.14.0/valid/mes-a.json",
+        "parts": "object-template-2.14.0/parts",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-status-candidate",
+      "plan": "refused/status-candidate.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-b",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-loss-cleared",
+      "plan": "refused/loss-cleared.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "temp-scaled",
+        "run": "virtual-run-2.13.0/valid/g211-temp-scaled.json"
+      }
+    },
+    {
+      "id": "refused-virtual-cleared-without-run",
+      "plan": "refused/virtual-cleared-without-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-b",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-failed-run-as-passed",
+      "plan": "refused/failed-run-as-passed.json",
+      "given": {
+        "folder": "generation-contract-2.4.0",
+        "case": "temp",
+        "run": "virtual-run-2.10.0/valid/g24-temp.json"
+      }
+    },
+    {
+      "id": "refused-reason-on-other-axis",
+      "plan": "refused/reason-on-other-axis.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "speed",
+        "run": "virtual-run-2.10.0/valid/g23-speed.json"
+      }
+    },
+    {
+      "id": "refused-meaning-confirmed",
+      "plan": "refused/meaning-confirmed.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "reset",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-template-representable",
+      "plan": "refused/template-representable.json",
+      "given": {
+        "template": "object-template-2.14.0/valid/mes-a.json",
+        "parts": "object-template-2.14.0/parts",
+        "run": null
+      }
+    },
+    {
+      "id": "refused-blockers-short",
+      "plan": "refused/blockers-short.json",
+      "given": {
+        "folder": "generation-contract-2.3.0",
+        "case": "speed",
+        "run": "virtual-run-2.10.0/valid/g23-speed.json"
+      }
+    },
+    {
+      "id": "refused-run-fails-own-check",
+      "plan": "refused/run-fails-own-check.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+        "editRun": true
+      }
+    },
+    {
+      "id": "refused-subject-check-refused",
+      "plan": "refused/subject-check-refused.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+        "context": "contexts/count.json"
+      }
+    },
+    {
+      "id": "stale-subject-replaced",
+      "plan": "valid/g211-recipe-a.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-b",
+        "run": null
+      }
+    },
+    {
+      "id": "stale-run-added",
+      "plan": "valid/g211-recipe-a.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+      }
+    },
+    {
+      "id": "stale-run-removed",
+      "plan": "valid/g211-recipe-a-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": null
+      }
+    },
+    {
+      "id": "stale-run-replaced",
+      "plan": "valid/g211-recipe-a-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-count.json"
+      }
+    },
+    {
+      "id": "stale-candidate-workspace-changed",
+      "plan": "valid/g211-recipe-a-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-a",
+        "run": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+        "extraWire": true
+      }
+    },
+    {
+      "id": "stale-blocked-workspace-changed",
+      "plan": "valid/g211-count-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "count",
+        "run": "virtual-run-2.13.0/valid/g211-count.json",
+        "extraWire": true
+      }
+    },
+    {
+      "id": "stale-blocked-run-added",
+      "plan": "valid/g211-count.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "count",
+        "run": "virtual-run-2.13.0/valid/g211-count.json"
+      }
+    },
+    {
+      "id": "stale-blocked-run-removed",
+      "plan": "valid/g211-count-run.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "count",
+        "run": null
+      }
+    },
+    {
+      "id": "stale-blocked-subject-edited",
+      "plan": "valid/g211-recipe-b.json",
+      "given": {
+        "folder": "generation-contract-2.11.0",
+        "case": "recipe-b",
+        "run": null,
+        "editReason": true
+      }
+    }
+  ],
+  "splits": [
+    {
+      "id": "split-closure",
+      "blockers": [
+        "closure:unresolved-edge:e.a",
+        "closure:unexplained-leaf:n.b",
+        "virtual-equivalence-not-run"
+      ]
+    },
+    {
+      "id": "split-state",
+      "blockers": [
+        "stateful:n.s",
+        "state-unknown:n.t",
+        "write:e.w",
+        "inbound-write:e.i"
+      ]
+    },
+    {
+      "id": "split-unknown-prefix",
+      "blockers": [
+        "record-selection-origin-unverified",
+        "future-reason:x",
+        "business-fit:disputed"
+      ]
+    },
+    {
+      "id": "split-every-axis",
+      "blockers": [
+        "policy:time:unsupported",
+        "contained:out-of-value:n.c",
+        "closure:evaluation-cycle:n.d",
+        "business-fit:unknown",
+        "virtual-equivalence-not-run"
+      ]
+    },
+    {
+      "id": "split-empty",
+      "blockers": []
+    }
+  ]
+}

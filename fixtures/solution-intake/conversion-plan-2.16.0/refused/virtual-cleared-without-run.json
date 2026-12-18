@@ -1,0 +1,90 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g211-recipe-b",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.11.0",
+      "id": "synthetic/g211/contract-recipe-b",
+      "version": "1.0.0",
+      "digest": "d62ac2c7f42e62c0d277d3a639a02bf28274ac65ad069c6eb4f6c260c59ab763"
+    },
+    "run": null,
+    "basis": {
+      "resultDigest": "9e9b70d7aff56055fda5eed4311b7a60863ceb2fb00e7ef652edb9cebf78b906",
+      "workspace": null
+    },
+    "target": {
+      "shape": "source",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-g211-b",
+          "version": "1.0.0",
+          "sha256": "72219818a43f7c2dc401d25d12c945e75e07fdbd5cd93fc879ded027d0372d20"
+        }
+      ],
+      "graphs": [],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-g211-press",
+        "version": "1.0.0",
+        "sha256": "685a23d4fdbc73881351bbae9e0bf7f7e03424f5d5fde7aabee4eb04b9e23439"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-g211-press2",
+        "version": "1.0.0",
+        "sha256": "b4e4e485a9a0d3372daad71ff5ce936b86d96116f34530cda87a8554fa8507c1"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-g211-mapping",
+        "version": "1.0.0",
+        "sha256": "aae90b2294cb575b803efbeac64042acde50f21321b019622fa4c1803c4fa6f1"
+      },
+      "mappingId": "b",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "recipe"
+        },
+        {
+          "kind": "member",
+          "memberId": "b"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "interpreted",
+        "reasons": []
+      },
+      "representability": {
+        "status": "representable",
+        "reasons": []
+      },
+      "virtualTest": {
+        "status": "passed-in-scope",
+        "reasons": []
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "candidate",
+    "blockers": []
+  },
+  "digest": "39bc3ec1e6faaea62bb8c36a56534bc2bc2e910d4e773a7d85e0ddc76ddf8155"
+}

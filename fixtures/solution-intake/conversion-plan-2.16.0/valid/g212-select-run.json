@@ -1,0 +1,123 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g212-select-run",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.12.0",
+      "id": "synthetic/g212/contract-select",
+      "version": "1.0.0",
+      "digest": "9de1454dbd4d6c9a2943ffb6795fbd886d3d757cf18ec67d06e6bba84ee26578"
+    },
+    "run": {
+      "kind": "virtual-run",
+      "contractVersion": "2.13.0",
+      "id": "syn-v213.g212-select",
+      "version": "1.0.0",
+      "digest": "515a82874a21c3c5eb91020010938a81324b304030f02ff014a06daa8cf43feb"
+    },
+    "basis": {
+      "resultDigest": "16bd797e9dbd7ea8d323895569f457c65f56e855d98fa45fb7e8c402bf84fcfb",
+      "workspace": null
+    },
+    "target": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-c0",
+          "version": "1.0.0",
+          "sha256": "4acfb1a4c4db1cdad670c2ccf36a5a267dc878ce8b13a5b01d949ca9f76d5e63"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-c1",
+          "version": "1.0.0",
+          "sha256": "d23739ac053273e11f2d0a72efb8c9bcfa0fc072bb6dfad00bd48f8fe50afdba"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-c2",
+          "version": "1.0.0",
+          "sha256": "f9f0729de0afd3477cab46551c099d323a316eeaaeeb1389aa7acea16e69b137"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-idx",
+          "version": "1.0.0",
+          "sha256": "6ffcaf678ac60c723507926463e677a6a13dcaba886017db47fa2f321451646f"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-g212-select",
+          "version": "1.0.0",
+          "sha256": "e884b77a0764dc9f64bfe2363261d3dbec6be6374e5ac0f676ee412e87e3b9bf"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-g212-press",
+        "version": "1.0.0",
+        "sha256": "6b8de2bd11c57b15f1c004e4fc88b8acf5a6ebdf624579a554fb895522d326bd"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-g212-press3",
+        "version": "1.0.0",
+        "sha256": "baea48f76c24b46eee6343af8b585b98384c501e5441f571155c94af8929611f"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-g212-mapping",
+        "version": "1.0.0",
+        "sha256": "3de5757d866927f910f74379727dacbff8b6113cd8f1e392ffe37ac3e1b014ac"
+      },
+      "mappingId": "select",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "force"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "interpreted",
+        "reasons": []
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "interpretation-loss:unknown",
+          "representation:conditional"
+        ]
+      },
+      "virtualTest": {
+        "status": "passed-in-scope",
+        "reasons": []
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "interpretation-loss:unknown",
+      "representation:conditional"
+    ]
+  },
+  "digest": "a595eae8898b88ee32ed43b83ccc642a433d35330399059663a2fa0e0aad0289"
+}

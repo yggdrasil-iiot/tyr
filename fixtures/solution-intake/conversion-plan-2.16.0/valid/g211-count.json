@@ -1,0 +1,108 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g211-count",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.11.0",
+      "id": "synthetic/g211/contract-count",
+      "version": "1.0.0",
+      "digest": "12fd1c2a4e77a7240bdd5eca277faf20b86099b5d9b08bb2ffced4d860785268"
+    },
+    "run": null,
+    "basis": {
+      "resultDigest": "67de6a2bbbc3c594a90c34b3b43827571b9e00dee70157a4c1031f0d5a1ef7f3",
+      "workspace": null
+    },
+    "target": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-g211-high",
+          "version": "1.0.0",
+          "sha256": "484e0b755c67d440ca8bfb829771a180d31e3ea3ba89bdd7fb05f6b1a34ace40"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-g211-low",
+          "version": "1.0.0",
+          "sha256": "1cd8af06798079fcb6fde4ced8bbb55f9419e78eff8899e66cbb9b0a430d84f5"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-g211-count",
+          "version": "1.0.0",
+          "sha256": "401733fd5d86df6ed6daa262d589ec528a5d075d74628630fea52db20b322ced"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-g211-press",
+        "version": "1.0.0",
+        "sha256": "685a23d4fdbc73881351bbae9e0bf7f7e03424f5d5fde7aabee4eb04b9e23439"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-g211-press2",
+        "version": "1.0.0",
+        "sha256": "b4e4e485a9a0d3372daad71ff5ce936b86d96116f34530cda87a8554fa8507c1"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-g211-mapping",
+        "version": "1.0.0",
+        "sha256": "aae90b2294cb575b803efbeac64042acde50f21321b019622fa4c1803c4fa6f1"
+      },
+      "mappingId": "count",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "count"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "interpreted",
+        "reasons": []
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "interpretation-loss:unknown",
+          "representation:conditional"
+        ]
+      },
+      "virtualTest": {
+        "status": "not-run",
+        "reasons": [
+          "virtual-equivalence-not-run"
+        ]
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "interpretation-loss:unknown",
+      "representation:conditional",
+      "virtual-equivalence-not-run"
+    ]
+  },
+  "digest": "03fe9ef556b73ec4ca67c55f62b9fd12c2200fdc20221bf9e8605c44983602d6"
+}
