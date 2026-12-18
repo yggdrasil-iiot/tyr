@@ -1,0 +1,56 @@
+{
+  "about": "Operation sequences for RULES.md. Each case starts from a fresh, empty workspace database and a started sidecar, then runs its steps in order; every step except a harness step is a request whose reply is compared. 'import' names a set of 'sets' (paths relative to fixtures/solution-intake). 'decision' and 'assessment' send a document of ../sidecar-2 whole (about the kepware set). 'judge' sends the given fields with sidecarId, snapshotDigest (of 'snapshot', default kepware), expectedRevision (the current revision unless given) and idempotencyKey (the given 'key', default 'j' plus the step number). 'report' asks for the report of 'snapshot' (default kepware); 'raw' sends the given body instead. The harness freezes the server clock at 2026-12-18T09:00:00Z, so decidedAt is that time. Because a decision's digest covers its whole document, the harness replaces every decision digest in a reply (judge reply document.digest, report decisions[].digest) by '#' and the decision's 1-based position in the snapshot's chain; assessment digests are kept. Harness 'tamper-decision' changes one stored byte of the first decision.",
+  "sets": {
+    "kepware": "synthetic-1.1.0/synthetic-kepware-like",
+    "closure-c": "closure-1.1.0/closure-c",
+    "closure-d": "closure-boundaries/closure-d"
+  },
+  "cases": [
+    {"id": "kepware-untouched", "steps": [{"import": "kepware"}, {"report": {}}]},
+    {"id": "kepware-alias", "steps": [
+      {"import": "kepware"},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "hold", "reviewer": "reviewer-a", "reason": "Ask the line engineer which device the alias meant.", "evidenceRefs": []}},
+      {"judge": {"target": {"type": "edge", "id": "e.k-alias"}, "decision": "confirm", "reviewer": "reviewer-a", "reason": "The alias target is really absent from the project.", "evidenceRefs": ["project export page 3"]}},
+      {"report": {}}]},
+    {"id": "kepware-settle", "steps": [
+      {"import": "kepware"},
+      {"judge": {"target": {"type": "issue", "id": "u.k-pick"}, "decision": "refers-elsewhere", "reviewer": "reviewer-b", "reason": "Pick is read from Dev2 per the wiring list.", "evidenceRefs": ["wiring list rev 4"]}},
+      {"judge": {"target": {"type": "edge", "id": "e.k-pick"}, "decision": "intended-exception", "reviewer": "reviewer-b", "reason": "Ambiguity kept on purpose; resolved by the wiring list.", "evidenceRefs": []}},
+      {"judge": {"target": {"type": "node", "id": "n.k-hint"}, "decision": "needs-evidence", "reviewer": "reviewer-b", "reason": "No source for Hint.", "evidenceRefs": []}},
+      {"judge": {"target": {"type": "node", "id": "n.k-hint"}, "decision": "confirm", "reviewer": "reviewer-b", "reason": "Hint is a constant set by hand.", "evidenceRefs": ["operator note"]}},
+      {"report": {}}]},
+    {"id": "kepware-assessed", "steps": [
+      {"import": "kepware"},
+      {"decision": "decisions/d1.json"},
+      {"decision": "decisions/d2.json"},
+      {"assessment": "assessments/a1.json"},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "needs-correction", "proposedCorrection": {"field": "device", "value": "Dev2"}, "reviewer": "reviewer-a", "reason": "The alias should point at Dev2.", "evidenceRefs": []}},
+      {"report": {}}]},
+    {"id": "judge-refusals", "steps": [
+      {"import": "kepware"},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "needs-correction", "reviewer": "reviewer-a", "reason": "No correction given.", "evidenceRefs": []}},
+      {"judge": {"target": {"type": "issue", "id": "u.nowhere"}, "decision": "hold", "reviewer": "reviewer-a", "reason": "Unknown item.", "evidenceRefs": []}},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "approve", "reviewer": "reviewer-a", "reason": "Not a decision value.", "evidenceRefs": []}},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "hold", "reviewer": "reviewer-a", "reason": "Extra key.", "evidenceRefs": [], "evidenceBasis": "verified-by-virtual-case"}},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "hold", "reviewer": "reviewer-a", "reason": "Old revision.", "evidenceRefs": []}, "expectedRevision": 0},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "hold", "reviewer": "reviewer-a", "reason": "First.", "evidenceRefs": []}, "key": "same"},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "hold", "reviewer": "reviewer-a", "reason": "First.", "evidenceRefs": []}, "key": "same", "expectedRevision": 1},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "confirm", "reviewer": "reviewer-a", "reason": "Other request, same key.", "evidenceRefs": []}, "key": "same"},
+      {"report": {}}]},
+    {"id": "closure-c", "steps": [
+      {"import": "closure-c"},
+      {"judge": {"target": {"type": "issue", "id": "u.vague-gone"}, "decision": "confirm", "reviewer": "reviewer-c", "reason": "The source was removed on purpose.", "evidenceRefs": []}, "snapshot": "closure-c"},
+      {"judge": {"target": {"type": "edge", "id": "e.guess-plc"}, "decision": "hold", "reviewer": "reviewer-c", "reason": "Access of the device link is unclear.", "evidenceRefs": []}, "snapshot": "closure-c"},
+      {"report": {"snapshot": "closure-c"}}]},
+    {"id": "closure-d", "steps": [{"import": "closure-d"}, {"report": {"snapshot": "closure-d"}}]},
+    {"id": "review-damaged", "steps": [
+      {"import": "kepware"},
+      {"decision": "decisions/d1.json"},
+      {"harness": "tamper-decision"},
+      {"report": {}}]},
+    {"id": "report-request", "steps": [
+      {"import": "kepware"},
+      {"report": {"raw": {"snapshotDigest": 7}}},
+      {"report": {"raw": {"snapshotDigest": "0000000000000000000000000000000000000000000000000000000000000000"}}}]}
+  ]
+}
