@@ -45,7 +45,7 @@ The closure works on `nodeId`s. Two nodes that share `namespace` and `nativeId` 
 ## 7. Checks outside the closure (not in the oracle)
 
 These are checked by unit tests, not by `oracle.json`:
-- `endpoint-assessment`: the `capture` axis status must equal the snapshot's `coverage.capture`. Writing `partial` or `declared-complete` over an `unknown` snapshot, or `unknown` over a `partial` one, is refused with `editor.axis-inconsistent`. Before this rule only `declared-complete` over a lesser capture was refused.
+- `endpoint-assessment`: the `capture` axis status may not claim more than the snapshot's `coverage.capture`, in the order `unknown` < `partial` < `declared-complete`. Writing `partial` or `declared-complete` over an `unknown` snapshot is refused with `editor.axis-inconsistent`; writing less than the snapshot says is allowed. Before this rule only `declared-complete` over a lesser capture was refused.
 - `generation-contract` (editor 2.2.0): when another node in the snapshot has the same `namespace` and `nativeId` as the endpoint, the contract is refused with `editor.native-key-ambiguous`, because the generated wire document binds the tag by native id.
 
 ## 8. Oracle

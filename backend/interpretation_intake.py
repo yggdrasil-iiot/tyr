@@ -291,6 +291,9 @@ def check_decisions(decisions, snapshot):
         previous = d["digest"]; seen.add(d["digest"])
 
 
+CAPTURE_RANK = {"unknown": 0, "partial": 1, "declared-complete": 2}
+
+
 def check_assessment(assessment, snapshot, profile, decisions=()):
     """The declared closure must be the computed one (§5); a complete claim over an incomplete closure is an over-claim."""
     check(assessment); check(snapshot); check(profile); _same_version(snapshot, profile); b = assessment["body"]
@@ -312,7 +315,7 @@ def check_assessment(assessment, snapshot, profile, decisions=()):
     axes = b["axes"]
     if axes["structure"]["status"] == "complete" and b["closure"]["completeness"] != "complete":
         raise Violation("editor.axis-inconsistent", "structure complete over an incomplete closure")
-    if axes["capture"]["status"] == "declared-complete" and snapshot["body"]["coverage"]["capture"] != "declared-complete":
+    if CAPTURE_RANK[axes["capture"]["status"]] > CAPTURE_RANK[snapshot["body"]["coverage"]["capture"]]:
         raise Violation("editor.axis-inconsistent", "capture claimed beyond the snapshot's coverage")
     known = {d["digest"]: d for d in decisions}
     for ref in b.get("decisionRefs", []):
@@ -462,6 +465,8 @@ def check_generation_contract(contract, snapshot, bundle, profile, decisions, co
     if endpoint not in nodes: raise Violation("editor.target-missing", endpoint)
     node = nodes[endpoint]
     if ep["nodeKey"] != {"namespace": node["namespace"], "nativeId": node["nativeId"]}: raise Violation("editor.node-key-mismatch", endpoint)
+    if sum((n["namespace"], n["nativeId"]) == (node["namespace"], node["nativeId"]) for n in nodes.values()) > 1:
+        raise Violation("editor.native-key-ambiguous", endpoint)
     for i in ep["claimIds"]:
         if i not in claims or claims[i]["subject"]["nodeId"] != endpoint or claims[i]["status"] != "asserted": raise Violation("editor.claim-not-about-endpoint", i)
     computed = interpretation_closure.closure(snapshot, endpoint, profile["body"]["limits"]["maxReferenceDepth"])

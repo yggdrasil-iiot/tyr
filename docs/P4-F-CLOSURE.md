@@ -85,7 +85,7 @@
 
 다음 항목은 범위 밖으로 둔다.
 - native ID 의 개정 간 동일성과 rename(SI11)을 다루지 않는다.
-- 근거 전이를 계산하지 않는다.
+- 한 스냅샷 안의 근거 의존(`dependsOn`)은 §8에 따라 검사하며, 스냅샷 리비전 사이의 근거 전이(단계 B, `docs/P4-F-SI11-TRANSFER.md` 8절)는 여기서 계산하지 않는다.
 - 읽기·쓰기·event 구분: 계약 1.1.0부터 다룬다(§7).
 - synthetic-pio-like·kepware-like 독립 입력을 다루지 않는다.
 - sidecar(B) 를 다루지 않는다.
@@ -113,3 +113,21 @@
 | `n.c-deep` | 깊이 한도의 쓰기 스크립트 | `depth-limit`, `writeTargets` 0 |
 
 - 검증 (2026-10-28): `scripts/test_p4f_closure.py`의 19개 테스트를 통과했다(두 버전 oracle 일치, 목록 순서 셔플링, 쓰기 미추적, unknown access 미추적, 선언된 상태 판독, 1.0.0 결과 형상 불변, 계획 차단, 스냅샷·프로파일 버전 일치). 주입된 9개 결함도 각각 감지했다(쓰기 추적, unknown access 추적, `access-unknown` 사유 누락, 1.1.0에서 1.0.0 상태 대리자 사용, 이벤트 목록 누락, 계획 차단 제거, 혼합 버전 허용, 상태 검사 제거, 1.1.0 거부).
+
+## 8. 경계 규칙과 독립 oracle (2026-12-18)
+
+경계 규칙은 `fixtures/solution-intake/closure-boundaries/RULES.md`에 정리했다. 1.1.0 스냅샷에만 적용하며 1.0.0 결과는 그대로 유지한다.
+
+- leaf: write edge만 소유한 노드는 이제 leaf다. write는 노드가 다른 대상에 작용할 뿐 자기 값의 출처를 밝히지 않기 때문이다. 이전에는 write를 포함해 평가 edge가 하나라도 있으면 leaf로 보지 않았다.
+- 근거: claim이 자기 leaf를 설명하려면 asserted 상태이고, `dependsOn.claimIds`의 모든 claim도 차례로 같은 조건을 만족하며, `dependsOn.edgeIds`의 모든 edge가 해결(resolved)되고 access가 unknown이 아니며, `dependsOn` 순환에 속하지 않아야 한다. 근거 의존은 평가 edge로 따라가지 않으며 closure에 노드·edge·사유를 추가하지 않는다. 이런 claim이 없는 leaf에는 이전과 같이 `unexplained-leaf`를 붙인다.
+- 명시된 기존 동작(변경 없음): 자기 순환은 `evaluation-cycle`이다. write edge로만 닫히는 고리는 순환이 아니다. event edge는 순환을 닫을 수 있다. 순환에 도달하는 endpoint에는 그 사유가 붙는다. depth limit에 놓인 노드가 소유한 edge로만 닫히는 고리는 순환이 아니다. `captureScope`는 `unknown`을 포함해 그대로 보고한다. `artifactsSkipped`와 locator로만 붙은 미해석 항목은 어떤 endpoint의 사유도 되지 않으며 `outsideUnresolved`로 집계한다. native key를 공유하는 두 노드는 서로 다른 두 노드다.
+- 알려진 한계: 전달받지 못한 파일은 이를 가리키는 edge가 없으면 `captureScope`, `artifactsSkipped`, `outsideUnresolved`에만 드러난다. 따라서 capture가 `unknown`이어도 capture된 범위 안에서 closure가 완전할 수 있다.
+- closure 바깥의 검사 둘: `endpoint-assessment`는 스냅샷의 capture보다 더 높은 수준을 주장하는 capture 축을 `editor.axis-inconsistent`로 거부한다(순서: unknown < partial < declared-complete; 이전에는 declared-complete만 거부). editor 2.2.0 `generation-contract`는 스냅샷 안의 다른 노드와 namespace 및 native ID가 겹치는 endpoint를 `editor.native-key-ambiguous`로 거부한다. 생성된 wire 문서가 태그를 native ID로 연결하기 때문이다.
+
+픽스처는 Tyr가 작성한 합성 1.1.0 스냅샷 `closure-d`(`scripts/generate_closure_boundaries.py`, `--check`)다. capture는 unknown, depth limit은 3이며 `cases.json`에 16개 endpoint를 담았다. 해석기 출력이 아니며 어느 제품의 동작도 나타내지 않는다.
+
+별도 AI 검토자가 구현을 읽지 않고 규칙 파일, 이 문서, 픽스처만 보고 `oracle.json`을 작성했다. 규칙과 픽스처는 oracle과 구현보다 먼저 커밋했다. 첫 비교에서 16건 모두 필드 단위로 일치했고, 검토자는 결과를 바꾸는 모호함을 보고하지 않았다.
+
+커밋 뒤 규칙 변경은 1건이다. capture 축 검사는 처음에 "스냅샷의 capture와 같아야 한다"로 적었으나, 기존 픽스처가 더 낮은 capture 축을 기록하므로 "더 높은 수준을 주장할 수 없다"로 완화했다. 이 검사는 oracle 범위 바깥이다.
+
+`scripts/test_p4f_closure.py`의 24개 시험(oracle 일치, 목록 순서 섞기, 1.0.0 규칙 불변, 생성 파일 최신 상태, capture 축 포함)이 모두 통과한다. 주입한 결함 7건(write edge를 세는 leaf 판정, `dependsOn` 무시, access가 unknown인 근거 edge 허용, `dependsOn` 순환의 근거 인정, 1.1.0 규칙의 1.0.0 적용, capture 상향 허용, native key 검사 제거)도 각각 검출했다.

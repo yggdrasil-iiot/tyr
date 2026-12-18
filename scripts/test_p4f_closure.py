@@ -142,5 +142,65 @@ class PlanBlock(unittest.TestCase):
         ii.check_plan(*self.documents("n.c-script", status="blocked"))
 
 
+FB = R/"fixtures/solution-intake/closure-boundaries"
+
+
+class Boundaries(unittest.TestCase):
+    """closure-boundaries/RULES.md: write-only leaves, claim evidence (dependsOn), cycles, unknown capture, native keys (1.1.0)."""
+    def doc(self, name): return ii.load(FB/"closure-d"/name)
+
+    def test_generated_files_are_current_and_received(self):
+        import generate_closure_boundaries as g
+        docs = g.documents()
+        for name, doc in docs.items():
+            with self.subTest(name): self.assertEqual((FB/"closure-d"/name).read_bytes(), g.render(doc))
+        ii.check_pinned(self.doc("interpretation-snapshot.json"), self.doc("source-bundle.json"), self.doc("interpretation-profile.json"))
+
+    def test_matches_the_oracle(self):
+        cases = json.loads((FB/"cases.json").read_text(encoding="utf-8"))["cases"]
+        oracle = json.loads((FB/"oracle.json").read_text(encoding="utf-8"))["cases"]
+        self.assertEqual([(c["snapshot"], c["endpoint"]) for c in cases], [(c["snapshot"], c["endpoint"]) for c in oracle])
+        self.assertEqual(len(cases), 16)
+        s = self.doc("interpretation-snapshot.json"); d = self.doc("interpretation-profile.json")["body"]["limits"]["maxReferenceDepth"]
+        for c in oracle:
+            with self.subTest(c["endpoint"]): self.assertEqual(cl.closure(s, c["endpoint"], d), c["expected"])
+
+    def test_order_of_snapshot_lists_does_not_matter(self):
+        rng = random.Random(11); s = self.doc("interpretation-snapshot.json")
+        for c in json.loads((FB/"cases.json").read_text(encoding="utf-8"))["cases"]:
+            want = cl.closure(s, c["endpoint"], 3)
+            for _ in range(5):
+                t = copy.deepcopy(s)
+                for k in ("nativeNodes", "referenceEdges", "claims", "unresolved"): rng.shuffle(t["body"][k])
+                with self.subTest(c["endpoint"]): self.assertEqual(cl.closure(t, c["endpoint"], 3), want)
+
+    def test_1_0_0_keeps_its_rules(self):
+        """A 1.0.0 leaf is still explained by any asserted claim: dependsOn is not consulted there."""
+        s = load("closure-a", "interpretation-snapshot.json")
+        leaf = next(c for c in s["body"]["claims"] if c["status"] == "asserted")
+        leaf["dependsOn"] = {"claimIds": [leaf["claimId"]]}
+        oracle = json.loads((F/"oracle.json").read_text(encoding="utf-8"))["cases"]
+        for c in (c for c in oracle if c["snapshot"] == "closure-a"):
+            with self.subTest(c["endpoint"]): self.assertEqual(cl.closure(s, c["endpoint"], depth("closure-a")), c["expected"])
+
+    def assessment(self, capture_axis):
+        s, p = self.doc("interpretation-snapshot.json"), self.doc("interpretation-profile.json")
+        r = cl.closure(s, "n.d-plain", 3)
+        a = ii.load(EDITOR/"assessment-line1-temp.json"); b = a["body"]
+        a["id"] = "synthetic/closure-d/assessment-plain"
+        b["snapshotRef"], b["endpoint"], b["decisionRefs"] = ii._pin(s), {"nodeId": "n.d-plain"}, []
+        b["closure"].update(nodeIds=r["nodeIds"], edgeIds=r["edgeIds"], completeness=r["completeness"])
+        b["axes"]["capture"]["status"] = capture_axis
+        a["digest"] = ii.digest(a)
+        return a, s, p
+
+    def test_capture_axis_may_not_claim_beyond_the_snapshot(self):
+        for axis in ("partial", "declared-complete"):
+            with self.subTest(axis):
+                with self.assertRaises(ii.Violation) as e: ii.check_assessment(*self.assessment(axis))
+                self.assertEqual(e.exception.code, "editor.axis-inconsistent")
+        ii.check_assessment(*self.assessment("unknown"))
+
+
 if __name__ == "__main__":
     unittest.main()

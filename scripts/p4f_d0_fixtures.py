@@ -122,6 +122,7 @@ def build(edits=None):
         if name in edits: edits[name](doc)
         return doc
     m = mimir(); s, bundle, profile = m["interpretation-snapshot"], m["source-bundle"], m["interpretation-profile"]
+    if "interpretation-snapshot" in edits: edits["interpretation-snapshot"](s); s["digest"] = ii.digest(s)  # negative cases only
     w = edit("workspace", workspace()); docs = wire_docs(w); files = {"workspace.json": text(w)}
     for k, path in WIRE_FILES.items(): files[path] = text(docs[k])
     wire = {k: wire_pin(docs[k]) for k in WIRE_FILES}

@@ -202,6 +202,12 @@ class Refusals(unittest.TestCase):
         files = fx.build(); files["wire/source-definition.json"] = files["wire/source-definition.json"].replace(b"Line1/Counter", b"Line1/Mode")
         self.refused("pin.wire-mismatch", files=files)
 
+    def test_native_key_shared_by_another_node(self):
+        def twin(s):
+            n4 = next(n for n in s["body"]["nativeNodes"] if n["nodeId"] == "n.4")
+            s["body"]["nativeNodes"].append({**{k: n4[k] for k in ("namespace", "nativeId", "kind", "locator")}, "nodeId": "n.twin"})
+        self.refused("editor.native-key-ambiguous", {"interpretation-snapshot": twin})
+
     def test_tampered_mimir_document(self):
         s = snapshot(); s["body"]["coverage"]["capture"] = "declared-complete"
         self.refused("digest.mismatch", **{"interpretation-snapshot": s})
