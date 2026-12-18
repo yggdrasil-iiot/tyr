@@ -1,0 +1,28 @@
+{
+  "kind": "review-decision",
+  "contractVersion": "2.0.0",
+  "id": "synthetic/gc27/kep-decision-speed-facts",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-kepware-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+    },
+    "target": {
+      "type": "node",
+      "id": "n.k-d1-speed"
+    },
+    "decision": "confirm",
+    "evidenceBasis": "declared-by-reviewer",
+    "reviewer": "synthetic-reviewer-a",
+    "reason": "Ch1.Dev1.Speed is read as Double in rpm.",
+    "decidedAt": "2026-12-18T12:00:00Z",
+    "previousDecisionDigest": null,
+    "evidenceRefs": [
+      "synthetic line notes"
+    ]
+  },
+  "digest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+}

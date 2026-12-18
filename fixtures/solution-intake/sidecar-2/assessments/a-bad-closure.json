@@ -1,0 +1,64 @@
+{
+  "kind": "endpoint-assessment",
+  "contractVersion": "2.0.0",
+  "id": "synthetic/sidecar-2/assessment-speed-bad",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-kepware-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+    },
+    "endpoint": {
+      "nodeId": "n.k-d1-speed"
+    },
+    "closure": {
+      "nodeIds": [
+        "n.k-ch1",
+        "n.k-d1-speed"
+      ],
+      "edgeIds": [
+        "e.k-d1-speed-dev",
+        "e.k-dev1-ch1"
+      ],
+      "completeness": "complete",
+      "basis": "the reference chain to the channel is resolved"
+    },
+    "axes": {
+      "capture": {
+        "status": "unknown",
+        "basis": "the snapshot's coverage is unknown",
+        "blockers": []
+      },
+      "structure": {
+        "status": "complete",
+        "basis": "address and scale are read; the references are resolved",
+        "blockers": []
+      },
+      "representation": {
+        "status": "conditional",
+        "basis": "the scale is not compared",
+        "blockers": []
+      },
+      "virtualEquivalence": {
+        "status": "not-tested",
+        "basis": "no virtual case yet",
+        "blockers": []
+      },
+      "meaning": {
+        "status": "unconfirmed",
+        "basis": "no decision yet",
+        "blockers": []
+      },
+      "approval": {
+        "status": "not-submitted",
+        "basis": "nothing has been sent to Bifrost",
+        "blockers": []
+      }
+    },
+    "decisionRefs": [],
+    "assessedAt": "2026-12-18T00:03:00Z"
+  },
+  "digest": "6392347ccbaa354e5574e1c639856f102e69913f5f97fb65f5713e01db724816"
+}

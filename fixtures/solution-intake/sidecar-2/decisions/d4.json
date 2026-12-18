@@ -1,0 +1,28 @@
+{
+  "kind": "review-decision",
+  "contractVersion": "2.0.0",
+  "id": "synthetic/gc27/kep-decision-driver-role",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-kepware-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+    },
+    "target": {
+      "type": "claim",
+      "id": "c.k-ch1-driver"
+    },
+    "decision": "confirm",
+    "evidenceBasis": "declared-by-reviewer",
+    "reviewer": "synthetic-reviewer-a",
+    "reason": "The driver claim names the channel driver; it takes no part in the value.",
+    "decidedAt": "2026-12-18T12:00:03Z",
+    "previousDecisionDigest": "db557e065313550276fec984f790b508e340abcff49fb225c0a2a0ce5dc67697",
+    "evidenceRefs": [
+      "synthetic line notes"
+    ]
+  },
+  "digest": "7da64d5e87ce0fa1383140300e7d027415f7aa43e06944dfb77007e784699097"
+}
