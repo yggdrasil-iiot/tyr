@@ -531,6 +531,39 @@ def transfers(store, value):
                 "outgoing": [_transfer_view(c, row) for row in c.execute(f"SELECT {TRANSFER_COLUMNS} FROM transfers WHERE from_digest=? ORDER BY seq", (d,)).fetchall()]}
 
 
+def _key_groups(snapshot):
+    """(namespace, nativeId) -> the nodes holding it, sorted by nodeId."""
+    groups = {}
+    for n in snapshot["body"]["nativeNodes"]: groups.setdefault((n["namespace"], n["nativeId"]), []).append({"nodeId": n["nodeId"], "kind": n["kind"]})
+    return {k: sorted(v, key=lambda x: x["nodeId"]) for k, v in groups.items()}
+
+
+def revision(store, value):
+    """fixtures/solution-intake/revision-screen-1/RULES.md section 1: read only, before any transfer."""
+    db = store.path; _ready(db)
+    if not isinstance(value, dict) or set(value) != {"fromDigest", "toDigest"} or not all(isinstance(v, str) for v in value.values()) \
+            or value["fromDigest"] == value["toDigest"]:
+        raise Refused(422, "sidecar.request", "keys")
+    src, dst = value["fromDigest"], value["toDigest"]
+    with closing(_open(path(db), "ro")) as c:
+        r1, r2 = _set_row(c, src), _set_row(c, dst)
+        if r1 is None or r2 is None: raise Refused(422, "sidecar.set-unknown")
+        sides = []
+        for row in (r1, r2):
+            try: sides.append(_set_docs(c, row))
+            except BAD: raise Refused(409, "sidecar.set-damaged", "integrity")
+        blocked = None
+        if any(_review(c, row, docs) != "ok" for row, docs in zip((r1, r2), sides)): blocked = "sidecar.set-damaged"
+        elif c.execute("SELECT 1 FROM transfers WHERE to_digest=?", (dst,)).fetchone(): blocked = "sidecar.transfer-exists"
+        elif _chain(c, dst): blocked = "sidecar.transfer-target-reviewed"
+        stored = c.execute(f"SELECT {TRANSFER_COLUMNS} FROM transfers WHERE from_digest=? AND to_digest=?", (src, dst)).fetchone()
+        view = _transfer_view(c, stored) if stored else None
+    k1, k2 = _key_groups(sides[0]["snapshot"]), _key_groups(sides[1]["snapshot"])
+    only = lambda a, b: [{"namespace": k[0], "nativeId": k[1], "nodes": a[k]} for k in sorted(set(a) - set(b))]
+    return {"from": ii._pin(sides[0]["snapshot"]), "to": ii._pin(sides[1]["snapshot"]), "onlyInFrom": only(k1, k2), "onlyInTo": only(k2, k1),
+            "transfer": view, "blocked": blocked}
+
+
 # ---- backup, restore, migration -----------------------------------------------------------------------------------------
 def _copy(source, folder, name):
     """A complete copy of the committed content of the sidecar file `source`, read on its own read-only connection
