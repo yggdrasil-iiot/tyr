@@ -1,0 +1,597 @@
+{
+  "about": "Expected results for editor 2.16.0 conversion plans, written by a separate reviewer from RULES.md, the schemas and the fixtures without reading the checker; the subjects' own check results were given from the merged checkers of earlier versions. Two entries were updated, and six added after fault injection, by the same reviewer after the earlier-contract value-flow rule was added to RULES.md (see ORACLE-NOTES.md).",
+  "cases": [
+    {
+      "case": "valid-g211-recipe-a-run",
+      "expected": {
+        "ok": true,
+        "status": "candidate",
+        "blockers": [],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "representable",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g211-recipe-a",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "representable",
+          "virtualTest": "not-run",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g211-recipe-b",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "representable",
+          "virtualTest": "not-run",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g211-count-run",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:unknown",
+          "representation:conditional"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g211-count",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:unknown",
+          "representation:conditional",
+          "virtual-equivalence-not-run"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "not-run",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g211-temp-scaled-run",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:lossy",
+          "representation:lossy",
+          "scale-value-not-compared:c.r-temp-scale"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g212-select-run",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:unknown",
+          "representation:conditional"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g23-temp-run",
+      "expected": {
+        "ok": true,
+        "status": "candidate",
+        "blockers": [],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "representable",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g23-speed-run",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:lossy",
+          "node-not-represented:n.p-deadband",
+          "policy:quality:unknown",
+          "policy:time:unknown"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "blocked",
+          "representability": "blocked",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g23-reset",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "business-fit:unknown",
+          "inbound-write:e.p-mode-script-write",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run",
+          "write:e.p-reset-script-write"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "not-run",
+          "meaning": "unknown",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g23-contained",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "contained:in-value:n.p-mode-script",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "blocked",
+          "representability": "blocked",
+          "virtualTest": "not-run",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g24-temp-failed",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "value-flow:syn-calc-temp:temp:graph.output-unit",
+          "virtual-test-failed"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "failed",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g26-drop",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:lossy",
+          "node-not-represented:n.c-filter",
+          "record-object-context-not-checked",
+          "record-selection-origin-unverified",
+          "virtual-equivalence-not-run"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "blocked",
+          "representability": "blocked",
+          "virtualTest": "not-run",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g27-y-count-run",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:unsupported",
+          "node-not-represented:n.y-pair",
+          "representation:unsupported"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "blocked",
+          "representability": "blocked",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-g27-x-temp-int-run",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:lossy",
+          "representation:lossy",
+          "scale-value-not-compared:c.x-scaled-scale",
+          "static-fit:type:mismatch",
+          "value-flow:syn-gc27-x-temp:kelvin:graph.output-unit"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "valid-t214-mes-a",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "business-fit:unknown",
+          "editor-only:condition-rule",
+          "editor-only:object-template",
+          "editor-only:record-context",
+          "virtual-equivalence-not-run"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "not-run",
+          "meaning": "unknown",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "refused-kind-unknown",
+      "expected": {
+        "code": "contract.kind-unknown"
+      }
+    },
+    {
+      "case": "refused-version-unsupported",
+      "expected": {
+        "code": "contract.version-unsupported"
+      }
+    },
+    {
+      "case": "refused-approval-granted",
+      "expected": {
+        "code": "contract.schema"
+      }
+    },
+    {
+      "case": "refused-subject-kind",
+      "expected": {
+        "code": "contract.schema"
+      }
+    },
+    {
+      "case": "refused-digest-mismatch",
+      "expected": {
+        "code": "digest.mismatch"
+      }
+    },
+    {
+      "case": "refused-run-of-other-contract",
+      "expected": {
+        "code": "plan.run-mismatch"
+      }
+    },
+    {
+      "case": "refused-template-with-run",
+      "expected": {
+        "code": "plan.run-mismatch"
+      }
+    },
+    {
+      "case": "refused-result-digest",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "refused-workspace-on-blocked",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "refused-workspace-missing",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "refused-target-changed",
+      "expected": {
+        "code": "plan.target-mismatch"
+      }
+    },
+    {
+      "case": "refused-target-on-template",
+      "expected": {
+        "code": "plan.target-mismatch"
+      }
+    },
+    {
+      "case": "refused-status-candidate",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-loss-cleared",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-virtual-cleared-without-run",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-failed-run-as-passed",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-reason-on-other-axis",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-meaning-confirmed",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-template-representable",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-blockers-short",
+      "expected": {
+        "code": "plan.mismatch"
+      }
+    },
+    {
+      "case": "refused-run-fails-own-check",
+      "expected": {
+        "code": "plan.run-mismatch"
+      }
+    },
+    {
+      "case": "refused-subject-check-refused",
+      "expected": {
+        "code": "pin.semantic-context-mismatch"
+      }
+    },
+    {
+      "case": "stale-subject-replaced",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "stale-run-added",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "stale-run-removed",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "stale-run-replaced",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "stale-candidate-workspace-changed",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "stale-blocked-workspace-changed",
+      "expected": {
+        "ok": true,
+        "status": "blocked",
+        "blockers": [
+          "interpretation-loss:unknown",
+          "representation:conditional"
+        ],
+        "axes": {
+          "dependencies": "complete",
+          "structure": "interpreted",
+          "representability": "blocked",
+          "virtualTest": "passed-in-scope",
+          "meaning": "confirmed",
+          "approval": "not-requested"
+        }
+      }
+    },
+    {
+      "case": "stale-blocked-run-added",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "stale-blocked-run-removed",
+      "expected": {
+        "code": "plan.stale"
+      }
+    },
+    {
+      "case": "stale-blocked-subject-edited",
+      "expected": {
+        "code": "plan.stale"
+      }
+    }
+  ],
+  "splits": [
+    {
+      "split": "split-closure",
+      "expected": {
+        "dependencies": [
+          "closure:unexplained-leaf:n.b",
+          "closure:unresolved-edge:e.a"
+        ],
+        "structure": [],
+        "representability": [],
+        "virtualTest": [],
+        "meaning": [],
+        "approval": []
+      }
+    },
+    {
+      "split": "split-state",
+      "expected": {
+        "dependencies": [],
+        "structure": [
+          "state-unknown:n.t",
+          "stateful:n.s"
+        ],
+        "representability": [
+          "inbound-write:e.i",
+          "write:e.w"
+        ],
+        "virtualTest": [],
+        "meaning": [],
+        "approval": []
+      }
+    },
+    {
+      "split": "split-unknown-prefix",
+      "expected": {
+        "dependencies": [],
+        "structure": [],
+        "representability": [
+          "future-reason:x",
+          "record-selection-origin-unverified"
+        ],
+        "virtualTest": [],
+        "meaning": [
+          "business-fit:disputed"
+        ],
+        "approval": []
+      }
+    },
+    {
+      "split": "split-every-axis",
+      "expected": {
+        "dependencies": [
+          "closure:evaluation-cycle:n.d"
+        ],
+        "structure": [
+          "contained:out-of-value:n.c"
+        ],
+        "representability": [
+          "policy:time:unsupported"
+        ],
+        "virtualTest": [],
+        "meaning": [
+          "business-fit:unknown"
+        ],
+        "approval": []
+      }
+    },
+    {
+      "split": "split-empty",
+      "expected": {
+        "dependencies": [],
+        "structure": [],
+        "representability": [],
+        "virtualTest": [],
+        "meaning": [],
+        "approval": []
+      }
+    }
+  ]
+}

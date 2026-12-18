@@ -1,0 +1,100 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g23-speed-run",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.3.0",
+      "id": "synthetic/gc23/contract-speed",
+      "version": "1.0.0",
+      "digest": "57c65638f64f89e4b35c4e10cbfb8930d283b2e07e14f7501ee92e06742963a9"
+    },
+    "run": {
+      "kind": "virtual-run",
+      "contractVersion": "2.10.0",
+      "id": "syn-v210.g23-speed",
+      "version": "1.0.0",
+      "digest": "69d0003040fe764d412d8cf2a7853df1ba7a2a864f9fcdad83cf57a685953878"
+    },
+    "basis": {
+      "resultDigest": "e417f4214ce3eed2a681a08d519e3aee3f84fce1ffa49420d422d811a4172915",
+      "workspace": null
+    },
+    "target": {
+      "shape": "mapping",
+      "sourceDefinition": {
+        "kind": "source-definition",
+        "id": "syn-l1-speed",
+        "version": "1.0.0",
+        "sha256": "9e0f0bb2075b90bcefa10b1efc1569435b7fce8d22fdf29d8b9424de1f7ec901"
+      },
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-pio-line1-model",
+        "version": "1.0.0",
+        "sha256": "7052d3e284080703b38861de37fdb799577c167162e681d3996de36f01195a21"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-pio-line1",
+        "version": "1.0.0",
+        "sha256": "b9ff1323d87bd349853d9a7d1e98ea988bf4e0c6292bc0f0ab47a34b0a5ecfb1"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-pio-line1-mapping",
+        "version": "1.0.0",
+        "sha256": "b195a9b2ca27355174a4a811cbdcb18b715c43ac914a4f1309f6c92f9ce73b09"
+      },
+      "mappingId": "speed",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "speed"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "blocked",
+        "reasons": [
+          "node-not-represented:n.p-deadband"
+        ]
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "interpretation-loss:lossy",
+          "policy:quality:unknown",
+          "policy:time:unknown"
+        ]
+      },
+      "virtualTest": {
+        "status": "passed-in-scope",
+        "reasons": []
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "interpretation-loss:lossy",
+      "node-not-represented:n.p-deadband",
+      "policy:quality:unknown",
+      "policy:time:unknown"
+    ]
+  },
+  "digest": "0bc3c403470e3fb5976e6c80b08d7552fb964c2fa835e9795013a285d09030b7"
+}

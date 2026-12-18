@@ -1,0 +1,111 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g27-x-temp-int-run",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.7.0",
+      "id": "synthetic/gc27/contract-x-temp-int",
+      "version": "1.0.0",
+      "digest": "3a2d3b98657d5a9de87b7bfb3bc6cac2ce925bfd79d13c61718ccbee4210eed8"
+    },
+    "run": {
+      "kind": "virtual-run",
+      "contractVersion": "2.10.0",
+      "id": "syn-v210.g27-x-temp-int",
+      "version": "1.0.0",
+      "digest": "54ab5b017a249217fbaf20dfcc92a2e0c82e0e5e696f95fc50c29e506f02f718"
+    },
+    "basis": {
+      "resultDigest": "b842050ce36a192837edc50b12adb7eaca25115aa8058312b1804c86da7172cd",
+      "workspace": null
+    },
+    "target": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-x-temp-raw",
+          "version": "1.0.0",
+          "sha256": "93175209c580d950ce0568b91a210e849d5ba8d52976f01e9c91b6ea7b2639af"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-gc27-x-temp",
+          "version": "1.0.0",
+          "sha256": "3c59e1e205e5bd11ab94d1f9939b9ca79c32b38c9f935d8080dd235d33e38019"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-gc27-model",
+        "version": "1.0.0",
+        "sha256": "dcf4cdf878f5d823bedf475d2d52a2e196c8d1c44e7f0eb1a96883b45e51d875"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-gc27-chain",
+        "version": "1.0.0",
+        "sha256": "f038c5b54045a631fcaf316c27e2d3fadd6800aed91acc15acc3167ff290ed88"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-gc27-chain-mapping",
+        "version": "1.0.0",
+        "sha256": "4b81552700108188f9dcc48c9b2a6795bcf24e0bf436fe60cab211b5a0bb8da3"
+      },
+      "mappingId": "temp-int",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "interpreted",
+        "reasons": []
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "interpretation-loss:lossy",
+          "representation:lossy",
+          "scale-value-not-compared:c.x-scaled-scale",
+          "static-fit:type:mismatch",
+          "value-flow:syn-gc27-x-temp:kelvin:graph.output-unit"
+        ]
+      },
+      "virtualTest": {
+        "status": "passed-in-scope",
+        "reasons": []
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "interpretation-loss:lossy",
+      "representation:lossy",
+      "scale-value-not-compared:c.x-scaled-scale",
+      "static-fit:type:mismatch",
+      "value-flow:syn-gc27-x-temp:kelvin:graph.output-unit"
+    ]
+  },
+  "digest": "2f2f3ace58b35ccc41f49f36c78b6a7c365324d6bc1576996d5c190cd0d766d7"
+}

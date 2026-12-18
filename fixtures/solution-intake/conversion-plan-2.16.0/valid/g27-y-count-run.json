@@ -1,0 +1,108 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g27-y-count-run",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.7.0",
+      "id": "synthetic/gc27/contract-y-count",
+      "version": "1.0.0",
+      "digest": "ea151e8945b8b3f5aca52ca1e722facfcae759f1a9a0bd6dfc61bef7d632891c"
+    },
+    "run": {
+      "kind": "virtual-run",
+      "contractVersion": "2.10.0",
+      "id": "syn-v210.g27-y-count",
+      "version": "1.0.0",
+      "digest": "8cfabc892aa0fe18bf7b7d3ad2b792816ccb49ef1f6c3fbf4322dab751b45996"
+    },
+    "basis": {
+      "resultDigest": "970ed0a3c8df8e4e35fd8d4e2d67d9bffa2d2cabbff8382b5a2489e9666eb4f0",
+      "workspace": null
+    },
+    "target": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-y-count-raw",
+          "version": "1.0.0",
+          "sha256": "d34d657317ded7b2dcaa4a88ef1eb6a02b946c9fe89db3ddad976733aa7904ba"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-gc27-y-count",
+          "version": "1.0.0",
+          "sha256": "ab2349317864b5df3885536845a45aec974205cbc8950f11fd52691ca86d2835"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-gc27-model",
+        "version": "1.0.0",
+        "sha256": "dcf4cdf878f5d823bedf475d2d52a2e196c8d1c44e7f0eb1a96883b45e51d875"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-gc27-chain",
+        "version": "1.0.0",
+        "sha256": "f038c5b54045a631fcaf316c27e2d3fadd6800aed91acc15acc3167ff290ed88"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-gc27-chain-mapping",
+        "version": "1.0.0",
+        "sha256": "4b81552700108188f9dcc48c9b2a6795bcf24e0bf436fe60cab211b5a0bb8da3"
+      },
+      "mappingId": "count",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "count"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "blocked",
+        "reasons": [
+          "node-not-represented:n.y-pair"
+        ]
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "interpretation-loss:unsupported",
+          "representation:unsupported"
+        ]
+      },
+      "virtualTest": {
+        "status": "passed-in-scope",
+        "reasons": []
+      },
+      "meaning": {
+        "status": "confirmed",
+        "reasons": []
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "interpretation-loss:unsupported",
+      "node-not-represented:n.y-pair",
+      "representation:unsupported"
+    ]
+  },
+  "digest": "beab36d11f9ab60c82e345502b1e413cef7a41dffdc28c030ae6aef0bfb755af"
+}

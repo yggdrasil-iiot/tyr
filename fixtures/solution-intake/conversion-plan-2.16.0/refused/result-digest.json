@@ -1,0 +1,97 @@
+{
+  "kind": "conversion-plan",
+  "contractVersion": "2.16.0",
+  "id": "synthetic/c4a/plan-g23-reset",
+  "version": "1.0.0",
+  "body": {
+    "subject": {
+      "kind": "generation-contract",
+      "contractVersion": "2.3.0",
+      "id": "synthetic/gc23/contract-reset",
+      "version": "1.0.0",
+      "digest": "ccbd84c35517619efe2e585f034323096eaa1aa558a85ce81aa3d5abed3f59e3"
+    },
+    "run": null,
+    "basis": {
+      "resultDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workspace": null
+    },
+    "target": {
+      "shape": "mapping",
+      "sourceDefinition": {
+        "kind": "source-definition",
+        "id": "syn-l1-reset",
+        "version": "1.0.0",
+        "sha256": "b00c90b092672e1e0984536e63ef5e051d3b74f7febc150644c78496a7f6147b"
+      },
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-pio-line1-model",
+        "version": "1.0.0",
+        "sha256": "7052d3e284080703b38861de37fdb799577c167162e681d3996de36f01195a21"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-pio-line1",
+        "version": "1.0.0",
+        "sha256": "b9ff1323d87bd349853d9a7d1e98ea988bf4e0c6292bc0f0ab47a34b0a5ecfb1"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-pio-line1-mapping",
+        "version": "1.0.0",
+        "sha256": "b195a9b2ca27355174a4a811cbdcb18b715c43ac914a4f1309f6c92f9ce73b09"
+      },
+      "mappingId": "reset",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "reset"
+        }
+      ]
+    },
+    "axes": {
+      "dependencies": {
+        "status": "complete",
+        "reasons": []
+      },
+      "structure": {
+        "status": "interpreted",
+        "reasons": []
+      },
+      "representability": {
+        "status": "blocked",
+        "reasons": [
+          "inbound-write:e.p-mode-script-write",
+          "interpretation-loss:unknown",
+          "write:e.p-reset-script-write"
+        ]
+      },
+      "virtualTest": {
+        "status": "not-run",
+        "reasons": [
+          "virtual-equivalence-not-run"
+        ]
+      },
+      "meaning": {
+        "status": "unknown",
+        "reasons": [
+          "business-fit:unknown"
+        ]
+      },
+      "approval": {
+        "status": "not-requested",
+        "reasons": []
+      }
+    },
+    "status": "blocked",
+    "blockers": [
+      "business-fit:unknown",
+      "inbound-write:e.p-mode-script-write",
+      "interpretation-loss:unknown",
+      "virtual-equivalence-not-run",
+      "write:e.p-reset-script-write"
+    ]
+  },
+  "digest": "956bcf928a28c0a4c22fb037e402e45c7dfd05c4ac886c5ef80aedf4765d7bc3"
+}
