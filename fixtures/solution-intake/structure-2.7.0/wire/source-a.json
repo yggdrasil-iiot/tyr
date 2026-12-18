@@ -1,0 +1,40 @@
+{
+  "kind": "source-definition",
+  "schemaVersion": "2.7.0",
+  "id": "syn-st27-a",
+  "version": "1.0.0",
+  "sourceKind": "solution-tag",
+  "accessMode": "read",
+  "equipmentInstanceId": "syn-st27-press1",
+  "connectionProfileRef": null,
+  "accessProfileRef": "solution-tag-v1",
+  "status": "ready",
+  "rawAddressText": "solution-tag:Press1.Recipe.A",
+  "addressRadix": null,
+  "access": {
+    "kind": "solution-tag",
+    "solutionInstanceRef": "syn-st27-site1",
+    "solutionName": "synthetic-structure-like",
+    "solutionVersion": "1",
+    "tagPath": "Press1.Recipe.A"
+  },
+  "rawRepresentation": {
+    "mode": "typed",
+    "valueType": "Double"
+  },
+  "inputStage": "already-engineered",
+  "unit": {
+    "status": "known",
+    "code": "1"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-st27-notes",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ],
+  "viewOf": null
+}

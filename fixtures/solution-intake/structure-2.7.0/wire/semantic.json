@@ -1,0 +1,84 @@
+{
+  "kind": "semantic-definition",
+  "schemaVersion": "2.12.0",
+  "id": "syn-st27-press",
+  "version": "1.0.0",
+  "members": [
+    {
+      "memberId": "total",
+      "name": "total",
+      "semanticId": "urn:tyr:concept:syn-st27.total",
+      "description": "Synthetic total.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "recipe",
+      "name": "recipe",
+      "semanticId": "urn:tyr:concept:syn-st27.recipe",
+      "description": "Synthetic recipe object.",
+      "valueType": "Structure",
+      "members": [
+        {
+          "memberId": "a",
+          "name": "a",
+          "semanticId": "urn:tyr:concept:syn-st27.a",
+          "description": "Synthetic a.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "role": "measurement",
+          "range": null
+        },
+        {
+          "memberId": "b",
+          "name": "b",
+          "semanticId": "urn:tyr:concept:syn-st27.b",
+          "description": "Synthetic b.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "role": "measurement",
+          "range": null
+        }
+      ]
+    },
+    {
+      "memberId": "slots",
+      "name": "slots",
+      "semanticId": "urn:tyr:concept:syn-st27.slots",
+      "description": "Synthetic slot array.",
+      "valueType": "StructureArray",
+      "shape": [
+        4
+      ],
+      "lowerBounds": [
+        1
+      ],
+      "members": [
+        {
+          "memberId": "value",
+          "name": "value",
+          "semanticId": "urn:tyr:concept:syn-st27.value",
+          "description": "Synthetic value.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "role": "measurement",
+          "range": null
+        }
+      ]
+    }
+  ]
+}

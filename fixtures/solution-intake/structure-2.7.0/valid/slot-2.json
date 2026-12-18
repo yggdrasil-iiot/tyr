@@ -1,0 +1,273 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/st27/contract-slot-2",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-structure-like/snapshot",
+      "version": "1.0.0",
+      "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-structure-like/bundle",
+      "version": "1.0.0",
+      "digest": "0e5eecb3a3f4d8e336bf4ea038fa49571e5bcbf1f46247c8f94b6430774ccd9c"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-structure-like/profile",
+      "version": "1.0.0",
+      "digest": "0670a711e29c51b56119d849dfa87ccfe877dd1d8d585c83ddf82c4caa2794c1"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/st27/context-e2",
+      "version": "1.0.0",
+      "digest": "95c39b249bb65740c891ff4bad064e4731af5c14e83eaa67ac2d36e424ded40c",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.s-arr-e2",
+      "nodeKey": {
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Slots[2]"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.s-arr",
+        "n.s-arr-e2",
+        "n.s-plc"
+      ],
+      "edgeIds": [
+        "e.s-arr-e2-arr",
+        "e.s-arr-plc"
+      ],
+      "digest": "fa9ebb7ab65fda0212498372f3a337039d36bc8ee9e33b7a87e77769d32101e5"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "source",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-st27-e2",
+          "version": "1.0.0",
+          "sha256": "9384749f96d4f897af3c6bcc94315903826531529c5297fa05e74d7e5581779e"
+        }
+      ],
+      "graphs": [],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-st27-press",
+        "version": "1.0.0",
+        "sha256": "8cee7a4b4446b0ada98a6b30b625ef5cf20e27f3881cc62205dc893c5d6d2cd4"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-st27-press1",
+        "version": "1.0.0",
+        "sha256": "b224163f4e9721ba204461ad2951406bd669625e4443a4feb28d52fac084a88f"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-st27-mapping",
+        "version": "1.0.0",
+        "sha256": "c579d0851cb23a3bb7145b79817d8a309ac8d219cb47918afc14cb215d0d9365"
+      },
+      "mappingId": "e2",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "slots"
+        },
+        {
+          "kind": "index",
+          "indices": [
+            2
+          ]
+        },
+        {
+          "kind": "member",
+          "memberId": "value"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-st27-e2",
+        "nativeNodeId": "n.s-arr-e2"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-e2"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-e2-facts",
+            "version": "1.0.0",
+            "digest": "857d1e215b3bf5409589e391692a61a6703d33c55f91a8719ac876a844325f94"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-e2"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-e2-facts",
+            "version": "1.0.0",
+            "digest": "857d1e215b3bf5409589e391692a61a6703d33c55f91a8719ac876a844325f94"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-e2-facts",
+            "version": "1.0.0",
+            "digest": "857d1e215b3bf5409589e391692a61a6703d33c55f91a8719ac876a844325f94"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-e2-facts",
+            "version": "1.0.0",
+            "digest": "857d1e215b3bf5409589e391692a61a6703d33c55f91a8719ac876a844325f94"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.s-arr-e2",
+        "account": "source-input",
+        "reason": "read as Press1.Slots[2]"
+      },
+      {
+        "nodeId": "n.s-arr",
+        "account": "computed-by-product",
+        "reason": "the product holds the array"
+      },
+      {
+        "nodeId": "n.s-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.s-arr-e2-index",
+        "role": "structure",
+        "reason": "slot index",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/st27/decision-index-role",
+          "version": "1.0.0",
+          "digest": "ae5e8c3e28a98f6f102d10f51f5c9215efd247497fa3ce4764cb7693c85311aa"
+        }
+      },
+      {
+        "claimId": "c.s-arr-lower",
+        "role": "structure",
+        "reason": "array lower bound",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/st27/decision-lower-role",
+          "version": "1.0.0",
+          "digest": "00f4e6920af3bd8f891622f9e51a8945a138eefc339baf855a7dec4592b0a57f"
+        }
+      },
+      {
+        "claimId": "c.s-arr-length",
+        "role": "structure",
+        "reason": "array length",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/st27/decision-length-role",
+          "version": "1.0.0",
+          "digest": "6f3b1f45bb351cea9a7074d38e55395550b88cf0ee9f78b9240616dd94818285"
+        }
+      },
+      {
+        "claimId": "c.s-arr-address",
+        "role": "address",
+        "reason": "array address"
+      },
+      {
+        "claimId": "c.s-plc-address",
+        "role": "address",
+        "reason": "PLC address"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/st27/decision-e2-fit",
+        "version": "1.0.0",
+        "digest": "7e3675464f2b57f43920ef626d2515f48fe0902b10d1964185a811613d15d5b5"
+      }
+    },
+    "interpretationLoss": "none",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "c28536fdcf7f25fdb9636357dc378b2f01aa037a16c1dd9a1b954a03dca16669"
+}

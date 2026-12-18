@@ -1,0 +1,351 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/st27/contract-total-imitation",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-structure-like/snapshot",
+      "version": "1.0.0",
+      "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-structure-like/bundle",
+      "version": "1.0.0",
+      "digest": "0e5eecb3a3f4d8e336bf4ea038fa49571e5bcbf1f46247c8f94b6430774ccd9c"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-structure-like/profile",
+      "version": "1.0.0",
+      "digest": "0670a711e29c51b56119d849dfa87ccfe877dd1d8d585c83ddf82c4caa2794c1"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/st27/context-total",
+      "version": "1.0.0",
+      "digest": "13cab9e650a1bfbee40ddd6efa1308425254474849aabef4a7641956dd5caff8",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.s-total",
+      "nodeKey": {
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Total"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.s-combine",
+        "n.s-high",
+        "n.s-low",
+        "n.s-plc",
+        "n.s-total"
+      ],
+      "edgeIds": [
+        "e.s-combine-high",
+        "e.s-combine-low",
+        "e.s-high-plc",
+        "e.s-low-plc",
+        "e.s-total-combine"
+      ],
+      "digest": "ddce2dd6ed69959ab6c6fd30a21ee3edd8532e0e2a3f27af5ddb4163e21c6f95"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-st27-high",
+          "version": "1.0.0",
+          "sha256": "76bef39aa20ddca71a69c016de56fabb0a168579adbb549ca3b67cfe69cc173d"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-st27-low",
+          "version": "1.0.0",
+          "sha256": "9b65f470d3f31d67b608a5e2a3393014a19eca360fa29f4eab5b4ba4b7f80851"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-st27-imitate",
+          "version": "1.0.0",
+          "sha256": "2103eaecf9edcf3462dc1a4bd12bfe8488fd853ee7b6a3c517eb145f96c26e0b"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-st27-press",
+        "version": "1.0.0",
+        "sha256": "8cee7a4b4446b0ada98a6b30b625ef5cf20e27f3881cc62205dc893c5d6d2cd4"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-st27-press1",
+        "version": "1.0.0",
+        "sha256": "b224163f4e9721ba204461ad2951406bd669625e4443a4feb28d52fac084a88f"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-st27-mapping",
+        "version": "1.0.0",
+        "sha256": "c579d0851cb23a3bb7145b79817d8a309ac8d219cb47918afc14cb215d0d9365"
+      },
+      "mappingId": "total-imitate",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "total"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-st27-high",
+        "nativeNodeId": "n.s-high"
+      },
+      {
+        "sourceId": "syn-st27-low",
+        "nativeNodeId": "n.s-low"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-high"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-high-facts",
+            "version": "1.0.0",
+            "digest": "2e1f525eb3d35c1de19f985805499e9b1e0fcbca05ce4da3fda7b8a5e8d5293c"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-high"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-high-facts",
+            "version": "1.0.0",
+            "digest": "2e1f525eb3d35c1de19f985805499e9b1e0fcbca05ce4da3fda7b8a5e8d5293c"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-low"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-low-facts",
+            "version": "1.0.0",
+            "digest": "3cd92fdc2334ffe1be6823b7646b07765b79aa600db0587d4eca71e54494b6b2"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-low"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-low-facts",
+            "version": "1.0.0",
+            "digest": "3cd92fdc2334ffe1be6823b7646b07765b79aa600db0587d4eca71e54494b6b2"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-total-facts",
+            "version": "1.0.0",
+            "digest": "3db783bcdd46dc4952f2a3ef7810eb50ee907dbaf66cf82666206308cc062fec"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-total-facts",
+            "version": "1.0.0",
+            "digest": "3db783bcdd46dc4952f2a3ef7810eb50ee907dbaf66cf82666206308cc062fec"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.s-total",
+        "account": "represented-by-graph",
+        "reason": "the add node stands for the total",
+        "graphNodes": [
+          {
+            "graphId": "syn-st27-imitate",
+            "nodeId": "total"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/st27/decision-total-node",
+          "version": "1.0.0",
+          "digest": "cbd5176ab221b7e4d708d69e970b4b4b7c829bb4f21679089e87d4adc283e4d8"
+        }
+      },
+      {
+        "nodeId": "n.s-combine",
+        "account": "not-represented",
+        "reason": "the graph does not state a word order"
+      },
+      {
+        "nodeId": "n.s-low",
+        "account": "source-input",
+        "reason": "read as the low word"
+      },
+      {
+        "nodeId": "n.s-high",
+        "account": "source-input",
+        "reason": "read as the high word"
+      },
+      {
+        "nodeId": "n.s-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.s-low-word",
+        "role": "structure",
+        "reason": "low word",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/st27/decision-low-role",
+          "version": "1.0.0",
+          "digest": "319a437e2bc15ab2698d41d2c4c8f396c375de181c104523a951b0f67b7d8ec1"
+        }
+      },
+      {
+        "claimId": "c.s-high-word",
+        "role": "structure",
+        "reason": "high word",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/st27/decision-high-role",
+          "version": "1.0.0",
+          "digest": "ab672fab3092c360d4e685a1a482a753701a6addd7d7fd703eafd6c131c27a71"
+        }
+      },
+      {
+        "claimId": "c.s-combine-order",
+        "role": "structure",
+        "reason": "word order",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/st27/decision-order-role",
+          "version": "1.0.0",
+          "digest": "3baff51064c5879e6ded6a5a9162809b02aa9972aaddf84df1b64ad131b49f99"
+        }
+      },
+      {
+        "claimId": "c.s-low-address",
+        "role": "address",
+        "reason": "low word address"
+      },
+      {
+        "claimId": "c.s-high-address",
+        "role": "address",
+        "reason": "high word address"
+      },
+      {
+        "claimId": "c.s-combine-state",
+        "role": "state",
+        "reason": "stateless step"
+      },
+      {
+        "claimId": "c.s-plc-address",
+        "role": "address",
+        "reason": "PLC address"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/st27/decision-total-fit",
+        "version": "1.0.0",
+        "digest": "0b15042c5e6542235a06a23a0dcbdf853c57c0fb046c48bd27caefc92e95d684"
+      }
+    },
+    "interpretationLoss": "unsupported",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "13307c608a92e66b0f9363e76b8d24ebb5396eeda6d44bf702ad7ee8fe7dc3f4"
+}

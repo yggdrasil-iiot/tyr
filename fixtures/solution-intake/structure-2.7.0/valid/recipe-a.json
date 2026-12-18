@@ -1,0 +1,227 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/st27/contract-recipe-a",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-structure-like/snapshot",
+      "version": "1.0.0",
+      "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-structure-like/bundle",
+      "version": "1.0.0",
+      "digest": "0e5eecb3a3f4d8e336bf4ea038fa49571e5bcbf1f46247c8f94b6430774ccd9c"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-structure-like/profile",
+      "version": "1.0.0",
+      "digest": "0670a711e29c51b56119d849dfa87ccfe877dd1d8d585c83ddf82c4caa2794c1"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/st27/context-a",
+      "version": "1.0.0",
+      "digest": "d9c4ba4a57e9354cff55d48bff72f2db1c781bb63f56230d39e1d6b8cbc1c578",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.s-obj-a",
+      "nodeKey": {
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Recipe.A"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.s-obj-a",
+        "n.s-plc"
+      ],
+      "edgeIds": [
+        "e.s-obj-a-plc"
+      ],
+      "digest": "f5f05d46e5521f19131d0db3b8d0f9c5f171f5b51f6f9846f69ce0e1300f1ff5"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "source",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-st27-a",
+          "version": "1.0.0",
+          "sha256": "41387e3b33d3de6b830b4133283e02862b08ec10ce5a60e7982ab281d476bc22"
+        }
+      ],
+      "graphs": [],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-st27-press",
+        "version": "1.0.0",
+        "sha256": "8cee7a4b4446b0ada98a6b30b625ef5cf20e27f3881cc62205dc893c5d6d2cd4"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-st27-press1",
+        "version": "1.0.0",
+        "sha256": "b224163f4e9721ba204461ad2951406bd669625e4443a4feb28d52fac084a88f"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-st27-mapping",
+        "version": "1.0.0",
+        "sha256": "c579d0851cb23a3bb7145b79817d8a309ac8d219cb47918afc14cb215d0d9365"
+      },
+      "mappingId": "a",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "recipe"
+        },
+        {
+          "kind": "member",
+          "memberId": "a"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-st27-a",
+        "nativeNodeId": "n.s-obj-a"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-a"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-a-facts",
+            "version": "1.0.0",
+            "digest": "4a086ff5502db842c4b365da238bd1610fe06426d8eb26e292ac2b5f96f53c6a"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-st27-a"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-a-facts",
+            "version": "1.0.0",
+            "digest": "4a086ff5502db842c4b365da238bd1610fe06426d8eb26e292ac2b5f96f53c6a"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-a-facts",
+            "version": "1.0.0",
+            "digest": "4a086ff5502db842c4b365da238bd1610fe06426d8eb26e292ac2b5f96f53c6a"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/st27/decision-a-facts",
+            "version": "1.0.0",
+            "digest": "4a086ff5502db842c4b365da238bd1610fe06426d8eb26e292ac2b5f96f53c6a"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.s-obj-a",
+        "account": "source-input",
+        "reason": "read as Press1.Recipe.A"
+      },
+      {
+        "nodeId": "n.s-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.s-obj-a-address",
+        "role": "address",
+        "reason": "member address"
+      },
+      {
+        "claimId": "c.s-plc-address",
+        "role": "address",
+        "reason": "PLC address"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/st27/decision-a-fit",
+        "version": "1.0.0",
+        "digest": "03f6e8613452aff552ccab8398a806dbc3fe811a99288ce2e2ab655bcb40036e"
+      }
+    },
+    "interpretationLoss": "none",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "ff35f4119d108081e0231b30367d05b7dcbf18da92a310e612455e934eebaefe"
+}
