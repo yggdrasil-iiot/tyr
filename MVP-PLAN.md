@@ -838,7 +838,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 
 - [x] 별도 opt-in sidecar SQLite와 schema 버전·원본 보존·CAS·불변 검토 이력·backup/복구. 기존 DB 열기/저장·시나리오·제출 회귀 검증. B1a·B1b에서 선택 사용 sidecar(schema 1·2), 재검증하는 snapshot 세트, idempotency key와 함께 쓰는 단일 revision CAS, 불변 결정·평가 이력, backup, 검증 후 restore, backup을 남기는 migration, workspace 데이터베이스가 바뀌지 않음을 확인하는 시험을 추가했다([B1a](docs/P4-F-B1A-SIDECAR.md), [B1b](docs/P4-F-B1B-SIDECAR.md)). 남은 제약으로 workspace와 sidecar는 한 쌍으로 함께 restore하지 않으며 backup 파일은 자동으로 정리하지 않는다.
 - [ ] 설정 단독/두 자료 대조/개정 비교 진입점, native 계층·생성 과정·원문 locator, 불명 부분과 영향 endpoint·근거 보충/보류 화면.
-- [ ] 같은 assessment에서 설정 기반 데이터 정의서·엑셀 대조표·기계 판독 보고서 반환. 비밀 값 제외·원문 근거/판정 pin 일치. 엑셀 의견 재가져오기·vendor 설정 exporter는 후속.
+- [x] 같은 assessment에서 설정 기반 데이터 정의서·엑셀 대조표·기계 판독 보고서 반환. 비밀 값 제외·원문 근거/판정 pin 일치. 엑셀 의견 재가져오기·vendor 설정 exporter는 후속. B3a·B3b에서 같은 검토 보고서 모델과 상태를 바탕으로 정적 HTML 정의서, JSON 보고서, xlsx 대조표를 내보내는 단일 API를 추가했다([B3a](docs/P4-F-B3A-RETURNS.md), [B3b](docs/P4-F-B3B-XLSX.md)). 각 파일은 자체 SHA-256을 함께 제공하며, HTML 정의서와 xlsx 대조표에는 JSON 보고서의 SHA-256을 적는다. 남은 제약으로 반환 파일은 지정된 필드만 복사하고 payload는 포함하지 않지만, snapshot 계약에서 비밀 값을 표시하는 방식은 담당자 판단으로 남아 있다.
 - [ ] 새 snapshot/profile/참조/정책 변경에 대한 판단 유지·재검토·명시적 rename 대응. SI11~SI14·SI16·SI17의 화면/저장/산출물 직접 검증. SI11이 남긴 이전된 근거 계산(A는 분류만 처리)도 함께 다룬다.
 
 종료 조건: 빈 작업본에서 합성 설정만 가져와 최종 태그의 쟁점을 판단·보류하고 정의서를 반환한다. 재개방 후 같은 판단·근거·미해석이 복구되며 변경된 의존 관계를 재검토한다. 이 단계에서는 신규 해석 기반 정준 채택/제출을 잠근다.
