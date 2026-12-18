@@ -112,5 +112,41 @@
     "kind": "value-graph",
     "id": "syn-calc-unused",
     "version": "1.0.0"
+  },
+  {
+    "file": "source-plc.json",
+    "kind": "source-definition",
+    "id": "syn-c-temp-plc",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-plc.json",
+    "kind": "value-graph",
+    "id": "syn-calc-temp-plc",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-plc.json",
+    "kind": "mapping-set",
+    "id": "syn-calc-line1-plc-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-connection.json",
+    "kind": "source-definition",
+    "id": "syn-c-plc-node",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-connection.json",
+    "kind": "value-graph",
+    "id": "syn-calc-temp-conn",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-connection.json",
+    "kind": "mapping-set",
+    "id": "syn-calc-line1-conn-mapping",
+    "version": "1.0.0"
   }
 ]

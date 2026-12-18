@@ -53,6 +53,15 @@ def source(sid, tag, vt, unit, stage="raw", eq=EQ):
             "rawRepresentation": {"mode": "typed", "valueType": vt}, "inputStage": stage, "unit": unit, "evidenceRefs": EVIDENCE, "viewOf": None}
 
 
+def plc_source(sid, eq, unit):
+    """A 2.2.0 PLC register source (no sourceKind): the shape a graph or mapping may read but this version refuses."""
+    return {"kind": "source-definition", "schemaVersion": "2.2.0", "id": sid, "version": "1.0.0", "equipmentInstanceId": eq, "connectionProfileRef": "syn-melsec",
+            "accessProfileRef": "melsec-device-v1", "status": "ready", "rawAddressText": "D1000", "addressRadix": 10,
+            "access": {"kind": "device-register", "deviceArea": "D", "addressIndex": 1000, "addressUnit": "word16", "wordCount": 1, "bitOffset": None},
+            "rawRepresentation": {"mode": "bytes", "valueType": "UInt16", "byteOrder": "little", "wordOrder": "low-first"}, "inputStage": "raw",
+            "unit": unit, "evidenceRefs": EVIDENCE, "viewOf": None}
+
+
 SOURCES = {
     "temp": source("syn-l1-temp", "Line1.Temp", "Double", KNOWN("Cel"), stage="already-engineered"),
     "speed": source("syn-l1-speed", "Line1.Motor1.Speed", "Double", KNOWN("rpm")),
@@ -80,7 +89,8 @@ MAPPING_SET = {"kind": "mapping-set", "schemaVersion": "2.12.0", "id": "syn-pio-
     mapping("temp-line2", SOURCES["temp-line2"], "temp"), mapping("temp-raw-stage", SOURCES["temp-raw-stage"], "temp"),
     mapping("temp-scaled-again", SOURCES["temp"], "temp", transform=[{"op": "linear", "factor": "0.1", "offset": "0"}]),
     mapping("temp-other-equipment", SOURCES["temp-other-equipment"], "temp")]}
-WIRE = {"semantic.json": SEMANTIC, "target.json": TARGET, "mapping-set.json": MAPPING_SET, **{f"source-{k}.json": v for k, v in SOURCES.items()}}
+PLC = plc_source("syn-l1-temp-plc", EQ, KNOWN("Cel"))
+WIRE = {"semantic.json": SEMANTIC, "target.json": TARGET, "mapping-set.json": MAPPING_SET, **{f"source-{k}.json": v for k, v in SOURCES.items()}, "source-plc.json": PLC}
 
 
 # ---- semantic contexts (2.3.0) ----
@@ -215,6 +225,7 @@ def variants(v, docs, ds):
     var("source-bytes-changed", "temp", put("assembly", "sourceDefinition", "sha256", "2" * 64))
     var("mapping-missing", "temp", put("assembly", "mappingId", "humidity"))
     var("other-line-same-name", "temp", lambda b: b["assembly"].update(mappingId="temp-line2", sourceDefinition=wpin(SOURCES["temp-line2"])))
+    var("source-plc-register", "temp", lambda b: b["assembly"].update(sourceDefinition=wpin(PLC)))
     var("other-equipment", "temp", lambda b: b["assembly"].update(mappingId="temp-other-equipment", sourceDefinition=wpin(SOURCES["temp-other-equipment"])))
     var("value-fact-missing", "temp", lambda b: b["valueFacts"].pop(2))
     var("value-fact-wire-mismatch", "temp", facts(1, wireValue="K"))

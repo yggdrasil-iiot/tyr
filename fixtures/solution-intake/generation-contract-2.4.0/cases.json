@@ -42,6 +42,16 @@
       "context": "contexts/press-drop.json"
     },
     {
+      "case": "input-node-connection",
+      "contract": "refused/input-node-connection.json",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "source-plc-register",
+      "contract": "refused/source-plc-register.json",
+      "context": "contexts/temp.json"
+    },
+    {
       "case": "graph-pin-unused",
       "contract": "refused/graph-pin-unused.json",
       "context": "contexts/press-drop.json"

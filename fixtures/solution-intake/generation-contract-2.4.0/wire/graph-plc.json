@@ -1,0 +1,36 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-calc-temp-plc",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-calc-line1",
+  "nodes": [
+    {
+      "nodeId": "temp",
+      "op": "identity",
+      "inputs": {
+        "value": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-c-temp-plc",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "UInt16",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ]
+}

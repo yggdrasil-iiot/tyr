@@ -97,6 +97,11 @@ def zones(snapshot, computed, endpoint, inputs):
     return zone, reach
 
 
+# Snapshot node kinds a solution-tag source may not read. Tyr's rule from the fixtures, not a Mimir norm: values are read
+# from `tag`, `map-entry` (pio-like) and `operation` (Ignition expression tags, MI-02) nodes.
+NOT_READABLE = {"connection", "group", "policy", "opaque"}
+
+
 def _cast_only(transform): return all(t["op"] == "cast" for t in transform)
 
 
@@ -180,7 +185,7 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     if len({d["equipmentInstanceId"] for d in docs}) != 1: raise Violation("wire.equipment-mismatch", mapping_set["id"])
     for k in sorted(sources):
         src = sources[k]
-        if (src["sourceKind"], src["access"]["kind"], src["rawRepresentation"]["mode"]) != ("solution-tag", "solution-tag", "typed"):
+        if (src.get("sourceKind"), (src.get("access") or {}).get("kind"), (src.get("rawRepresentation") or {}).get("mode")) != ("solution-tag", "solution-tag", "typed"):  # a PLC source has no sourceKind
             raise Violation("editor.assembly-shape-unsupported", src["id"])
         if not any(s["product"] == src["access"]["solutionName"] and src["access"]["solutionVersion"] in s["versions"] for s in profile["body"]["supports"]):
             raise Violation("wire.solution-unsupported", src["access"]["solutionName"])
@@ -193,6 +198,7 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
         src = sources[k]; hits = [n for n in nodes.values() if (n["namespace"], n["nativeId"]) == (key[0], src["access"]["tagPath"])]
         if not hits: raise Violation("wire.tag-path-mismatch", src["access"]["tagPath"])
         if len(hits) > 1: raise Violation("editor.native-key-ambiguous", src["access"]["tagPath"])
+        if hits[0]["kind"] in NOT_READABLE: raise Violation("editor.input-node-kind-unsupported", src["access"]["tagPath"])
         if hits[0]["nodeId"] not in inside: raise Violation("editor.input-outside-closure", src["access"]["tagPath"])
         binding[src["id"]] = hits[0]["nodeId"]
     declared = [(x["sourceId"], x["nativeNodeId"]) for x in b["inputBindings"]]

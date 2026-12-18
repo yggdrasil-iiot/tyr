@@ -1,0 +1,61 @@
+{
+  "kind": "mapping-set",
+  "schemaVersion": "2.12.0",
+  "id": "syn-calc-line1-conn-mapping",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-calc-line1",
+  "targetInstanceRef": {
+    "id": "syn-calc-line1",
+    "version": "1.0.0"
+  },
+  "mappings": [
+    {
+      "mappingId": "temp-conn",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-calc-temp-conn",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Double",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    }
+  ]
+}
