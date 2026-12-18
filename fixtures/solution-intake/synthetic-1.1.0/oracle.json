@@ -1,0 +1,1027 @@
+{
+  "about": "Expected closures, conversion blockers and candidate eligibility for the synthetic-1.1.0 cases, derived by hand from RULES.md, docs/P4-F-CLOSURE.md and closure-boundaries/RULES.md over the snapshots, without reading the implementation.",
+  "cases": [
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-l1-temp",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-l1-raw",
+            "n.p-l1-temp",
+            "n.p-plc1"
+          ],
+          "edgeIds": [
+            "e.p-l1-raw-plc",
+            "e.p-l1-temp-raw"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-l2-temp",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-l2-raw",
+            "n.p-l2-temp",
+            "n.p-plc1"
+          ],
+          "edgeIds": [
+            "e.p-l2-raw-plc",
+            "e.p-l2-temp-raw"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-avg",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-avg"
+          ],
+          "edgeIds": [
+            "e.p-avg-temp"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-ambiguous",
+              "ref": "e.p-avg-temp"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.p-avg-temp"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 5,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-m1-speed",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-deadband",
+            "n.p-m1-override",
+            "n.p-m1-raw",
+            "n.p-m1-speed",
+            "n.p-plc1",
+            "n.p-tpl"
+          ],
+          "edgeIds": [
+            "e.p-m1-inherits",
+            "e.p-m1-input",
+            "e.p-m1-overrides",
+            "e.p-m1-policy",
+            "e.p-m1-raw-plc"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-count",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-count",
+            "n.p-count-script",
+            "n.p-l1-raw",
+            "n.p-plc1"
+          ],
+          "edgeIds": [
+            "e.p-count-input",
+            "e.p-count-script-raw",
+            "e.p-l1-raw-plc"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [
+            "n.p-count-script"
+          ],
+          "structuralCycles": [],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [
+          {
+            "kind": "stateful",
+            "ref": "n.p-count-script"
+          }
+        ],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-reset",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-reset",
+            "n.p-reset-script"
+          ],
+          "edgeIds": [
+            "e.p-reset-input"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [
+            {
+              "edgeId": "e.p-reset-script-write",
+              "owner": "n.p-reset-script",
+              "targetText": "n.p-count",
+              "resolution": "resolved",
+              "targetNodeId": "n.p-count"
+            }
+          ],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [
+          {
+            "kind": "write",
+            "ref": "e.p-reset-script-write"
+          }
+        ],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-mode",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-mode"
+          ],
+          "edgeIds": [],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-ext",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-ext"
+          ],
+          "edgeIds": [
+            "e.p-ext"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-external-required",
+              "ref": "e.p-ext"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.p-ext"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 5,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-sub",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-sub"
+          ],
+          "edgeIds": [
+            "e.p-sub"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-missing",
+              "ref": "e.p-sub"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.p-sub"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 5,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-fmt",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-fmt"
+          ],
+          "edgeIds": [
+            "e.p-fmt"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-unsupported",
+              "ref": "e.p-fmt"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.p-fmt"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 5,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-loop-a",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-loop-a",
+            "n.p-loop-b"
+          ],
+          "edgeIds": [
+            "e.p-loop-ab",
+            "e.p-loop-ba"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "evaluation-cycle",
+              "ref": "n.p-loop-a,n.p-loop-b"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-panel",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-cell",
+            "n.p-panel"
+          ],
+          "edgeIds": [
+            "e.p-panel-in"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [
+            "n.p-area,n.p-cell"
+          ],
+          "outsideUnresolved": 6,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-blobtag",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.p-blob",
+            "n.p-blobtag"
+          ],
+          "edgeIds": [
+            "e.p-blobtag"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "unexplained-leaf",
+              "ref": "n.p-blob"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.p-blob"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 5,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": [
+            "n.p-blob"
+          ]
+        },
+        "blockers": [
+          {
+            "kind": "state-unknown",
+            "ref": "n.p-blob"
+          }
+        ],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-d1-speed",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-ch1",
+            "n.k-d1-speed",
+            "n.k-dev1"
+          ],
+          "edgeIds": [
+            "e.k-d1-speed-dev",
+            "e.k-dev1-ch1"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-d2-speed",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-ch1",
+            "n.k-d2-speed",
+            "n.k-dev2"
+          ],
+          "edgeIds": [
+            "e.k-d2-speed-dev",
+            "e.k-dev2-ch1"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-alias",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-alias"
+          ],
+          "edgeIds": [
+            "e.k-alias"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-missing",
+              "ref": "e.k-alias"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.k-alias"
+            }
+          ],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 1,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-pick",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-pick"
+          ],
+          "edgeIds": [
+            "e.k-pick"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "access-unknown",
+              "ref": "e.k-pick"
+            },
+            {
+              "code": "edge-ambiguous",
+              "ref": "e.k-pick"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.k-pick"
+            }
+          ],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 1,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-status",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-status",
+            "n.k-trigger"
+          ],
+          "edgeIds": [
+            "e.k-status-trigger"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [
+            "e.k-status-trigger"
+          ],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-delta",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-d1-speed",
+            "n.k-delta",
+            "n.k-delta-op",
+            "n.k-dev1"
+          ],
+          "edgeIds": [
+            "e.k-d1-speed-dev",
+            "e.k-delta-op",
+            "e.k-delta-op-speed"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "depth-limit",
+              "ref": "n.k-dev1"
+            }
+          ],
+          "captureScope": "unknown",
+          "statefulNodeIds": [
+            "n.k-delta-op"
+          ],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [
+          {
+            "kind": "stateful",
+            "ref": "n.k-delta-op"
+          }
+        ],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-ontime",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-ontime",
+            "n.k-status",
+            "n.k-timer-op",
+            "n.k-trigger"
+          ],
+          "edgeIds": [
+            "e.k-ontime-op",
+            "e.k-status-trigger",
+            "e.k-timer-op-status"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "unknown",
+          "statefulNodeIds": [
+            "n.k-timer-op"
+          ],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [
+            "e.k-status-trigger"
+          ],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [
+          {
+            "kind": "stateful",
+            "ref": "n.k-timer-op"
+          }
+        ],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-final",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-calc2",
+            "n.k-calc3",
+            "n.k-calc4",
+            "n.k-final"
+          ],
+          "edgeIds": [
+            "e.k-calc3",
+            "e.k-calc4",
+            "e.k-final"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "depth-limit",
+              "ref": "n.k-calc2"
+            }
+          ],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-hint",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.k-hint"
+          ],
+          "edgeIds": [],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "unexplained-leaf",
+              "ref": "n.k-hint"
+            }
+          ],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-temp",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.line1-temp",
+            "n.plc1"
+          ],
+          "edgeIds": [
+            "e.temp-source"
+          ],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-tempavg",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.line1-tempavg"
+          ],
+          "edgeIds": [],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "unexplained-leaf",
+              "ref": "n.line1-tempavg"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.avg-script"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 1,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-count",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.line1-count"
+          ],
+          "edgeIds": [
+            "e.count-source"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-missing",
+              "ref": "e.count-source"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.count-source"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 1,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-reset",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.line1-reset"
+          ],
+          "edgeIds": [],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "unexplained-leaf",
+              "ref": "n.line1-reset"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-reset.script",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.line1-count",
+            "n.line1-reset.script"
+          ],
+          "edgeIds": [
+            "e.count-source",
+            "e.reset-trigger"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-missing",
+              "ref": "e.count-source"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.count-source"
+            }
+          ],
+          "captureScope": "partial",
+          "statefulNodeIds": [
+            "n.line1-reset.script"
+          ],
+          "structuralCycles": [],
+          "outsideUnresolved": 1,
+          "eventEdgeIds": [
+            "e.reset-trigger"
+          ],
+          "writeTargets": [
+            {
+              "edgeId": "e.reset-write",
+              "owner": "n.line1-reset.script",
+              "targetText": "plc1:D300",
+              "resolution": "resolved",
+              "targetNodeId": "n.plc1"
+            }
+          ],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [
+          {
+            "kind": "write",
+            "ref": "e.reset-write"
+          },
+          {
+            "kind": "stateful",
+            "ref": "n.line1-reset.script"
+          }
+        ],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev1.speed",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.ch1.dev1.speed"
+          ],
+          "edgeIds": [],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev1.alias",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.ch1.dev1.alias"
+          ],
+          "edgeIds": [
+            "e.alias-ref"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "edge-missing",
+              "ref": "e.alias-ref"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.alias"
+            }
+          ],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 1,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev1.pick",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.ch1.dev1.pick"
+          ],
+          "edgeIds": [
+            "e.pick-ref"
+          ],
+          "completeness": "incomplete",
+          "reasons": [
+            {
+              "code": "access-unknown",
+              "ref": "e.pick-ref"
+            },
+            {
+              "code": "edge-ambiguous",
+              "ref": "e.pick-ref"
+            },
+            {
+              "code": "unresolved-issue",
+              "ref": "u.pick"
+            }
+          ],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 1,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": false
+      }
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev3.speed",
+      "expected": {
+        "closure": {
+          "nodeIds": [
+            "n.ch1.dev3.speed"
+          ],
+          "edgeIds": [],
+          "completeness": "complete",
+          "reasons": [],
+          "captureScope": "unknown",
+          "statefulNodeIds": [],
+          "structuralCycles": [],
+          "outsideUnresolved": 2,
+          "eventEdgeIds": [],
+          "writeTargets": [],
+          "stateUnknownNodeIds": []
+        },
+        "blockers": [],
+        "candidateEligible": true
+      }
+    }
+  ]
+}
