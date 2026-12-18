@@ -57,7 +57,7 @@ class Boundaries(unittest.TestCase):
         with self.assertRaises(ii.Violation) as e: ii.check(valid("op-state-lazy"))
         self.assertEqual(e.exception.code, "contract.kind-unknown")
         for p in (R/"backend").glob("*.py"):
-            if p.name != "interpretation_conditions_28.py" and p.name != "interpretation_intake.py":
+            if p.name not in ("interpretation_conditions_28.py", "interpretation_intake.py", "interpretation_templates_214.py"):
                 with self.subTest(p.name): self.assertNotIn("condition-rule", p.read_text(encoding="utf-8"))
 
     def test_a_failing_input_is_never_replaced(self):

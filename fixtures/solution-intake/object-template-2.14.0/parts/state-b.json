@@ -1,0 +1,69 @@
+{
+  "kind": "condition-rule",
+  "contractVersion": "2.8.0",
+  "id": "syn-t214.state-b",
+  "version": "1.0.0",
+  "body": {
+    "inputs": [
+      {
+        "name": "alarmBit",
+        "type": "Boolean"
+      },
+      {
+        "name": "runBit",
+        "type": "Boolean"
+      }
+    ],
+    "output": {
+      "type": "Int32"
+    },
+    "evaluation": "lazy",
+    "required": [],
+    "time": {
+      "maxAgeMs": 1000,
+      "maxSkewMs": 500
+    },
+    "nodes": [
+      {
+        "id": "n-alarm",
+        "op": "input",
+        "input": "alarmBit"
+      },
+      {
+        "id": "n-run",
+        "op": "input",
+        "input": "runBit"
+      },
+      {
+        "id": "k-fault",
+        "op": "const",
+        "type": "Int32",
+        "value": 2
+      },
+      {
+        "id": "k-run",
+        "op": "const",
+        "type": "Int32",
+        "value": 1
+      },
+      {
+        "id": "k-stop",
+        "op": "const",
+        "type": "Int32",
+        "value": 0
+      }
+    ],
+    "branches": [
+      {
+        "when": "n-alarm",
+        "then": "k-fault"
+      },
+      {
+        "when": "n-run",
+        "then": "k-run"
+      }
+    ],
+    "otherwise": "k-stop"
+  },
+  "digest": "4d2dc15ec602f7a2f739b4be90f8476f375250399d49f53e2630de70b48e8f87"
+}

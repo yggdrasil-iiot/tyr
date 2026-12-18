@@ -64,7 +64,7 @@ class Boundaries(unittest.TestCase):
         with self.assertRaises(ii.Violation) as e: ii.check(valid("work-order"))
         self.assertEqual(e.exception.code, "contract.kind-unknown")
         for p in (R/"backend").glob("*.py"):
-            if p.name not in ("interpretation_records_29.py", "interpretation_intake.py"):
+            if p.name not in ("interpretation_records_29.py", "interpretation_intake.py", "interpretation_templates_214.py"):
                 with self.subTest(p.name): self.assertNotIn("record-context", p.read_text(encoding="utf-8"))
 
     def test_no_row_is_chosen_implicitly(self):
