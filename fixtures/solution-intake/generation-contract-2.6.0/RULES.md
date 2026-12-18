@@ -43,7 +43,7 @@ Each entry is `{mappingId, memberPath, class, commonSources, rowFields}`: `commo
 
 ## 3. Result
 
-As in 2.4.0, plus `record`: `{"declaration": "wire-consistent", "objectContext": "not-checked", "members": {"commonSolutionTag": <entries of class common-solution-tag>, "noSnapshotBasis": <all other entries>}}`. `declaration` means only that the record passed the workspace's own record checks at compilation; no row was read and nothing was run.
+As in 2.4.0, plus `record`: `{"declaration": "wire-consistent", "objectContext": "not-checked", "members": {"commonSolutionTag": <the number of memberAccounts entries of class common-solution-tag>, "noSnapshotBasis": <the number of all other entries>}}` (two integers; the entries themselves are in the contract). `declaration` means only that the record passed the workspace's own record checks at compilation; no row was read and nothing was run.
 
 ## 4. Known limits of this set
 
