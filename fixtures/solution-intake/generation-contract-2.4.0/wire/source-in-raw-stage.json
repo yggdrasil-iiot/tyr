@@ -1,0 +1,40 @@
+{
+  "kind": "source-definition",
+  "schemaVersion": "2.7.0",
+  "id": "syn-c-press-in-raw-stage",
+  "version": "1.0.0",
+  "sourceKind": "solution-tag",
+  "accessMode": "read",
+  "equipmentInstanceId": "syn-calc-line1",
+  "connectionProfileRef": null,
+  "accessProfileRef": "solution-tag-v1",
+  "status": "ready",
+  "rawAddressText": "solution-tag:Line1.PressIn",
+  "addressRadix": null,
+  "access": {
+    "kind": "solution-tag",
+    "solutionInstanceRef": "syn-calc-1",
+    "solutionName": "synthetic-calc-like",
+    "solutionVersion": "1",
+    "tagPath": "Line1.PressIn"
+  },
+  "rawRepresentation": {
+    "mode": "typed",
+    "valueType": "Double"
+  },
+  "inputStage": "raw",
+  "unit": {
+    "status": "known",
+    "code": "kPa"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-calc-like-manual",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ],
+  "viewOf": null
+}

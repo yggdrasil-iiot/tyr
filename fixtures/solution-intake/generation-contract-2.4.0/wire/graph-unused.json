@@ -1,0 +1,36 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-calc-unused",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-calc-line1",
+  "nodes": [
+    {
+      "nodeId": "out",
+      "op": "identity",
+      "inputs": {
+        "value": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-c-press-out",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "kPa"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-calc-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ]
+}

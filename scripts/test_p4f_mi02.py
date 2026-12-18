@@ -226,7 +226,7 @@ class Contracts(unittest.TestCase):
         self.assertEqual(new["$defs"]["transformRuleId"]["enum"], ["int4-to-int32"])
 
     def test_editor_registration(self):
-        self.assertEqual(ii.EDITOR_VERSIONS, ("2.0.0", "2.1.0", "2.2.0", "2.3.0"))  # 2.3.0 is loaded for its own checks; VERSIONS below keeps check() off it
+        self.assertEqual(ii.EDITOR_VERSIONS, ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0"))  # 2.3.0 and 2.4.0 are loaded for their own checks; VERSIONS below keeps check() off it
         self.assertEqual({k: ii.VERSIONS[k] for k in ("review-decision", "endpoint-assessment", "conversion-plan", "semantic-context", "generation-contract")},
                          {"review-decision": ("2.0.0",), "endpoint-assessment": ("2.0.0",), "conversion-plan": ("2.0.0", "2.2.0"),
                           "semantic-context": ("2.2.0",), "generation-contract": ("2.2.0",)})

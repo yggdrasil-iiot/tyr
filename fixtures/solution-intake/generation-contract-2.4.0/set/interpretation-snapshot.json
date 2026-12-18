@@ -1,0 +1,536 @@
+{
+  "kind": "interpretation-snapshot",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-calc-like/snapshot",
+  "version": "1.0.0",
+  "body": {
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-calc-like/bundle",
+      "version": "1.0.0",
+      "digest": "1b21b10d19034198137616a43378328e5d43d3881a6494c9450de076bc2c203d"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-calc-like/profile",
+      "version": "1.0.0",
+      "digest": "c853c27d0b19632aef078dc88af7193be3101bc08efebc5d9d67aef6296a9b3f"
+    },
+    "inputManifest": [
+      {
+        "artifactId": "calc",
+        "sha256": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc1"
+      }
+    ],
+    "context": [],
+    "nativeNodes": [
+      {
+        "nodeId": "n.c-plc",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "PLC1",
+        "kind": "connection",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-in-raw",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.PressInRaw",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 3
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-in",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.PressIn",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 5
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-out",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.PressOut",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 9
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-op",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.PressDrop#calc",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 11
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.c-op-state"
+      },
+      {
+        "nodeId": "n.c-filter",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Policy.Filter",
+        "kind": "policy",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 13
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-drop",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.PressDrop",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 15
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-l2-in",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line2.PressIn",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 17
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-temp-raw",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.TempRaw",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 18
+          }
+        }
+      },
+      {
+        "nodeId": "n.c-temp",
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.Temp",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "calc",
+          "at": {
+            "kind": "text-line",
+            "line": 20
+          }
+        }
+      }
+    ],
+    "referenceEdges": [
+      {
+        "edgeId": "e.c-in-raw-plc",
+        "owner": {
+          "nodeId": "n.c-in-raw",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.c-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-plc"
+      },
+      {
+        "edgeId": "e.c-in-raw",
+        "owner": {
+          "nodeId": "n.c-in",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.c-in-raw",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-in-raw"
+      },
+      {
+        "edgeId": "e.c-out-plc",
+        "owner": {
+          "nodeId": "n.c-out",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.c-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-plc"
+      },
+      {
+        "edgeId": "e.c-op-in",
+        "owner": {
+          "nodeId": "n.c-op",
+          "field": "left"
+        },
+        "relation": "input",
+        "targetText": "n.c-in",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-in"
+      },
+      {
+        "edgeId": "e.c-op-out",
+        "owner": {
+          "nodeId": "n.c-op",
+          "field": "right"
+        },
+        "relation": "input",
+        "targetText": "n.c-out",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-out"
+      },
+      {
+        "edgeId": "e.c-drop-op",
+        "owner": {
+          "nodeId": "n.c-drop",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.c-op",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-op"
+      },
+      {
+        "edgeId": "e.c-drop-filter",
+        "owner": {
+          "nodeId": "n.c-drop",
+          "field": "filter"
+        },
+        "relation": "policy",
+        "targetText": "n.c-filter",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-filter"
+      },
+      {
+        "edgeId": "e.c-l2-in-plc",
+        "owner": {
+          "nodeId": "n.c-l2-in",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.c-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-plc"
+      },
+      {
+        "edgeId": "e.c-temp-raw-plc",
+        "owner": {
+          "nodeId": "n.c-temp-raw",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.c-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-plc"
+      },
+      {
+        "edgeId": "e.c-temp-raw",
+        "owner": {
+          "nodeId": "n.c-temp",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.c-temp-raw",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.c-temp-raw"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c.c-plc-address",
+        "subject": {
+          "nodeId": "n.c-plc",
+          "field": "address"
+        },
+        "value": "192.0.2.20",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 2
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-in-raw-address",
+        "subject": {
+          "nodeId": "n.c-in-raw",
+          "field": "address"
+        },
+        "value": "40201",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 4
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-in-scale",
+        "subject": {
+          "nodeId": "n.c-in",
+          "field": "scale"
+        },
+        "value": "0.1",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 6
+            }
+          }
+        ],
+        "dependsOn": {
+          "claimIds": [
+            "c.c-in-raw-address"
+          ]
+        }
+      },
+      {
+        "claimId": "c.c-in-unit",
+        "subject": {
+          "nodeId": "n.c-in",
+          "field": "unit"
+        },
+        "value": "kPa",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 7
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-in-type",
+        "subject": {
+          "nodeId": "n.c-in",
+          "field": "dataType"
+        },
+        "value": "Double",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 8
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-out-unit",
+        "subject": {
+          "nodeId": "n.c-out",
+          "field": "unit"
+        },
+        "value": "kPa",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 10
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-op-state",
+        "subject": {
+          "nodeId": "n.c-op",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 12
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-filter",
+        "subject": {
+          "nodeId": "n.c-filter",
+          "field": "filter"
+        },
+        "value": "low-pass 2 s",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 14
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-drop-unit",
+        "subject": {
+          "nodeId": "n.c-drop",
+          "field": "unit"
+        },
+        "value": "kPa",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 16
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-temp-raw-type",
+        "subject": {
+          "nodeId": "n.c-temp-raw",
+          "field": "dataType"
+        },
+        "value": "Int32",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 19
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-temp-scale",
+        "subject": {
+          "nodeId": "n.c-temp",
+          "field": "scale"
+        },
+        "value": "0.1",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 21
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.c-temp-unit",
+        "subject": {
+          "nodeId": "n.c-temp",
+          "field": "unit"
+        },
+        "value": "Cel",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "calc",
+            "at": {
+              "kind": "text-line",
+              "line": 22
+            }
+          }
+        ]
+      }
+    ],
+    "unresolved": [],
+    "coverage": {
+      "capture": "declared-complete",
+      "artifactsRead": 1,
+      "artifactsSkipped": 0
+    },
+    "diagnostics": []
+  },
+  "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+}

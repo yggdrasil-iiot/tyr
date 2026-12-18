@@ -8,7 +8,7 @@
 
 ## 1. 범위
 
-MVP-PLAN A단계 항목 `SemanticContextContract/GenerationContract`를 나누어 올리는 PR 셋 가운데 둘째다(첫째는 의미 문맥을 다룬 `docs/P4-F-CONTEXT-2.3.0.md`). 이번에는 조립 형태 하나(`mapping`)만 다룬다. mapping set 하나의 mapping 하나가 endpoint 자신의 태그를 읽는 `solution-tag` source 하나를 값으로 삼는 형태다. `value-graph` 조립은 입력과 단계가 여럿이어서 템플릿과 같은 노드별 처리 내역이 필요하므로 `mapping-template`, `template-application`, `record-mapping`과 함께 셋째 PR로 옮겼다. 이 항목은 셋째 PR을 병합한 뒤에 체크한다.
+MVP-PLAN A단계 항목 `SemanticContextContract/GenerationContract`를 나누어 올리는 PR 셋 가운데 둘째다(첫째는 의미 문맥을 다룬 `docs/P4-F-CONTEXT-2.3.0.md`). 이번에는 조립 형태 하나(`mapping`)만 다룬다. mapping set 하나의 mapping 하나가 endpoint 자신의 태그를 읽는 `solution-tag` source 하나를 값으로 삼는 형태다. `value-graph` 조립은 입력과 단계가 여럿이어서 템플릿과 같은 노드별 처리 내역이 필요하므로 `mapping-template`, `template-application`, `record-mapping`과 함께 셋째 PR로 옮겼다. 셋째 몫은 다시 PR 셋(graph, 템플릿 적용, 레코드 매핑)으로 나누었고 첫 PR이 [2.4.0 graph 생성 계약](P4-F-GENERATION-2.4.0.md)이다. 이 항목은 레코드 매핑 PR을 병합한 뒤에 체크한다.
 
 ## 2. 생성 계약 한 건이 담는 것
 
@@ -74,4 +74,4 @@ claim이 근거가 되려면 그런 claim이 모두 일치하고 wire 값과 같
 
 ## 7. 한계
 
-이번 PR은 조립 형태 하나만 다루며, 그래프·템플릿·템플릿 적용·레코드 매핑은 셋째 PR에서 추가한다. source는 endpoint 자신의 태그만 읽을 수 있고, 상위 원시 레지스터를 읽어 Tyr 안에서 스케일링하는 형태는 이후 과제다. 합성 픽스처에는 자신을 포함한 노드의 closure 안으로 쓰는 `contains` 노드가 없어, 이 규칙은 메모리에서 snapshot을 바꿔 시험한다. 정적 적합성은 변환을 거친 형식을 추론하지 않으며 `not-checked`를 보고한다. 계약의 선언은 검토자가 로컬에 남긴 선언으로, 증명이 아니라 근거다. 픽스처는 합성 데이터이며 제품 지원을 뜻하지 않는다. 생성, preview, 채택, 제출 어디에서도 아직 2.3.0을 쓰지 않는다.
+이번 PR은 조립 형태 하나만 다루며, 그래프·템플릿·템플릿 적용·레코드 매핑은 셋째 몫에서 추가한다. source는 endpoint 자신의 태그만 읽을 수 있고, 상위 원시 레지스터를 읽어 Tyr 안에서 스케일링하는 형태는 2.4.0 graph 형태가 맡는다. 합성 픽스처에는 자신을 포함한 노드의 closure 안으로 쓰는 `contains` 노드가 없어, 이 규칙은 메모리에서 snapshot을 바꿔 시험한다. 정적 적합성은 변환을 거친 형식을 추론하지 않으며 `not-checked`를 보고한다. 계약의 선언은 검토자가 로컬에 남긴 선언으로, 증명이 아니라 근거다. 픽스처는 합성 데이터이며 제품 지원을 뜻하지 않는다. 생성, preview, 채택, 제출 어디에서도 아직 2.3.0을 쓰지 않는다.

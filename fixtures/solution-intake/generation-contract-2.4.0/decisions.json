@@ -1,0 +1,282 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-in-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-in"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.PressIn is read in kPa as the product states.",
+      "decidedAt": "2026-12-18T11:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "2340e5705dd42d6fcaeaab3e722c9ada572f429832680a0040d6b07eaec9be9b"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-out-type",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-out"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.PressOut is read as Double.",
+      "decidedAt": "2026-12-18T11:00:01Z",
+      "previousDecisionDigest": "2340e5705dd42d6fcaeaab3e722c9ada572f429832680a0040d6b07eaec9be9b",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "845de7278ea7055a0cdb6a5c39c6e91451d23e734027b2165a841c6f540121f2"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-drop-type",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-drop"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The pressure drop is published as Double.",
+      "decidedAt": "2026-12-18T11:00:02Z",
+      "previousDecisionDigest": "845de7278ea7055a0cdb6a5c39c6e91451d23e734027b2165a841c6f540121f2",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "c9b96eba9c1d6393a7013117600901e52040d5644f61ae8a5fe0c0c89f067543"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-drop-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-drop"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.PressDrop is the result of its calculation; the graph's subtract carries it.",
+      "decidedAt": "2026-12-18T11:00:03Z",
+      "previousDecisionDigest": "c9b96eba9c1d6393a7013117600901e52040d5644f61ae8a5fe0c0c89f067543",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "d2c22c790448ff5c88eefd28c3e1a1eb0c43954b817b706b7b869518dc8f4720"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-op-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-op"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The calculation is inlet minus outlet; the graph's subtract carries it.",
+      "decidedAt": "2026-12-18T11:00:04Z",
+      "previousDecisionDigest": "d2c22c790448ff5c88eefd28c3e1a1eb0c43954b817b706b7b869518dc8f4720",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "387db4bba4bf5b7c256eec93cd100911f81c137d02c24c7263311ea5dd43d4cf"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-drop-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-drop"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.PressDrop is the pressure drop the context describes.",
+      "decidedAt": "2026-12-18T11:00:05Z",
+      "previousDecisionDigest": "387db4bba4bf5b7c256eec93cd100911f81c137d02c24c7263311ea5dd43d4cf",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "b068768536eec69fea9232a0935466cbbb3a82284cdc370a954b44f72d0d8376"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-temp-raw-unit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-temp-raw"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.TempRaw is a raw count without unit.",
+      "decidedAt": "2026-12-18T11:00:06Z",
+      "previousDecisionDigest": "b068768536eec69fea9232a0935466cbbb3a82284cdc370a954b44f72d0d8376",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "cb2f826d447d4b6cc653a0251e254f552581425aa47ccc6fa03ae760319b86a3"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-temp-type",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The temperature is published as Double.",
+      "decidedAt": "2026-12-18T11:00:07Z",
+      "previousDecisionDigest": "cb2f826d447d4b6cc653a0251e254f552581425aa47ccc6fa03ae760319b86a3",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "1f435b3d8cb273d6d13dfca78797589314e0e4b15ed0066c86a86dd7a44cef36"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-temp-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is TempRaw times 0.1; the graph's linear node carries the scale.",
+      "decidedAt": "2026-12-18T11:00:08Z",
+      "previousDecisionDigest": "1f435b3d8cb273d6d13dfca78797589314e0e4b15ed0066c86a86dd7a44cef36",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "2f4e38d321aad3f7c1c85715faa89825594e4c84bb4590c47108a821fcb2b77a"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc24/decision-temp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-calc-like/snapshot",
+        "version": "1.0.0",
+        "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.c-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is the line temperature the context describes.",
+      "decidedAt": "2026-12-18T11:00:09Z",
+      "previousDecisionDigest": "2f4e38d321aad3f7c1c85715faa89825594e4c84bb4590c47108a821fcb2b77a",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "6c21935c1bbd404fdf5169f6362fde914ff3567c535da9be8169323e4ee45d5b"
+  }
+]
