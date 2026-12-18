@@ -1,0 +1,530 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.12.0",
+  "id": "synthetic/g212/contract-select",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-selector-raw/snapshot",
+      "version": "1.0.0",
+      "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-selector-raw/bundle",
+      "version": "1.0.0",
+      "digest": "dee25d7dedf367ba3d6f8da198c20134cd08574730e1c300107c858bc5ece9f3"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-selector-raw/profile",
+      "version": "1.0.0",
+      "digest": "2b63e5f1a8766ff5e20aba433546c5b6871f9897c1f885487047c9b5df0da9df"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/g212/context-force",
+      "version": "1.0.0",
+      "digest": "dd5b39004a235848126293cdb08c5c0bfdcb1256f8792a1ab89a1153493e92d2",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.t-force",
+      "nodeKey": {
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "Press3.Force"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.t-c0",
+        "n.t-c1",
+        "n.t-c2",
+        "n.t-force",
+        "n.t-idx",
+        "n.t-plc",
+        "n.t-sel"
+      ],
+      "edgeIds": [
+        "e.t-c0-plc",
+        "e.t-c1-plc",
+        "e.t-c2-plc",
+        "e.t-force-sel",
+        "e.t-idx-plc",
+        "e.t-sel-c0",
+        "e.t-sel-c1",
+        "e.t-sel-c2",
+        "e.t-sel-idx"
+      ],
+      "digest": "9785e9b692179a41a699bd7ef9c30c293b7bd4595c7d58bbfde7b405f9f92613"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-c0",
+          "version": "1.0.0",
+          "sha256": "4acfb1a4c4db1cdad670c2ccf36a5a267dc878ce8b13a5b01d949ca9f76d5e63"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-c1",
+          "version": "1.0.0",
+          "sha256": "d23739ac053273e11f2d0a72efb8c9bcfa0fc072bb6dfad00bd48f8fe50afdba"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-c2",
+          "version": "1.0.0",
+          "sha256": "f9f0729de0afd3477cab46551c099d323a316eeaaeeb1389aa7acea16e69b137"
+        },
+        {
+          "kind": "source-definition",
+          "id": "syn-g212-idx",
+          "version": "1.0.0",
+          "sha256": "6ffcaf678ac60c723507926463e677a6a13dcaba886017db47fa2f321451646f"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-g212-select",
+          "version": "1.0.0",
+          "sha256": "e884b77a0764dc9f64bfe2363261d3dbec6be6374e5ac0f676ee412e87e3b9bf"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-g212-press",
+        "version": "1.0.0",
+        "sha256": "6b8de2bd11c57b15f1c004e4fc88b8acf5a6ebdf624579a554fb895522d326bd"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-g212-press3",
+        "version": "1.0.0",
+        "sha256": "baea48f76c24b46eee6343af8b585b98384c501e5441f571155c94af8929611f"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-g212-mapping",
+        "version": "1.0.0",
+        "sha256": "3de5757d866927f910f74379727dacbff8b6113cd8f1e392ffe37ac3e1b014ac"
+      },
+      "mappingId": "select",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "force"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-g212-c0",
+        "nativeNodeId": "n.t-c0",
+        "addressDecisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-c0-address",
+          "version": "1.0.0",
+          "digest": "2aa97f5bc819d9f22bc06ef627bc4fa675007e2a76db9533b1ff516128b50354"
+        }
+      },
+      {
+        "sourceId": "syn-g212-c1",
+        "nativeNodeId": "n.t-c1",
+        "addressDecisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-c1-address",
+          "version": "1.0.0",
+          "digest": "5eebf28889ac37d3a3abb8a258f01700c4df1bbd956715ff98c12a1a4675fbf2"
+        }
+      },
+      {
+        "sourceId": "syn-g212-c2",
+        "nativeNodeId": "n.t-c2",
+        "addressDecisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-c2-address",
+          "version": "1.0.0",
+          "digest": "fdd404bc3553f29141ba2ff0d408bf73b2196f45bec6ee116fd5ab2d39e670e3"
+        }
+      },
+      {
+        "sourceId": "syn-g212-idx",
+        "nativeNodeId": "n.t-idx",
+        "addressDecisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-idx-address",
+          "version": "1.0.0",
+          "digest": "7527f01ec853d69fb1dd09bce98f7d31d5bda66e804df22befd2fb3ee46964ee"
+        }
+      }
+    ],
+    "structure": {
+      "words": [],
+      "arrayElements": [],
+      "selectors": [
+        {
+          "nativeNodeId": "n.t-sel",
+          "graphId": "syn-g212-select",
+          "nodeId": "force",
+          "indexNodeId": "n.t-idx",
+          "candidateNodeIds": [
+            "n.t-c0",
+            "n.t-c1",
+            "n.t-c2"
+          ],
+          "outOfRange": "reject",
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g212/decision-select",
+            "version": "1.0.0",
+            "digest": "8a5a630c01b3c1289c095f5bb1535aef4c9cd9c2fb6484f47570186a446b878d"
+          }
+        }
+      ]
+    },
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-c0"
+        },
+        "field": "valueType",
+        "wireValue": "Int16",
+        "claimsConsidered": [
+          "c.t-c0-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.t-c0-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-c0"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g212/decision-c0-unit",
+            "version": "1.0.0",
+            "digest": "3dbb689fb4de613889329de65739bb93a8dc832b5b5918b7fcb2ca894f70bbed"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-c1"
+        },
+        "field": "valueType",
+        "wireValue": "Int16",
+        "claimsConsidered": [
+          "c.t-c1-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.t-c1-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-c1"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g212/decision-c1-unit",
+            "version": "1.0.0",
+            "digest": "d32b8561710e93f37805e06009489594178b99212629b27e89108198e9bbc869"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-c2"
+        },
+        "field": "valueType",
+        "wireValue": "Int16",
+        "claimsConsidered": [
+          "c.t-c2-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.t-c2-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-c2"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g212/decision-c2-unit",
+            "version": "1.0.0",
+            "digest": "44c1f3725fcb806163f43e8680f8b5163ce1097323eb988eeb6501ad35a9ec70"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-idx"
+        },
+        "field": "valueType",
+        "wireValue": "Int16",
+        "claimsConsidered": [
+          "c.t-idx-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.t-idx-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g212-idx"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g212/decision-idx-unit",
+            "version": "1.0.0",
+            "digest": "427424843e539f3578683b5fe4708d05aa564f9cedf0433015a7fd83a63acfba"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g212/decision-force-facts",
+            "version": "1.0.0",
+            "digest": "aa0cdb448838cbeb7ce510f5f29c1935c1565b5c161ecdc445e2c12b91b027d0"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g212/decision-force-facts",
+            "version": "1.0.0",
+            "digest": "aa0cdb448838cbeb7ce510f5f29c1935c1565b5c161ecdc445e2c12b91b027d0"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.t-force",
+        "account": "represented-by-graph",
+        "reason": "the selector node is the force",
+        "graphNodes": [
+          {
+            "graphId": "syn-g212-select",
+            "nodeId": "force"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-force-node",
+          "version": "1.0.0",
+          "digest": "15aabd19352581d5ddf8c79dd1376b08fa727199f7f40140d8ddc11b94db8cdf"
+        }
+      },
+      {
+        "nodeId": "n.t-sel",
+        "account": "represented-by-graph",
+        "reason": "the selector node selects",
+        "graphNodes": [
+          {
+            "graphId": "syn-g212-select",
+            "nodeId": "force"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-sel-node",
+          "version": "1.0.0",
+          "digest": "41dfcb7a17d03e6f15088cf9b251b3f7e3aa29e4ab5f5018af49b09d0386a768"
+        }
+      },
+      {
+        "nodeId": "n.t-c0",
+        "account": "source-input",
+        "reason": "read directly"
+      },
+      {
+        "nodeId": "n.t-c1",
+        "account": "source-input",
+        "reason": "read directly"
+      },
+      {
+        "nodeId": "n.t-c2",
+        "account": "source-input",
+        "reason": "read directly"
+      },
+      {
+        "nodeId": "n.t-idx",
+        "account": "source-input",
+        "reason": "read directly"
+      },
+      {
+        "nodeId": "n.t-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.t-plc-address",
+        "role": "address",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-sel-order",
+        "role": "structure",
+        "reason": "candidate order",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-order-role",
+          "version": "1.0.0",
+          "digest": "f0b38eb5aebeda1cf393df2278239d41da25c1bacf2146177e9de47a02560d55"
+        }
+      },
+      {
+        "claimId": "c.t-sel-range",
+        "role": "structure",
+        "reason": "out-of-range policy",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g212/decision-range-role",
+          "version": "1.0.0",
+          "digest": "6b2e1193230247a4e9a7a07145fc588ec870fc1324540c002b49d62a3fe3ea91"
+        }
+      },
+      {
+        "claimId": "c.t-sel-state",
+        "role": "state",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-c0-address",
+        "role": "address",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-c0-type",
+        "role": "dataType",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-c1-address",
+        "role": "address",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-c1-type",
+        "role": "dataType",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-c2-address",
+        "role": "address",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-c2-type",
+        "role": "dataType",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-idx-address",
+        "role": "address",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.t-idx-type",
+        "role": "dataType",
+        "reason": "as stated"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "referenced",
+        "field": "outOfRange"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/g212/decision-force-fit",
+        "version": "1.0.0",
+        "digest": "6e8cd492a1096bce3ead430a19d5ee8c1898ff5ae738ef507d100d5a498c31d8"
+      }
+    },
+    "interpretationLoss": "unknown",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "9de1454dbd4d6c9a2943ffb6795fbd886d3d757cf18ec67d06e6bba84ee26578"
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-g212-select-wide",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-g212-press3",
+  "nodes": [
+    {
+      "nodeId": "force",
+      "op": "bounded-selector",
+      "inputs": {
+        "index": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-g212-idx",
+            "version": "1.0.0"
+          }
+        },
+        "candidate0": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-g212-c0",
+            "version": "1.0.0"
+          }
+        },
+        "candidate1": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-g212-c1",
+            "version": "1.0.0"
+          }
+        },
+        "candidate2": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-g212-c2-wide",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Int16",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-g212-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "outOfRange": "reject"
+    }
+  ]
+}

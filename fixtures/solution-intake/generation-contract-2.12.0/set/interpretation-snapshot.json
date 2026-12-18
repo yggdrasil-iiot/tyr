@@ -1,0 +1,479 @@
+{
+  "kind": "interpretation-snapshot",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-selector-raw/snapshot",
+  "version": "1.0.0",
+  "body": {
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-selector-raw/bundle",
+      "version": "1.0.0",
+      "digest": "dee25d7dedf367ba3d6f8da198c20134cd08574730e1c300107c858bc5ece9f3"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-selector-raw/profile",
+      "version": "1.0.0",
+      "digest": "2b63e5f1a8766ff5e20aba433546c5b6871f9897c1f885487047c9b5df0da9df"
+    },
+    "inputManifest": [
+      {
+        "artifactId": "selector-raw",
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+      }
+    ],
+    "context": [],
+    "nativeNodes": [
+      {
+        "nodeId": "n.t-plc",
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "PLC3",
+        "kind": "connection",
+        "locator": {
+          "artifactId": "selector-raw",
+          "at": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      },
+      {
+        "nodeId": "n.t-idx",
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "Press3.RecipeNo",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "selector-raw",
+          "at": {
+            "kind": "text-line",
+            "line": 3
+          }
+        }
+      },
+      {
+        "nodeId": "n.t-c0",
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "Press3.Recipe0.Force",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "selector-raw",
+          "at": {
+            "kind": "text-line",
+            "line": 6
+          }
+        }
+      },
+      {
+        "nodeId": "n.t-c1",
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "Press3.Recipe1.Force",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "selector-raw",
+          "at": {
+            "kind": "text-line",
+            "line": 9
+          }
+        }
+      },
+      {
+        "nodeId": "n.t-c2",
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "Press3.Recipe2.Force",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "selector-raw",
+          "at": {
+            "kind": "text-line",
+            "line": 12
+          }
+        }
+      },
+      {
+        "nodeId": "n.t-sel",
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "Press3.Force#select",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "selector-raw",
+          "at": {
+            "kind": "text-line",
+            "line": 15
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.t-sel-state"
+      },
+      {
+        "nodeId": "n.t-force",
+        "namespace": "synthetic-selector-raw",
+        "nativeId": "Press3.Force",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "selector-raw",
+          "at": {
+            "kind": "text-line",
+            "line": 19
+          }
+        }
+      }
+    ],
+    "referenceEdges": [
+      {
+        "edgeId": "e.t-idx-plc",
+        "owner": {
+          "nodeId": "n.t-idx",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.t-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-plc"
+      },
+      {
+        "edgeId": "e.t-c0-plc",
+        "owner": {
+          "nodeId": "n.t-c0",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.t-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-plc"
+      },
+      {
+        "edgeId": "e.t-c1-plc",
+        "owner": {
+          "nodeId": "n.t-c1",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.t-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-plc"
+      },
+      {
+        "edgeId": "e.t-c2-plc",
+        "owner": {
+          "nodeId": "n.t-c2",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.t-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-plc"
+      },
+      {
+        "edgeId": "e.t-sel-idx",
+        "owner": {
+          "nodeId": "n.t-sel",
+          "field": "index"
+        },
+        "relation": "input",
+        "targetText": "n.t-idx",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-idx"
+      },
+      {
+        "edgeId": "e.t-sel-c0",
+        "owner": {
+          "nodeId": "n.t-sel",
+          "field": "candidate0"
+        },
+        "relation": "input",
+        "targetText": "n.t-c0",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-c0"
+      },
+      {
+        "edgeId": "e.t-sel-c1",
+        "owner": {
+          "nodeId": "n.t-sel",
+          "field": "candidate1"
+        },
+        "relation": "input",
+        "targetText": "n.t-c1",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-c1"
+      },
+      {
+        "edgeId": "e.t-sel-c2",
+        "owner": {
+          "nodeId": "n.t-sel",
+          "field": "candidate2"
+        },
+        "relation": "input",
+        "targetText": "n.t-c2",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-c2"
+      },
+      {
+        "edgeId": "e.t-force-sel",
+        "owner": {
+          "nodeId": "n.t-force",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.t-sel",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.t-sel"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c.t-plc-address",
+        "subject": {
+          "nodeId": "n.t-plc",
+          "field": "address"
+        },
+        "value": "192.0.2.70",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 2
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-idx-address",
+        "subject": {
+          "nodeId": "n.t-idx",
+          "field": "address"
+        },
+        "value": "D600",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 4
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-idx-type",
+        "subject": {
+          "nodeId": "n.t-idx",
+          "field": "dataType"
+        },
+        "value": "Int16",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 5
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-c0-address",
+        "subject": {
+          "nodeId": "n.t-c0",
+          "field": "address"
+        },
+        "value": "D610",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 7
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-c0-type",
+        "subject": {
+          "nodeId": "n.t-c0",
+          "field": "dataType"
+        },
+        "value": "Int16",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 8
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-c1-address",
+        "subject": {
+          "nodeId": "n.t-c1",
+          "field": "address"
+        },
+        "value": "D620",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 10
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-c1-type",
+        "subject": {
+          "nodeId": "n.t-c1",
+          "field": "dataType"
+        },
+        "value": "Int16",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 11
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-c2-address",
+        "subject": {
+          "nodeId": "n.t-c2",
+          "field": "address"
+        },
+        "value": "D630",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 13
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-c2-type",
+        "subject": {
+          "nodeId": "n.t-c2",
+          "field": "dataType"
+        },
+        "value": "Int16",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 14
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-sel-state",
+        "subject": {
+          "nodeId": "n.t-sel",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 16
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-sel-order",
+        "subject": {
+          "nodeId": "n.t-sel",
+          "field": "candidateOrder"
+        },
+        "value": "by recipe number from 0",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 17
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.t-sel-range",
+        "subject": {
+          "nodeId": "n.t-sel",
+          "field": "outOfRange"
+        },
+        "value": "recipe number not configured",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "selector-raw",
+            "at": {
+              "kind": "text-line",
+              "line": 18
+            }
+          }
+        ]
+      }
+    ],
+    "unresolved": [],
+    "coverage": {
+      "capture": "declared-complete",
+      "artifactsRead": 1,
+      "artifactsSkipped": 0
+    },
+    "diagnostics": []
+  },
+  "digest": "f85851c0b9a63de482c166e288e222bf54f9450dab210643276898701ae38633"
+}

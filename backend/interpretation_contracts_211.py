@@ -21,6 +21,7 @@ VERSION = "2.11.0"
 KINDS = {"generation-contract"}
 OPS = c24.OPS | {"decode-u32-words", "array-element"}
 STRUCTURE_OPS = {"decode-u32-words", "array-element"}
+INTEGER = {"Int16", "UInt16", "Int32", "UInt32", "Int64"}
 NUMERIC = {"Int16", "UInt16", "Int32", "UInt32", "Int64", "Float32", "Float64", "Double", "Decimal"}
 KNOWN = lambda code: {"status": "known", "code": code}
 
@@ -29,10 +30,10 @@ class Flow(Exception):
     def __init__(self, code): self.code = code
 
 
-def _own(doc):
+def _own(doc, version=VERSION):
     if not isinstance(doc, dict): raise Violation("contract.not-an-object")
     if doc.get("kind") not in KINDS: raise Violation("contract.kind-unknown", str(doc.get("kind")))
-    if doc.get("contractVersion") != VERSION: raise Violation("contract.version-unsupported", str(doc.get("contractVersion")))
+    if doc.get("contractVersion") != version: raise Violation("contract.version-unsupported", str(doc.get("contractVersion")))
     ii.jcs(doc); ii._schema(doc, doc["kind"])
     if ii.digest(doc) != doc["digest"]: raise Violation("digest.mismatch", f"{doc['kind']}:{doc['id']}")
 
@@ -57,6 +58,7 @@ def value_flow(graphs, sources, result, node_id):
     def node(g, nid):
         if (g, nid) in memo: return memo[(g, nid)]
         doc = graphs[g]; n = next(x for x in doc["nodes"] if x["nodeId"] == nid)
+        if n["op"] == "bounded-selector" and "previousIndex" in n["inputs"]: raise Violation("editor.selector-previous-index", f"{g[0]}:{nid}")
         values = {name: sig(ep, g) for name, ep in n["inputs"].items()}
         try: out = _rule(doc, n, values)
         except Flow as f: raise Violation("editor.graph-flow-invalid", f"{g[0]}:{nid}:{f.code}")
@@ -81,6 +83,15 @@ def _rule(doc, n, values):
         element = v["source"]["rawRepresentation"]["valueType"]
         if element != n["valueType"] or v["unit"] != n["unit"]: raise Flow("graph.output-type")
         return {"type": element, "unit": v["unit"], "stage": v["stage"]}
+    if op == "bounded-selector":
+        ix = values["index"]
+        if ix["type"] not in INTEGER or ix["unit"] != KNOWN("1"): raise Flow("selector.index-type")
+        cands = [values[f"candidate{i}"] for i in range(sum(k.startswith("candidate") for k in values))]
+        if any(v["type"] != n["valueType"] or v["type"] == "FixedArray" for v in cands): raise Flow("selector.candidate-type")
+        if any(v["unit"] != n["unit"] or v["unit"]["status"] == "unknown" for v in cands): raise Flow("selector.candidate-unit")
+        if n.get("defaultCandidate", 0) >= len(cands): raise Flow("selector.default-range")
+        # As the workspace check (scripts/p3a_contracts.py): any engineered candidate makes the selection engineered.
+        return {"type": n["valueType"], "unit": n["unit"], "stage": "already-engineered" if any(v["stage"] == "already-engineered" for v in cands) else "derived"}
     if op == "identity":
         v = values["value"]
         if v["type"] != n["valueType"] or v["unit"] != n["unit"]: raise Flow("graph.output-type")
@@ -123,7 +134,13 @@ def _dec(text): return Decimal(text)
 
 def check_generation_contract_211(contract, snapshot, bundle, profile, decisions, context, wire, previous_contexts=()):
     """One 2.11.0 generation contract. Refuses with one code; otherwise returns verdicts and blockers."""
-    _own(contract); b = contract["body"]
+    return check(contract, snapshot, bundle, profile, decisions, context, wire, previous_contexts, VERSION, OPS)
+
+
+def check(contract, snapshot, bundle, profile, decisions, context, wire, previous_contexts, version, ops):
+    """The 2.11.0 rules, and the 2.12.0 rules when ops allow bounded-selector (interpretation_contracts_212)."""
+    selectors_allowed = "bounded-selector" in ops
+    _own(contract, version); b = contract["body"]
     side = c24.snapshot_side(b, snapshot, bundle, profile, decisions)
     r = b["semanticContextRef"]
     if not isinstance(context, dict) or [r[k] for k in ("kind", "contractVersion", "id", "version", "digest")] != [context.get(k) for k in ("kind", "contractVersion", "id", "version", "digest")]:
@@ -144,6 +161,10 @@ def check_generation_contract_211(contract, snapshot, bundle, profile, decisions
     m = next((x for x in mapping_set["mappings"] if x["mappingId"] == a["mappingId"]), None)
     if m is not None and m["valueRef"]["kind"] != a["shape"]: raise Violation("editor.assembly-shape-unsupported", a["shape"])
     if a["shape"] == "source" and graphs: raise Violation("editor.graph-pins-mismatch", "source")
+    # The selection policy: referenced to a selector's out-of-range policy when the pinned graphs select (2.12.0).
+    chosen = [n for k in sorted(graphs) for n in graphs[k]["nodes"] if n["op"] == "bounded-selector"] if selectors_allowed else []
+    holders = {name: {f: m for f in fs} for name, fs in c23.POLICY_FIELDS.items()} if m is not None else None
+    if holders is not None and chosen: holders["selection"] = {"outOfRange": chosen[0]}
 
     known = {d["digest"]: d for d in decisions}
     roles, reasons = c27.claim_roles(b, snapshot, side, known)
@@ -192,7 +213,7 @@ def check_generation_contract_211(contract, snapshot, bundle, profile, decisions
         for nid in sorted(structure_nodes):
             if zone[nid] != "after-read": continue
             if accounts[nid]["account"] == "represented-by-graph":
-                if any(node_of(k)["op"] not in STRUCTURE_OPS for k in named[nid]): raise Violation("editor.node-account-invalid", nid)
+                if any(node_of(k)["op"] not in STRUCTURE_OPS | ({"bounded-selector"} if selectors_allowed else set()) for k in named[nid]): raise Violation("editor.node-account-invalid", nid)
             elif accounts[nid]["account"] == "not-represented": found.append(("unsupported", f"structure-not-represented:{nid}"))
         st = b["structure"]; inputs = set(binding.values()); by_source = {s["id"]: s for s in w["sources"].values()}
         roles_ = {}
@@ -221,6 +242,22 @@ def check_generation_contract_211(contract, snapshot, bundle, profile, decisions
             matched.add(hits[0]); extra_reasons.append(("conditional", f"index-range-unverified:{label}"))
         for i, x in enumerate(st["arrayElements"]):
             if i not in matched: raise Violation("editor.array-index-mismatch", x["nativeNodeId"])
+        picked = set()
+        for x in st.get("selectors", []): c23._decided_about(x["decisionRef"], known, snapshot, x["nativeNodeId"])
+        for k in sorted(k for k in dep_nodes if node_of(k)["op"] == "bounded-selector"):
+            n = node_of(k); label = f"{k[0][0]}:{k[1]}"
+            hits = [i for i, x in enumerate(st.get("selectors", [])) if (x["graphId"], x["nodeId"]) == (k[0][0], k[1])]
+            if len(hits) != 1: raise Violation("editor.selector-mismatch", label)
+            x = st["selectors"][hits[0]]
+            bound = lambda ep: binding.get(ep["sourceRef"]["id"]) if ep["kind"] == "source" else None
+            cands = [n["inputs"][f"candidate{i}"] for i in range(sum(name.startswith("candidate") for name in n["inputs"]))]
+            if (bound(n["inputs"]["index"]) != x["indexNodeId"] or [bound(ep) for ep in cands] != x["candidateNodeIds"]
+                    or (n["outOfRange"], n.get("defaultCandidate")) != (x["outOfRange"], x.get("defaultCandidate"))): raise Violation("editor.selector-mismatch", label)
+            acc = accounts.get(x["nativeNodeId"], {})
+            if acc.get("account") != "represented-by-graph" or k not in named[x["nativeNodeId"]]: raise Violation("editor.selector-mismatch", label)
+            picked.add(hits[0]); extra_reasons += [("conditional", f"selector-out-of-range-unverified:{label}"), ("conditional", f"selector-unselected-not-evaluated:{label}")]
+        for i, x in enumerate(st.get("selectors", [])):
+            if i not in picked: raise Violation("editor.selector-mismatch", x["nativeNodeId"])
         found += extra_reasons
         # Step 10: transform order (as in 2.7.0).
         up = c27._upstream(graphs_, dep_nodes)
@@ -247,7 +284,8 @@ def check_generation_contract_211(contract, snapshot, bundle, profile, decisions
                 "post": [f"scale-value-not-compared:{i}" for i in compared],
                 "extra": {"representation": {"status": status, "reasons": [x for _, x in found]}, "unitRelation": unit,
                           "scaleValues": [{"claimId": i, "compared": "not-compared"} for i in compared],
-                          "valueFlow": "consistent", "structure": {"words": len(roles_), "arrayElements": len(matched)}}}
+                          "valueFlow": "consistent", "structure": {"words": len(roles_), "arrayElements": len(matched), **({"selectors": len(picked)} if selectors_allowed else {})}}}
 
     return c24.assess(b, side, snapshot, profile, decisions, meaning, semantic, target, mapping_set, graphs, sources, a["mappingId"], a["memberPath"],
-                      exact_pins=True, direct=True, scale_claims=scale_claims, hook=hook, ops=OPS, source_rule=source_rule, bind_rule=bind_rule)
+                      exact_pins=True, direct=True, scale_claims=scale_claims, hook=hook, ops=ops, source_rule=source_rule, bind_rule=bind_rule,
+                      selection_statuses=("referenced",) if chosen else ("not-applicable",), policy_holders=holders)

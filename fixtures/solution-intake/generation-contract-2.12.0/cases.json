@@ -1,0 +1,57 @@
+{
+  "note": "Synthetic cases judged by the editor 2.12.0 rules. Every case uses set/, decisions.json and wire/manifest.json, and the context it names. Expected results are in oracle.json.",
+  "set": "set",
+  "decisions": "decisions.json",
+  "cases": [
+    {
+      "case": "select",
+      "contract": "valid/select.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-default",
+      "contract": "valid/select-default.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-previous-index",
+      "contract": "refused/select-previous-index.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-candidates-swapped",
+      "contract": "refused/select-candidates-swapped.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-policy-not-referenced",
+      "contract": "refused/select-policy-not-referenced.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-declared-default",
+      "contract": "refused/select-declared-default.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-undeclared",
+      "contract": "refused/select-undeclared.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-index-from-candidate",
+      "contract": "refused/select-index-from-candidate.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-wide-candidate",
+      "contract": "refused/select-wide-candidate.json",
+      "context": "contexts/force.json"
+    },
+    {
+      "case": "select-index-with-unit",
+      "contract": "refused/select-index-with-unit.json",
+      "context": "contexts/force.json"
+    }
+  ]
+}
