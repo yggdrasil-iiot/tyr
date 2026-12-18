@@ -803,7 +803,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 - [x] 외부 값 저장 수정 확인·5프로퍼티 객체/독립 결과 스키마 작성·혼합 입력 배열/템플릿 저장·정상/중복 키 미리보기·SQLite 시나리오·검토/로컬 제출 직접 완료. revision16, Bifrost accepted=true/오류0/승인 대기. [직접 검증 기록](docs/verification/EMPTY-UX-WALKTHROUGH-RESULTS.md).
 - [ ] 실제 현장 자료/작업자 PoV. 장치 통신·외부 SQL·쓰기 실행·활성화 제외.
 
-## P4-F PIO·Kepware 외부 정의 수용 (2026-10-20 설계, A1·A2·endpoint closure·SI11·closure 경계 구현, D0 완료(2026-12-18), 나머지 미착수)
+## P4-F PIO·Kepware 외부 정의 수용 (2026-10-20 설계, A·B 단계 완료, D0 완료(2026-12-18), C 단계 진행 중)
 
 [상세 설계·논리 모델·경계·SI01~SI18](docs/P4-F-SOLUTION-INTERPRETATION.md). 아래는 신규 작업이며 기존 P4-A/P4-A B 완료를 실제품 parser 지원으로 확대하지 않는다. 제조사 자료 제공은 선행 조건이 아니다. 허가된 현장 사본·오프라인 시험 자료를 확보하면 제품별 E를 진행한다.
 
@@ -837,7 +837,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 - [ ] 원본 해석→의미 계약→생성 계약의 근거/판정·고정 버전을 sidecar/화면/대조표에서 별도 조회한다. 이름·타입/단위·가상 수치 일치만으로 의미 적합성을 확정하지 않는다. MG01/MG02/MG07의 저장·반환·호환성을 검증한다.
 
 - [x] 별도 opt-in sidecar SQLite와 schema 버전·원본 보존·CAS·불변 검토 이력·backup/복구. 기존 DB 열기/저장·시나리오·제출 회귀 검증. B1a·B1b에서 선택 사용 sidecar(schema 1·2), 재검증하는 snapshot 세트, idempotency key와 함께 쓰는 단일 revision CAS, 불변 결정·평가 이력, backup, 검증 후 restore, backup을 남기는 migration, workspace 데이터베이스가 바뀌지 않음을 확인하는 시험을 추가했다([B1a](docs/P4-F-B1A-SIDECAR.md), [B1b](docs/P4-F-B1B-SIDECAR.md)). 남은 제약으로 workspace와 sidecar는 한 쌍으로 함께 restore하지 않으며 backup 파일은 자동으로 정리하지 않는다.
-- [x ] 설정 단독/두 자료 대조/개정 비교 진입점, native 계층·생성 과정·원문 locator, 불명 부분과 영향 endpoint·근거 보충/보류 화면. B4b에서 해석 화면에 설정 단독 정의서, 두 출처 나란히 보기, 이전 설정과 비교, 이어서 하기 진입점을 추가했다([B4b](docs/P4-F-B4B-REVISION-SCREEN.md)). 원본 계층, closure, 원문 locator는 B2a에서, 미해석 항목과 영향받는 endpoint, 보류·근거 필요 판단은 B2b에서 구현했다([B2a](docs/P4-F-B2A-EXPLORE.md), [B2b](docs/P4-F-B2B-REVIEW.md)). 네트워크를 차단한 Docker와 headless Chromium 환경에서 단계 종료 조건에 따라 격리 브라우저 수용 시험을 실행해 점검 20건 중 20건을 통과했다. 남은 제약으로 두 출처 화면은 어떤 항목도 자동으로 짝을 맞추지 않으며, 두 출처가 같은 뜻인지 가르는 일은 검토자 판단으로 남아 있다.
+- [x] 설정 단독/두 자료 대조/개정 비교 진입점, native 계층·생성 과정·원문 locator, 불명 부분과 영향 endpoint·근거 보충/보류 화면. B4b에서 해석 화면에 설정 단독 정의서, 두 출처 나란히 보기, 이전 설정과 비교, 이어서 하기 진입점을 추가했다([B4b](docs/P4-F-B4B-REVISION-SCREEN.md)). 원본 계층, closure, 원문 locator는 B2a에서, 미해석 항목과 영향받는 endpoint, 보류·근거 필요 판단은 B2b에서 구현했다([B2a](docs/P4-F-B2A-EXPLORE.md), [B2b](docs/P4-F-B2B-REVIEW.md)). 네트워크를 차단한 Docker와 headless Chromium 환경에서 단계 종료 조건에 따라 격리 브라우저 수용 시험을 실행해 점검 20건 중 20건을 통과했다. 남은 제약으로 두 출처 화면은 어떤 항목도 자동으로 짝을 맞추지 않으며, 두 출처가 같은 뜻인지 가르는 일은 검토자 판단으로 남아 있다.
 - [x] 같은 assessment에서 설정 기반 데이터 정의서·엑셀 대조표·기계 판독 보고서 반환. 비밀 값 제외·원문 근거/판정 pin 일치. 엑셀 의견 재가져오기·vendor 설정 exporter는 후속. B3a·B3b에서 같은 검토 보고서 모델과 상태를 바탕으로 정적 HTML 정의서, JSON 보고서, xlsx 대조표를 내보내는 단일 API를 추가했다([B3a](docs/P4-F-B3A-RETURNS.md), [B3b](docs/P4-F-B3B-XLSX.md)). 각 파일은 자체 SHA-256을 함께 제공하며, HTML 정의서와 xlsx 대조표에는 JSON 보고서의 SHA-256을 적는다. 남은 제약으로 반환 파일은 지정된 필드만 복사하고 payload는 포함하지 않지만, snapshot 계약에서 비밀 값을 표시하는 방식은 담당자 판단으로 남아 있다.
 - [x] 새 snapshot/profile/참조/정책 변경에 대한 판단 유지·재검토·명시적 rename 대응. SI11~SI14·SI16·SI17의 화면/저장/산출물 직접 검증. SI11이 남긴 이전된 근거 계산(A는 분류만 처리)도 함께 다룬다. B4a는 revision 이관 내역을 sidecar에 저장하고 S1→S2→S3를 거치며 SI11 규칙에 따라 판단과 평가를 이어받거나 재검토하며([B4a](docs/P4-F-B4A-TRANSFERS.md)), B4b는 rename·폐기 직접 선언과 재검토 목록을 담은 revision 화면을 추가했다([B4b](docs/P4-F-B4B-REVISION-SCREEN.md)). SI12와 SI14는 B1 시험에서, SI13은 B3에서, 격리 네트워크 환경의 SI17 정상 읽기는 B4b 수용 시험에서 확인했다. 남은 제약으로 SI16의 실행 시점 확인과 서명 승인 부분은 D 단계에 속하며, SI17의 공격 파일 부분은 Mimir 시험에서 다룬다.
 
@@ -845,7 +845,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 
 ### C 제한 전환·가상 동등성·채택 계획 (A/B 이후, 현장 자료 불필요)
 
-- [ ] 혼합 템플릿의 Boolean 조건/우선순위·lazy/eager·predicate/분기 품질·결측, DB 키/설비/작업 범위 대응, 상수 역할의 제한 계약/fixture·독립 검증을 먼저 설계·구현한다. 현재 bounded-selector를 일반 if/else로 취급하지 않는다. 상태 유지·기준 카운터/리셋은 계속 미지원 보존·차단한다.
+- [ ] 혼합 템플릿의 Boolean 조건/우선순위·lazy/eager·predicate/분기 품질·결측, DB 키/설비/작업 범위 대응, 상수 역할의 제한 계약/fixture·독립 검증을 먼저 설계·구현한다. 현재 bounded-selector를 일반 if/else로 취급하지 않는다. 상태 유지·기준 카운터/리셋은 계속 미지원 보존·차단한다. [C1a](docs/P4-F-C1A-CONDITIONS.md)에서 조건 부분은 editor 전용 2.8.0 조건 규칙으로 구현했고, 레코드 문맥과 상수 역할은 C1b에서 이어서 구현한다.
 - [ ] MG01~MG07: PLC 완료 수량/운전·알람 + 가상 DB 작업/제품/불량 수량 + 설비 상수로 MES 문맥 생성. 정상/조건 우선순위/0·1·N/키·NULL/결측/bad·시간/범위/cast·업무 문맥 오류, 의미 유지/변경·불변 템플릿/적용본·미지원 차단을 검증한다. 독립 oracle 명세와 구현 결과를 구분한다.
 - [ ] 주소/동등 표현 변경과 총량→양품·작업 범위·상태 코드 우선순위 변경을 분리한다. 의미 변경은 새 URI/계약과 기존 lifecycle·영향 검토, 규칙 변경은 새 생성/템플릿 pin·가상 시험을 요구한다. 구 signature의 기계 검증 범위를 과장하지 않는다.
 

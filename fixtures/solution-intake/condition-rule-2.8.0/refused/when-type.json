@@ -1,0 +1,100 @@
+{
+  "kind": "condition-rule",
+  "contractVersion": "2.8.0",
+  "id": "syn-c28.threshold",
+  "version": "1.0.0",
+  "body": {
+    "inputs": [
+      {
+        "name": "temperature",
+        "type": "Double"
+      },
+      {
+        "name": "limit",
+        "type": "Double"
+      },
+      {
+        "name": "mode",
+        "type": "String"
+      }
+    ],
+    "output": {
+      "type": "String"
+    },
+    "evaluation": "lazy",
+    "required": [],
+    "time": {
+      "maxAgeMs": 1000,
+      "maxSkewMs": 500
+    },
+    "nodes": [
+      {
+        "id": "in-temp",
+        "op": "input",
+        "input": "temperature"
+      },
+      {
+        "id": "in-limit",
+        "op": "input",
+        "input": "limit"
+      },
+      {
+        "id": "in-mode",
+        "op": "input",
+        "input": "mode"
+      },
+      {
+        "id": "c-auto",
+        "op": "const",
+        "type": "String",
+        "value": "auto"
+      },
+      {
+        "id": "hot",
+        "op": "compare",
+        "operator": "gt",
+        "left": "in-temp",
+        "right": "in-limit"
+      },
+      {
+        "id": "auto",
+        "op": "compare",
+        "operator": "eq",
+        "left": "in-mode",
+        "right": "c-auto"
+      },
+      {
+        "id": "hot-auto",
+        "op": "and",
+        "args": [
+          "hot",
+          "auto"
+        ]
+      },
+      {
+        "id": "c-high",
+        "op": "const",
+        "type": "String",
+        "value": "HIGH"
+      },
+      {
+        "id": "c-normal",
+        "op": "const",
+        "type": "String",
+        "value": "NORMAL"
+      }
+    ],
+    "branches": [
+      {
+        "when": "in-temp",
+        "then": "c-high"
+      },
+      {
+        "when": "hot-auto",
+        "then": "c-high"
+      }
+    ],
+    "otherwise": "c-normal"
+  },
+  "digest": "f3b67988ff2da1794d482b569bdd42a7bd199288aad3af8aa0d692b7f524041c"
+}

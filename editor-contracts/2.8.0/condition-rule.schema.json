@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tyr:editor:2.8.0:condition-rule.schema.json",
+  "title": "ConditionRule 2.8.0: a bounded, stateless condition over typed inputs (comparisons, not/and/or, ordered branches with a required otherwise), evaluated only in Tyr's virtual preview. It is not a wire document and carries no state, no previous value and no product code.",
+  "type": "object",
+  "required": [
+    "kind",
+    "contractVersion",
+    "id",
+    "version",
+    "body",
+    "digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "condition-rule"
+    },
+    "contractVersion": {
+      "const": "2.8.0"
+    },
+    "id": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+    },
+    "version": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inputs",
+        "output",
+        "evaluation",
+        "required",
+        "time",
+        "nodes",
+        "branches",
+        "otherwise"
+      ],
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/inputName"
+              },
+              "type": {
+                "$ref": "#/$defs/type"
+              }
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "$ref": "#/$defs/type"
+            }
+          }
+        },
+        "evaluation": {
+          "enum": [
+            "lazy",
+            "eager"
+          ]
+        },
+        "required": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/inputName"
+          }
+        },
+        "time": {
+          "type": "object",
+          "required": [
+            "maxAgeMs",
+            "maxSkewMs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "maxAgeMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400000
+            },
+            "maxSkewMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400000
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "then"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/nodeId"
+              },
+              "then": {
+                "$ref": "#/$defs/nodeId"
+              }
+            }
+          }
+        },
+        "otherwise": {
+          "$ref": "#/$defs/nodeId"
+        }
+      }
+    },
+    "digest": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+    },
+    "envelope": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/envelope"
+    }
+  },
+  "$defs": {
+    "nodeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,39}$"
+    },
+    "inputName": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]{0,39}$"
+    },
+    "type": {
+      "enum": [
+        "Boolean",
+        "Int32",
+        "Double",
+        "String"
+      ]
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "op": {
+              "const": "input"
+            },
+            "input": {
+              "$ref": "#/$defs/inputName"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "input"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "op": {
+              "const": "const"
+            },
+            "type": {
+              "$ref": "#/$defs/type"
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "op": {
+              "const": "compare"
+            },
+            "operator": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "le",
+                "gt",
+                "ge"
+              ]
+            },
+            "left": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "right": {
+              "$ref": "#/$defs/nodeId"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "operator",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/nodeId"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "arg"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "op": {
+              "const": "and"
+            },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/nodeId"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "op": {
+              "const": "or"
+            },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/nodeId"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

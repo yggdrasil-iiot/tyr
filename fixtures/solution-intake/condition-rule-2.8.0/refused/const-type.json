@@ -1,0 +1,74 @@
+{
+  "kind": "condition-rule",
+  "contractVersion": "2.8.0",
+  "id": "syn-c28.count-band",
+  "version": "1.0.0",
+  "body": {
+    "inputs": [
+      {
+        "name": "count",
+        "type": "Int32"
+      }
+    ],
+    "output": {
+      "type": "Int32"
+    },
+    "evaluation": "lazy",
+    "required": [],
+    "time": {
+      "maxAgeMs": 1000,
+      "maxSkewMs": 500
+    },
+    "nodes": [
+      {
+        "id": "in-count",
+        "op": "input",
+        "input": "count"
+      },
+      {
+        "id": "c-zero",
+        "op": "const",
+        "type": "Int32",
+        "value": 0
+      },
+      {
+        "id": "c-hundred",
+        "op": "const",
+        "type": "Int32",
+        "value": 2147483648
+      },
+      {
+        "id": "c-minus",
+        "op": "const",
+        "type": "Int32",
+        "value": -1
+      },
+      {
+        "id": "negative",
+        "op": "compare",
+        "operator": "lt",
+        "left": "in-count",
+        "right": "c-zero"
+      },
+      {
+        "id": "in-band",
+        "op": "compare",
+        "operator": "le",
+        "left": "in-count",
+        "right": "c-hundred"
+      }
+    ],
+    "branches": [
+      {
+        "when": "negative",
+        "then": "c-minus"
+      },
+      {
+        "when": "in-band",
+        "then": "in-count"
+      }
+    ],
+    "otherwise": "c-hundred"
+  },
+  "digest": "5f70acb16a2b21b4b83bb05129e245888d570c2457e2dc850fd8f6e4904417e0"
+}

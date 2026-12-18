@@ -1,0 +1,90 @@
+{
+  "kind": "condition-rule",
+  "contractVersion": "2.8.0",
+  "id": "syn-c28.not-or",
+  "version": "1.0.0",
+  "body": {
+    "inputs": [
+      {
+        "name": "a",
+        "type": "Boolean"
+      }
+    ],
+    "output": {
+      "type": "Boolean"
+    },
+    "evaluation": "lazy",
+    "required": [],
+    "time": {
+      "maxAgeMs": 1000,
+      "maxSkewMs": 500
+    },
+    "nodes": [
+      {
+        "id": "n0",
+        "op": "input",
+        "input": "a"
+      },
+      {
+        "id": "n1",
+        "op": "not",
+        "arg": "n0"
+      },
+      {
+        "id": "n2",
+        "op": "not",
+        "arg": "n1"
+      },
+      {
+        "id": "n3",
+        "op": "not",
+        "arg": "n2"
+      },
+      {
+        "id": "n4",
+        "op": "not",
+        "arg": "n3"
+      },
+      {
+        "id": "n5",
+        "op": "not",
+        "arg": "n4"
+      },
+      {
+        "id": "n6",
+        "op": "not",
+        "arg": "n5"
+      },
+      {
+        "id": "n7",
+        "op": "not",
+        "arg": "n6"
+      },
+      {
+        "id": "n8",
+        "op": "not",
+        "arg": "n7"
+      },
+      {
+        "id": "c-true",
+        "op": "const",
+        "type": "Boolean",
+        "value": true
+      },
+      {
+        "id": "c-false",
+        "op": "const",
+        "type": "Boolean",
+        "value": false
+      }
+    ],
+    "branches": [
+      {
+        "when": "n8",
+        "then": "c-true"
+      }
+    ],
+    "otherwise": "c-false"
+  },
+  "digest": "31a5d73a0d9233008162eb6c9332dd0f1dccc4627890a27de43bb3331ab4ddf3"
+}

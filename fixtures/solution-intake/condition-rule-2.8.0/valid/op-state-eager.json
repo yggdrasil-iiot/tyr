@@ -1,0 +1,69 @@
+{
+  "kind": "condition-rule",
+  "contractVersion": "2.8.0",
+  "id": "syn-c28.op-state-eager",
+  "version": "1.0.0",
+  "body": {
+    "inputs": [
+      {
+        "name": "alarmActive",
+        "type": "Boolean"
+      },
+      {
+        "name": "running",
+        "type": "Boolean"
+      }
+    ],
+    "output": {
+      "type": "Int32"
+    },
+    "evaluation": "eager",
+    "required": [],
+    "time": {
+      "maxAgeMs": 1000,
+      "maxSkewMs": 500
+    },
+    "nodes": [
+      {
+        "id": "in-alarm",
+        "op": "input",
+        "input": "alarmActive"
+      },
+      {
+        "id": "in-running",
+        "op": "input",
+        "input": "running"
+      },
+      {
+        "id": "c-fault",
+        "op": "const",
+        "type": "Int32",
+        "value": 2
+      },
+      {
+        "id": "c-run",
+        "op": "const",
+        "type": "Int32",
+        "value": 1
+      },
+      {
+        "id": "c-stop",
+        "op": "const",
+        "type": "Int32",
+        "value": 0
+      }
+    ],
+    "branches": [
+      {
+        "when": "in-alarm",
+        "then": "c-fault"
+      },
+      {
+        "when": "in-running",
+        "then": "c-run"
+      }
+    ],
+    "otherwise": "c-stop"
+  },
+  "digest": "5ef5af317e2409428a14cda001b98c9c532980453798d9dc4c566482bfd73ef1"
+}
