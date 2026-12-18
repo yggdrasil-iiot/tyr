@@ -1,0 +1,877 @@
+{
+  "kind": "interpretation-snapshot",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-kepware-like/snapshot",
+  "version": "1.0.0",
+  "body": {
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-kepware-like/bundle",
+      "version": "1.0.0",
+      "digest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-kepware-like/profile",
+      "version": "1.0.0",
+      "digest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21"
+    },
+    "inputManifest": [
+      {
+        "artifactId": "prj",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1"
+      }
+    ],
+    "context": [],
+    "nativeNodes": [
+      {
+        "nodeId": "n.k-ch1",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1",
+        "kind": "connection",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-dev1",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1",
+        "kind": "group",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 3
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-dev2",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev2",
+        "kind": "group",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 4
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-d1-speed",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Speed",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 5
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.k-d1-speed-state"
+      },
+      {
+        "nodeId": "n.k-d2-speed",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev2.Speed",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 9
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.k-d2-speed-state"
+      },
+      {
+        "nodeId": "n.k-alias",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Alias",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 13
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-pick",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Pick",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 14
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-trigger",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Trigger",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 15
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-status",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Status",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 17
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-delta-op",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Delta#op",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 19
+          }
+        },
+        "state": "stateful",
+        "stateKinds": [
+          "previous-value"
+        ],
+        "stateClaimId": "c.k-delta-op-state"
+      },
+      {
+        "nodeId": "n.k-delta",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Delta",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 21
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-timer-op",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.OnTime#op",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 22
+          }
+        },
+        "state": "stateful",
+        "stateKinds": [
+          "timer"
+        ],
+        "stateClaimId": "c.k-timer-op-state"
+      },
+      {
+        "nodeId": "n.k-ontime",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.OnTime",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 24
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-calc1",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Calc1",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 25
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.k-calc1-state"
+      },
+      {
+        "nodeId": "n.k-calc2",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Calc2",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 27
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.k-calc2-state"
+      },
+      {
+        "nodeId": "n.k-calc3",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Calc3",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 29
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.k-calc3-state"
+      },
+      {
+        "nodeId": "n.k-calc4",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Calc4",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 31
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.k-calc4-state"
+      },
+      {
+        "nodeId": "n.k-final",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Final",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 33
+          }
+        }
+      },
+      {
+        "nodeId": "n.k-hint",
+        "namespace": "synthetic-kepware-like",
+        "nativeId": "Ch1.Dev1.Hint",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "prj",
+          "at": {
+            "kind": "text-line",
+            "line": 34
+          }
+        }
+      }
+    ],
+    "referenceEdges": [
+      {
+        "edgeId": "e.k-ch1-dev1",
+        "owner": {
+          "nodeId": "n.k-ch1",
+          "field": "source"
+        },
+        "relation": "contains",
+        "targetText": "n.k-dev1",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "targetNodeId": "n.k-dev1"
+      },
+      {
+        "edgeId": "e.k-ch1-dev2",
+        "owner": {
+          "nodeId": "n.k-ch1",
+          "field": "source"
+        },
+        "relation": "contains",
+        "targetText": "n.k-dev2",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "targetNodeId": "n.k-dev2"
+      },
+      {
+        "edgeId": "e.k-dev1-ch1",
+        "owner": {
+          "nodeId": "n.k-dev1",
+          "field": "channel"
+        },
+        "relation": "reference",
+        "targetText": "n.k-ch1",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-ch1"
+      },
+      {
+        "edgeId": "e.k-dev2-ch1",
+        "owner": {
+          "nodeId": "n.k-dev2",
+          "field": "channel"
+        },
+        "relation": "reference",
+        "targetText": "n.k-ch1",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-ch1"
+      },
+      {
+        "edgeId": "e.k-d1-speed-dev",
+        "owner": {
+          "nodeId": "n.k-d1-speed",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.k-dev1",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-dev1"
+      },
+      {
+        "edgeId": "e.k-d2-speed-dev",
+        "owner": {
+          "nodeId": "n.k-d2-speed",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.k-dev2",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-dev2"
+      },
+      {
+        "edgeId": "e.k-alias",
+        "owner": {
+          "nodeId": "n.k-alias",
+          "field": "source"
+        },
+        "relation": "reference",
+        "targetText": "Ch1.Dev9.Speed",
+        "resolution": "missing",
+        "basis": "synthetic",
+        "access": "read"
+      },
+      {
+        "edgeId": "e.k-pick",
+        "owner": {
+          "nodeId": "n.k-pick",
+          "field": "source"
+        },
+        "relation": "reference",
+        "targetText": "Speed",
+        "resolution": "ambiguous",
+        "basis": "synthetic",
+        "access": "unknown",
+        "candidates": [
+          "n.k-d1-speed",
+          "n.k-d2-speed"
+        ]
+      },
+      {
+        "edgeId": "e.k-status-trigger",
+        "owner": {
+          "nodeId": "n.k-status",
+          "field": "trigger"
+        },
+        "relation": "reference",
+        "targetText": "n.k-trigger",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "event",
+        "targetNodeId": "n.k-trigger"
+      },
+      {
+        "edgeId": "e.k-delta-op-speed",
+        "owner": {
+          "nodeId": "n.k-delta-op",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-d1-speed",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-d1-speed"
+      },
+      {
+        "edgeId": "e.k-delta-op",
+        "owner": {
+          "nodeId": "n.k-delta",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-delta-op",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-delta-op"
+      },
+      {
+        "edgeId": "e.k-timer-op-status",
+        "owner": {
+          "nodeId": "n.k-timer-op",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-status",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-status"
+      },
+      {
+        "edgeId": "e.k-ontime-op",
+        "owner": {
+          "nodeId": "n.k-ontime",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-timer-op",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-timer-op"
+      },
+      {
+        "edgeId": "e.k-calc1",
+        "owner": {
+          "nodeId": "n.k-calc1",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-d1-speed",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-d1-speed"
+      },
+      {
+        "edgeId": "e.k-calc2",
+        "owner": {
+          "nodeId": "n.k-calc2",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-calc1",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-calc1"
+      },
+      {
+        "edgeId": "e.k-calc3",
+        "owner": {
+          "nodeId": "n.k-calc3",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-calc2",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-calc2"
+      },
+      {
+        "edgeId": "e.k-calc4",
+        "owner": {
+          "nodeId": "n.k-calc4",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-calc3",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-calc3"
+      },
+      {
+        "edgeId": "e.k-final",
+        "owner": {
+          "nodeId": "n.k-final",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.k-calc4",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.k-calc4"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c.k-ch1-driver",
+        "subject": {
+          "nodeId": "n.k-ch1",
+          "field": "driver"
+        },
+        "value": "synthetic-serial",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 2
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-d1-speed-state",
+        "subject": {
+          "nodeId": "n.k-d1-speed",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 6
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-d1-speed-address",
+        "subject": {
+          "nodeId": "n.k-d1-speed",
+          "field": "address"
+        },
+        "value": "400010",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 7
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-d1-speed-scale",
+        "subject": {
+          "nodeId": "n.k-d1-speed",
+          "field": "scaling"
+        },
+        "value": "linear 0..4000 -> 0..1500",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 8
+            }
+          }
+        ],
+        "dependsOn": {
+          "claimIds": [
+            "c.k-d1-speed-address"
+          ]
+        }
+      },
+      {
+        "claimId": "c.k-d2-speed-state",
+        "subject": {
+          "nodeId": "n.k-d2-speed",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 10
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-d2-speed-address",
+        "subject": {
+          "nodeId": "n.k-d2-speed",
+          "field": "address"
+        },
+        "value": "400020",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 11
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-d2-speed-scale",
+        "subject": {
+          "nodeId": "n.k-d2-speed",
+          "field": "scaling"
+        },
+        "value": "linear 0..4000 -> 0..1500",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 12
+            }
+          }
+        ],
+        "dependsOn": {
+          "claimIds": [
+            "c.k-d2-speed-address"
+          ]
+        }
+      },
+      {
+        "claimId": "c.k-trigger-address",
+        "subject": {
+          "nodeId": "n.k-trigger",
+          "field": "address"
+        },
+        "value": "000005",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 16
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-status-address",
+        "subject": {
+          "nodeId": "n.k-status",
+          "field": "address"
+        },
+        "value": "400030",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 18
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-delta-op-state",
+        "subject": {
+          "nodeId": "n.k-delta-op",
+          "field": "state"
+        },
+        "value": "stateful",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 20
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-timer-op-state",
+        "subject": {
+          "nodeId": "n.k-timer-op",
+          "field": "state"
+        },
+        "value": "stateful",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 23
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-calc1-state",
+        "subject": {
+          "nodeId": "n.k-calc1",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 26
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-calc2-state",
+        "subject": {
+          "nodeId": "n.k-calc2",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 28
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-calc3-state",
+        "subject": {
+          "nodeId": "n.k-calc3",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 30
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-calc4-state",
+        "subject": {
+          "nodeId": "n.k-calc4",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 32
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.k-hint",
+        "subject": {
+          "nodeId": "n.k-hint",
+          "field": "address"
+        },
+        "value": "4000??",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "partial",
+        "locators": [
+          {
+            "artifactId": "prj",
+            "at": {
+              "kind": "text-line",
+              "line": 35
+            }
+          }
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "issueId": "u.k-alias",
+        "code": "missing",
+        "reason": "the aliased device is not in the project",
+        "affectedNodeIds": [
+          "n.k-alias"
+        ],
+        "edgeId": "e.k-alias"
+      },
+      {
+        "issueId": "u.k-pick",
+        "code": "ambiguous",
+        "reason": "Speed exists on two devices and the access is not stated",
+        "affectedNodeIds": [
+          "n.k-pick"
+        ],
+        "edgeId": "e.k-pick"
+      }
+    ],
+    "coverage": {
+      "capture": "unknown",
+      "artifactsRead": 1,
+      "artifactsSkipped": 0
+    },
+    "diagnostics": []
+  },
+  "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+}

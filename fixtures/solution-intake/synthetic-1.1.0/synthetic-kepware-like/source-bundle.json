@@ -1,0 +1,31 @@
+{
+  "kind": "source-bundle",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-kepware-like/bundle",
+  "version": "1.0.0",
+  "body": {
+    "origin": "synthetic",
+    "captureScope": "unknown",
+    "artifacts": [
+      {
+        "artifactId": "prj",
+        "path": "artifacts/prj.txt",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      }
+    ],
+    "productClaims": [
+      {
+        "subject": "product",
+        "value": "synthetic-kepware-like",
+        "basis": "stated-by-provider"
+      }
+    ]
+  },
+  "digest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd"
+}

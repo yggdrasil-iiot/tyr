@@ -1,0 +1,280 @@
+{
+  "about": "Which stage A part of each SI (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) these sets cover on Tyr's side, and what is left to other stages or to Mimir. SI02, SI04 and the verdict part of SI09 come with the general semantic and generation contracts; SI11 is covered by test_p4f_transfer; SI13 to SI15 and SI18 are B and D.",
+  "rows": [
+    {
+      "si": "SI01",
+      "aShare": "A configuration-only snapshot is judged from its own claims: a scaled point with no unit claim is explained by its scale and address claims, and nothing supplies a unit.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-l1-temp"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle",
+        "test_p4f_mi02.Fixtures.test_declared_and_unknown_stay_apart"
+      ],
+      "elsewhere": "Definition sheet output: B."
+    },
+    {
+      "si": "SI03",
+      "aShare": "The same name in another line or device is a separate endpoint with its own closure; a bare name matching two points is ambiguous and no candidate is chosen.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-l1-temp"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-l2-temp"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-avg"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-d1-speed"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-d2-speed"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-pick"
+        },
+        {
+          "set": "mimir-kepware-like",
+          "endpoint": "n.ch1.dev1.speed"
+        },
+        {
+          "set": "mimir-kepware-like",
+          "endpoint": "n.ch1.dev3.speed"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Meaning convergence across sets (SI02): stage A contract pull request."
+    },
+    {
+      "si": "SI05",
+      "aShare": "Inheritance, override and a shared policy enter the closure and are explained by their own claims.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-m1-speed"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Stale judgement after a policy change: SI11 (done) and B."
+    },
+    {
+      "si": "SI06",
+      "aShare": "Missing, external, unsupported and ambiguous references and an unknown access make the closure incomplete with the matching reason; capture partial and unknown are reported as they are; an item anchored only by a locator is counted outside.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-avg"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-ext"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-sub"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-fmt"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-alias"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-pick"
+        },
+        {
+          "set": "mimir-pio-like",
+          "endpoint": "n.line1-count"
+        },
+        {
+          "set": "mimir-kepware-like",
+          "endpoint": "n.ch1.dev1.alias"
+        },
+        {
+          "set": "mimir-kepware-like",
+          "endpoint": "n.ch1.dev1.pick"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Finding these in a real file: Mimir."
+    },
+    {
+      "si": "SI07",
+      "aShare": "An evaluation cycle is a reason; a containment cycle is reported as structural and is not.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-loop-a"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-panel"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Recognising cycles in a source file: Mimir."
+    },
+    {
+      "si": "SI08",
+      "aShare": "A stateful input, a write and an unknown state block a candidate; an event edge is followed and listed; a contained script that is not an input stays outside the closure (RULES.md section 2).",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-count"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-reset"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-mode"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-status"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-delta"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-ontime"
+        },
+        {
+          "set": "mimir-pio-like",
+          "endpoint": "n.line1-tempavg"
+        },
+        {
+          "set": "mimir-pio-like",
+          "endpoint": "n.line1-reset"
+        },
+        {
+          "set": "mimir-pio-like",
+          "endpoint": "n.line1-reset.script"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Converting a supported selection: C. The contained-script rule of a general contract: stage A contract pull request."
+    },
+    {
+      "si": "SI09",
+      "aShare": "Scale and linear scaling stay as claims on the endpoint and its closure is complete; nothing is computed.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-l1-temp"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-d1-speed"
+        },
+        {
+          "set": "mimir-pio-like",
+          "endpoint": "n.line1-temp"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Representable, lossy or unsupported verdicts for scaling: stage A SI02/SI04/SI09 pull request. Boundary values: C."
+    },
+    {
+      "si": "SI10",
+      "aShare": "An opaque block with unknown behaviour reaches the endpoint as state unknown with its unresolved item.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-blobtag"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Refusing unsupported containers: Mimir."
+    },
+    {
+      "si": "SI12",
+      "aShare": "Tyr's judgement does not depend on list order; a retargeted edge, a changed locator or a candidate plan over a blocked endpoint is refused.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-l1-temp"
+        },
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-count"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Determinism.test_order_of_snapshot_lists_does_not_matter",
+        "test_p4f_synthetic.Tampering.test_retargeted_edge_changes_the_closure",
+        "test_p4f_synthetic.Tampering.test_changed_locator_breaks_the_digest",
+        "test_p4f_synthetic.Tampering.test_assessment_pinned_to_another_snapshot",
+        "test_p4f_synthetic.Tampering.test_candidate_plan_over_a_blocker"
+      ],
+      "elsewhere": "Re-interpretation determinism: Mimir."
+    },
+    {
+      "si": "SI16",
+      "aShare": "A partial claim does not explain a leaf; a depth limit is reported rather than guessed past.",
+      "cases": [
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-hint"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-final"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Separating declarations, virtual checks, runtime checks and signed approval on screen: B and D."
+    },
+    {
+      "si": "SI17",
+      "aShare": "Receiving and judging these sets opens no file: snapshots, closure and blockers are computed from the parsed documents alone.",
+      "cases": [
+        {
+          "set": "synthetic-pio-like",
+          "endpoint": "n.p-l1-temp"
+        },
+        {
+          "set": "synthetic-kepware-like",
+          "endpoint": "n.k-d1-speed"
+        }
+      ],
+      "tests": [
+        "test_p4f_synthetic.NoFiles.test_judging_opens_no_file"
+      ],
+      "elsewhere": "Attack files: Mimir. Reports and OS isolation: B and D."
+    }
+  ]
+}

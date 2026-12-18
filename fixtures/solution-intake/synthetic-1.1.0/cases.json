@@ -1,0 +1,135 @@
+{
+  "about": "Endpoints whose closures, conversion blockers and candidate eligibility the oracle states (rules: RULES.md). The two synthetic-* sets are written by Tyr; mimir-* names Mimir's own synthetic sets, byte copies under fixtures/solution-intake/mimir-1.1.0/valid/. Expected results live in oracle.json, written independently of the implementation.",
+  "sets": {
+    "synthetic-pio-like": "synthetic-pio-like",
+    "synthetic-kepware-like": "synthetic-kepware-like",
+    "mimir-pio-like": "../mimir-1.1.0/valid/pio-like",
+    "mimir-kepware-like": "../mimir-1.1.0/valid/kepware-like"
+  },
+  "cases": [
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-l1-temp"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-l2-temp"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-avg"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-m1-speed"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-count"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-reset"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-mode"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-ext"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-sub"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-fmt"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-loop-a"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-panel"
+    },
+    {
+      "set": "synthetic-pio-like",
+      "endpoint": "n.p-blobtag"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-d1-speed"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-d2-speed"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-alias"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-pick"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-status"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-delta"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-ontime"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-final"
+    },
+    {
+      "set": "synthetic-kepware-like",
+      "endpoint": "n.k-hint"
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-temp"
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-tempavg"
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-count"
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-reset"
+    },
+    {
+      "set": "mimir-pio-like",
+      "endpoint": "n.line1-reset.script"
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev1.speed"
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev1.alias"
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev1.pick"
+    },
+    {
+      "set": "mimir-kepware-like",
+      "endpoint": "n.ch1.dev3.speed"
+    }
+  ]
+}
