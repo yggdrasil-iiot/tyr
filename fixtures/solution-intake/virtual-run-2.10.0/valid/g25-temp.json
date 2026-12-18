@@ -1,0 +1,98 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g25-temp",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.5.0",
+      "id": "synthetic/gc25/contract-temp",
+      "version": "1.0.0",
+      "digest": "bf06d6b4321e3e77529fcbf6873ec8be1872b89e3712362bdc4bf7f2f6a84b9a"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-temp": {
+            "value": {
+              "typedValue": "21.5"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "21.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "21.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "uncertain",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-temp": {
+            "value": {
+              "typedValue": "21.5"
+            },
+            "quality": "uncertain",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "quality.uncertain-input"
+          ]
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 2,
+      "matched": 2,
+      "mismatched": 0,
+      "valueOutcomes": 1,
+      "blockedOutcomes": 1
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "0653dd814f5ba87759dd5e5039b3b5fc6fea87eae4b4f1f2e8d58367cd5c42ef"
+}

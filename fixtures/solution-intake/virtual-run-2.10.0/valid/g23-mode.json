@@ -1,0 +1,154 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g23-mode",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.3.0",
+      "id": "synthetic/gc23/contract-mode",
+      "version": "1.0.0",
+      "digest": "e4838075d9055054e2e98a867567eeba3a4d661001475c4fba93bfa3260d4725"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "zero",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-l1-mode": {
+            "value": {
+              "typedValue": 0
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": 0,
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "0",
+          "type": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "two",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-l1-mode": {
+            "value": {
+              "typedValue": 2
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "value.range"
+          ]
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "large",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-l1-mode": {
+            "value": {
+              "typedValue": 1234
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "value.range"
+          ]
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "minus-one",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-l1-mode": {
+            "value": {
+              "typedValue": -1
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "value.range"
+          ]
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 4,
+      "matched": 4,
+      "mismatched": 0,
+      "valueOutcomes": 1,
+      "blockedOutcomes": 3
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "fbedb3a5ef6b57c654f13187c95d246294cadafe19b240e12233b4f9336c3d63"
+}

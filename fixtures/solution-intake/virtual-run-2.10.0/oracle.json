@@ -1,0 +1,219 @@
+{
+  "about": "Expected results for editor 2.10.0 virtual runs, written by a separate reviewer from RULES.md, cases.json, the wire documents and the published docs without reading the engine. See ORACLE-NOTES.md.",
+  "runs": {
+    "g23-temp": {
+      "normal": {
+        "outcome": "value",
+        "value": "21.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        }
+      },
+      "negative": {
+        "outcome": "value",
+        "value": "-3.25",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        }
+      },
+      "out-of-range": {
+        "outcome": "blocked"
+      },
+      "bad-quality": {
+        "outcome": "blocked"
+      },
+      "stale": {
+        "outcome": "blocked"
+      },
+      "boolean-value": {
+        "outcome": "blocked"
+      }
+    },
+    "g23-speed": {
+      "normal": {
+        "outcome": "value",
+        "value": "1450.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "rpm"
+        }
+      },
+      "negative": {
+        "outcome": "value",
+        "value": "-1",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "rpm"
+        }
+      },
+      "text-value": {
+        "outcome": "blocked"
+      }
+    },
+    "g23-mode": {
+      "zero": {
+        "outcome": "value",
+        "value": 0,
+        "type": "Int32",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        }
+      },
+      "two": {
+        "outcome": "blocked"
+      },
+      "large": {
+        "outcome": "blocked"
+      },
+      "minus-one": {
+        "outcome": "blocked"
+      }
+    },
+    "g24-drop": {
+      "normal": {
+        "outcome": "value",
+        "value": "29.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        }
+      },
+      "equal": {
+        "outcome": "value",
+        "value": "0",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        }
+      },
+      "reversed": {
+        "outcome": "value",
+        "value": "-20.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        }
+      },
+      "skew": {
+        "outcome": "blocked"
+      },
+      "one-missing": {
+        "outcome": "blocked"
+      }
+    },
+    "g24-temp": {
+      "raw-215": {
+        "outcome": "value",
+        "value": "21.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        }
+      },
+      "raw-zero": {
+        "outcome": "value",
+        "value": "0",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        }
+      }
+    },
+    "g25-temp": {
+      "normal": {
+        "outcome": "value",
+        "value": "21.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        }
+      },
+      "uncertain": {
+        "outcome": "blocked"
+      }
+    },
+    "g25-drop": {
+      "normal": {
+        "outcome": "value",
+        "value": "29.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        }
+      },
+      "bad-in": {
+        "outcome": "blocked"
+      }
+    },
+    "g27-p-temp": {
+      "normal": {
+        "outcome": "value",
+        "value": "21.5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        }
+      }
+    },
+    "g27-y-count": {
+      "count": {
+        "outcome": "value",
+        "value": "1234",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        }
+      },
+      "int32-max": {
+        "outcome": "value",
+        "value": "2147483647",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        }
+      },
+      "negative": {
+        "outcome": "value",
+        "value": "-5",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        }
+      }
+    },
+    "g27-k-speed": {
+      "normal": {
+        "outcome": "value",
+        "value": "1450",
+        "type": "Double",
+        "unit": {
+          "status": "known",
+          "code": "rpm"
+        }
+      }
+    },
+    "g27-x-temp-int": {
+      "raw-215": {
+        "outcome": "blocked"
+      }
+    }
+  }
+}

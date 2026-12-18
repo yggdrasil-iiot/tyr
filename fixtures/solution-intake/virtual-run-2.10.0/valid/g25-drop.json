@@ -1,0 +1,116 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g25-drop",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.5.0",
+      "id": "synthetic/gc25/contract-drop",
+      "version": "1.0.0",
+      "digest": "aa3fec75be6ff981c4bceea025617a506967e7326a0f8a1fc27b79f2275b9764"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-press-in": {
+            "value": {
+              "typedValue": "350.0"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-c-press-out": {
+            "value": {
+              "typedValue": "320.5"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "29.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "29.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "bad-in",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-press-in": {
+            "value": {
+              "typedValue": "350.0"
+            },
+            "quality": "bad",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-c-press-out": {
+            "value": {
+              "typedValue": "320.5"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "quality.bad-input"
+          ]
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 2,
+      "matched": 2,
+      "mismatched": 0,
+      "valueOutcomes": 1,
+      "blockedOutcomes": 1
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "73a4c150d8069cde2bbba14109aaca6d4f80fed1abe1629a9f986855621b4eba"
+}
