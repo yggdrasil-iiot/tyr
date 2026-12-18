@@ -1,0 +1,360 @@
+{
+ "about": "Operation sequences for RULES.md. Each case starts from a fresh, empty workspace database and a started sidecar (schema version 3), then runs its steps in order; every step except a harness step is a request whose reply is compared. 'import' names a set of 'sets' (paths relative to fixtures/solution-intake). 'decision' and 'assessment' send a document of ../editor-2.0.0/valid whole, about the snapshot 's1'. 'judge' sends the given fields with sidecarId, snapshotDigest (of 'snapshot'), the current revision and an idempotency key. 'transfer' sends fromDigest and toDigest of the named sets, the current revision (unless 'expectedRevision' is given) and an idempotency key (the given 'key', default 't' plus the step number), with 'declaration' the named SI11 transfer input under ../revision-1.1.0 without its 'workspace' key; 'declarationPatch' replaces the given top-level keys of that declaration; 'rawDeclaration' sends the given value instead; 'toDigest' given literally replaces the named set. 'read' asks for the transfers of the named set ('unknown' sends 64 zeros). 'status' asks for the sidecar status. The harness freezes the server clock at 2026-12-18T09:00:00Z. In every reply the harness replaces the 'digest' of a pin whose kind is review-transfer, and of a carried copy ('carried[].to'), by '#'; snapshot pins and the S1 decision pins keep their digests. Harness 'tamper-transfer' changes one stored byte of the first stored transfer record: the first 's' of 'same synthetic site' in its source continuity reason becomes 'S', so the record still parses but no longer matches its digest. 'create-v2' replaces the started sidecar by a schema version 2 sidecar holding set 's1' (the harness builds it as Tyr's version 2 code does). Compared per step: the HTTP status and, for a refusal, the code. For import, decision, assessment and judge steps only the reply's 'revision' is compared besides. Transfer and read replies are compared whole (after the digest replacement). A status or migrate reply is compared as {state, schemaVersion, revision, sets: the number of sets, backups: the backup names with their 12 hex characters replaced by 'x'}.",
+ "sets": {
+  "s1": "mimir-1.1.0/valid/pio-like",
+  "s2": "revision-1.1.0/01-reorder/s2",
+  "s2addr": "revision-1.1.0/02-address-change/s2",
+  "s3": "revision-1.1.0/03-rename/s2"
+ },
+ "cases": [
+  {
+   "id": "chain",
+   "note": "S1 -> S2 (reordered) -> S3 (renamed, with the reviewer's mapping); a decision made on S2 travels on to S3.",
+   "steps": [
+    {
+     "import": "s1"
+    },
+    {
+     "decision": "decision-1"
+    },
+    {
+     "decision": "decision-2"
+    },
+    {
+     "decision": "decision-3"
+    },
+    {
+     "assessment": "assessment-line1-temp"
+    },
+    {
+     "assessment": "assessment-line1-count"
+    },
+    {
+     "import": "s2"
+    },
+    {
+     "import": "s3"
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2",
+      "input": "01-reorder/transfer-input-a.json"
+     }
+    },
+    {
+     "judge": {
+      "snapshot": "s2",
+      "target": {
+       "type": "issue",
+       "id": "u2.avg-script"
+      },
+      "decision": "hold",
+      "reviewer": "reviewer-b",
+      "reason": "Script behaviour still unknown.",
+      "evidenceRefs": []
+     }
+    },
+    {
+     "transfer": {
+      "from": "s2",
+      "to": "s3",
+      "input": "03-rename/transfer-input-b.json"
+     }
+    },
+    {
+     "read": "s1"
+    },
+    {
+     "read": "s2"
+    },
+    {
+     "read": "s3"
+    },
+    {
+     "status": true
+    }
+   ]
+  },
+  {
+   "id": "dependency-changed",
+   "note": "S2 changes the address under Line1.Temp: the node decision needs review again and the assessment is stale.",
+   "steps": [
+    {
+     "import": "s1"
+    },
+    {
+     "decision": "decision-1"
+    },
+    {
+     "decision": "decision-2"
+    },
+    {
+     "decision": "decision-3"
+    },
+    {
+     "assessment": "assessment-line1-temp"
+    },
+    {
+     "assessment": "assessment-line1-count"
+    },
+    {
+     "import": "s2addr"
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2addr",
+      "input": "02-address-change/transfer-input-a.json"
+     }
+    },
+    {
+     "read": "s2addr"
+    }
+   ]
+  },
+  {
+   "id": "rename-unmapped",
+   "note": "S3 renames Line1.Temp and the reviewer gives no mapping.",
+   "steps": [
+    {
+     "import": "s1"
+    },
+    {
+     "decision": "decision-1"
+    },
+    {
+     "decision": "decision-2"
+    },
+    {
+     "decision": "decision-3"
+    },
+    {
+     "assessment": "assessment-line1-temp"
+    },
+    {
+     "assessment": "assessment-line1-count"
+    },
+    {
+     "import": "s3"
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s3",
+      "input": "03-rename/transfer-input-a.json"
+     }
+    },
+    {
+     "read": "s3"
+    }
+   ]
+  },
+  {
+   "id": "refusals",
+   "steps": [
+    {
+     "import": "s1"
+    },
+    {
+     "decision": "decision-1"
+    },
+    {
+     "import": "s2"
+    },
+    {
+     "import": "s2addr"
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s1",
+      "input": "01-reorder/transfer-input-a.json"
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2",
+      "toDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "input": "01-reorder/transfer-input-a.json"
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2",
+      "rawDeclaration": {
+       "sourceContinuity": {},
+       "mappings": [],
+       "retired": [],
+       "workspace": null
+      },
+      "input": "01-reorder/transfer-input-a.json"
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2addr",
+      "declarationPatch": {
+       "mappings": [
+        {
+         "from": {
+          "namespace": "synthetic-pio-like",
+          "nativeId": "Line1.Temp"
+         },
+         "to": {
+          "namespace": "synthetic-pio-like",
+          "nativeId": "Line1.Nowhere"
+         },
+         "evidenceBasis": "declared-by-reviewer",
+         "reviewer": "synthetic-reviewer",
+         "reason": "wrong target",
+         "evidenceRefs": [],
+         "declaredAt": "2026-10-28T00:00:00Z"
+        }
+       ]
+      },
+      "input": "03-rename/transfer-input-b.json"
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2addr",
+      "declarationPatch": {
+       "mappings": [
+        {
+         "from": {
+          "namespace": "synthetic-pio-like",
+          "nativeId": "Line1.Temp"
+         },
+         "to": {
+          "namespace": "synthetic-pio-like",
+          "nativeId": "Line1.Temp"
+         },
+         "evidenceBasis": "verified-by-virtual-case",
+         "reviewer": "synthetic-reviewer",
+         "reason": "not the reviewer's own",
+         "evidenceRefs": [],
+         "declaredAt": "2026-10-28T00:00:00Z"
+        }
+       ]
+      },
+      "input": "03-rename/transfer-input-b.json"
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2addr",
+      "expectedRevision": 1,
+      "input": "02-address-change/transfer-input-a.json"
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2addr",
+      "input": "02-address-change/transfer-input-a.json"
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2addr",
+      "key": "again",
+      "input": "02-address-change/transfer-input-a.json"
+     }
+    },
+    {
+     "judge": {
+      "snapshot": "s2",
+      "target": {
+       "type": "issue",
+       "id": "u2.avg-script"
+      },
+      "decision": "hold",
+      "reviewer": "reviewer-b",
+      "reason": "Not yet.",
+      "evidenceRefs": []
+     }
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2",
+      "input": "01-reorder/transfer-input-a.json"
+     }
+    },
+    {
+     "read": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "damaged-record",
+   "steps": [
+    {
+     "import": "s1"
+    },
+    {
+     "decision": "decision-1"
+    },
+    {
+     "import": "s2"
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2",
+      "input": "01-reorder/transfer-input-a.json"
+     }
+    },
+    {
+     "harness": "tamper-transfer"
+    },
+    {
+     "read": "s2"
+    },
+    {
+     "read": "s1"
+    }
+   ]
+  },
+  {
+   "id": "migrate-v2",
+   "steps": [
+    {
+     "harness": "create-v2"
+    },
+    {
+     "status": true
+    },
+    {
+     "migrate": true
+    },
+    {
+     "status": true
+    },
+    {
+     "import": "s2"
+    },
+    {
+     "decision": "decision-1"
+    },
+    {
+     "transfer": {
+      "from": "s1",
+      "to": "s2",
+      "input": "01-reorder/transfer-input-a.json"
+     }
+    },
+    {
+     "read": "s2"
+    }
+   ]
+  }
+ ]
+}

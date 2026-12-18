@@ -1018,7 +1018,7 @@
           "fileExists": true,
           "revisionAfter": null,
           "note": "Rules say foreign reply also carries schemaVersion (1); the shape here asks for state only.",
-          "schemaVersion": 2
+          "schemaVersion": 3
         },
         {
           "op": "start",

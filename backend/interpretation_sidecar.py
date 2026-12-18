@@ -3,7 +3,8 @@
 The sidecar is a second SQLite file beside the workspace database, `<stem>.interpretations.sqlite3`. Schema version 1
 (B1a) holds the Mimir snapshot sets taken in for review, as the bytes received. Schema version 2 (B1b) adds the review
 decisions and endpoint assessments about those snapshots, backup and restore, and the explicit migration of a
-version 1 file. Nothing here touches the workspace database: the workspace is only read, for the provenance recorded at
+version 1 file. Schema version 3 (B4a, transfer-1/RULES.md) adds the SI11 review-transfer records between revisions,
+whose carried decisions start the later snapshot's chain. Nothing here touches the workspace database: the workspace is only read, for the provenance recorded at
 creation and at each import. The workspace Store never calls this module, so an editor that never starts the feature
 never opens, creates or reads the sidecar.
 
@@ -29,13 +30,14 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 import interpretation_intake as ii
+import interpretation_transfer as tr
 import sample_quality
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 APPLICATION_ID = 0x54595249  # "TYRI": marks the file as a Tyr interpretation sidecar
 MAX_FILE = 512 * 1024
 KEY = re.compile(r"^[a-z][a-z0-9._-]{0,99}$")
-BACKUP = re.compile(r"^(v1-)?r[0-9]+-[0-9a-f]{12}\.sqlite3$")
+BACKUP = re.compile(r"^(v[12]-)?r[0-9]+-[0-9a-f]{12}\.sqlite3$")
 ROLES = (("snapshot", "interpretation-snapshot"), ("bundle", "source-bundle"), ("profile", "interpretation-profile"))
 TABLES_V1 = (
     "CREATE TABLE meta (id INTEGER PRIMARY KEY CHECK(id=1), schema_version INTEGER NOT NULL, sidecar_id TEXT NOT NULL,"
@@ -60,9 +62,14 @@ TABLES_V2 = (
     " saved TEXT NOT NULL, restored_at TEXT NOT NULL)",
     "CREATE TABLE restore_guard (id INTEGER PRIMARY KEY CHECK(id=1))",
 )
+TABLES_V3 = (
+    "CREATE TABLE transfers (seq INTEGER PRIMARY KEY, from_digest TEXT NOT NULL, to_digest TEXT NOT NULL UNIQUE,"
+    " digest TEXT NOT NULL, document_sha256 TEXT NOT NULL REFERENCES blobs(sha256), sidecar_revision INTEGER NOT NULL)",
+)
 IMMUTABLE_V1 = ("blobs", "sets", "requests")
-IMMUTABLE = IMMUTABLE_V1 + ("decisions", "assessments", "restores")
-CONTENT = ("blobs", "sets", "requests", "decisions", "assessments", "restores")  # parents first
+IMMUTABLE_V2 = IMMUTABLE_V1 + ("decisions", "assessments", "restores")
+IMMUTABLE = IMMUTABLE_V2 + ("transfers",)
+CONTENT = ("blobs", "sets", "requests", "decisions", "assessments", "restores", "transfers")  # parents first
 
 
 def _triggers(tables, guarded):
@@ -71,7 +78,10 @@ def _triggers(tables, guarded):
                  for t in tables for op in ("UPDATE", "DELETE"))
 
 
-DDL = {1: TABLES_V1 + _triggers(IMMUTABLE_V1, False), 2: TABLES_V1 + TABLES_V2 + _triggers(IMMUTABLE, True)}
+DDL = {1: TABLES_V1 + _triggers(IMMUTABLE_V1, False), 2: TABLES_V1 + TABLES_V2 + _triggers(IMMUTABLE_V2, True),
+       3: TABLES_V1 + TABLES_V2 + TABLES_V3 + _triggers(IMMUTABLE, True)}
+TRIGGERS = {1: IMMUTABLE_V1, 2: IMMUTABLE_V2}
+ADDED = {1: TABLES_V2 + TABLES_V3, 2: TABLES_V3}
 
 
 class Refused(Exception):
@@ -423,6 +433,104 @@ def decision(store, value): return _review_write(store, value, "review-decision"
 def assessment(store, value): return _review_write(store, value, "endpoint-assessment")
 
 
+# ---- revision transfers (transfer-1/RULES.md) -------------------------------------------------------------------------
+TRANSFER_COLUMNS = "seq, from_digest, to_digest, digest, document_sha256, sidecar_revision"
+DECLARATION = {"sourceContinuity", "mappings", "retired"}
+
+
+def _set_row(c, digest):
+    return c.execute(f"SELECT {SET_COLUMNS} FROM sets WHERE snapshot_digest=? ORDER BY seq LIMIT 1", (digest,)).fetchone()
+
+
+def _inputs(c, row, before=None):
+    """A set's stored decisions and assessments in order, only those stored before revision `before` when given."""
+    keep = lambda rev: before is None or rev < before
+    return ([_doc(c, h) for _, h, rev in _chain(c, row[1]) if keep(rev)],
+            [_doc(c, h) for _, _, h, rev in _assessments(c, row[1]) if keep(rev)])
+
+
+def _verdicts(record):
+    return [{"kind": r["document"]["kind"], "id": r["document"]["id"], "verdict": r["verdict"], "target": r["target"],
+             "reasons": [x["code"] for x in r["reasons"]]} for r in record["body"]["verdicts"]]
+
+
+def _transfer_view(c, row):
+    """What the stored record says, and whether it is still what the rules compute from both stored sets."""
+    _, src, dst, digest, h, rev = row
+    found = c.execute("SELECT body FROM blobs WHERE sha256=?", (h,)).fetchone()
+    try: doc = ii.parse(bytes(found[0]).decode("utf-8"))  # read even when damaged: the view lists what the record says
+    except BAD + (TypeError,): doc = None
+    integrity = "damaged"
+    if isinstance(doc, dict) and doc.get("digest") == digest and sha(bytes(found[0])) == h:
+        try:
+            r1, r2 = _set_row(c, src), _set_row(c, dst); x1, x2 = _set_docs(c, r1), _set_docs(c, r2)
+            d1, a1 = _inputs(c, r1, rev)
+            copies = [_doc(c, h2) for _, h2, rev2 in _chain(c, dst) if rev2 == rev]
+            tr.check_transfer(doc, x1["snapshot"], x1["bundle"], x1["profile"], x2["snapshot"], x2["bundle"], x2["profile"], d1, a1, [], copies)
+            integrity = "ok"
+        except BAD: pass
+    if not isinstance(doc, dict) or not isinstance(doc.get("body"), dict): return {"transfer": None, "from": None, "to": None, "sidecarRevision": rev, "integrity": "damaged",
+                                          "carried": [], "verdicts": [], "reReview": []}
+    b = doc["body"]; verdicts = _verdicts(doc)
+    return {"transfer": ii._pin(doc), "from": b["from"]["snapshot"], "to": b["to"]["snapshot"], "sidecarRevision": rev, "integrity": integrity,
+            "carried": b["carried"], "verdicts": verdicts,
+            "reReview": [dict(v, target={"type": v["target"]["type"], "toId": v["target"]["toId"]}) for v in verdicts
+                         if v["verdict"] not in ("carried", "reusable")]}
+
+
+def transfer(store, value):
+    _ready(store.path)
+    _shape(value, ("sidecarId", "expectedRevision", "idempotencyKey", "fromDigest", "toDigest", "declaration"))
+    src, dst, declaration = value["fromDigest"], value["toDigest"], value["declaration"]
+    if not isinstance(src, str) or not isinstance(dst, str) or src == dst or not isinstance(declaration, dict) \
+            or set(declaration) != DECLARATION or not isinstance(declaration["mappings"], list) or not isinstance(declaration["retired"], list):
+        raise Refused(422, "sidecar.request", "fields")
+
+    def apply(c, meta):
+        r1, r2 = _set_row(c, src), _set_row(c, dst)
+        if r1 is None or r2 is None: raise Refused(422, "sidecar.set-unknown")
+        sides = []
+        for row in (r1, r2):
+            try: docs = _set_docs(c, row)
+            except BAD: raise Refused(409, "sidecar.set-damaged", "integrity")
+            if _review(c, row, docs) != "ok": raise Refused(409, "sidecar.set-damaged", "review")
+            sides.append(docs)
+        if c.execute("SELECT 1 FROM transfers WHERE to_digest=?", (dst,)).fetchone(): raise Refused(409, "sidecar.transfer-exists")
+        if _chain(c, dst): raise Refused(409, "sidecar.transfer-target-reviewed")
+        (x1, x2), (d1, a1) = sides, _inputs(c, r1)
+        args = (x1["snapshot"], x1["bundle"], x1["profile"], x2["snapshot"], x2["bundle"], x2["profile"], d1, a1, [])
+        try:
+            body, copies = tr.transfer(*args, dict(declaration, workspace=None))
+            doc = tr.document(f"tyr/transfer/{src[:12]}-{dst[:12]}", body)
+            tr.check_transfer(doc, *args, copies)
+        except ii.Violation as e: raise Refused(422, e.code, str(e))
+        except (KeyError, TypeError, AttributeError, IndexError) as e: raise Refused(422, "sidecar.request", "declaration " + type(e).__name__)
+        new = _bump(c, meta); raw = json.dumps(doc, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (sha(raw), raw))
+        c.execute("INSERT INTO transfers (from_digest, to_digest, digest, document_sha256, sidecar_revision) VALUES (?,?,?,?,?)",
+                  (src, dst, doc["digest"], sha(raw), new))
+        for copy in copies:
+            body = json.dumps(copy, ensure_ascii=False, sort_keys=True).encode("utf-8")
+            c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (sha(body), body))
+            c.execute("INSERT INTO decisions (snapshot_digest, digest, previous_digest, document_sha256, sidecar_revision) VALUES (?,?,?,?,?)",
+                      (dst, copy["digest"], copy["body"]["previousDecisionDigest"] or "", sha(body), new))
+        return {"revision": new, "transfer": ii._pin(doc), "carried": doc["body"]["carried"], "verdicts": _verdicts(doc)}
+    return _write(store, value, dict({k: v for k, v in value.items() if k != "idempotencyKey"}, op="transfer"), apply)
+
+
+
+def transfers(store, value):
+    db = store.path; _ready(db)
+    if not isinstance(value, dict) or set(value) != {"snapshotDigest"} or not isinstance(value["snapshotDigest"], str):
+        raise Refused(422, "sidecar.request", "keys")
+    d = value["snapshotDigest"]
+    with closing(_open(path(db), "ro")) as c:
+        if _set_row(c, d) is None: raise Refused(422, "sidecar.set-unknown")
+        incoming = c.execute(f"SELECT {TRANSFER_COLUMNS} FROM transfers WHERE to_digest=?", (d,)).fetchone()
+        return {"snapshotDigest": d, "incoming": _transfer_view(c, incoming) if incoming else None,
+                "outgoing": [_transfer_view(c, row) for row in c.execute(f"SELECT {TRANSFER_COLUMNS} FROM transfers WHERE from_digest=? ORDER BY seq", (d,)).fetchall()]}
+
+
 # ---- backup, restore, migration -----------------------------------------------------------------------------------------
 def _copy(source, folder, name):
     """A complete copy of the committed content of the sidecar file `source`, read on its own read-only connection
@@ -459,7 +567,8 @@ def _verified(db, candidate, sidecar_id):
     state, meta = _inspect(candidate, binding(db))
     if state != "ready" or meta["sidecarId"] != sidecar_id: return False
     with closing(_open(candidate, "ro")) as c:
-        return all(s["integrity"] == "ok" and s["review"] == "ok" for s in _sets(c))
+        return all(s["integrity"] == "ok" and s["review"] == "ok" for s in _sets(c)) \
+            and all(_transfer_view(c, row)["integrity"] == "ok" for row in c.execute(f"SELECT {TRANSFER_COLUMNS} FROM transfers ORDER BY seq").fetchall())
 
 
 def restore(store, value):
@@ -509,12 +618,13 @@ def migrate(store, value):
         c.execute("BEGIN IMMEDIATE")
         try:
             meta = _meta(c)
-            if meta["schemaVersion"] != 1: raise Refused(409, "sidecar.older", "no migration from " + str(meta["schemaVersion"]))
-            _copy(path(db), backups(db), _name("v1-", meta["revision"]))
-            for t in IMMUTABLE_V1:
+            old = meta["schemaVersion"]
+            if old not in ADDED: raise Refused(409, "sidecar.older", "no migration from " + str(old))
+            _copy(path(db), backups(db), _name(f"v{old}-", meta["revision"]))
+            for t in TRIGGERS[old]:
                 for op in ("update", "delete"): c.execute(f"DROP TRIGGER {t}_immutable_{op}")
-            for statement in TABLES_V2 + _triggers(IMMUTABLE, True): c.execute(statement)
-            c.execute("UPDATE meta SET schema_version=2, revision=revision+1 WHERE id=1")
+            for statement in ADDED[old] + _triggers(IMMUTABLE, True): c.execute(statement)
+            c.execute("UPDATE meta SET schema_version=?, revision=revision+1 WHERE id=1", (SCHEMA_VERSION,))
             c.execute("COMMIT")
         except BaseException:
             if c.in_transaction: c.execute("ROLLBACK")
