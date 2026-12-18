@@ -1,0 +1,482 @@
+{
+  "note": "Hand-derived from RULES.md (2.7.0, 2.4.0, 2.3.0), the semantic-context rules, closure docs, snapshot sets, wire files, contexts and decisions; no repository code read or run. Only SHA-256 and JCS digests were computed by script, to confirm pins. Representation reasons are written as plain strings.",
+  "cases": [
+    {
+      "case": "p-temp",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.p-l1-temp"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.p-l1-raw",
+            "n.p-plc1"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "p-temp-raw",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.p-l1-raw"
+          ],
+          "after-read": [
+            "n.p-l1-temp"
+          ],
+          "before-read": [
+            "n.p-plc1"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:lossy",
+          "interpretation-loss:lossy",
+          "scale-value-not-compared:c.p-l1-temp-scale",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "lossy",
+          "reasons": [
+            "precision:Decimal->Double"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": [
+          {
+            "claimId": "c.p-l1-temp-scale",
+            "compared": "not-compared"
+          }
+        ]
+      }
+    },
+    {
+      "case": "p-motor",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.p-m1-speed"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.p-deadband",
+            "n.p-m1-override",
+            "n.p-m1-raw",
+            "n.p-plc1",
+            "n.p-tpl"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:conditional",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "conditional",
+          "reasons": [
+            "claim-role-unconfirmed:c.p-deadband"
+          ]
+        },
+        "unitRelation": "declared-synonym",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "k-speed",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.k-d1-speed"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.k-ch1",
+            "n.k-dev1"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "x-temp",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.x-raw"
+          ],
+          "after-read": [
+            "n.x-scaled",
+            "n.x-temp"
+          ],
+          "before-read": [
+            "n.x-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:lossy",
+          "interpretation-loss:lossy",
+          "scale-value-not-compared:c.x-scaled-scale",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "lossy",
+          "reasons": [
+            "precision:Decimal->Double"
+          ]
+        },
+        "unitRelation": "converted",
+        "scaleValues": [
+          {
+            "claimId": "c.x-scaled-scale",
+            "compared": "not-compared"
+          }
+        ]
+      }
+    },
+    {
+      "case": "x-temp-int",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.x-raw"
+          ],
+          "after-read": [
+            "n.x-scaled",
+            "n.x-temp"
+          ],
+          "before-read": [
+            "n.x-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "mismatch",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "static-fit:type:mismatch",
+          "representation:lossy",
+          "interpretation-loss:lossy",
+          "scale-value-not-compared:c.x-scaled-scale",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "lossy",
+          "reasons": [
+            "rounding:Decimal->Int32",
+            "overflow-unverified:Decimal->Int32"
+          ]
+        },
+        "unitRelation": "converted",
+        "scaleValues": [
+          {
+            "claimId": "c.x-scaled-scale",
+            "compared": "not-compared"
+          }
+        ]
+      }
+    },
+    {
+      "case": "x-temp-int-exact",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.x-raw"
+          ],
+          "after-read": [
+            "n.x-scaled",
+            "n.x-temp"
+          ],
+          "before-read": [
+            "n.x-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "mismatch",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "static-fit:type:mismatch",
+          "representation:conditional",
+          "interpretation-loss:unknown",
+          "scale-value-not-compared:c.x-scaled-scale",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "conditional",
+          "reasons": [
+            "inexact-fault:Decimal->Int32",
+            "overflow-unverified:Decimal->Int32"
+          ]
+        },
+        "unitRelation": "converted",
+        "scaleValues": [
+          {
+            "claimId": "c.x-scaled-scale",
+            "compared": "not-compared"
+          }
+        ]
+      }
+    },
+    {
+      "case": "x-coefficient",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.x-raw"
+          ],
+          "after-read": [
+            "n.x-scaled",
+            "n.x-temp"
+          ],
+          "before-read": [
+            "n.x-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:lossy",
+          "interpretation-loss:lossy",
+          "scale-value-not-compared:c.x-scaled-scale",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "lossy",
+          "reasons": [
+            "precision:Decimal->Double"
+          ]
+        },
+        "unitRelation": "converted",
+        "scaleValues": [
+          {
+            "claimId": "c.x-scaled-scale",
+            "compared": "not-compared"
+          }
+        ]
+      }
+    },
+    {
+      "case": "y-count",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.y-raw"
+          ],
+          "after-read": [
+            "n.y-count",
+            "n.y-pair"
+          ],
+          "before-read": [
+            "n.x-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unsupported",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "node-not-represented:n.y-pair",
+          "representation:unsupported",
+          "interpretation-loss:unsupported",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "unsupported",
+          "reasons": [
+            "structure-not-represented:n.y-pair"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "kep-scaling-as-other",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.k-d1-speed"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.k-ch1",
+            "n.k-dev1"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "representation:conditional",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "conditional",
+          "reasons": [
+            "claim-role-unconfirmed:c.k-d1-speed-scale"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "version-2-4-0",
+      "expected": {
+        "refused": "contract.version-unsupported"
+      }
+    },
+    {
+      "case": "kep-scaling-applied-twice",
+      "expected": {
+        "refused": "editor.scale-applied-twice"
+      }
+    },
+    {
+      "case": "kep-scaling-unaccounted",
+      "expected": {
+        "refused": "editor.claim-accounts-mismatch"
+      }
+    },
+    {
+      "case": "kep-scaling-scale-undecided",
+      "expected": {
+        "refused": "editor.claim-role-invalid"
+      }
+    },
+    {
+      "case": "kep-scaling-wrong-decision",
+      "expected": {
+        "refused": "editor.claim-role-invalid"
+      }
+    },
+    {
+      "case": "pio-scale-as-other",
+      "expected": {
+        "refused": "editor.claim-role-invalid"
+      }
+    },
+    {
+      "case": "pio-address-with-decision",
+      "expected": {
+        "refused": "editor.claim-role-invalid"
+      }
+    },
+    {
+      "case": "chain-order-swapped",
+      "expected": {
+        "refused": "editor.transform-order-mismatch"
+      }
+    },
+    {
+      "case": "chain-loss-none",
+      "expected": {
+        "refused": "editor.loss-overclaimed"
+      }
+    },
+    {
+      "case": "chain-structure-represented",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "shape-mismatch",
+      "expected": {
+        "refused": "editor.assembly-shape-unsupported"
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/pio-decision-temp-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-l1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is read as Double in Cel.",
+      "decidedAt": "2026-12-18T12:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "07c3daaf103b7cbfe21e5e0fa24fa8348a7f3aefa93868866ec64794ff309238"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/pio-decision-raw-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-l1-raw"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.TempRaw is a raw Int32 count without unit.",
+      "decidedAt": "2026-12-18T12:00:01Z",
+      "previousDecisionDigest": "07c3daaf103b7cbfe21e5e0fa24fa8348a7f3aefa93868866ec64794ff309238",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "5672e1e6b1185b7e32c646f6a7fccb07b3a53b75060e641087d9930cbcc65611"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/pio-decision-temp-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-l1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is TempRaw times 0.1; the graph's linear node carries the scale.",
+      "decidedAt": "2026-12-18T12:00:02Z",
+      "previousDecisionDigest": "5672e1e6b1185b7e32c646f6a7fccb07b3a53b75060e641087d9930cbcc65611",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "55d262a84903613365ff5a29637a6576dfb62a879b057289bf1275289b58cafe"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/pio-decision-temp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-l1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is the line temperature the context describes.",
+      "decidedAt": "2026-12-18T12:00:03Z",
+      "previousDecisionDigest": "55d262a84903613365ff5a29637a6576dfb62a879b057289bf1275289b58cafe",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "fbbf4b8a647268d08e9125b7ce75d2bfcc62e93b66a7c118e8af04204fe95c23"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/pio-decision-motor-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-m1-speed"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Motor1.Speed is read as Double in rpm; 1/min and rpm name the same unit here.",
+      "decidedAt": "2026-12-18T12:00:04Z",
+      "previousDecisionDigest": "fbbf4b8a647268d08e9125b7ce75d2bfcc62e93b66a7c118e8af04204fe95c23",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "e779e2e32decf507881e921a177567b7dbfc0e159376bf2b81595acd99c86b14"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/pio-decision-motor-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-m1-speed"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Motor1.Speed is the motor speed the context describes.",
+      "decidedAt": "2026-12-18T12:00:05Z",
+      "previousDecisionDigest": "e779e2e32decf507881e921a177567b7dbfc0e159376bf2b81595acd99c86b14",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "5cbcbe83b5b0804a6a98671a4a06df5e95ca1c93fb6567c51307778681ec4d03"
+  }
+]

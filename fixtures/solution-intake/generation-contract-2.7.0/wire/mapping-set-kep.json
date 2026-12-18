@@ -1,0 +1,101 @@
+{
+  "kind": "mapping-set",
+  "schemaVersion": "2.12.0",
+  "id": "syn-gc27-kep-mapping",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-gc27-kep",
+  "targetInstanceRef": {
+    "id": "syn-gc27-kep",
+    "version": "1.0.0"
+  },
+  "mappings": [
+    {
+      "mappingId": "speed",
+      "valueRef": {
+        "kind": "source",
+        "sourceRef": {
+          "id": "syn-k-speed",
+          "version": "1.0.0"
+        }
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "speed"
+        }
+      ],
+      "transform": [],
+      "outputUnit": {
+        "status": "known",
+        "code": "rpm"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    },
+    {
+      "mappingId": "speed-raw",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-gc27-k-speed",
+          "version": "1.0.0"
+        },
+        "nodeId": "speed"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "speed"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Double",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "rpm"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    }
+  ]
+}

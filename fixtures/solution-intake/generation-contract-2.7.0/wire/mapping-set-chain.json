@@ -1,0 +1,301 @@
+{
+  "kind": "mapping-set",
+  "schemaVersion": "2.12.0",
+  "id": "syn-gc27-chain-mapping",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-gc27-chain",
+  "targetInstanceRef": {
+    "id": "syn-gc27-chain",
+    "version": "1.0.0"
+  },
+  "mappings": [
+    {
+      "mappingId": "temp",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-gc27-x-temp",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Double",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    },
+    {
+      "mappingId": "temp-int",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-gc27-x-temp",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Int32",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    },
+    {
+      "mappingId": "temp-int-exact",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-gc27-x-temp",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Int32",
+          "overflow": "error",
+          "rounding": "exact"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    },
+    {
+      "mappingId": "temp-swapped",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-gc27-x-swapped",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Double",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    },
+    {
+      "mappingId": "temp-coef",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-gc27-x-coef",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Double",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    },
+    {
+      "mappingId": "count",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-gc27-y-count",
+          "version": "1.0.0"
+        },
+        "nodeId": "count"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "count"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Double",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "1"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    }
+  ]
+}

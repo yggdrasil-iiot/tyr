@@ -1,0 +1,272 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/gc27/contract-y-count",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-chain-like/snapshot",
+      "version": "1.0.0",
+      "digest": "34ae0a3d79c423db113cdc81d119df5965a0eecce3ea78100888b0920dc56cfe"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-chain-like/bundle",
+      "version": "1.0.0",
+      "digest": "83680e8804b47769878c7a45930cf5bdd719e9ca1c70dff85e4c8bf30b00b776"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-chain-like/profile",
+      "version": "1.0.0",
+      "digest": "0ac21c5e36b8a72df2ca05008e37ee90e993aaa6ac3e47571ac0d59a8444ce0b"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/gc27/context-count",
+      "version": "1.0.0",
+      "digest": "764a9cf394e60ca1c3fee9411f6e6e17032bd557f1a5aee12aa85e818c019c60",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.y-count",
+      "nodeKey": {
+        "namespace": "synthetic-chain-like",
+        "nativeId": "Line1.Count"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.x-plc",
+        "n.y-count",
+        "n.y-pair",
+        "n.y-raw"
+      ],
+      "edgeIds": [
+        "e.y-count-pair",
+        "e.y-pair-raw",
+        "e.y-raw-plc"
+      ],
+      "digest": "12da4a77fbe5568b198fe92caf0e554b0c4a28177e1034d248e7f0574d79fb9f"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-y-count-raw",
+          "version": "1.0.0",
+          "sha256": "d34d657317ded7b2dcaa4a88ef1eb6a02b946c9fe89db3ddad976733aa7904ba"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-gc27-y-count",
+          "version": "1.0.0",
+          "sha256": "ab2349317864b5df3885536845a45aec974205cbc8950f11fd52691ca86d2835"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-gc27-model",
+        "version": "1.0.0",
+        "sha256": "dcf4cdf878f5d823bedf475d2d52a2e196c8d1c44e7f0eb1a96883b45e51d875"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-gc27-chain",
+        "version": "1.0.0",
+        "sha256": "f038c5b54045a631fcaf316c27e2d3fadd6800aed91acc15acc3167ff290ed88"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-gc27-chain-mapping",
+        "version": "1.0.0",
+        "sha256": "4b81552700108188f9dcc48c9b2a6795bcf24e0bf436fe60cab211b5a0bb8da3"
+      },
+      "mappingId": "count",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "count"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-y-count-raw",
+        "nativeNodeId": "n.y-raw"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-y-count-raw"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/chain-decision-count-raw-facts",
+            "version": "1.0.0",
+            "digest": "3a598f421af9cedce5874d56b505496d5e2c4cc661b573c1f69e8136b1110f9c"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-y-count-raw"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/chain-decision-count-raw-facts",
+            "version": "1.0.0",
+            "digest": "3a598f421af9cedce5874d56b505496d5e2c4cc661b573c1f69e8136b1110f9c"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/chain-decision-count-facts",
+            "version": "1.0.0",
+            "digest": "b10945ad826221745bd538c5e59d2693025a73c43b643e57329dd1197447ae1a"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc27/chain-decision-count-facts",
+            "version": "1.0.0",
+            "digest": "b10945ad826221745bd538c5e59d2693025a73c43b643e57329dd1197447ae1a"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.y-count",
+        "account": "represented-by-graph",
+        "reason": "the identity node stands for the count",
+        "graphNodes": [
+          {
+            "graphId": "syn-gc27-y-count",
+            "nodeId": "count"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc27/chain-decision-count-node",
+          "version": "1.0.0",
+          "digest": "e54766caf9afe58f51eb3ef22ee48c9ab1d5b7490ac032649ed5d64cfdfa62bd"
+        }
+      },
+      {
+        "nodeId": "n.y-pair",
+        "account": "not-represented",
+        "reason": "the graph does not combine words"
+      },
+      {
+        "nodeId": "n.y-raw",
+        "account": "source-input",
+        "reason": "read as Line1.CountRaw"
+      },
+      {
+        "nodeId": "n.x-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.y-pair-order",
+        "role": "structure",
+        "reason": "word order of the combining step",
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc27/chain-decision-order-role",
+          "version": "1.0.0",
+          "digest": "19b8a92d9d8894186ca12dbfa09464a96731d06c6381f622aef52b97d6b1d1fe"
+        }
+      },
+      {
+        "claimId": "c.y-pair-state",
+        "role": "state",
+        "reason": "stateless step"
+      },
+      {
+        "claimId": "c.y-raw-address",
+        "role": "address",
+        "reason": "register address"
+      },
+      {
+        "claimId": "c.x-plc-address",
+        "role": "address",
+        "reason": "PLC address"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/gc27/chain-decision-count-fit",
+        "version": "1.0.0",
+        "digest": "37246fe61bc2a8fa72664c83bf83f7b2a3d15bf77ec8418d48141cb72618a413"
+      }
+    },
+    "interpretationLoss": "unsupported",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "ea151e8945b8b3f5aca52ca1e722facfcae759f1a9a0bd6dfc61bef7d632891c"
+}

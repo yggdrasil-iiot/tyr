@@ -56,3 +56,4 @@ When every step passes: `{"closure", "zones": {"input": [...], "after-read": [..
 - The snapshot set has no scaled node after the read that sits on a path from a scaled input, so a linear node named for scale on such a path is not exercised by a fixture.
 - A graph's own structure (types between nodes, units of intermediate nodes) is the wire schema's and the graph checker's concern, not re-checked here; only the output's type and unit are read.
 - Declarations are a reviewer's local declarations: evidence, not proof. Fixtures are synthetic and imply no product support.
+- Scale checks look only for claims whose field is named `scale`. A profile that writes its scale under another field name (the `synthetic-kepware-like` set writes `scaling`) passes them unchecked; editor 2.7.0 checks by the scale role a reviewer gives the claim (`generation-contract-2.7.0/RULES.md`).

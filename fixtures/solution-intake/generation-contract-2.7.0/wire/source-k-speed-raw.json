@@ -1,0 +1,40 @@
+{
+  "kind": "source-definition",
+  "schemaVersion": "2.7.0",
+  "id": "syn-k-speed-raw",
+  "version": "1.0.0",
+  "sourceKind": "solution-tag",
+  "accessMode": "read",
+  "equipmentInstanceId": "syn-gc27-kep",
+  "connectionProfileRef": null,
+  "accessProfileRef": "solution-tag-v1",
+  "status": "ready",
+  "rawAddressText": "solution-tag:Ch1.Dev1.Speed",
+  "addressRadix": null,
+  "access": {
+    "kind": "solution-tag",
+    "solutionInstanceRef": "syn-gc27-kep-1",
+    "solutionName": "synthetic-kepware-like",
+    "solutionVersion": "1",
+    "tagPath": "Ch1.Dev1.Speed"
+  },
+  "rawRepresentation": {
+    "mode": "typed",
+    "valueType": "Int32"
+  },
+  "inputStage": "raw",
+  "unit": {
+    "status": "known",
+    "code": "1"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-gc27-notes",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ],
+  "viewOf": null
+}

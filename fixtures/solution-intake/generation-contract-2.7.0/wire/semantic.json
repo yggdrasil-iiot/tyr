@@ -1,0 +1,47 @@
+{
+  "kind": "semantic-definition",
+  "schemaVersion": "2.12.0",
+  "id": "syn-gc27-model",
+  "version": "1.0.0",
+  "members": [
+    {
+      "memberId": "temp",
+      "name": "temp",
+      "semanticId": "urn:tyr:concept:syn-gc27.temp",
+      "description": "Synthetic temp.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "speed",
+      "name": "speed",
+      "semanticId": "urn:tyr:concept:syn-gc27.speed",
+      "description": "Synthetic speed.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "rpm"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "count",
+      "name": "count",
+      "semanticId": "urn:tyr:concept:syn-gc27.count",
+      "description": "Synthetic count.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "role": "measurement",
+      "range": null
+    }
+  ]
+}

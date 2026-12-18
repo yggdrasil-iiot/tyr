@@ -1,0 +1,31 @@
+{
+  "kind": "source-bundle",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-chain-like/bundle",
+  "version": "1.0.0",
+  "body": {
+    "origin": "synthetic",
+    "captureScope": "declared-complete",
+    "artifacts": [
+      {
+        "artifactId": "chain",
+        "path": "artifacts/chain.txt",
+        "sha256": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd1",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      }
+    ],
+    "productClaims": [
+      {
+        "subject": "product",
+        "value": "synthetic-chain-like",
+        "basis": "stated-by-provider"
+      }
+    ]
+  },
+  "digest": "83680e8804b47769878c7a45930cf5bdd719e9ca1c70dff85e4c8bf30b00b776"
+}

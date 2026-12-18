@@ -1,0 +1,64 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-gc27-x-coef",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-gc27-chain",
+  "nodes": [
+    {
+      "nodeId": "kelvin",
+      "op": "linear",
+      "inputs": {
+        "value": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-x-temp-raw",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Decimal",
+      "unit": {
+        "status": "known",
+        "code": "K"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "factor": "0.01",
+      "offset": "0"
+    },
+    {
+      "nodeId": "temp",
+      "op": "unit-convert",
+      "inputs": {
+        "value": {
+          "kind": "node",
+          "nodeId": "kelvin"
+        }
+      },
+      "valueType": "Decimal",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-gc27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "from": "K",
+      "to": "Cel"
+    }
+  ]
+}

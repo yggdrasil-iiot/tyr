@@ -52,3 +52,4 @@ As in 2.4.0, plus `record`: `{"declaration": "wire-consistent", "objectContext":
 - Common sources are not pinned apart from the record: they are bytes of the record, and compilation checks each against its `commonBindings` pin.
 - Record templates written in the workspace's record screen usually carry `linear` steps in mapping transforms; such a member is refused (`editor.assembly-shape-unsupported`) as in 2.4.0.
 - Fixtures are synthetic and imply no product support. No generation, preview, adoption or submission uses 2.6.0 yet.
+- Scale checks look only for claims whose field is named `scale`. A profile that writes its scale under another field name (the `synthetic-kepware-like` set writes `scaling`) passes them unchecked; editor 2.7.0 checks by the scale role a reviewer gives the claim (`generation-contract-2.7.0/RULES.md`).

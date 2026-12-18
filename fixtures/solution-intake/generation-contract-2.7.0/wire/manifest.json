@@ -1,0 +1,122 @@
+[
+  {
+    "file": "semantic.json",
+    "kind": "semantic-definition",
+    "id": "syn-gc27-model",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target-pio.json",
+    "kind": "target-instance",
+    "id": "syn-gc27-pio",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target-kep.json",
+    "kind": "target-instance",
+    "id": "syn-gc27-kep",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target-chain.json",
+    "kind": "target-instance",
+    "id": "syn-gc27-chain",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-pio.json",
+    "kind": "mapping-set",
+    "id": "syn-gc27-pio-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-kep.json",
+    "kind": "mapping-set",
+    "id": "syn-gc27-kep-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set-chain.json",
+    "kind": "mapping-set",
+    "id": "syn-gc27-chain-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-p-temp.json",
+    "kind": "source-definition",
+    "id": "syn-p-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-p-temp-raw.json",
+    "kind": "source-definition",
+    "id": "syn-p-temp-raw",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-p-motor.json",
+    "kind": "source-definition",
+    "id": "syn-p-motor",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-k-speed.json",
+    "kind": "source-definition",
+    "id": "syn-k-speed",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-k-speed-raw.json",
+    "kind": "source-definition",
+    "id": "syn-k-speed-raw",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-x-raw.json",
+    "kind": "source-definition",
+    "id": "syn-x-temp-raw",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-y-raw.json",
+    "kind": "source-definition",
+    "id": "syn-y-count-raw",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-p-temp.json",
+    "kind": "value-graph",
+    "id": "syn-gc27-p-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-k-speed.json",
+    "kind": "value-graph",
+    "id": "syn-gc27-k-speed",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-x-temp.json",
+    "kind": "value-graph",
+    "id": "syn-gc27-x-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-x-swapped.json",
+    "kind": "value-graph",
+    "id": "syn-gc27-x-swapped",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-x-coef.json",
+    "kind": "value-graph",
+    "id": "syn-gc27-x-coef",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-y-count.json",
+    "kind": "value-graph",
+    "id": "syn-gc27-y-count",
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/kep-decision-speed-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-kepware-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.k-d1-speed"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Ch1.Dev1.Speed is read as Double in rpm.",
+      "decidedAt": "2026-12-18T12:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/kep-decision-speed-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-kepware-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.k-d1-speed"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Dev1.Speed is the motor speed the context describes.",
+      "decidedAt": "2026-12-18T12:00:01Z",
+      "previousDecisionDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/kep-decision-scaling-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-kepware-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.k-d1-speed-scale"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The scaling claim states how the product scales the register: a scale.",
+      "decidedAt": "2026-12-18T12:00:02Z",
+      "previousDecisionDigest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "db557e065313550276fec984f790b508e340abcff49fb225c0a2a0ce5dc67697"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/kep-decision-driver-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-kepware-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.k-ch1-driver"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The driver claim names the channel driver; it takes no part in the value.",
+      "decidedAt": "2026-12-18T12:00:03Z",
+      "previousDecisionDigest": "db557e065313550276fec984f790b508e340abcff49fb225c0a2a0ce5dc67697",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "7da64d5e87ce0fa1383140300e7d027415f7aa43e06944dfb77007e784699097"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc27/kep-decision-speed-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-kepware-like/snapshot",
+        "version": "1.0.0",
+        "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.k-d1-speed"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Dev1.Speed is the register scaled by 0.375; the graph's linear node carries it.",
+      "decidedAt": "2026-12-18T12:00:04Z",
+      "previousDecisionDigest": "7da64d5e87ce0fa1383140300e7d027415f7aa43e06944dfb77007e784699097",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "76de0ec01518730b14b186a02bb4865ffbc2f93cc528a4604ae5da63df56c464"
+  }
+]

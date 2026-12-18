@@ -158,14 +158,19 @@ def _endpoint_side(b, snapshot, profile):
 
 
 def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, mapping_set, graphs, sources, mapping_id, member_path, exact_pins, direct,
-           selection_statuses=("not-applicable",), policy_holders=None, pre_loss_blockers=(), extra=None):
+           selection_statuses=("not-applicable",), policy_holders=None, pre_loss_blockers=(), extra=None, scale_claims=None, hook=None):
     """Step 5 from the mapping on, and steps 6 to 13. exact_pins: the pinned graphs and sources must be exactly the
     ones the value needs (2.4.0); otherwise they are a pool the value draws from (a template application's output).
     direct: a mapping may read one source with no graph (cast steps only). selection_statuses: the statuses the selection
     policy may take. policy_holders: for each policy, the wire fields a `referenced` status may name and the document
     holding each (default: the 2.3.0 fields, all on the mapping). pre_loss_blockers: blockers counted before the
-    interpretation-loss check. extra: fields added to the result."""
+    interpretation-loss check. extra: fields added to the result. scale_claims: the claim ids that state a scale (default:
+    the asserted claims whose field is `scale`). hook: called after the scale checks with the working values; it may
+    refuse, and returns blockers counted before ("pre") and after ("post") the interpretation-loss check and result fields
+    ("extra")."""
     sb, nodes, claims, endpoint, key, computed, inside = (side[k] for k in ("sb", "nodes", "claims", "endpoint", "key", "computed", "inside"))
+    if scale_claims is None: scale_claims = {i for i, cl in claims.items() if cl["status"] == "asserted" and cl["subject"]["field"] == SCALE}
+    scaled = {claims[i]["subject"]["nodeId"] for i in scale_claims}
     found = [m for m in mapping_set["mappings"] if m["mappingId"] == mapping_id]
     if len(found) != 1: raise Violation("wire.mapping-missing", mapping_id)
     m = found[0]
@@ -271,8 +276,7 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
                 if not hit: raise Violation("editor.node-account-invalid", nid)
                 named.add(hit[0])
             linear = {k for k in named if next(n for n in graphs[k[0]]["nodes"] if n["nodeId"] == k[1])["op"] == "linear"}
-            has_scale = any(cl["status"] == "asserted" and cl["subject"] == {"nodeId": nid, "field": SCALE} for cl in claims.values())
-            if has_scale:
+            if nid in scaled:
                 if not linear: raise Violation("editor.scale-not-represented", nid)
                 named_linear |= linear
         elif "decisionRef" in x: raise Violation("editor.node-account-invalid", nid)
@@ -280,13 +284,16 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     # Scale applied twice: a source reading a node the product already scales must be already-engineered, and no
     # linear node fed by it may stand unless an account of a scaled node after the read names it.
     for sid, nid in sorted(binding.items()):
-        if not any(cl["status"] == "asserted" and cl["subject"] == {"nodeId": nid, "field": SCALE} for cl in claims.values()): continue
+        if nid not in scaled: continue
         src = by_id[sid]
         if src["inputStage"] != "already-engineered": raise Violation("editor.scale-applied-twice", nid)
         for k in sorted(dep_nodes):
             n = next(x for x in graphs[k[0]]["nodes"] if x["nodeId"] == k[1])
             if n["op"] == "linear" and _key({"id": src["id"], "version": src["version"]}) in upstream[k] and k not in named_linear:
                 raise Violation("editor.scale-applied-twice", f"{k[0][0]}:{k[1]}")
+
+    hooked = hook({"accounts": accounts, "zone": zone, "dep_nodes": dep_nodes, "graphs": graphs, "mapping": m, "sources": sources,
+                   "result": result, "binding": binding, "claims": claims, "scale_claims": scale_claims}) if hook else {}
 
     risky = c23.risky_contained(snapshot, endpoint, inside); listed = [x["nodeId"] for x in b["containedNodes"]]
     if sorted(listed) != risky or len(set(listed)) != len(listed): raise Violation("editor.contained-mismatch", endpoint)
@@ -325,11 +332,12 @@ def assess(b, side, snapshot, profile, decisions, meaning, semantic, target, map
     blockers += [f"node-not-represented:{n}" for n in sorted(accounts) if accounts[n]["account"] == "not-represented"]
     blockers += [f"policy:{n}:{p['status']}" for n, p in sorted(b["policies"].items()) if p["status"] in ("unsupported", "unknown")]
     blockers += [f"static-fit:{k}:{v}" for k, v in sorted(static.items()) if v == "mismatch"]
-    blockers += list(pre_loss_blockers)
+    blockers += list(pre_loss_blockers) + list(hooked.get("pre", ()))
     if b["interpretationLoss"] == "none" and blockers: raise Violation("editor.loss-overclaimed", blockers[0])
     if fit["status"] != "confirmed": blockers.append(f"business-fit:{fit['status']}")
     if b["interpretationLoss"] != "none": blockers.append(f"interpretation-loss:{b['interpretationLoss']}")
+    blockers += list(hooked.get("post", ()))
     blockers.append("virtual-equivalence-not-run")
     return {"closure": computed["completeness"], "zones": {z: sorted(n for n in zone if zone[n] == z) for z in ("input", "after-read", "before-read")},
             "staticFit": static, "businessContextFit": fit["status"], "contextStatus": meaning["businessStatus"],
-            "interpretationLoss": b["interpretationLoss"], "virtualEquivalence": "not-run", "blockers": blockers, **(extra or {})}
+            "interpretationLoss": b["interpretationLoss"], "virtualEquivalence": "not-run", "blockers": blockers, **(extra or {}), **hooked.get("extra", {})}
