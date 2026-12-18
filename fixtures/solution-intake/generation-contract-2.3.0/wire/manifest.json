@@ -1,0 +1,62 @@
+[
+  {
+    "file": "semantic.json",
+    "kind": "semantic-definition",
+    "id": "syn-pio-line1-model",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target.json",
+    "kind": "target-instance",
+    "id": "syn-pio-line1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set.json",
+    "kind": "mapping-set",
+    "id": "syn-pio-line1-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-temp.json",
+    "kind": "source-definition",
+    "id": "syn-l1-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-speed.json",
+    "kind": "source-definition",
+    "id": "syn-l1-speed",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-mode.json",
+    "kind": "source-definition",
+    "id": "syn-l1-mode",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-reset.json",
+    "kind": "source-definition",
+    "id": "syn-l1-reset",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-temp-line2.json",
+    "kind": "source-definition",
+    "id": "syn-l2-temp",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-temp-raw-stage.json",
+    "kind": "source-definition",
+    "id": "syn-l1-temp-raw-stage",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-temp-other-equipment.json",
+    "kind": "source-definition",
+    "id": "syn-l1-temp-eq2",
+    "version": "1.0.0"
+  }
+]

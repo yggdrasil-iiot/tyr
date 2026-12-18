@@ -1,0 +1,257 @@
+{
+  "note": "Synthetic editor 2.3.0 generation-contract cases. Every case uses decisions.json, wire/manifest.json and no earlier context. Expected results are in oracle.json.",
+  "cases": [
+    {
+      "case": "temp",
+      "contract": "valid/temp.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "speed",
+      "contract": "valid/speed.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "mode",
+      "contract": "valid/mode.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/mode.json"
+    },
+    {
+      "case": "reset",
+      "contract": "valid/reset.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/reset.json"
+    },
+    {
+      "case": "version-2-2-0",
+      "contract": "refused/version-2-2-0.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "digest-not-restamped",
+      "contract": "refused/digest-not-restamped.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "virtual-equivalence-claimed",
+      "contract": "refused/virtual-equivalence-claimed.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "snapshot-1-0-0",
+      "contract": "refused/snapshot-1-0-0.json",
+      "set": "../mimir-1.0.0/valid/pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "snapshot-ref-wrong",
+      "contract": "refused/snapshot-ref-wrong.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "context-ref-wrong",
+      "contract": "refused/context-ref-wrong.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "context-of-another-member",
+      "contract": "refused/context-of-another-member.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "node-key-wrong",
+      "contract": "refused/node-key-wrong.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "closure-short",
+      "contract": "refused/closure-short.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "capture-raised",
+      "contract": "refused/capture-raised.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "exclusions-dropped",
+      "contract": "refused/exclusions-dropped.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "source-bytes-changed",
+      "contract": "refused/source-bytes-changed.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "mapping-missing",
+      "contract": "refused/mapping-missing.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "other-line-same-name",
+      "contract": "refused/other-line-same-name.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "other-equipment",
+      "contract": "refused/other-equipment.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "value-fact-missing",
+      "contract": "refused/value-fact-missing.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "value-fact-wire-mismatch",
+      "contract": "refused/value-fact-wire-mismatch.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "claims-unaccounted",
+      "contract": "refused/claims-unaccounted.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "conflicting-claims-as-basis",
+      "contract": "refused/conflicting-claims-as-basis.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "scale-claim-as-basis",
+      "contract": "refused/scale-claim-as-basis.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "decision-about-another-node",
+      "contract": "refused/decision-about-another-node.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "scale-applied-twice-raw-stage",
+      "contract": "refused/scale-applied-twice-raw-stage.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "scale-applied-twice-transform",
+      "contract": "refused/scale-applied-twice-transform.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "node-account-missing",
+      "contract": "refused/node-account-missing.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "node-account-claim-invented",
+      "contract": "refused/node-account-claim-invented.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "contained-not-listed",
+      "contract": "refused/contained-not-listed.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/mode.json"
+    },
+    {
+      "case": "contained-without-decision",
+      "contract": "refused/contained-without-decision.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/mode.json"
+    },
+    {
+      "case": "contained-decision-about-endpoint",
+      "contract": "refused/contained-decision-about-endpoint.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/mode.json"
+    },
+    {
+      "case": "inbound-write-not-listed",
+      "contract": "refused/inbound-write-not-listed.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/reset.json"
+    },
+    {
+      "case": "selection-referenced",
+      "contract": "refused/selection-referenced.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "condition-unknown",
+      "contract": "refused/condition-unknown.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "time-referenced-wrong-field",
+      "contract": "refused/time-referenced-wrong-field.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "time-referenced-but-absent",
+      "contract": "refused/time-referenced-but-absent.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "fit-confirmed-without-decision",
+      "contract": "refused/fit-confirmed-without-decision.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/temp.json"
+    },
+    {
+      "case": "fit-confirmed-over-unknown-context",
+      "contract": "refused/fit-confirmed-over-unknown-context.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/reset.json"
+    },
+    {
+      "case": "loss-none-over-lossy",
+      "contract": "refused/loss-none-over-lossy.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/speed.json"
+    },
+    {
+      "case": "loss-none-over-write",
+      "contract": "refused/loss-none-over-write.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/reset.json"
+    },
+    {
+      "case": "contained-in-value",
+      "contract": "valid/contained-in-value.json",
+      "set": "../synthetic-1.1.0/synthetic-pio-like",
+      "context": "contexts/mode.json"
+    }
+  ]
+}

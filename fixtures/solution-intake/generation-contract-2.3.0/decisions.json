@@ -1,0 +1,254 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-temp-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-l1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Temp is read as Double in Cel; the product already applies the 0.1 scale, so the mapping adds none.",
+      "decidedAt": "2026-12-18T10:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "835e70ea2ebc7b546aa8786f0cc2c6bf24e4f9da84426730ec28ff24dc4bb0f6"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-temp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-l1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The product's Line1.Temp is the line temperature the context describes.",
+      "decidedAt": "2026-12-18T10:00:01Z",
+      "previousDecisionDigest": "835e70ea2ebc7b546aa8786f0cc2c6bf24e4f9da84426730ec28ff24dc4bb0f6",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "37857ad39909e02d5042187edc3234f62325fab8dba236c95d721b44f10d3871"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-speed-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-m1-speed"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Speed is read as Double; the template says rpm and the override says 1/min, which name the same unit; rpm is declared.",
+      "decidedAt": "2026-12-18T10:00:02Z",
+      "previousDecisionDigest": "37857ad39909e02d5042187edc3234f62325fab8dba236c95d721b44f10d3871",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "c901d70417698f08a5be838ae374a5be6f36b58e553aea2d24f0042c96e54338"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-speed-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-m1-speed"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Motor1.Speed is the motor speed the context describes.",
+      "decidedAt": "2026-12-18T10:00:03Z",
+      "previousDecisionDigest": "c901d70417698f08a5be838ae374a5be6f36b58e553aea2d24f0042c96e54338",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "b7b65bce2198821fafc88501a8c1eacc3d7984d104a0aaa602d6322cf1e00ee6"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-mode-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-mode"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Mode is read as Int32 code without unit conversion.",
+      "decidedAt": "2026-12-18T10:00:04Z",
+      "previousDecisionDigest": "b7b65bce2198821fafc88501a8c1eacc3d7984d104a0aaa602d6322cf1e00ee6",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "b842da76ad0b9ee0b537f343d827285fc3d32852c3addedec255620cc6d2a835"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-mode-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-mode"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Mode is the operating mode the context describes.",
+      "decidedAt": "2026-12-18T10:00:05Z",
+      "previousDecisionDigest": "b842da76ad0b9ee0b537f343d827285fc3d32852c3addedec255620cc6d2a835",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "ded6f80855f4e6fc1cf7b29387b0d4294975d025c5f434b88c162954738e5fe1"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-mode-script",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-mode-script"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "The on-change script only writes Line1.Reset; it does not compute Line1.Mode.",
+      "decidedAt": "2026-12-18T10:00:06Z",
+      "previousDecisionDigest": "ded6f80855f4e6fc1cf7b29387b0d4294975d025c5f434b88c162954738e5fe1",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "54a6f763a3aaabf8008a6a853373334fd0b2a5311f528b0628bc9bbe987b1fcf"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-reset-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-reset"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Reset is read as Int32 code without unit conversion.",
+      "decidedAt": "2026-12-18T10:00:07Z",
+      "previousDecisionDigest": "54a6f763a3aaabf8008a6a853373334fd0b2a5311f528b0628bc9bbe987b1fcf",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "3e618384d026fe003425703d8c56c4f2c109fbe40715c363be81170ec47a74c4"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/gc23/decision-reset-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.p-reset"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-a",
+      "reason": "Line1.Reset is the reset request the context describes.",
+      "decidedAt": "2026-12-18T10:00:08Z",
+      "previousDecisionDigest": "3e618384d026fe003425703d8c56c4f2c109fbe40715c363be81170ec47a74c4",
+      "evidenceRefs": [
+        "synthetic line notes"
+      ]
+    },
+    "digest": "dbffe84fe742d1b78cf1002c610c8deff6aad3955be93a022a1f2e8bd18361ae"
+  }
+]

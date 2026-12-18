@@ -1,0 +1,189 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.3.0",
+  "id": "synthetic/gc23/contract-reset",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-pio-like/snapshot",
+      "version": "1.0.0",
+      "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-pio-like/bundle",
+      "version": "1.0.0",
+      "digest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-pio-like/profile",
+      "version": "1.0.0",
+      "digest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/gc23/context-reset",
+      "version": "1.0.0",
+      "digest": "6ac1df5898ff73a9c0d42f28855950af9090867b72b70b2aabc2f99f685a21b2",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.p-reset",
+      "nodeKey": {
+        "namespace": "synthetic-pio-like",
+        "nativeId": "Line1.Reset"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.p-reset",
+        "n.p-reset-script"
+      ],
+      "edgeIds": [
+        "e.p-reset-input"
+      ],
+      "digest": "1ab408aafe87ef1efac65f8bd5605085ed810a66428ca9d90cc8ed205de2dc1c"
+    },
+    "captureScope": "partial",
+    "exclusions": [
+      {
+        "unresolvedId": "u.p-avg-temp",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-ext",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-sub",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-fmt",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-blob",
+        "relation": "outside-closure"
+      },
+      {
+        "unresolvedId": "u.p-note",
+        "relation": "outside-closure"
+      }
+    ],
+    "assembly": {
+      "shape": "mapping",
+      "sourceDefinition": {
+        "kind": "source-definition",
+        "id": "syn-l1-reset",
+        "version": "1.0.0",
+        "sha256": "b00c90b092672e1e0984536e63ef5e051d3b74f7febc150644c78496a7f6147b"
+      },
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-pio-line1-model",
+        "version": "1.0.0",
+        "sha256": "7052d3e284080703b38861de37fdb799577c167162e681d3996de36f01195a21"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-pio-line1",
+        "version": "1.0.0",
+        "sha256": "b9ff1323d87bd349853d9a7d1e98ea988bf4e0c6292bc0f0ab47a34b0a5ecfb1"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-pio-line1-mapping",
+        "version": "1.0.0",
+        "sha256": "b195a9b2ca27355174a4a811cbdcb18b715c43ac914a4f1309f6c92f9ce73b09"
+      },
+      "mappingId": "reset",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "reset"
+        }
+      ]
+    },
+    "valueFacts": [
+      {
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc23/decision-reset-facts",
+            "version": "1.0.0",
+            "digest": "3e618384d026fe003425703d8c56c4f2c109fbe40715c363be81170ec47a74c4"
+          }
+        }
+      },
+      {
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc23/decision-reset-facts",
+            "version": "1.0.0",
+            "digest": "3e618384d026fe003425703d8c56c4f2c109fbe40715c363be81170ec47a74c4"
+          }
+        }
+      },
+      {
+        "field": "transform",
+        "wireValue": "[]",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc23/decision-reset-facts",
+            "version": "1.0.0",
+            "digest": "3e618384d026fe003425703d8c56c4f2c109fbe40715c363be81170ec47a74c4"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.p-reset-script",
+        "account": "computed-by-product",
+        "reason": "the product runs the script"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "unknown"
+    },
+    "interpretationLoss": "unknown",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "73ff9bffe2ffee48d49334254dbc640c11d2235ae06da59a1f53ee596b3dd5c8"
+}
