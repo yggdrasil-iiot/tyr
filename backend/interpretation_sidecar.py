@@ -335,6 +335,16 @@ def import_set(store, value):
                                  "files": {r: sha(raw[r]) for r, _ in ROLES}}, apply)
 
 
+def _writable_set(c, digest):
+    """The stored set a review write goes to, with its documents and stored decisions; refuses a damaged one."""
+    row = c.execute(f"SELECT {SET_COLUMNS} FROM sets WHERE snapshot_digest=? ORDER BY seq LIMIT 1", (digest,)).fetchone()
+    if row is None: raise Refused(422, "sidecar.set-unknown")
+    try: docs = _set_docs(c, row)
+    except BAD: raise Refused(409, "sidecar.set-damaged", "integrity")
+    if _review(c, row, docs) != "ok": raise Refused(409, "sidecar.set-damaged", "review")
+    return row, docs, [_doc(c, h) for _, h, _ in _chain(c, row[1])]
+
+
 def _review_write(store, value, kind):
     _ready(store.path)
     _shape(value, ("sidecarId", "expectedRevision", "idempotencyKey", "snapshotDigest", "document"))
@@ -342,33 +352,69 @@ def _review_write(store, value, kind):
     raw = _b64(value["document"], "document")
 
     def apply(c, meta):
-        row = c.execute(f"SELECT {SET_COLUMNS} FROM sets WHERE snapshot_digest=? ORDER BY seq LIMIT 1", (value["snapshotDigest"],)).fetchone()
-        if row is None: raise Refused(422, "sidecar.set-unknown")
-        try: docs = _set_docs(c, row)
-        except BAD: raise Refused(409, "sidecar.set-damaged", "integrity")
-        if _review(c, row, docs) != "ok": raise Refused(409, "sidecar.set-damaged", "review")
+        row, docs, decisions = _writable_set(c, value["snapshotDigest"])
         try:
             try: doc = ii.parse(raw.decode("utf-8"))
             except UnicodeDecodeError: raise ii.Violation("json.invalid", "document")
             if not isinstance(doc, dict) or doc.get("kind") != kind: raise Refused(422, "sidecar.role-mismatch", "document")
-            decisions = [_doc(c, h) for _, h, _ in _chain(c, row[1])]
-            if kind == "review-decision": ii.check_decisions(decisions + [doc], docs["snapshot"])
-            else: ii.check_assessment(doc, docs["snapshot"], docs["profile"], decisions)
         except ii.Violation as e: raise Refused(422, e.code, str(e))
-        pin = ii._pin(doc)
-        if kind == "endpoint-assessment" and c.execute("SELECT 1 FROM assessments WHERE snapshot_digest=? AND digest=?", (row[1], doc["digest"])).fetchone():
-            return {"stored": False, "revision": meta["revision"], "snapshotDigest": row[1], "document": pin}
-        new = _bump(c, meta)
-        c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (sha(raw), raw))
-        if kind == "review-decision":
-            c.execute("INSERT INTO decisions (snapshot_digest, digest, previous_digest, document_sha256, sidecar_revision) VALUES (?,?,?,?,?)",
-                      (row[1], doc["digest"], doc["body"]["previousDecisionDigest"] or "", sha(raw), new))
-            return {"revision": new, "snapshotDigest": row[1], "document": pin}
-        c.execute("INSERT INTO assessments (snapshot_digest, digest, endpoint, document_sha256, sidecar_revision) VALUES (?,?,?,?,?)",
-                  (row[1], doc["digest"], doc["body"]["endpoint"]["nodeId"], sha(raw), new))
-        return {"stored": True, "revision": new, "snapshotDigest": row[1], "document": pin}
+        return _append(c, meta, row, docs, decisions, raw, doc, kind)
     return _write(store, value, {"op": kind, "sidecarId": value["sidecarId"], "expectedRevision": value["expectedRevision"],
                                  "snapshotDigest": value["snapshotDigest"], "document": sha(raw)}, apply)
+
+
+def _append(c, meta, row, docs, decisions, raw, doc, kind):
+    """Check one review document against the set and the stored decisions, then store it (one revision)."""
+    try:
+        if kind == "review-decision": ii.check_decisions(decisions + [doc], docs["snapshot"])
+        else: ii.check_assessment(doc, docs["snapshot"], docs["profile"], decisions)
+    except ii.Violation as e: raise Refused(422, e.code, str(e))
+    pin = ii._pin(doc)
+    if kind == "endpoint-assessment" and c.execute("SELECT 1 FROM assessments WHERE snapshot_digest=? AND digest=?", (row[1], doc["digest"])).fetchone():
+        return {"stored": False, "revision": meta["revision"], "snapshotDigest": row[1], "document": pin}
+    new = _bump(c, meta)
+    c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (sha(raw), raw))
+    if kind == "review-decision":
+        c.execute("INSERT INTO decisions (snapshot_digest, digest, previous_digest, document_sha256, sidecar_revision) VALUES (?,?,?,?,?)",
+                  (row[1], doc["digest"], doc["body"]["previousDecisionDigest"] or "", sha(raw), new))
+        return {"revision": new, "snapshotDigest": row[1], "document": pin}
+    c.execute("INSERT INTO assessments (snapshot_digest, digest, endpoint, document_sha256, sidecar_revision) VALUES (?,?,?,?,?)",
+              (row[1], doc["digest"], doc["body"]["endpoint"]["nodeId"], sha(raw), new))
+    return {"stored": True, "revision": new, "snapshotDigest": row[1], "document": pin}
+
+
+JUDGE_KEYS = {"sidecarId", "expectedRevision", "idempotencyKey", "snapshotDigest", "target", "decision", "reviewer", "reason", "evidenceRefs"}
+
+
+def now(): return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def judge(store, value):
+    """A review decision composed by Tyr from the reviewer's input (fixtures/solution-intake/review-1/RULES.md section 1)."""
+    _ready(store.path)
+    if not isinstance(value, dict) or not (JUDGE_KEYS <= set(value) <= JUDGE_KEYS | {"proposedCorrection"}):
+        raise Refused(422, "sidecar.request", "keys")
+    _shape({k: value[k] for k in ("sidecarId", "expectedRevision", "idempotencyKey")}, ("sidecarId", "expectedRevision", "idempotencyKey"))
+    t = value["target"]
+    if not all(isinstance(value[k], str) for k in ("snapshotDigest", "reviewer", "reason", "decision")) \
+            or not isinstance(t, dict) or set(t) != {"type", "id"} or not all(isinstance(x, str) for x in t.values()) \
+            or not isinstance(value["evidenceRefs"], list) or not all(isinstance(x, str) for x in value["evidenceRefs"]):
+        raise Refused(422, "sidecar.request", "fields")
+    at = now(); request = {k: v for k, v in value.items() if k != "idempotencyKey"}
+
+    def apply(c, meta):
+        row, docs, decisions = _writable_set(c, value["snapshotDigest"])
+        body = {"snapshotRef": ii._pin(docs["snapshot"]), "target": t, "decision": value["decision"],
+                "evidenceBasis": "declared-by-reviewer", "reviewer": value["reviewer"], "reason": value["reason"], "decidedAt": at,
+                "previousDecisionDigest": decisions[-1]["digest"] if decisions else None, "evidenceRefs": value["evidenceRefs"]}
+        if "proposedCorrection" in value: body["proposedCorrection"] = value["proposedCorrection"]
+        doc = {"kind": "review-decision", "contractVersion": "2.0.0", "id": f"tyr/review/{row[1][:12]}/{len(decisions) + 1:04d}",
+               "version": "1.0.0", "body": body}
+        try: doc["digest"] = ii.digest(doc)
+        except ii.Violation as e: raise Refused(422, e.code, str(e))
+        raw = json.dumps(doc, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        return _append(c, meta, row, docs, decisions, raw, doc, "review-decision")
+    return _write(store, value, dict(request, op="judge"), apply)
 
 
 def decision(store, value): return _review_write(store, value, "review-decision")
