@@ -1,0 +1,64 @@
+{
+  "kind": "record-context",
+  "contractVersion": "2.9.0",
+  "id": "syn-r29.calibrated",
+  "version": "1.0.0",
+  "body": {
+    "fields": [
+      {
+        "name": "lineId",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "rawCount",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "note",
+        "type": "String",
+        "nullable": true
+      }
+    ],
+    "keyFields": [
+      "lineId"
+    ],
+    "select": {
+      "by": [
+        "lineId"
+      ]
+    },
+    "constants": [
+      {
+        "name": "lineIdentity",
+        "role": "identity",
+        "type": "String",
+        "binding": "application"
+      },
+      {
+        "name": "scaleFactor",
+        "role": "calibration",
+        "type": "Double",
+        "unit": "1",
+        "range": {
+          "min": "0.5",
+          "max": "2.0"
+        },
+        "revision": "CAL-2026-07",
+        "binding": "application"
+      }
+    ],
+    "scope": [
+      {
+        "kind": "field-equals",
+        "field": "lineId",
+        "constant": "lineIdentity"
+      }
+    ],
+    "time": {
+      "maxAgeMs": 1000
+    }
+  },
+  "digest": "1ce675ac0f387c6dcc4650c35b53f7e980c26a6f9923180de321ae955fd63e71"
+}
