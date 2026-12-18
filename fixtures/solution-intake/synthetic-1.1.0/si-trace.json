@@ -1,5 +1,5 @@
 {
-  "about": "Which stage A part of each SI (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) these sets cover on Tyr's side, and what is left to other stages or to Mimir. SI02 and SI04 come with the general semantic and generation contracts, and the verdict part of SI09 with editor 2.7.0; SI11 is covered by test_p4f_transfer; SI13 to SI15 and SI18 are B and D.",
+  "about": "Which stage A part of each SI (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) these sets cover on Tyr's side, and what is left to other stages or to Mimir. SI02 is covered by test_p4f_compare27 on its own oven sets (compare-2.7.0), SI04 comes with the general generation contracts, and the verdict part of SI09 with editor 2.7.0; SI11 is covered by test_p4f_transfer; SI13 to SI15 and SI18 are B and D.",
   "rows": [
     {
       "si": "SI01",
@@ -15,6 +15,15 @@
         "test_p4f_mi02.Fixtures.test_declared_and_unknown_stay_apart"
       ],
       "elsewhere": "Definition sheet output: B."
+    },
+    {
+      "si": "SI02",
+      "aShare": "Two formats that describe one value keep their own snapshots, native keys and contracts; a comparison of two checked editor 2.7.0 contracts says whether they are candidates for the same input and merges nothing. The cases are in compare-2.7.0, not in these sets.",
+      "cases": [],
+      "tests": [
+        "test_p4f_compare27.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "A merge is a reviewer's explicit decision (B). Whether the two values agree when run: C."
     },
     {
       "si": "SI03",

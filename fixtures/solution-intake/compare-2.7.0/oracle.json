@@ -12,7 +12,7 @@
             "contract": {
               "id": "synthetic/cmp27/contract-a-temp",
               "version": "1.0.0",
-              "digest": "61c0f6084d85cbb684c5a4dc4e716069c2160582c6b2c2055db6b851d64ac6ad"
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
             },
             "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
             "endpoint": {
@@ -66,7 +66,7 @@
             "contract": {
               "id": "synthetic/cmp27/contract-a-temp",
               "version": "1.0.0",
-              "digest": "61c0f6084d85cbb684c5a4dc4e716069c2160582c6b2c2055db6b851d64ac6ad"
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
             },
             "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
             "endpoint": {
@@ -120,7 +120,7 @@
             "contract": {
               "id": "synthetic/cmp27/contract-a-temp",
               "version": "1.0.0",
-              "digest": "61c0f6084d85cbb684c5a4dc4e716069c2160582c6b2c2055db6b851d64ac6ad"
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
             },
             "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
             "endpoint": {
@@ -175,9 +175,9 @@
         "sides": [
           {
             "contract": {
-              "id": "synthetic/cmp27/contract-a-temp-oven2",
+              "id": "synthetic/cmp27/contract-a-temp",
               "version": "1.0.0",
-              "digest": "294253cf40c50d31aa8d392c84f683f535b033379336532722870dbb80e4a5db"
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
             },
             "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
             "endpoint": {
@@ -193,9 +193,9 @@
           },
           {
             "contract": {
-              "id": "synthetic/cmp27/contract-a-temp",
+              "id": "synthetic/cmp27/contract-a-temp-oven2",
               "version": "1.0.0",
-              "digest": "61c0f6084d85cbb684c5a4dc4e716069c2160582c6b2c2055db6b851d64ac6ad"
+              "digest": "294253cf40c50d31aa8d392c84f683f535b033379336532722870dbb80e4a5db"
             },
             "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
             "endpoint": {
@@ -230,7 +230,7 @@
             "contract": {
               "id": "synthetic/cmp27/contract-a-setpoint",
               "version": "1.0.0",
-              "digest": "854295c20ff4bd5cc24f912aa38ca56f89c517d8aefe493ba73c15d63518c9ad"
+              "digest": "1bae9ca22181e08df195e205f340bf8949f739016968ce21a9f602551a4b108a"
             },
             "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
             "endpoint": {
@@ -370,6 +370,59 @@
         "inputTransform": {
           "compared": "not-compared",
           "differences": [
+            "ops"
+          ]
+        }
+      }
+    },
+    {
+      "pair": "both-int-outputs",
+      "expected": {
+        "relation": "different-output",
+        "differs": [],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-temp-int",
+              "version": "1.0.0",
+              "digest": "b0a69c98401756668fce0c44be88a53b1601a016af523109143d38bd5d33f5d0"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Temp"
+            },
+            "output": {
+              "valueType": "Int32",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp-int",
+              "version": "1.0.0",
+              "digest": "b274bf59aa2a08cf82147f4260c332c6b9a63457819b786bdc8f0d7650478f30"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Int32",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": [
+            "inputStage",
             "ops"
           ]
         }

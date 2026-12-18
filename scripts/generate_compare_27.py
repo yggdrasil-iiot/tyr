@@ -89,7 +89,8 @@ def mapping_set(name, eq, mappings):
 
 GVAL = {"kind": "graph", "graphRef": {"id": GRAPHS["b-temp"]["id"], "version": "1.0.0"}, "nodeId": "temp"}
 MAPPING_SETS = {
-    "a-oven1": mapping_set("a-oven1", "oven1", [mapping("temp", src("a-temp"), "temp"), mapping("setpoint", src("a-sp"), "setpoint")]),
+    "a-oven1": mapping_set("a-oven1", "oven1", [mapping("temp", src("a-temp"), "temp"), mapping("setpoint", src("a-sp"), "setpoint"),
+                                             mapping("temp-int", src("a-temp"), "temp", (CAST_I,))]),
     "b-oven1": mapping_set("b-oven1", "oven1", [mapping("temp", GVAL, "temp", (CAST_D,)), mapping("temp-int", GVAL, "temp", (CAST_I,))]),
     "a-oven2": mapping_set("a-oven2", "oven2", [mapping("temp", src("a2-temp"), "temp")]),
 }
@@ -162,17 +163,19 @@ def contracts(docs, ds):
     A, B = ds["a"], ds["b"]
     v = {}
 
-    def tag(name, ms, key, endpoint, member, mid, facts_d, fit_d, unit_claim, addr_claim):
+    def tag(name, ms, key, endpoint, member, mid, facts_d, fit_d, unit_claim, addr_claim, out_t="Double", loss="none"):
         inp = {"kind": "input", "sourceId": SOURCES[key]["id"]}; d = by(facts_d)
         facts = [fact(inp, "valueType", "Double", [], d), fact(inp, "unit", "Cel", [unit_claim], d),
-                 fact({"kind": "output"}, "valueType", "Double", [], d), fact({"kind": "output"}, "unit", "Cel", [], d)]
+                 fact({"kind": "output"}, "valueType", out_t, [], d), fact({"kind": "output"}, "unit", "Cel", [], d)]
         return ("a", contract(name, docs["a"], endpoint, member, ms, mid, "source", key, [], facts,
                               [acct(endpoint, "source-input", "read as the published tag"), acct("n.a-plc", "computed-by-product", "the product reads the PLC")],
                               [role(unit_claim, "unit", "published unit"), role(addr_claim, "address", "register address"), role("c.a-plc-address", "address", "PLC address")],
-                              {"status": "confirmed", "decisionRef": ref(fit_d)}, "none"))
+                              {"status": "confirmed", "decisionRef": ref(fit_d)}, loss))
 
     v["a-temp"] = tag("a-temp", "a-oven1", "a-temp", "n.a-oven1-temp", "temp", "temp", A["temp-facts"], A["temp-fit"], "c.a-oven1-temp-unit", "c.a-oven1-temp-address")
     v["a-setpoint"] = tag("a-setpoint", "a-oven1", "a-sp", "n.a-oven1-sp", "setpoint", "setpoint", A["sp-facts"], A["sp-fit"], "c.a-oven1-sp-unit", "c.a-oven1-sp-address")
+    v["a-temp-int"] = tag("a-temp-int", "a-oven1", "a-temp", "n.a-oven1-temp", "temp", "temp-int", A["temp-facts"], A["temp-fit"], "c.a-oven1-temp-unit", "c.a-oven1-temp-address",
+                          out_t="Int32", loss="lossy")
     v["a-temp-oven2"] = tag("a-temp-oven2", "a-oven2", "a2-temp", "n.a-oven1-temp", "temp", "temp", A["temp-facts"], A["temp-fit"], "c.a-oven1-temp-unit", "c.a-oven1-temp-address")
 
     def reg(name, mid, out_t, fit, loss):
@@ -195,7 +198,8 @@ def contracts(docs, ds):
 SIDE = {"a": "set-oven-tag", "b": "set-oven-register"}
 PAIRS = [("converge", "a-temp", "b-temp"), ("converge-one-confirmed", "a-temp", "b-temp-unknown-fit"), ("different-output", "a-temp", "b-temp-int"),
          ("same-tag-other-equipment", "a-temp", "a-temp-oven2"), ("other-member", "a-setpoint", "b-temp"), ("same-contract", "b-temp", "b-temp"),
-         ("register-double-and-int", "b-temp", "b-temp-int")]
+         ("register-double-and-int", "b-temp", "b-temp-int"),
+         ("both-int-outputs", "a-temp-int", "b-temp-int")]
 
 
 def files():

@@ -107,6 +107,21 @@
       }
     },
     {
+      "pair": "both-int-outputs",
+      "a": {
+        "contract": "contracts/a-temp-int.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp-int.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
       "pair": "version-2-4-0",
       "a": {
         "contract": "contracts/a-temp.json",
