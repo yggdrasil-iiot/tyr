@@ -14,3 +14,7 @@ definitions, not in the rules or the implementation, and were settled as follows
 
 The author's other notes (check order inside the intake check, stored reply on a retry, revision after a refused
 import) agree with the rules as written and needed no change.
+
+Schema version 2 (B1b) made 2 the current version, so `newer-schema` now rewrites the recorded version to 99 instead of
+2, which is newer under both versions; the expected `schemaVersion` of that step became 99. A sidecar created by the current editor records the current
+schema version, so the `foreign` step of `moved-pair` now expects `schemaVersion: 2`. Nothing else changed.

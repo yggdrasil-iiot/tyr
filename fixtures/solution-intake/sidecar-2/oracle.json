@@ -1,0 +1,1203 @@
+{
+ "cases": [
+  {
+   "id": "decision-chain",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 2,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 2
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 3,
+     "documentDigest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d",
+     "revisionAfter": 3
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 3,
+     "backupsCount": 0,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+        "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d"
+       ],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 3
+    }
+   ]
+  },
+  {
+   "id": "decision-skips-one",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 2,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 2
+    },
+    {
+     "op": "decision",
+     "http": 422,
+     "code": "editor.chain-broken",
+     "revisionAfter": 2
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 2,
+     "backupsCount": 0,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+       ],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 2
+    }
+   ]
+  },
+  {
+   "id": "decision-first-not-first",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 422,
+     "code": "editor.chain-broken",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "decision-other-snapshot",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 422,
+     "code": "pin.snapshot-mismatch",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "decision-set-unknown",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 422,
+     "code": "sidecar.set-unknown",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "decision-wrong-kind",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 422,
+     "code": "sidecar.role-mismatch",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "key-shared-across-kinds",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 409,
+     "code": "sidecar.key-reused",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "decision-retry-and-stale",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 2,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 2
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 2,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 2
+    },
+    {
+     "op": "decision",
+     "http": 409,
+     "code": "sidecar.stale",
+     "revisionAfter": 2
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 2,
+     "backupsCount": 0,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+       ],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 2
+    }
+   ]
+  },
+  {
+   "id": "assessments",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "assessment",
+     "http": 200,
+     "code": null,
+     "stored": true,
+     "revision": 2,
+     "documentDigest": "5eb23908bdd174b92d03e1a2b00bf79aa93ea81643181cbbd937067d526fe13b",
+     "revisionAfter": 2
+    },
+    {
+     "op": "assessment",
+     "http": 200,
+     "code": null,
+     "stored": false,
+     "revision": 2,
+     "documentDigest": "5eb23908bdd174b92d03e1a2b00bf79aa93ea81643181cbbd937067d526fe13b",
+     "revisionAfter": 2
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 3,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 3
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 4,
+     "documentDigest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d",
+     "revisionAfter": 4
+    },
+    {
+     "op": "assessment",
+     "http": 200,
+     "code": null,
+     "stored": true,
+     "revision": 5,
+     "documentDigest": "de8ff4dd1abc7a788fa741be1b522b6f4588ad5a5996b73e3fcddb5617913912",
+     "revisionAfter": 5
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 5,
+     "backupsCount": 0,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+        "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d"
+       ],
+       "assessments": [
+        {
+         "digest": "5eb23908bdd174b92d03e1a2b00bf79aa93ea81643181cbbd937067d526fe13b",
+         "endpoint": "n.k-d1-speed",
+         "current": false
+        },
+        {
+         "digest": "de8ff4dd1abc7a788fa741be1b522b6f4588ad5a5996b73e3fcddb5617913912",
+         "endpoint": "n.k-d1-speed",
+         "current": true
+        }
+       ]
+      }
+     ],
+     "revisionAfter": 5
+    }
+   ]
+  },
+  {
+   "id": "assessment-bad-closure",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "assessment",
+     "http": 422,
+     "code": "editor.closure-mismatch",
+     "revisionAfter": 1
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 1,
+     "backupsCount": 0,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "assessment-decision-unknown",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "assessment",
+     "http": 422,
+     "code": "pin.decision-unknown",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "assessment-wrong-kind",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "assessment",
+     "http": 422,
+     "code": "sidecar.role-mismatch",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "set-damaged",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "tamper-set",
+     "http": null,
+     "code": null,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 409,
+     "code": "sidecar.set-damaged",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "review-damaged",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 2,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 2
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 3,
+     "documentDigest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d",
+     "revisionAfter": 3
+    },
+    {
+     "op": "tamper-decision",
+     "http": null,
+     "code": null,
+     "revisionAfter": 3
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 3,
+     "backupsCount": 0,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "damaged",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+        "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d"
+       ],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 3,
+     "note": "Decision tamper affects review only; integrity (snapshot/bundle/profile bytes) stays ok. Decisions listed with their recorded digests."
+    },
+    {
+     "op": "decision",
+     "http": 409,
+     "code": "sidecar.set-damaged",
+     "revisionAfter": 3
+    }
+   ]
+  },
+  {
+   "id": "backup-and-restore",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 2,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 2
+    },
+    {
+     "op": "backup",
+     "http": 200,
+     "code": null,
+     "revision": 2,
+     "revisionAfter": 2,
+     "note": "backup name is r2-<12 hex>, random"
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 3,
+     "documentDigest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d",
+     "revisionAfter": 3
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 4,
+     "revisionAfter": 4
+    },
+    {
+     "op": "restore",
+     "http": 200,
+     "code": null,
+     "revision": 5,
+     "revisionAfter": 5,
+     "note": "saved = r4-<hex> backup of pre-restore state; content reverts to rev2 state (kepware + d1) with revision 5"
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 5,
+     "backupsCount": 2,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+       ],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 5
+    },
+    {
+     "op": "decision",
+     "http": 409,
+     "code": "sidecar.stale",
+     "revisionAfter": 5
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 6,
+     "documentDigest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d",
+     "revisionAfter": 6
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 6,
+     "backupsCount": 2,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+        "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d"
+       ],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 6
+    }
+   ]
+  },
+  {
+   "id": "backup-stale",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "backup",
+     "http": 409,
+     "code": "sidecar.stale",
+     "revisionAfter": 0
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    }
+   ]
+  },
+  {
+   "id": "restore-stale",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "backup",
+     "http": 200,
+     "code": null,
+     "revision": 0,
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "restore",
+     "http": 409,
+     "code": "sidecar.stale",
+     "revisionAfter": 1
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 1,
+     "backupsCount": 1,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "restore-unknown",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "restore",
+     "http": 422,
+     "code": "sidecar.backup-unknown",
+     "revisionAfter": 0
+    }
+   ]
+  },
+  {
+   "id": "restore-bad-name",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "restore",
+     "http": 422,
+     "code": "sidecar.request",
+     "revisionAfter": 0
+    }
+   ]
+  },
+  {
+   "id": "restore-garbled",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "backup",
+     "http": 200,
+     "code": null,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "garble-backup",
+     "http": null,
+     "code": null,
+     "revisionAfter": 1
+    },
+    {
+     "op": "restore",
+     "http": 422,
+     "code": "sidecar.backup-invalid",
+     "revisionAfter": 1
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 1,
+     "backupsCount": 1,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "restore-tampered",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "import",
+     "http": 200,
+     "code": null,
+     "imported": true,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "backup",
+     "http": 200,
+     "code": null,
+     "revision": 1,
+     "revisionAfter": 1
+    },
+    {
+     "op": "tamper-backup-set",
+     "http": null,
+     "code": null,
+     "revisionAfter": 1
+    },
+    {
+     "op": "restore",
+     "http": 422,
+     "code": "sidecar.backup-invalid",
+     "revisionAfter": 1
+    }
+   ]
+  },
+  {
+   "id": "migrate",
+   "steps": [
+    {
+     "op": "create-v1",
+     "http": null,
+     "code": null,
+     "revisionAfter": null
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "older",
+     "revisionAfter": null,
+     "schemaVersion": 1
+    },
+    {
+     "op": "import",
+     "http": 409,
+     "code": "sidecar.older",
+     "revisionAfter": null
+    },
+    {
+     "op": "migrate",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 2,
+     "backupsCount": 1,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 2
+    },
+    {
+     "op": "migrate",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 2,
+     "backupsCount": 1,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 2
+    },
+    {
+     "op": "decision",
+     "http": 200,
+     "code": null,
+     "revision": 3,
+     "documentDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+     "revisionAfter": 3
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 3,
+     "backupsCount": 1,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [
+        "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714"
+       ],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 3
+    }
+   ]
+  },
+  {
+   "id": "migrate-absent",
+   "steps": [
+    {
+     "op": "migrate",
+     "http": 409,
+     "code": "sidecar.absent",
+     "revisionAfter": null
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "absent",
+     "revisionAfter": null
+    }
+   ]
+  },
+  {
+   "id": "migrate-foreign",
+   "steps": [
+    {
+     "op": "create-v1",
+     "http": null,
+     "code": null,
+     "revisionAfter": null
+    },
+    {
+     "op": "move-pair",
+     "http": null,
+     "code": null,
+     "revisionAfter": null
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "foreign",
+     "revisionAfter": null,
+     "schemaVersion": 1
+    },
+    {
+     "op": "migrate",
+     "http": 409,
+     "code": "sidecar.foreign",
+     "revisionAfter": null
+    }
+   ]
+  },
+  {
+   "id": "restore-v1-backup",
+   "steps": [
+    {
+     "op": "create-v1",
+     "http": null,
+     "code": null,
+     "revisionAfter": null
+    },
+    {
+     "op": "migrate",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 2,
+     "backupsCount": 1,
+     "sets": [
+      {
+       "snapshotDigest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb",
+       "integrity": "ok",
+       "review": "ok",
+       "decisions": [],
+       "assessments": []
+      }
+     ],
+     "revisionAfter": 2
+    },
+    {
+     "op": "restore",
+     "http": 422,
+     "code": "sidecar.backup-invalid",
+     "revisionAfter": 2
+    }
+   ]
+  },
+  {
+   "id": "newer",
+   "steps": [
+    {
+     "op": "start",
+     "http": 200,
+     "code": null,
+     "state": "ready",
+     "revision": 0,
+     "backupsCount": 0,
+     "sets": [],
+     "revisionAfter": 0
+    },
+    {
+     "op": "set-schema-version",
+     "http": null,
+     "code": null,
+     "revisionAfter": null
+    },
+    {
+     "op": "status",
+     "http": 200,
+     "code": null,
+     "state": "newer",
+     "revisionAfter": null,
+     "schemaVersion": 3
+    },
+    {
+     "op": "migrate",
+     "http": 409,
+     "code": "sidecar.newer",
+     "revisionAfter": null
+    },
+    {
+     "op": "decision",
+     "http": 409,
+     "code": "sidecar.newer",
+     "revisionAfter": null
+    }
+   ]
+  }
+ ]
+}

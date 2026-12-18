@@ -953,7 +953,7 @@
           "http": 200,
           "code": null,
           "state": "newer",
-          "schemaVersion": 2,
+          "schemaVersion": 99,
           "fileExists": true,
           "revisionAfter": null
         },
@@ -1018,7 +1018,7 @@
           "fileExists": true,
           "revisionAfter": null,
           "note": "Rules say foreign reply also carries schemaVersion (1); the shape here asks for state only.",
-          "schemaVersion": 1
+          "schemaVersion": 2
         },
         {
           "op": "start",

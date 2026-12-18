@@ -1,0 +1,28 @@
+{
+  "kind": "review-decision",
+  "contractVersion": "2.0.0",
+  "id": "synthetic/gc27/kep-decision-scaling-role",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-kepware-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+    },
+    "target": {
+      "type": "claim",
+      "id": "c.k-d1-speed-scale"
+    },
+    "decision": "confirm",
+    "evidenceBasis": "declared-by-reviewer",
+    "reviewer": "synthetic-reviewer-a",
+    "reason": "The scaling claim states how the product scales the register: a scale.",
+    "decidedAt": "2026-12-18T12:00:02Z",
+    "previousDecisionDigest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d",
+    "evidenceRefs": [
+      "synthetic line notes"
+    ]
+  },
+  "digest": "db557e065313550276fec984f790b508e340abcff49fb225c0a2a0ce5dc67697"
+}

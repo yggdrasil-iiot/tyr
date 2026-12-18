@@ -43,7 +43,7 @@
     {"id": "other-bundle", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "roles": {"bundle": "pio:bundle"}}]},
     {"id": "refused-then-retry", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware", "roles": {"profile": "pio:profile"}}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "status"}]},
     {"id": "garbage-file", "steps": [{"op": "write-garbage"}, {"op": "status"}, {"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}]},
-    {"id": "newer-schema", "steps": [{"op": "start"}, {"op": "set-schema-version", "value": 2}, {"op": "status"}, {"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}]},
+    {"id": "newer-schema", "steps": [{"op": "start"}, {"op": "set-schema-version", "value": 99}, {"op": "status"}, {"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}]},
     {"id": "moved-pair", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "move-pair"}, {"op": "status"}, {"op": "start"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "pio"}]},
     {"id": "tampered-bytes", "steps": [{"op": "start"}, {"op": "import", "key": "k1", "expectedRevision": 0, "set": "kepware"}, {"op": "import", "key": "k2", "expectedRevision": 1, "set": "pio"}, {"op": "tamper-stored", "set": 0, "role": "snapshot"}, {"op": "status"}]}
   ]

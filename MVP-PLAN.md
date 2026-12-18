@@ -836,7 +836,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 
 - [ ] 원본 해석→의미 계약→생성 계약의 근거/판정·고정 버전을 sidecar/화면/대조표에서 별도 조회한다. 이름·타입/단위·가상 수치 일치만으로 의미 적합성을 확정하지 않는다. MG01/MG02/MG07의 저장·반환·호환성을 검증한다.
 
-- [ ] 별도 opt-in sidecar SQLite와 schema 버전·원본 보존·CAS·불변 검토 이력·backup/복구. 기존 DB 열기/저장·시나리오·제출 회귀 검증.
+- [x] 별도 opt-in sidecar SQLite와 schema 버전·원본 보존·CAS·불변 검토 이력·backup/복구. 기존 DB 열기/저장·시나리오·제출 회귀 검증. B1a·B1b에서 선택 사용 sidecar(schema 1·2), 재검증하는 snapshot 세트, idempotency key와 함께 쓰는 단일 revision CAS, 불변 결정·평가 이력, backup, 검증 후 restore, backup을 남기는 migration, workspace 데이터베이스가 바뀌지 않음을 확인하는 시험을 추가했다([B1a](docs/P4-F-B1A-SIDECAR.md), [B1b](docs/P4-F-B1B-SIDECAR.md)). 남은 제약으로 workspace와 sidecar는 한 쌍으로 함께 restore하지 않으며 backup 파일은 자동으로 정리하지 않는다.
 - [ ] 설정 단독/두 자료 대조/개정 비교 진입점, native 계층·생성 과정·원문 locator, 불명 부분과 영향 endpoint·근거 보충/보류 화면.
 - [ ] 같은 assessment에서 설정 기반 데이터 정의서·엑셀 대조표·기계 판독 보고서 반환. 비밀 값 제외·원문 근거/판정 pin 일치. 엑셀 의견 재가져오기·vendor 설정 exporter는 후속.
 - [ ] 새 snapshot/profile/참조/정책 변경에 대한 판단 유지·재검토·명시적 rename 대응. SI11~SI14·SI16·SI17의 화면/저장/산출물 직접 검증. SI11이 남긴 이전된 근거 계산(A는 분류만 처리)도 함께 다룬다.

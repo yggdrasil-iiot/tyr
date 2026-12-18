@@ -1,0 +1,28 @@
+{
+  "kind": "review-decision",
+  "contractVersion": "2.0.0",
+  "id": "synthetic/gc27/kep-decision-speed-node",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-kepware-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+    },
+    "target": {
+      "type": "node",
+      "id": "n.k-d1-speed"
+    },
+    "decision": "confirm",
+    "evidenceBasis": "declared-by-reviewer",
+    "reviewer": "synthetic-reviewer-a",
+    "reason": "Dev1.Speed is the register scaled by 0.375; the graph's linear node carries it.",
+    "decidedAt": "2026-12-18T12:00:04Z",
+    "previousDecisionDigest": "7da64d5e87ce0fa1383140300e7d027415f7aa43e06944dfb77007e784699097",
+    "evidenceRefs": [
+      "synthetic line notes"
+    ]
+  },
+  "digest": "76de0ec01518730b14b186a02bb4865ffbc2f93cc528a4604ae5da63df56c464"
+}

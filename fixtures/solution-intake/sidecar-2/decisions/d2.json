@@ -1,0 +1,28 @@
+{
+  "kind": "review-decision",
+  "contractVersion": "2.0.0",
+  "id": "synthetic/gc27/kep-decision-speed-fit",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-kepware-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+    },
+    "target": {
+      "type": "node",
+      "id": "n.k-d1-speed"
+    },
+    "decision": "confirm",
+    "evidenceBasis": "declared-by-reviewer",
+    "reviewer": "synthetic-reviewer-a",
+    "reason": "Dev1.Speed is the motor speed the context describes.",
+    "decidedAt": "2026-12-18T12:00:01Z",
+    "previousDecisionDigest": "3060e8b8b1239eb3bf9aae7b1912c27e679a4cf5b6ece200a4a10e90161c4714",
+    "evidenceRefs": [
+      "synthetic line notes"
+    ]
+  },
+  "digest": "4cae660f131b684b14164265f14791e5b5b2e9c0d586a03e6d31e052cd20df8d"
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "review-decision",
+  "contractVersion": "2.0.0",
+  "id": "synthetic/cmp27/a-decision-temp-facts",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-oven-tag-like/snapshot",
+      "version": "1.0.0",
+      "digest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121"
+    },
+    "target": {
+      "type": "node",
+      "id": "n.a-oven1-temp"
+    },
+    "decision": "confirm",
+    "evidenceBasis": "declared-by-reviewer",
+    "reviewer": "synthetic-reviewer-b",
+    "reason": "Oven1.Temp is read as Double in Cel.",
+    "decidedAt": "2026-12-18T13:00:00Z",
+    "previousDecisionDigest": null,
+    "evidenceRefs": [
+      "synthetic oven notes"
+    ]
+  },
+  "digest": "1f40c69e77058b6525989b8e1fe7c85edb58e3f9249807f222587ca038886293"
+}
