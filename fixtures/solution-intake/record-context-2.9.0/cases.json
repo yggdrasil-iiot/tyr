@@ -1,0 +1,1232 @@
+{
+  "about": "Cases for editor 2.9.0 record contexts; expected results are in oracle.json.",
+  "checks": [
+    {
+      "id": "refused-business-rule-bindable",
+      "document": "refused/business-rule-bindable.json"
+    },
+    {
+      "id": "refused-constant-duplicate",
+      "document": "refused/constant-duplicate.json"
+    },
+    {
+      "id": "refused-constant-observed-at",
+      "document": "refused/constant-observed-at.json"
+    },
+    {
+      "id": "refused-constant-type",
+      "document": "refused/constant-type.json"
+    },
+    {
+      "id": "refused-digest-mismatch",
+      "document": "refused/digest-mismatch.json"
+    },
+    {
+      "id": "refused-field-duplicate",
+      "document": "refused/field-duplicate.json"
+    },
+    {
+      "id": "refused-identity-not-string",
+      "document": "refused/identity-not-string.json"
+    },
+    {
+      "id": "refused-implicit-first-row",
+      "document": "refused/implicit-first-row.json"
+    },
+    {
+      "id": "refused-key-field-nullable",
+      "document": "refused/key-field-nullable.json"
+    },
+    {
+      "id": "refused-key-field-type",
+      "document": "refused/key-field-type.json"
+    },
+    {
+      "id": "refused-kind-unknown",
+      "document": "refused/kind-unknown.json"
+    },
+    {
+      "id": "refused-non-integer-number",
+      "document": "refused/non-integer-number.json"
+    },
+    {
+      "id": "refused-not-an-object",
+      "document": "refused/not-an-object.json"
+    },
+    {
+      "id": "refused-range-empty",
+      "document": "refused/range-empty.json"
+    },
+    {
+      "id": "refused-range-type",
+      "document": "refused/range-type.json"
+    },
+    {
+      "id": "refused-reference-unknown-constant",
+      "document": "refused/reference-unknown-constant.json"
+    },
+    {
+      "id": "refused-reference-unknown",
+      "document": "refused/reference-unknown.json"
+    },
+    {
+      "id": "refused-scope-duplicate",
+      "document": "refused/scope-duplicate.json"
+    },
+    {
+      "id": "refused-scope-role",
+      "document": "refused/scope-role.json"
+    },
+    {
+      "id": "refused-scope-type",
+      "document": "refused/scope-type.json"
+    },
+    {
+      "id": "refused-select-not-key",
+      "document": "refused/select-not-key.json"
+    },
+    {
+      "id": "refused-version-unsupported",
+      "document": "refused/version-unsupported.json"
+    },
+    {
+      "id": "valid-calibrated",
+      "document": "valid/calibrated.json"
+    },
+    {
+      "id": "valid-flags",
+      "document": "valid/flags.json"
+    },
+    {
+      "id": "valid-plant-orders",
+      "document": "valid/plant-orders.json"
+    },
+    {
+      "id": "valid-work-order",
+      "document": "valid/work-order.json"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "wo-normal",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-101",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-B",
+              "rejectedCount": 3
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-none",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-101",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-empty-set",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": []
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-duplicate-key",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 11
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-null-required",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": null,
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-null-key",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": null,
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-empty-key",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-bad-other-row",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            {
+              "workOrderId": "WO-101",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": "3"
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-field-unknown",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10,
+              "shift": "A"
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-field-missing",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-int32-overflow",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 2147483648
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-row-shape",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            },
+            [
+              "WO-101"
+            ]
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-equipment-mismatch",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-02",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-scope-absent",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "wo-scope-unknown",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "unknown"
+        }
+      }
+    },
+    {
+      "id": "wo-scope-disputed",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "disputed"
+        }
+      }
+    },
+    {
+      "id": "wo-mismatch-and-unconfirmed",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-02",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "wo-result-bad",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "bad",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-result-stale",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-17T23:59:59.900Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-result-age-edge",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.000Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-result-future",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:01.200Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-input-before-select",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-101",
+              "equipmentId": "EQ-01",
+              "productCode": null,
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-binding-missing",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {},
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-binding-type",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": 1
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-binding-fixed",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01",
+          "runCode": 5
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-binding-unknown",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01",
+          "lineIdentity": "L1"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-key-shape",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100",
+          "equipmentId": "EQ-01"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "wo-declaration-unknown",
+      "context": "valid/work-order.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "workOrderId": "WO-100",
+              "equipmentId": "EQ-01",
+              "productCode": "PRODUCT-A",
+              "rejectedCount": 10
+            }
+          ]
+        },
+        "key": {
+          "workOrderId": "WO-100"
+        },
+        "bindings": {
+          "equipmentIdentity": "EQ-01"
+        },
+        "declarations": {
+          "counter-scope": "confirmed",
+          "shift-scope": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "plant-many",
+      "context": "valid/plant-orders.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "plant": "P1",
+              "orderNo": "100",
+              "quantity": 5
+            },
+            {
+              "plant": "P2",
+              "orderNo": "100",
+              "quantity": 7
+            }
+          ]
+        },
+        "key": {
+          "orderNo": "100"
+        },
+        "bindings": {},
+        "declarations": {}
+      }
+    },
+    {
+      "id": "plant-one",
+      "context": "valid/plant-orders.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "plant": "P1",
+              "orderNo": "100",
+              "quantity": 5
+            },
+            {
+              "plant": "P2",
+              "orderNo": "200",
+              "quantity": 7
+            }
+          ]
+        },
+        "key": {
+          "orderNo": "100"
+        },
+        "bindings": {},
+        "declarations": {}
+      }
+    },
+    {
+      "id": "plant-duplicate-full-key",
+      "context": "valid/plant-orders.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "plant": "P1",
+              "orderNo": "100",
+              "quantity": 5
+            },
+            {
+              "plant": "P1",
+              "orderNo": "100",
+              "quantity": 6
+            }
+          ]
+        },
+        "key": {
+          "orderNo": "100"
+        },
+        "bindings": {},
+        "declarations": {}
+      }
+    },
+    {
+      "id": "cal-normal",
+      "context": "valid/calibrated.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "lineId": "L1",
+              "rawCount": 40,
+              "note": null
+            }
+          ]
+        },
+        "key": {
+          "lineId": "L1"
+        },
+        "bindings": {
+          "lineIdentity": "L1",
+          "scaleFactor": "1.25"
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "cal-edge",
+      "context": "valid/calibrated.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "lineId": "L1",
+              "rawCount": 40,
+              "note": "ok"
+            }
+          ]
+        },
+        "key": {
+          "lineId": "L1"
+        },
+        "bindings": {
+          "lineIdentity": "L1",
+          "scaleFactor": "2.00"
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "cal-above",
+      "context": "valid/calibrated.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "lineId": "L1",
+              "rawCount": 40,
+              "note": null
+            }
+          ]
+        },
+        "key": {
+          "lineId": "L1"
+        },
+        "bindings": {
+          "lineIdentity": "L1",
+          "scaleFactor": "2.01"
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "cal-number-form",
+      "context": "valid/calibrated.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "lineId": "L1",
+              "rawCount": 40,
+              "note": null
+            }
+          ]
+        },
+        "key": {
+          "lineId": "L1"
+        },
+        "bindings": {
+          "lineIdentity": "L1",
+          "scaleFactor": 1
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "cal-two-reasons",
+      "context": "valid/calibrated.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "lineId": "L1",
+              "rawCount": 40,
+              "note": null
+            }
+          ]
+        },
+        "key": {
+          "lineId": "L1"
+        },
+        "bindings": {
+          "scaleFactor": "0.4"
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "cal-line-mismatch",
+      "context": "valid/calibrated.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "lineId": "L1",
+              "rawCount": 40,
+              "note": null
+            }
+          ]
+        },
+        "key": {
+          "lineId": "L1"
+        },
+        "bindings": {
+          "lineIdentity": "L2",
+          "scaleFactor": "1.0"
+        },
+        "declarations": {}
+      }
+    },
+    {
+      "id": "flags-normal",
+      "context": "valid/flags.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "tagId": "T1",
+              "enabled": true,
+              "level": "12.50"
+            },
+            {
+              "tagId": "T2",
+              "enabled": false,
+              "level": null
+            }
+          ]
+        },
+        "key": {
+          "tagId": "T2"
+        },
+        "bindings": {},
+        "declarations": {}
+      }
+    },
+    {
+      "id": "flags-boolean-form",
+      "context": "valid/flags.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "tagId": "T1",
+              "enabled": 1,
+              "level": "1.0"
+            }
+          ]
+        },
+        "key": {
+          "tagId": "T1"
+        },
+        "bindings": {},
+        "declarations": {}
+      }
+    },
+    {
+      "id": "flags-key-not-string",
+      "context": "valid/flags.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "result": {
+          "capturedAt": "2026-12-18T00:00:00.800Z",
+          "quality": "good",
+          "rows": [
+            {
+              "tagId": "T1",
+              "enabled": true,
+              "level": "1.0"
+            }
+          ]
+        },
+        "key": {
+          "tagId": 1
+        },
+        "bindings": {},
+        "declarations": {}
+      }
+    }
+  ]
+}

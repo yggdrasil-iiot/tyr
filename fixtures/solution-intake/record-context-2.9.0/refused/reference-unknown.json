@@ -1,0 +1,40 @@
+{
+  "kind": "record-context",
+  "contractVersion": "2.9.0",
+  "id": "syn-r29.plant-orders",
+  "version": "1.0.0",
+  "body": {
+    "fields": [
+      {
+        "name": "plant",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "orderNo",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "quantity",
+        "type": "Int32",
+        "nullable": false
+      }
+    ],
+    "keyFields": [
+      "plantId",
+      "orderNo"
+    ],
+    "select": {
+      "by": [
+        "orderNo"
+      ]
+    },
+    "constants": [],
+    "scope": [],
+    "time": {
+      "maxAgeMs": 1000
+    }
+  },
+  "digest": "6300887bc27a8ba651d971597c8e9bbeef262d6eac952044b5f11a5b02e00ea7"
+}

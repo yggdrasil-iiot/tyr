@@ -1,0 +1,586 @@
+{
+  "about": "Expected results for editor 2.9.0 record contexts, written by a separate reviewer from RULES.md, cases.json and the fixture documents without reading the implementation. See ORACLE-NOTES.md.",
+  "checks": {
+    "refused-business-rule-bindable": {
+      "code": "contract.schema"
+    },
+    "refused-constant-duplicate": {
+      "code": "context.constant-duplicate"
+    },
+    "refused-constant-observed-at": {
+      "code": "contract.schema"
+    },
+    "refused-constant-type": {
+      "code": "context.constant-type"
+    },
+    "refused-digest-mismatch": {
+      "code": "digest.mismatch"
+    },
+    "refused-field-duplicate": {
+      "code": "context.field-duplicate"
+    },
+    "refused-identity-not-string": {
+      "code": "contract.schema"
+    },
+    "refused-implicit-first-row": {
+      "code": "contract.schema"
+    },
+    "refused-key-field-nullable": {
+      "code": "context.key-field"
+    },
+    "refused-key-field-type": {
+      "code": "context.key-field"
+    },
+    "refused-kind-unknown": {
+      "code": "contract.kind-unknown"
+    },
+    "refused-non-integer-number": {
+      "code": "jcs.non-integer-number"
+    },
+    "refused-not-an-object": {
+      "code": "contract.not-an-object"
+    },
+    "refused-range-empty": {
+      "code": "context.range-empty"
+    },
+    "refused-range-type": {
+      "code": "context.constant-type"
+    },
+    "refused-reference-unknown-constant": {
+      "code": "context.reference-unknown"
+    },
+    "refused-reference-unknown": {
+      "code": "context.reference-unknown"
+    },
+    "refused-scope-duplicate": {
+      "code": "context.scope-duplicate"
+    },
+    "refused-scope-role": {
+      "code": "context.scope-role"
+    },
+    "refused-scope-type": {
+      "code": "context.scope-type"
+    },
+    "refused-select-not-key": {
+      "code": "context.select-not-key"
+    },
+    "refused-version-unsupported": {
+      "code": "contract.version-unsupported"
+    },
+    "valid-calibrated": {
+      "ok": true,
+      "fields": [
+        "lineId",
+        "note",
+        "rawCount"
+      ],
+      "keyFields": [
+        "lineId"
+      ],
+      "select": [
+        "lineId"
+      ],
+      "constants": [
+        "lineIdentity",
+        "scaleFactor"
+      ],
+      "scope": 1
+    },
+    "valid-flags": {
+      "ok": true,
+      "fields": [
+        "enabled",
+        "level",
+        "tagId"
+      ],
+      "keyFields": [
+        "tagId"
+      ],
+      "select": [
+        "tagId"
+      ],
+      "constants": [
+        "defaultMode"
+      ],
+      "scope": 0
+    },
+    "valid-plant-orders": {
+      "ok": true,
+      "fields": [
+        "orderNo",
+        "plant",
+        "quantity"
+      ],
+      "keyFields": [
+        "orderNo",
+        "plant"
+      ],
+      "select": [
+        "orderNo"
+      ],
+      "constants": [],
+      "scope": 0
+    },
+    "valid-work-order": {
+      "ok": true,
+      "fields": [
+        "equipmentId",
+        "productCode",
+        "rejectedCount",
+        "workOrderId"
+      ],
+      "keyFields": [
+        "workOrderId"
+      ],
+      "select": [
+        "workOrderId"
+      ],
+      "constants": [
+        "equipmentIdentity",
+        "faultCode",
+        "runCode",
+        "stopCode"
+      ],
+      "scope": 2
+    }
+  },
+  "evaluations": {
+    "wo-normal": {
+      "status": "value",
+      "row": 0,
+      "record": {
+        "workOrderId": "WO-100",
+        "equipmentId": "EQ-01",
+        "productCode": "PRODUCT-A",
+        "rejectedCount": 10
+      },
+      "constants": {
+        "equipmentIdentity": {
+          "role": "identity",
+          "value": "EQ-01"
+        },
+        "stopCode": {
+          "role": "business-rule",
+          "value": 0
+        },
+        "runCode": {
+          "role": "business-rule",
+          "value": 1
+        },
+        "faultCode": {
+          "role": "business-rule",
+          "value": 2
+        }
+      },
+      "reasons": []
+    },
+    "wo-none": {
+      "status": "blocked",
+      "stage": "select",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "select-none"
+      ]
+    },
+    "wo-empty-set": {
+      "status": "blocked",
+      "stage": "select",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "select-none"
+      ]
+    },
+    "wo-duplicate-key": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "key-duplicate:1"
+      ]
+    },
+    "wo-null-required": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-null:0:productCode"
+      ]
+    },
+    "wo-null-key": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-null:1:workOrderId"
+      ]
+    },
+    "wo-empty-key": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-key-empty:1:workOrderId"
+      ]
+    },
+    "wo-bad-other-row": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-type:1:rejectedCount"
+      ]
+    },
+    "wo-field-unknown": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-field-unknown:0:shift"
+      ]
+    },
+    "wo-field-missing": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-field-missing:0:productCode"
+      ]
+    },
+    "wo-int32-overflow": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-type:0:rejectedCount"
+      ]
+    },
+    "wo-row-shape": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-shape:1"
+      ]
+    },
+    "wo-equipment-mismatch": {
+      "status": "blocked",
+      "stage": "scope",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "scope-mismatch:equipmentId"
+      ]
+    },
+    "wo-scope-absent": {
+      "status": "blocked",
+      "stage": "scope",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "scope-unconfirmed:counter-scope"
+      ]
+    },
+    "wo-scope-unknown": {
+      "status": "blocked",
+      "stage": "scope",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "scope-unconfirmed:counter-scope"
+      ]
+    },
+    "wo-scope-disputed": {
+      "status": "blocked",
+      "stage": "scope",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "scope-disputed:counter-scope"
+      ]
+    },
+    "wo-mismatch-and-unconfirmed": {
+      "status": "blocked",
+      "stage": "scope",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "scope-mismatch:equipmentId",
+        "scope-unconfirmed:counter-scope"
+      ]
+    },
+    "wo-result-bad": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "result-bad"
+      ]
+    },
+    "wo-result-stale": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "result-stale"
+      ]
+    },
+    "wo-result-age-edge": {
+      "status": "value",
+      "row": 0,
+      "record": {
+        "workOrderId": "WO-100",
+        "equipmentId": "EQ-01",
+        "productCode": "PRODUCT-A",
+        "rejectedCount": 10
+      },
+      "constants": {
+        "equipmentIdentity": {
+          "role": "identity",
+          "value": "EQ-01"
+        },
+        "stopCode": {
+          "role": "business-rule",
+          "value": 0
+        },
+        "runCode": {
+          "role": "business-rule",
+          "value": 1
+        },
+        "faultCode": {
+          "role": "business-rule",
+          "value": 2
+        }
+      },
+      "reasons": []
+    },
+    "wo-result-future": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "result-future"
+      ]
+    },
+    "wo-input-before-select": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-null:0:productCode"
+      ]
+    },
+    "wo-binding-missing": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "binding-missing:equipmentIdentity"
+      ]
+    },
+    "wo-binding-type": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "binding-type:equipmentIdentity"
+      ]
+    },
+    "wo-binding-fixed": {
+      "status": "refused",
+      "code": "case.binding-fixed"
+    },
+    "wo-binding-unknown": {
+      "status": "refused",
+      "code": "case.binding-unknown"
+    },
+    "wo-key-shape": {
+      "status": "refused",
+      "code": "case.key-shape"
+    },
+    "wo-declaration-unknown": {
+      "status": "refused",
+      "code": "case.declaration-unknown"
+    },
+    "plant-many": {
+      "status": "blocked",
+      "stage": "select",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "select-many"
+      ]
+    },
+    "plant-one": {
+      "status": "value",
+      "row": 0,
+      "record": {
+        "plant": "P1",
+        "orderNo": "100",
+        "quantity": 5
+      },
+      "constants": {},
+      "reasons": []
+    },
+    "plant-duplicate-full-key": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "key-duplicate:1"
+      ]
+    },
+    "cal-normal": {
+      "status": "value",
+      "row": 0,
+      "record": {
+        "lineId": "L1",
+        "rawCount": 40,
+        "note": null
+      },
+      "constants": {
+        "lineIdentity": {
+          "role": "identity",
+          "value": "L1"
+        },
+        "scaleFactor": {
+          "role": "calibration",
+          "value": "1.25"
+        }
+      },
+      "reasons": []
+    },
+    "cal-edge": {
+      "status": "value",
+      "row": 0,
+      "record": {
+        "lineId": "L1",
+        "rawCount": 40,
+        "note": "ok"
+      },
+      "constants": {
+        "lineIdentity": {
+          "role": "identity",
+          "value": "L1"
+        },
+        "scaleFactor": {
+          "role": "calibration",
+          "value": "2.00"
+        }
+      },
+      "reasons": []
+    },
+    "cal-above": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "binding-range:scaleFactor"
+      ]
+    },
+    "cal-number-form": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "binding-type:scaleFactor"
+      ]
+    },
+    "cal-two-reasons": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "binding-missing:lineIdentity",
+        "binding-range:scaleFactor"
+      ]
+    },
+    "cal-line-mismatch": {
+      "status": "blocked",
+      "stage": "scope",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "scope-mismatch:lineId"
+      ]
+    },
+    "flags-normal": {
+      "status": "value",
+      "row": 1,
+      "record": {
+        "tagId": "T2",
+        "enabled": false,
+        "level": null
+      },
+      "constants": {
+        "defaultMode": {
+          "role": "business-rule",
+          "value": "auto"
+        }
+      },
+      "reasons": []
+    },
+    "flags-boolean-form": {
+      "status": "blocked",
+      "stage": "input",
+      "row": null,
+      "record": null,
+      "constants": null,
+      "reasons": [
+        "row-type:0:enabled"
+      ]
+    },
+    "flags-key-not-string": {
+      "status": "refused",
+      "code": "case.key-shape"
+    }
+  }
+}

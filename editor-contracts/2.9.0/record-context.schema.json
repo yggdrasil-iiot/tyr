@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tyr:editor:2.9.0:record-context.schema.json",
+  "title": "RecordContext 2.9.0: one record taken from a virtual result set by an explicit key, scope checks that tie it to its equipment and work order, and constants with declared roles (identity, calibration, business-rule), evaluated only in Tyr's virtual preview. It is not a wire document; there is no implicit row choice and no database connection.",
+  "type": "object",
+  "required": [
+    "kind",
+    "contractVersion",
+    "id",
+    "version",
+    "body",
+    "digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "record-context"
+    },
+    "contractVersion": {
+      "const": "2.9.0"
+    },
+    "id": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+    },
+    "version": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "fields",
+        "keyFields",
+        "select",
+        "constants",
+        "scope",
+        "time"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "nullable"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "type": {
+                "$ref": "#/$defs/type"
+              },
+              "nullable": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "keyFields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "select": {
+          "type": "object",
+          "required": [
+            "by"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/name"
+              }
+            }
+          }
+        },
+        "constants": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/constant"
+          }
+        },
+        "scope": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/requirement"
+          }
+        },
+        "time": {
+          "type": "object",
+          "required": [
+            "maxAgeMs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "maxAgeMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400000
+            }
+          }
+        }
+      }
+    },
+    "digest": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+    },
+    "envelope": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/envelope"
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]{0,39}$"
+    },
+    "type": {
+      "enum": [
+        "Boolean",
+        "Int32",
+        "Double",
+        "String"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "constant": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "name",
+            "role",
+            "type",
+            "binding"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/name"
+            },
+            "role": {
+              "const": "identity"
+            },
+            "type": {
+              "const": "String"
+            },
+            "binding": {
+              "const": "application"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "name",
+            "role",
+            "type",
+            "unit",
+            "range",
+            "revision",
+            "binding"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/name"
+            },
+            "role": {
+              "const": "calibration"
+            },
+            "type": {
+              "enum": [
+                "Int32",
+                "Double"
+              ]
+            },
+            "unit": {
+              "$ref": "#/$defs/text"
+            },
+            "range": {
+              "type": "object",
+              "required": [
+                "min",
+                "max"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "min": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "max": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              }
+            },
+            "revision": {
+              "$ref": "#/$defs/text"
+            },
+            "binding": {
+              "const": "application"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "name",
+            "role",
+            "type",
+            "value",
+            "binding"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/name"
+            },
+            "role": {
+              "const": "business-rule"
+            },
+            "type": {
+              "$ref": "#/$defs/type"
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ]
+            },
+            "binding": {
+              "const": "fixed"
+            }
+          }
+        }
+      ]
+    },
+    "requirement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "field",
+            "constant"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "field-equals"
+            },
+            "field": {
+              "$ref": "#/$defs/name"
+            },
+            "constant": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "id",
+            "statement"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "declared"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,39}$"
+            },
+            "statement": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

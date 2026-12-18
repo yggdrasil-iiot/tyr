@@ -19,12 +19,12 @@ import interpretation_closure
 R = Path(__file__).resolve().parents[1]
 MIMIR = R/"vendor-contracts"/"mimir"/"interpretation"
 EDITOR = R/"editor-contracts"/"2.0.0"
-EDITOR_VERSIONS = ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0")  # schema registry only; check() takes no 2.3.0 to 2.8.0 document (see interpretation_contracts_23 to _27, interpretation_conditions_28)
+EDITOR_VERSIONS = ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0")  # schema registry only; check() takes no 2.3.0 to 2.9.0 document (see interpretation_contracts_23 to _27, interpretation_conditions_28, interpretation_records_29)
 SNAPSHOT_KINDS = {"source-bundle", "interpretation-profile", "interpretation-snapshot", "interpret-request", "interpret-result"}
 EDITOR_KINDS = {"review-decision", "endpoint-assessment", "conversion-plan"}
 TRANSFER_KINDS = {"review-transfer"}  # editor 2.1.0 (SI11); the 2.0.0 kinds stay on 2.0.0
 CONTEXT_KINDS = {"semantic-context", "generation-contract"}  # editor 2.2.0 (P4-F D0), with conversion-plan 2.2.0
-CONDITION_KINDS = {"condition-rule"}  # editor 2.8.0 (P4-F C1a); schema only here, check() does not take it
+CONDITION_KINDS = {"condition-rule", "record-context"}  # editor 2.8.0 and 2.9.0 (P4-F C1a, C1b); schema only here, check() does not take them
 DIGESTED = {"source-bundle", "interpretation-profile", "interpretation-snapshot"} | EDITOR_KINDS | TRANSFER_KINDS | CONTEXT_KINDS
 SNAPSHOT_VERSIONS = ("1.0.0", "1.1.0")
 UNMARKED_VERSIONS = ("1.0.0",)  # no edge access, no node state: a write or state cannot be ruled out
