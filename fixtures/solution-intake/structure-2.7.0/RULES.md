@@ -24,5 +24,6 @@ Word role, word order, lower bound, length and index are not fixed claim fields,
 
 - No structure is assembled: Tyr does not decode words, select elements or build objects. Whether an imitation gives the product's value, and boundary values (word overflow, an index outside the bounds), are virtual-equivalence questions (stage C).
 - The order and role of graph inputs (which input is high, which is low) are not checked against the word-role claims.
+- A structure claim on an input node (the word role of a register read raw) gives no reason: 2.7.0 step 8 looks only at structure nodes after the read, where the join happens.
 - No contract covers a whole object or array at once; each member or element is its own contract.
 - Fixtures are synthetic and imply no product support.
