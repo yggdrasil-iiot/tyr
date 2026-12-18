@@ -1,0 +1,502 @@
+{
+  "kind": "mapping-template",
+  "schemaVersion": "2.19.0",
+  "id": "syn-calc-record-kit",
+  "version": "1.0.0",
+  "label": "Synthetic calc record kit",
+  "description": "Synthetic template for record generation contract fixtures",
+  "reason": "fixture",
+  "authoredBy": "synthetic-author",
+  "authoredAt": "2026-12-18T15:00:00Z",
+  "previousTemplateRef": null,
+  "slots": [
+    {
+      "slotId": "input-1",
+      "label": "Inlet pressure",
+      "sourceRef": {
+        "id": "proto-inlet",
+        "version": "1.0.0"
+      },
+      "signature": {
+        "rawRepresentation": {
+          "valueType": "Double"
+        },
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "inputStage": "already-engineered",
+        "fixedArray": null
+      }
+    },
+    {
+      "slotId": "input-2",
+      "label": "Outlet pressure",
+      "sourceRef": {
+        "id": "proto-outlet",
+        "version": "1.0.0"
+      },
+      "signature": {
+        "rawRepresentation": {
+          "valueType": "Double"
+        },
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "inputStage": "raw",
+        "fixedArray": null
+      }
+    },
+    {
+      "slotId": "input-3",
+      "label": "Temperature",
+      "sourceRef": {
+        "id": "proto-temp",
+        "version": "1.0.0"
+      },
+      "signature": {
+        "rawRepresentation": {
+          "valueType": "Double"
+        },
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "inputStage": "already-engineered",
+        "fixedArray": null
+      }
+    },
+    {
+      "slotId": "input-4",
+      "label": "Target pressure",
+      "sourceRef": {
+        "id": "proto-target",
+        "version": "1.0.0"
+      },
+      "signature": {
+        "rawRepresentation": {
+          "valueType": "Double"
+        },
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "inputStage": "raw",
+        "fixedArray": null
+      }
+    },
+    {
+      "slotId": "input-5",
+      "label": "Baseline",
+      "sourceRef": {
+        "id": "proto-baseline",
+        "version": "1.0.0"
+      },
+      "signature": {
+        "rawRepresentation": {
+          "valueType": "Double"
+        },
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "inputStage": "already-engineered",
+        "fixedArray": null
+      }
+    },
+    {
+      "slotId": "input-6",
+      "label": "PLC pressure",
+      "sourceRef": {
+        "id": "proto-plc",
+        "version": "1.0.0"
+      },
+      "signature": {
+        "rawRepresentation": {
+          "valueType": "UInt16"
+        },
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "inputStage": "raw",
+        "fixedArray": null
+      }
+    }
+  ],
+  "model": {
+    "kind": "semantic-definition",
+    "schemaVersion": "2.12.0",
+    "id": "syn-calc-record-model",
+    "version": "1.0.0",
+    "members": [
+      {
+        "memberId": "press-drop",
+        "name": "press-drop",
+        "semanticId": "urn:tyr:concept:syn-calc.press-drop",
+        "description": "Synthetic pressure drop, inlet minus outlet",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "role": "measurement",
+        "range": null
+      },
+      {
+        "memberId": "temp",
+        "name": "temp",
+        "semanticId": "urn:tyr:concept:syn-calc.temp",
+        "description": "Synthetic line temperature",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "role": "measurement",
+        "range": null
+      },
+      {
+        "memberId": "target",
+        "name": "target",
+        "semanticId": "urn:tyr:concept:syn-calc.target",
+        "description": "Synthetic per-row target pressure",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "role": "measurement",
+        "range": null
+      },
+      {
+        "memberId": "gap",
+        "name": "gap",
+        "semanticId": "urn:tyr:concept:syn-calc.gap",
+        "description": "Synthetic inlet minus per-row target",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "role": "measurement",
+        "range": null
+      },
+      {
+        "memberId": "baseline",
+        "name": "baseline",
+        "semanticId": "urn:tyr:concept:syn-calc.baseline",
+        "description": "Synthetic constant baseline",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "role": "measurement",
+        "range": null
+      },
+      {
+        "memberId": "plc-press",
+        "name": "plc-press",
+        "semanticId": "urn:tyr:concept:syn-calc.plc-press",
+        "description": "Synthetic PLC register pressure",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "role": "measurement",
+        "range": null
+      }
+    ]
+  },
+  "target": {
+    "kind": "target-instance",
+    "schemaVersion": "2.0.0",
+    "id": "syn-calc-line1",
+    "version": "1.0.0",
+    "equipmentInstanceId": "syn-calc-line1",
+    "semanticDefinitionRef": {
+      "id": "syn-calc-record-model",
+      "version": "1.0.0"
+    },
+    "label": "Synthetic calc Line1",
+    "evidenceRefs": []
+  },
+  "graphs": [
+    {
+      "kind": "value-graph",
+      "schemaVersion": "2.17.0",
+      "id": "rec-common",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "nodes": [
+        {
+          "nodeId": "out",
+          "op": "identity",
+          "inputs": {
+            "value": {
+              "kind": "source",
+              "sourceRef": {
+                "id": "proto-outlet",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "evidenceRefs": []
+        }
+      ]
+    },
+    {
+      "kind": "value-graph",
+      "schemaVersion": "2.17.0",
+      "id": "rec-drop",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "nodes": [
+        {
+          "nodeId": "drop",
+          "op": "subtract",
+          "inputs": {
+            "left": {
+              "kind": "source",
+              "sourceRef": {
+                "id": "proto-inlet",
+                "version": "1.0.0"
+              }
+            },
+            "right": {
+              "kind": "graph",
+              "graphRef": {
+                "id": "rec-common",
+                "version": "1.0.0"
+              },
+              "nodeId": "out"
+            }
+          },
+          "valueType": "Decimal",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "evidenceRefs": []
+        }
+      ]
+    },
+    {
+      "kind": "value-graph",
+      "schemaVersion": "2.17.0",
+      "id": "rec-gap",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-calc-line1",
+      "nodes": [
+        {
+          "nodeId": "gap",
+          "op": "subtract",
+          "inputs": {
+            "left": {
+              "kind": "source",
+              "sourceRef": {
+                "id": "proto-inlet",
+                "version": "1.0.0"
+              }
+            },
+            "right": {
+              "kind": "source",
+              "sourceRef": {
+                "id": "proto-target",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "valueType": "Decimal",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "evidenceRefs": []
+        }
+      ]
+    }
+  ],
+  "mapping": {
+    "kind": "mapping-set",
+    "schemaVersion": "2.12.0",
+    "id": "syn-calc-record-mapping",
+    "version": "1.0.0",
+    "equipmentInstanceId": "syn-calc-line1",
+    "targetInstanceRef": {
+      "id": "syn-calc-line1",
+      "version": "1.0.0"
+    },
+    "mappings": [
+      {
+        "mappingId": "drop",
+        "valueRef": {
+          "kind": "graph",
+          "graphRef": {
+            "id": "rec-drop",
+            "version": "1.0.0"
+          },
+          "nodeId": "drop"
+        },
+        "memberPath": [
+          {
+            "kind": "member",
+            "memberId": "press-drop"
+          }
+        ],
+        "transform": [
+          {
+            "op": "cast",
+            "to": "Double",
+            "overflow": "error",
+            "rounding": "half-even"
+          }
+        ],
+        "outputUnit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "invalidValuePolicy": "bad-quality",
+        "evidenceRefs": []
+      },
+      {
+        "mappingId": "temp",
+        "valueRef": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "proto-temp",
+            "version": "1.0.0"
+          }
+        },
+        "memberPath": [
+          {
+            "kind": "member",
+            "memberId": "temp"
+          }
+        ],
+        "transform": [],
+        "outputUnit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "invalidValuePolicy": "bad-quality",
+        "evidenceRefs": []
+      },
+      {
+        "mappingId": "target",
+        "valueRef": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "proto-target",
+            "version": "1.0.0"
+          }
+        },
+        "memberPath": [
+          {
+            "kind": "member",
+            "memberId": "target"
+          }
+        ],
+        "transform": [],
+        "outputUnit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "invalidValuePolicy": "bad-quality",
+        "evidenceRefs": []
+      },
+      {
+        "mappingId": "gap",
+        "valueRef": {
+          "kind": "graph",
+          "graphRef": {
+            "id": "rec-gap",
+            "version": "1.0.0"
+          },
+          "nodeId": "gap"
+        },
+        "memberPath": [
+          {
+            "kind": "member",
+            "memberId": "gap"
+          }
+        ],
+        "transform": [
+          {
+            "op": "cast",
+            "to": "Double",
+            "overflow": "error",
+            "rounding": "half-even"
+          }
+        ],
+        "outputUnit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "invalidValuePolicy": "bad-quality",
+        "evidenceRefs": []
+      },
+      {
+        "mappingId": "baseline",
+        "valueRef": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "proto-baseline",
+            "version": "1.0.0"
+          }
+        },
+        "memberPath": [
+          {
+            "kind": "member",
+            "memberId": "baseline"
+          }
+        ],
+        "transform": [],
+        "outputUnit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "invalidValuePolicy": "bad-quality",
+        "evidenceRefs": []
+      },
+      {
+        "mappingId": "plc-press",
+        "valueRef": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "proto-plc",
+            "version": "1.0.0"
+          }
+        },
+        "memberPath": [
+          {
+            "kind": "member",
+            "memberId": "plc-press"
+          }
+        ],
+        "transform": [
+          {
+            "op": "cast",
+            "to": "Double",
+            "overflow": "error",
+            "rounding": "half-even"
+          }
+        ],
+        "outputUnit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "invalidValuePolicy": "bad-quality",
+        "evidenceRefs": []
+      }
+    ]
+  }
+}

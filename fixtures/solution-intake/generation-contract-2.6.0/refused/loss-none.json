@@ -1,0 +1,299 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.6.0",
+  "id": "synthetic/gc26/contract-temp",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-calc-like/snapshot",
+      "version": "1.0.0",
+      "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-calc-like/bundle",
+      "version": "1.0.0",
+      "digest": "1b21b10d19034198137616a43378328e5d43d3881a6494c9450de076bc2c203d"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-calc-like/profile",
+      "version": "1.0.0",
+      "digest": "c853c27d0b19632aef078dc88af7193be3101bc08efebc5d9d67aef6296a9b3f"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/gc26/context-temp",
+      "version": "1.0.0",
+      "digest": "70eb9814831044d3c7a1050e30922e1b43913450d541f0b908cedc824120bd83",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.c-temp",
+      "nodeKey": {
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.Temp"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.c-plc",
+        "n.c-temp",
+        "n.c-temp-raw"
+      ],
+      "edgeIds": [
+        "e.c-temp-raw",
+        "e.c-temp-raw-plc"
+      ],
+      "digest": "0f372c4d08147133f0bbe0d2b6c8db22ca5a527514e232c0bf7bc0bdf03c5c7f"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "record-mapping",
+      "recordMapping": {
+        "kind": "record-mapping",
+        "id": "syn-calc-record",
+        "version": "1.0.0",
+        "sha256": "7557c34c5b9f3c190915a48c52afb804b62676ec150c9e7c47436558a0a40c38"
+      },
+      "template": {
+        "kind": "mapping-template",
+        "id": "syn-calc-record-kit",
+        "version": "1.0.0",
+        "sha256": "1754c7027aea821333b89362b972c27a3b8954b6faa9b389b514b70be1623f9e"
+      },
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-calc-record-model",
+        "version": "1.0.0",
+        "sha256": "028f2c721d4ef4d04942ef16e20cb3105b8ad1fca6bfadf3df994b320772df29"
+      },
+      "mappingId": "reuse-record-86c0dd229582d71ccab39170-b4509c19b2ecd",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "memberAccounts": [
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-b4509c19b2ecd",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "temp"
+            }
+          ],
+          "class": "common-solution-tag",
+          "commonSources": [
+            "syn-c-temp"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-b7dfc2e801b69",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "gap"
+            }
+          ],
+          "class": "mixed",
+          "commonSources": [
+            "syn-c-press-in"
+          ],
+          "rowFields": [
+            "target"
+          ]
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bac2da24f7c00",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "target"
+            }
+          ],
+          "class": "row",
+          "commonSources": [],
+          "rowFields": [
+            "target"
+          ]
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bd6ea5358d3d6",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "plc-press"
+            }
+          ],
+          "class": "common-other",
+          "commonSources": [
+            "syn-c-plc-press"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-be26759d468a8",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "press-drop"
+            }
+          ],
+          "class": "common-solution-tag",
+          "commonSources": [
+            "syn-c-press-in",
+            "syn-c-press-out"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bf93caca65abc",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "baseline"
+            }
+          ],
+          "class": "common-other",
+          "commonSources": [
+            "syn-c-baseline"
+          ],
+          "rowFields": []
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-c-temp",
+        "nativeNodeId": "n.c-temp"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-temp"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [
+          "c.c-temp-raw-type"
+        ],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc24/decision-temp-type",
+            "version": "1.0.0",
+            "digest": "1f435b3d8cb273d6d13dfca78797589314e0e4b15ed0066c86a86dd7a44cef36"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-temp"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [
+          "c.c-temp-unit"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.c-temp-unit"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc24/decision-temp-type",
+            "version": "1.0.0",
+            "digest": "1f435b3d8cb273d6d13dfca78797589314e0e4b15ed0066c86a86dd7a44cef36"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc24/decision-temp-type",
+            "version": "1.0.0",
+            "digest": "1f435b3d8cb273d6d13dfca78797589314e0e4b15ed0066c86a86dd7a44cef36"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.c-temp",
+        "account": "source-input",
+        "reason": "read as Line1.Temp, already scaled by the product"
+      },
+      {
+        "nodeId": "n.c-temp-raw",
+        "account": "computed-by-product",
+        "reason": "the product scales the raw register"
+      },
+      {
+        "nodeId": "n.c-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "referenced",
+        "field": "selection"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "commonPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "commonPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/gc24/decision-temp-fit",
+        "version": "1.0.0",
+        "digest": "6c21935c1bbd404fdf5169f6362fde914ff3567c535da9be8169323e4ee45d5b"
+      }
+    },
+    "interpretationLoss": "none",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "75ede3cb777580e0f74ecdf130e1591c34c3a3b2f16997b560cb4b7cfc364135"
+}

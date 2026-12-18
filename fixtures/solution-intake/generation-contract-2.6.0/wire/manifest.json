@@ -1,0 +1,44 @@
+[
+  {
+    "file": "template.json",
+    "kind": "mapping-template",
+    "id": "syn-calc-record-kit",
+    "version": "1.0.0"
+  },
+  {
+    "file": "model.json",
+    "kind": "semantic-definition",
+    "id": "syn-calc-record-model",
+    "version": "1.0.0"
+  },
+  {
+    "file": "model-other.json",
+    "kind": "semantic-definition",
+    "id": "syn-calc-line1-model",
+    "version": "1.0.0"
+  },
+  {
+    "file": "record.json",
+    "kind": "record-mapping",
+    "id": "syn-calc-record",
+    "version": "1.0.0"
+  },
+  {
+    "file": "record-bad-ref.json",
+    "kind": "record-mapping",
+    "id": "syn-calc-record-bad-ref",
+    "version": "1.0.0"
+  },
+  {
+    "file": "record-tampered.json",
+    "kind": "record-mapping",
+    "id": "syn-calc-record-tampered",
+    "version": "1.0.0"
+  },
+  {
+    "file": "record-2-20-0.json",
+    "kind": "record-mapping",
+    "id": "syn-calc-record-v220",
+    "version": "1.0.0"
+  }
+]

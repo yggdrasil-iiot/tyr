@@ -1,0 +1,385 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.6.0",
+  "id": "synthetic/gc26/contract-drop",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-calc-like/snapshot",
+      "version": "1.0.0",
+      "digest": "c936892731d767cbc9fcfc75fad3b85454a058c44076c3ad1dc16d0c8ea4ad5a"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-calc-like/bundle",
+      "version": "1.0.0",
+      "digest": "1b21b10d19034198137616a43378328e5d43d3881a6494c9450de076bc2c203d"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-calc-like/profile",
+      "version": "1.0.0",
+      "digest": "c853c27d0b19632aef078dc88af7193be3101bc08efebc5d9d67aef6296a9b3f"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/gc26/context-press-drop",
+      "version": "1.0.0",
+      "digest": "79922a9dfe5e4881d7ac881c8472135ccc3cffd0a13b16d677aab6873e718b28",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.c-drop",
+      "nodeKey": {
+        "namespace": "synthetic-calc-like",
+        "nativeId": "Line1.PressDrop"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.c-drop",
+        "n.c-filter",
+        "n.c-in",
+        "n.c-in-raw",
+        "n.c-op",
+        "n.c-out",
+        "n.c-plc"
+      ],
+      "edgeIds": [
+        "e.c-drop-filter",
+        "e.c-drop-op",
+        "e.c-in-raw",
+        "e.c-in-raw-plc",
+        "e.c-op-in",
+        "e.c-op-out",
+        "e.c-out-plc"
+      ],
+      "digest": "00db756fc6a190f66eb69af0466a0a1cc715ac78f2fdf0d30368ec9f2d041488"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "record-mapping",
+      "recordMapping": {
+        "kind": "record-mapping",
+        "id": "syn-calc-record",
+        "version": "1.0.0",
+        "sha256": "7557c34c5b9f3c190915a48c52afb804b62676ec150c9e7c47436558a0a40c38"
+      },
+      "template": {
+        "kind": "mapping-template",
+        "id": "syn-calc-record-kit",
+        "version": "1.0.0",
+        "sha256": "1754c7027aea821333b89362b972c27a3b8954b6faa9b389b514b70be1623f9e"
+      },
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-calc-record-model",
+        "version": "1.0.0",
+        "sha256": "028f2c721d4ef4d04942ef16e20cb3105b8ad1fca6bfadf3df994b320772df29"
+      },
+      "mappingId": "reuse-record-86c0dd229582d71ccab39170-be26759d468a8",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "press-drop"
+        }
+      ],
+      "memberAccounts": [
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-b4509c19b2ecd",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "temp"
+            }
+          ],
+          "class": "common-solution-tag",
+          "commonSources": [
+            "syn-c-temp"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-b7dfc2e801b69",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "gap"
+            }
+          ],
+          "class": "mixed",
+          "commonSources": [
+            "syn-c-press-in"
+          ],
+          "rowFields": [
+            "target"
+          ]
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bac2da24f7c00",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "target"
+            }
+          ],
+          "class": "row",
+          "commonSources": [],
+          "rowFields": [
+            "target"
+          ]
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bd6ea5358d3d6",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "plc-press"
+            }
+          ],
+          "class": "common-other",
+          "commonSources": [
+            "syn-c-plc-press"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-be26759d468a8",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "press-drop"
+            }
+          ],
+          "class": "common-solution-tag",
+          "commonSources": [
+            "syn-c-press-in",
+            "syn-c-press-out"
+          ],
+          "rowFields": []
+        },
+        {
+          "mappingId": "reuse-record-86c0dd229582d71ccab39170-bf93caca65abc",
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "baseline"
+            }
+          ],
+          "class": "common-other",
+          "commonSources": [
+            "syn-c-baseline"
+          ],
+          "rowFields": []
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-c-press-in",
+        "nativeNodeId": "n.c-in"
+      },
+      {
+        "sourceId": "syn-c-press-out",
+        "nativeNodeId": "n.c-out"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-press-in"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [
+          "c.c-in-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.c-in-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-press-in"
+        },
+        "field": "unit",
+        "wireValue": "kPa",
+        "claimsConsidered": [
+          "c.c-in-unit"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.c-in-unit"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-press-out"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc24/decision-out-type",
+            "version": "1.0.0",
+            "digest": "845de7278ea7055a0cdb6a5c39c6e91451d23e734027b2165a841c6f540121f2"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-c-press-out"
+        },
+        "field": "unit",
+        "wireValue": "kPa",
+        "claimsConsidered": [
+          "c.c-out-unit"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.c-out-unit"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/gc24/decision-drop-type",
+            "version": "1.0.0",
+            "digest": "c9b96eba9c1d6393a7013117600901e52040d5644f61ae8a5fe0c0c89f067543"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "kPa",
+        "claimsConsidered": [
+          "c.c-drop-unit"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.c-drop-unit"
+          ]
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.c-drop",
+        "account": "represented-by-graph",
+        "reason": "the subtract is the published value",
+        "graphNodes": [
+          {
+            "graphId": "reuse-record-86c0dd229582d71ccab39170-r1-g1",
+            "nodeId": "drop"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc24/decision-drop-node",
+          "version": "1.0.0",
+          "digest": "d2c22c790448ff5c88eefd28c3e1a1eb0c43954b817b706b7b869518dc8f4720"
+        }
+      },
+      {
+        "nodeId": "n.c-op",
+        "account": "represented-by-graph",
+        "reason": "inlet minus outlet",
+        "graphNodes": [
+          {
+            "graphId": "reuse-record-86c0dd229582d71ccab39170-r1-g1",
+            "nodeId": "drop"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/gc24/decision-op-node",
+          "version": "1.0.0",
+          "digest": "387db4bba4bf5b7c256eec93cd100911f81c137d02c24c7263311ea5dd43d4cf"
+        }
+      },
+      {
+        "nodeId": "n.c-filter",
+        "account": "not-represented",
+        "reason": "the graph has no low-pass filter"
+      },
+      {
+        "nodeId": "n.c-in",
+        "account": "source-input",
+        "reason": "read as Line1.PressIn"
+      },
+      {
+        "nodeId": "n.c-out",
+        "account": "source-input",
+        "reason": "read as Line1.PressOut"
+      },
+      {
+        "nodeId": "n.c-in-raw",
+        "account": "computed-by-product",
+        "reason": "the product scales the raw register"
+      },
+      {
+        "nodeId": "n.c-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "referenced",
+        "field": "selection"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "commonPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "commonPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/gc24/decision-drop-fit",
+        "version": "1.0.0",
+        "digest": "b068768536eec69fea9232a0935466cbbb3a82284cdc370a954b44f72d0d8376"
+      }
+    },
+    "interpretationLoss": "lossy",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "0dcf879ee39e283e8895f4644ea0364fb8fcbed4ea3b297f4fd96d12457a28cb"
+}

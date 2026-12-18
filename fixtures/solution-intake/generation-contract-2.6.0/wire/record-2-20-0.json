@@ -1,0 +1,91 @@
+{
+  "kind": "record-mapping",
+  "schemaVersion": "2.20.0",
+  "id": "syn-calc-record-v220",
+  "version": "1.0.0",
+  "label": "Synthetic calc rows",
+  "equipmentInstanceId": "syn-calc-line1",
+  "templateRef": {
+    "id": "syn-calc-record-kit",
+    "version": "1.0.0",
+    "sha256": "d05fd0741d485ae8595409412884682c6e1a34a172adf7d802e18f68ceab0079"
+  },
+  "semanticDefinitionRef": {
+    "id": "syn-calc-record-model",
+    "version": "1.0.0"
+  },
+  "previousMappingRef": null,
+  "resultSchema": {
+    "id": "syn-calc-rows",
+    "version": "1.0.0",
+    "providerRef": "synthetic-db",
+    "valueKey": "calc-rows",
+    "query": {
+      "language": "none",
+      "text": null
+    },
+    "fields": [
+      {
+        "fieldId": "asset",
+        "name": "asset",
+        "valueType": "String",
+        "unit": {
+          "status": "not-applicable"
+        },
+        "inputStage": "already-engineered",
+        "nullable": false
+      },
+      {
+        "fieldId": "target",
+        "name": "target",
+        "valueType": "Double",
+        "unit": {
+          "status": "known",
+          "code": "kPa"
+        },
+        "inputStage": "raw",
+        "nullable": false
+      }
+    ],
+    "keyFields": [
+      "asset"
+    ],
+    "unknownFields": "reject"
+  },
+  "bindings": [
+    {
+      "slotId": "input-4",
+      "fieldId": "target",
+      "nullPolicy": "reject",
+      "defaultValue": null
+    }
+  ],
+  "output": {
+    "mode": "object",
+    "zeroPolicy": "reject",
+    "manyPolicy": "reject",
+    "maxRows": 1,
+    "order": "canonical-key-utf8"
+  },
+  "selection": {
+    "kind": "all",
+    "key": []
+  },
+  "authoredBy": "synthetic-author",
+  "authoredAt": "2026-12-18T15:00:00Z",
+  "reason": "Synthetic record fixture",
+  "provenance": {
+    "origin": "synthetic",
+    "capturedAt": "2026-12-18T15:00:00Z",
+    "note": "Offline only"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "record-syn-calc-record-v220-1-0-0",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}
