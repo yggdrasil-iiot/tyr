@@ -1,0 +1,83 @@
+{
+  "kind": "record-context",
+  "contractVersion": "2.9.0",
+  "id": "syn-t214.orders-b",
+  "version": "1.0.0",
+  "body": {
+    "fields": [
+      {
+        "name": "orderNo",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "machineId",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "partNo",
+        "type": "String",
+        "nullable": false
+      },
+      {
+        "name": "scrapQty",
+        "type": "Int32",
+        "nullable": false
+      }
+    ],
+    "keyFields": [
+      "orderNo"
+    ],
+    "select": {
+      "by": [
+        "orderNo"
+      ]
+    },
+    "constants": [
+      {
+        "name": "machineIdentity",
+        "role": "identity",
+        "type": "String",
+        "binding": "application"
+      },
+      {
+        "name": "stopCode",
+        "role": "business-rule",
+        "type": "Int32",
+        "value": 0,
+        "binding": "fixed"
+      },
+      {
+        "name": "runCode",
+        "role": "business-rule",
+        "type": "Int32",
+        "value": 1,
+        "binding": "fixed"
+      },
+      {
+        "name": "faultCode",
+        "role": "business-rule",
+        "type": "Int32",
+        "value": 2,
+        "binding": "fixed"
+      }
+    ],
+    "scope": [
+      {
+        "kind": "field-equals",
+        "field": "machineId",
+        "constant": "machineIdentity"
+      },
+      {
+        "kind": "declared",
+        "id": "counter-scope",
+        "statement": "completedCount counts the selected work order"
+      }
+    ],
+    "time": {
+      "maxAgeMs": 1000
+    }
+  },
+  "digest": "9072927e0e6c327340664b1c72e0b86416e97f2a812b961b06257d206d2faec7"
+}

@@ -1,0 +1,2295 @@
+{
+  "about": "Cases for editor 2.14.0 object templates; the pinned parts are in parts/. Expected results are in oracle.json.",
+  "checks": [
+    {
+      "id": "valid-mes-a",
+      "document": "valid/mes-a.json"
+    },
+    {
+      "id": "valid-mes-b",
+      "document": "valid/mes-b.json"
+    },
+    {
+      "id": "other-mes-b-scope-unknown",
+      "document": "others/mes-b-scope-unknown.json"
+    },
+    {
+      "id": "other-mes-b-run-first",
+      "document": "others/mes-b-run-first.json"
+    },
+    {
+      "id": "other-mes-b-other-uri",
+      "document": "others/mes-b-other-uri.json"
+    },
+    {
+      "id": "refused-not-an-object",
+      "document": "refused/not-an-object.json"
+    },
+    {
+      "id": "refused-kind-unknown",
+      "document": "refused/kind-unknown.json"
+    },
+    {
+      "id": "refused-version-unsupported",
+      "document": "refused/version-unsupported.json"
+    },
+    {
+      "id": "refused-non-integer-number",
+      "document": "refused/non-integer-number.json"
+    },
+    {
+      "id": "refused-schema-source-unknown",
+      "document": "refused/schema-source-unknown.json"
+    },
+    {
+      "id": "refused-digest-mismatch",
+      "document": "refused/digest-mismatch.json"
+    },
+    {
+      "id": "refused-pin-digest",
+      "document": "refused/pin-digest.json"
+    },
+    {
+      "id": "refused-pin-missing",
+      "document": "refused/pin-missing.json"
+    },
+    {
+      "id": "refused-part-invalid",
+      "document": "refused/part-invalid.json"
+    },
+    {
+      "id": "refused-slot-duplicate",
+      "document": "refused/slot-duplicate.json"
+    },
+    {
+      "id": "refused-semantic-duplicate",
+      "document": "refused/semantic-duplicate.json"
+    },
+    {
+      "id": "refused-derive-order",
+      "document": "refused/derive-order.json"
+    },
+    {
+      "id": "refused-field-unknown",
+      "document": "refused/field-unknown.json"
+    },
+    {
+      "id": "refused-rule-input-unmapped",
+      "document": "refused/rule-input-unmapped.json"
+    },
+    {
+      "id": "refused-member-type",
+      "document": "refused/member-type.json"
+    },
+    {
+      "id": "refused-minuend-type",
+      "document": "refused/minuend-type.json"
+    },
+    {
+      "id": "refused-condition-input-type",
+      "document": "refused/condition-input-type.json"
+    },
+    {
+      "id": "refused-lifetime-counter",
+      "document": "refused/lifetime-counter.json"
+    },
+    {
+      "id": "refused-declared-unsupported",
+      "document": "refused/declared-unsupported.json"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "normal",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "alarm-wins",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "stopped",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "alarm-missing",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "alarm-bad",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "alarm-wins-run-bad",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "run-bad",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "order-none",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-999"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "order-duplicate",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              },
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-Z",
+                "rejectedCount": 10
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "order-null-field",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": null,
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "other-equipment",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-02"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "counter-scope-unknown",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {}
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "counter-scope-disputed",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "disputed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "rejected-above-completed",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 9,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "rejected-negative",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": -1
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "completed-zero-rejected-zero",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 0,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 0
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "completed-max",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 65535,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "completed-above-uint16",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 65536,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "completed-stale",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-17T23:59:59.900Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "completed-bad-quality",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "uncertain",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "completed-at-age-limit",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.000Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.400Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.400Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.400Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "record-frame-skew",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.200Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "completed-future",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:01.200Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "record-stale",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-17T23:59:59.900Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "frame-skew",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.200Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "frame-skew-unread-slot",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.100Z"
+          },
+          "alarmActive": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "frame-skew-read-slot",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.100Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "frame-edge",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.300Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "meaning-disputed",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "disputed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "meaning-left-out",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "several-failures",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "bad",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-02"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "slot-unknown",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "speed": {
+            "value": 3,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "member-unknown",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed",
+          "cycleTime": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "binding-fixed",
+      "template": "valid/mes-a.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "completedCount": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "running": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmActive": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "workOrderId": "WO-100",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-A",
+                "rejectedCount": 10
+              },
+              {
+                "workOrderId": "WO-101",
+                "equipmentId": "EQ-01",
+                "productCode": "PRODUCT-B",
+                "rejectedCount": 3
+              }
+            ]
+          },
+          "key": {
+            "workOrderId": "WO-100"
+          },
+          "bindings": {
+            "equipmentIdentity": "EQ-01",
+            "runCode": 1
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "other-product-normal",
+      "template": "valid/mes-b.json",
+      "case": {
+        "evaluatedAt": "2026-12-18T00:00:01.000Z",
+        "slots": {
+          "doneQty": {
+            "value": 1000,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "runBit": {
+            "value": true,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          },
+          "alarmBit": {
+            "value": false,
+            "quality": "good",
+            "observedAt": "2026-12-18T00:00:00.800Z"
+          }
+        },
+        "record": {
+          "result": {
+            "capturedAt": "2026-12-18T00:00:00.800Z",
+            "quality": "good",
+            "rows": [
+              {
+                "orderNo": "WO-100",
+                "machineId": "EQ-01",
+                "partNo": "PRODUCT-A",
+                "scrapQty": 10
+              }
+            ]
+          },
+          "key": {
+            "orderNo": "WO-100"
+          },
+          "bindings": {
+            "machineIdentity": "EQ-01"
+          },
+          "declarations": {
+            "counter-scope": "confirmed"
+          }
+        },
+        "meaning": {
+          "equipmentId": "confirmed",
+          "workOrderId": "confirmed",
+          "productCode": "confirmed",
+          "goodCount": "confirmed",
+          "operationState": "confirmed"
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "other-product",
+      "a": "valid/mes-a.json",
+      "b": "valid/mes-b.json",
+      "rename": {
+        "equipmentIdentity": "machineIdentity",
+        "workOrderId": "orderNo",
+        "productCode": "partNo",
+        "rejectedCount": "scrapQty",
+        "completedCount": "doneQty",
+        "running": "runBit",
+        "alarmActive": "alarmBit",
+        "opState": "state",
+        "equipmentId": "machineId",
+        "in-alarm": "n-alarm",
+        "in-running": "n-run",
+        "c-fault": "k-fault",
+        "c-run": "k-run",
+        "c-stop": "k-stop"
+      }
+    },
+    {
+      "id": "counter-scope-unknown",
+      "a": "valid/mes-a.json",
+      "b": "others/mes-b-scope-unknown.json",
+      "rename": {
+        "equipmentIdentity": "machineIdentity",
+        "workOrderId": "orderNo",
+        "productCode": "partNo",
+        "rejectedCount": "scrapQty",
+        "completedCount": "doneQty",
+        "running": "runBit",
+        "alarmActive": "alarmBit",
+        "opState": "state",
+        "equipmentId": "machineId",
+        "in-alarm": "n-alarm",
+        "in-running": "n-run",
+        "c-fault": "k-fault",
+        "c-run": "k-run",
+        "c-stop": "k-stop"
+      }
+    },
+    {
+      "id": "run-before-alarm",
+      "a": "valid/mes-a.json",
+      "b": "others/mes-b-run-first.json",
+      "rename": {
+        "equipmentIdentity": "machineIdentity",
+        "workOrderId": "orderNo",
+        "productCode": "partNo",
+        "rejectedCount": "scrapQty",
+        "completedCount": "doneQty",
+        "running": "runBit",
+        "alarmActive": "alarmBit",
+        "opState": "state",
+        "equipmentId": "machineId",
+        "in-alarm": "n-alarm",
+        "in-running": "n-run",
+        "c-fault": "k-fault",
+        "c-run": "k-run",
+        "c-stop": "k-stop"
+      }
+    },
+    {
+      "id": "other-semantic-ids",
+      "a": "valid/mes-a.json",
+      "b": "others/mes-b-other-uri.json",
+      "rename": {
+        "equipmentIdentity": "machineIdentity",
+        "workOrderId": "orderNo",
+        "productCode": "partNo",
+        "rejectedCount": "scrapQty",
+        "completedCount": "doneQty",
+        "running": "runBit",
+        "alarmActive": "alarmBit",
+        "opState": "state",
+        "equipmentId": "machineId",
+        "in-alarm": "n-alarm",
+        "in-running": "n-run",
+        "c-fault": "k-fault",
+        "c-run": "k-run",
+        "c-stop": "k-stop"
+      }
+    },
+    {
+      "id": "no-rename",
+      "a": "valid/mes-a.json",
+      "b": "valid/mes-b.json",
+      "rename": {}
+    },
+    {
+      "id": "itself",
+      "a": "valid/mes-a.json",
+      "b": "valid/mes-a.json",
+      "rename": {}
+    }
+  ]
+}

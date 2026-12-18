@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tyr:editor:2.14.0:object-template.schema.json",
+  "title": "ObjectTemplate 2.14.0: one object made from typed PLC slots, one pinned record context (2.9.0) and pinned condition rules (2.8.0), with a derivation per member and facts that each name one of four sources. A Tyr-written template tested on synthetic virtual inputs only; it is not a wire document, nothing adopts or submits it, and there is no database connection.",
+  "type": "object",
+  "required": [
+    "kind",
+    "contractVersion",
+    "id",
+    "version",
+    "body",
+    "digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "object-template"
+    },
+    "contractVersion": {
+      "const": "2.14.0"
+    },
+    "id": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+    },
+    "version": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "object",
+        "members",
+        "slots",
+        "record",
+        "conditions",
+        "derive",
+        "frame",
+        "facts",
+        "unsupported"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "object": {
+          "type": "object",
+          "required": [
+            "name",
+            "basis"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/name"
+            },
+            "basis": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "unit",
+              "semanticId",
+              "meaning"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "type": {
+                "enum": [
+                  "String",
+                  "Int32",
+                  "Double",
+                  "Boolean"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "semanticId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9+.-]*:[^\\s]{1,200}$"
+              },
+              "meaning": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "slots": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "role",
+              "scope"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "type": {
+                "enum": [
+                  "Boolean",
+                  "UInt16",
+                  "Int32",
+                  "Double"
+                ]
+              },
+              "role": {
+                "$ref": "#/$defs/text"
+              },
+              "scope": {
+                "enum": [
+                  "work-order",
+                  "lifetime",
+                  "instant",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        "record": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "context"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "context": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "contractVersion",
+                    "id",
+                    "version",
+                    "digest"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "record-context"
+                    },
+                    "contractVersion": {
+                      "const": "2.9.0"
+                    },
+                    "id": {
+                      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+                    },
+                    "version": {
+                      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+                    },
+                    "digest": {
+                      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "rule",
+              "inputs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "rule": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "contractVersion",
+                  "id",
+                  "version",
+                  "digest"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "condition-rule"
+                  },
+                  "contractVersion": {
+                    "const": "2.8.0"
+                  },
+                  "id": {
+                    "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/id"
+                  },
+                  "version": {
+                    "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/version"
+                  },
+                  "digest": {
+                    "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+                  }
+                }
+              },
+              "inputs": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 16,
+                "propertyNames": {
+                  "$ref": "#/$defs/name"
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/name"
+                }
+              }
+            }
+          }
+        },
+        "derive": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/derive"
+          }
+        },
+        "frame": {
+          "type": "object",
+          "required": [
+            "maxSkewMs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "maxSkewMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400000
+            }
+          }
+        },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "statement",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/name"
+              },
+              "statement": {
+                "$ref": "#/$defs/text"
+              },
+              "source": {
+                "enum": [
+                  "mimir-fact",
+                  "reviewer-declaration",
+                  "synthetic",
+                  "product-unverified"
+                ]
+              }
+            }
+          }
+        },
+        "unsupported": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "feature",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "feature": {
+                "enum": [
+                  "previous-value",
+                  "counter-baseline",
+                  "counter-reset",
+                  "dynamic-key",
+                  "cross-field-compare",
+                  "product-script"
+                ]
+              },
+              "reason": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    },
+    "digest": {
+      "$ref": "urn:tyr:editor:2.3.0:common.schema.json#/$defs/sha256"
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "derive": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "member",
+            "from",
+            "constant"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "member": {
+              "$ref": "#/$defs/name"
+            },
+            "from": {
+              "const": "constant"
+            },
+            "constant": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "member",
+            "from",
+            "field"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "member": {
+              "$ref": "#/$defs/name"
+            },
+            "from": {
+              "const": "record-field"
+            },
+            "field": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "member",
+            "from",
+            "minuend",
+            "subtrahend",
+            "cast",
+            "rounding"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "member": {
+              "$ref": "#/$defs/name"
+            },
+            "from": {
+              "const": "difference"
+            },
+            "minuend": {
+              "type": "object",
+              "required": [
+                "slot"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "slot": {
+                  "$ref": "#/$defs/name"
+                }
+              }
+            },
+            "subtrahend": {
+              "type": "object",
+              "required": [
+                "field"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "$ref": "#/$defs/name"
+                }
+              }
+            },
+            "cast": {
+              "const": "Int32"
+            },
+            "rounding": {
+              "const": "exact"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "member",
+            "from",
+            "condition"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "member": {
+              "$ref": "#/$defs/name"
+            },
+            "from": {
+              "const": "condition"
+            },
+            "condition": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

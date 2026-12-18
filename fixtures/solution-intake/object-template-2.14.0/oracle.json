@@ -1,0 +1,431 @@
+{
+  "about": "Expected results for editor 2.14.0 object templates, written by a separate reviewer from RULES.md, cases.json, the schemas and the fixture documents without reading the implementation. See ORACLE-NOTES.md.",
+  "checks": {
+    "valid-mes-a": {
+      "ok": true,
+      "members": [
+        "equipmentId",
+        "workOrderId",
+        "productCode",
+        "goodCount",
+        "operationState"
+      ],
+      "sources": {
+        "mimir-fact": 1,
+        "reviewer-declaration": 2,
+        "synthetic": 2,
+        "product-unverified": 1
+      }
+    },
+    "valid-mes-b": {
+      "ok": true,
+      "members": [
+        "equipmentId",
+        "workOrderId",
+        "productCode",
+        "goodCount",
+        "operationState"
+      ],
+      "sources": {
+        "mimir-fact": 1,
+        "reviewer-declaration": 2,
+        "synthetic": 2,
+        "product-unverified": 1
+      }
+    },
+    "other-mes-b-scope-unknown": {
+      "ok": true,
+      "members": [
+        "equipmentId",
+        "workOrderId",
+        "productCode",
+        "goodCount",
+        "operationState"
+      ],
+      "sources": {
+        "mimir-fact": 1,
+        "reviewer-declaration": 2,
+        "synthetic": 2,
+        "product-unverified": 1
+      }
+    },
+    "other-mes-b-run-first": {
+      "ok": true,
+      "members": [
+        "equipmentId",
+        "workOrderId",
+        "productCode",
+        "goodCount",
+        "operationState"
+      ],
+      "sources": {
+        "mimir-fact": 1,
+        "reviewer-declaration": 2,
+        "synthetic": 2,
+        "product-unverified": 1
+      }
+    },
+    "other-mes-b-other-uri": {
+      "ok": true,
+      "members": [
+        "equipmentId",
+        "workOrderId",
+        "productCode",
+        "goodCount",
+        "operationState"
+      ],
+      "sources": {
+        "mimir-fact": 1,
+        "reviewer-declaration": 2,
+        "synthetic": 2,
+        "product-unverified": 1
+      }
+    },
+    "refused-not-an-object": {
+      "code": "contract.not-an-object"
+    },
+    "refused-kind-unknown": {
+      "code": "contract.kind-unknown"
+    },
+    "refused-version-unsupported": {
+      "code": "contract.version-unsupported"
+    },
+    "refused-non-integer-number": {
+      "code": "jcs.non-integer-number"
+    },
+    "refused-schema-source-unknown": {
+      "code": "contract.schema"
+    },
+    "refused-digest-mismatch": {
+      "code": "digest.mismatch"
+    },
+    "refused-pin-digest": {
+      "code": "template.pin-mismatch"
+    },
+    "refused-pin-missing": {
+      "code": "template.pin-mismatch"
+    },
+    "refused-part-invalid": {
+      "code": "digest.mismatch"
+    },
+    "refused-slot-duplicate": {
+      "code": "template.name-duplicate"
+    },
+    "refused-semantic-duplicate": {
+      "code": "template.name-duplicate"
+    },
+    "refused-derive-order": {
+      "code": "template.derive-mismatch"
+    },
+    "refused-field-unknown": {
+      "code": "template.reference-unknown"
+    },
+    "refused-rule-input-unmapped": {
+      "code": "template.reference-unknown"
+    },
+    "refused-member-type": {
+      "code": "template.type-mismatch"
+    },
+    "refused-minuend-type": {
+      "code": "template.type-mismatch"
+    },
+    "refused-condition-input-type": {
+      "code": "template.type-mismatch"
+    },
+    "refused-lifetime-counter": {
+      "code": "template.stateful-unsupported"
+    },
+    "refused-declared-unsupported": {
+      "code": "template.stateful-unsupported"
+    }
+  },
+  "evaluations": {
+    "normal": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 1
+      },
+      "reasons": []
+    },
+    "alarm-wins": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 2
+      },
+      "reasons": []
+    },
+    "stopped": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 0
+      },
+      "reasons": []
+    },
+    "alarm-missing": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "condition:opState:input-missing:alarmActive"
+      ]
+    },
+    "alarm-bad": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "condition:opState:input-bad:alarmActive"
+      ]
+    },
+    "alarm-wins-run-bad": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 2
+      },
+      "reasons": []
+    },
+    "run-bad": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "condition:opState:input-bad:running"
+      ]
+    },
+    "order-none": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "record:select-none"
+      ]
+    },
+    "order-duplicate": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "record:key-duplicate:2"
+      ]
+    },
+    "order-null-field": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "record:row-null:0:productCode"
+      ]
+    },
+    "other-equipment": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "record:scope-mismatch:equipmentId"
+      ]
+    },
+    "counter-scope-unknown": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "record:scope-unconfirmed:counter-scope"
+      ]
+    },
+    "counter-scope-disputed": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "record:scope-disputed:counter-scope"
+      ]
+    },
+    "rejected-above-completed": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "count-range:goodCount"
+      ]
+    },
+    "rejected-negative": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "count-range:goodCount"
+      ]
+    },
+    "completed-zero-rejected-zero": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 0,
+        "operationState": 1
+      },
+      "reasons": []
+    },
+    "completed-max": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 65525,
+        "operationState": 1
+      },
+      "reasons": []
+    },
+    "completed-above-uint16": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "slot-type:completedCount"
+      ]
+    },
+    "completed-stale": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "slot-stale:completedCount"
+      ]
+    },
+    "completed-future": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "slot-future:completedCount"
+      ]
+    },
+    "record-stale": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "record:result-stale"
+      ]
+    },
+    "frame-skew": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "frame-skew-exceeded"
+      ]
+    },
+    "frame-skew-unread-slot": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 2
+      },
+      "reasons": []
+    },
+    "frame-skew-read-slot": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "condition:opState:skew-exceeded",
+        "frame-skew-exceeded"
+      ]
+    },
+    "frame-edge": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 1
+      },
+      "reasons": []
+    },
+    "meaning-disputed": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "meaning-disputed:goodCount"
+      ]
+    },
+    "meaning-left-out": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "meaning-unconfirmed:productCode"
+      ]
+    },
+    "several-failures": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "condition:opState:input-bad:alarmActive",
+        "record:scope-mismatch:equipmentId",
+        "slot-missing:completedCount"
+      ]
+    },
+    "slot-unknown": {
+      "status": "refused",
+      "code": "case.slot-unknown"
+    },
+    "member-unknown": {
+      "status": "refused",
+      "code": "case.member-unknown"
+    },
+    "binding-fixed": {
+      "status": "refused",
+      "code": "case.binding-fixed"
+    },
+    "other-product-normal": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 1
+      },
+      "reasons": []
+    },
+    "completed-bad-quality": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "slot-quality:completedCount"
+      ]
+    },
+    "completed-at-age-limit": {
+      "status": "value",
+      "object": {
+        "equipmentId": "EQ-01",
+        "workOrderId": "WO-100",
+        "productCode": "PRODUCT-A",
+        "goodCount": 990,
+        "operationState": 1
+      },
+      "reasons": []
+    },
+    "record-frame-skew": {
+      "status": "blocked",
+      "object": null,
+      "reasons": [
+        "frame-skew-exceeded"
+      ]
+    }
+  },
+  "comparisons": {
+    "other-product": "same",
+    "counter-scope-unknown": "different-meaning",
+    "run-before-alarm": "different",
+    "other-semantic-ids": "different-meaning",
+    "no-rename": "different",
+    "itself": "same"
+  }
+}
