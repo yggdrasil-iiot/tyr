@@ -1,0 +1,70 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g27-k-speed",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.7.0",
+      "id": "synthetic/gc27/contract-k-speed",
+      "version": "1.0.0",
+      "digest": "9eedb69d39e63bf44f25400bc527e81417f1de8126551950de97f4ba87df8773"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-k-speed": {
+            "value": {
+              "typedValue": "1450"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "1450",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "rpm"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "1450",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "rpm"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 1,
+      "matched": 1,
+      "mismatched": 0,
+      "valueOutcomes": 1,
+      "blockedOutcomes": 0
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "b1c3dcea9acbecc7deda188cb316440b126a29e3821b37dce91be6eb3d1f7aeb"
+}

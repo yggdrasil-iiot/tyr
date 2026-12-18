@@ -1,0 +1,70 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g27-p-temp",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.7.0",
+      "id": "synthetic/gc27/contract-p-temp",
+      "version": "1.0.0",
+      "digest": "d426ddee67cc382388599b2d5666a166010468f9418d0446c8243446fe3a9c74"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-p-temp": {
+            "value": {
+              "typedValue": "21.5"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "21.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "21.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 1,
+      "matched": 1,
+      "mismatched": 0,
+      "valueOutcomes": 1,
+      "blockedOutcomes": 0
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "893e776a3b05f7f9cfb75aa56582fe439ccb443061118a3d2b16fd843357f195"
+}

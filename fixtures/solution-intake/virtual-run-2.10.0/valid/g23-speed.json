@@ -1,0 +1,110 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g23-speed",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.3.0",
+      "id": "synthetic/gc23/contract-speed",
+      "version": "1.0.0",
+      "digest": "57c65638f64f89e4b35c4e10cbfb8930d283b2e07e14f7501ee92e06742963a9"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": null,
+        "samples": {
+          "syn-l1-speed": {
+            "typedValue": "1450.5"
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "1450.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "rpm"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "1450.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "rpm"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "negative",
+        "evaluation": null,
+        "samples": {
+          "syn-l1-speed": {
+            "typedValue": "-1"
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "-1",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "rpm"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "-1",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "rpm"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "text-value",
+        "evaluation": null,
+        "samples": {
+          "syn-l1-speed": {
+            "typedValue": "fast"
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "mapping.input-invalid",
+            "sample.numeric"
+          ]
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 3,
+      "matched": 3,
+      "mismatched": 0,
+      "valueOutcomes": 2,
+      "blockedOutcomes": 1
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "69d0003040fe764d412d8cf2a7853df1ba7a2a864f9fcdad83cf57a685953878"
+}

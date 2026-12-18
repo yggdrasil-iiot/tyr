@@ -1,0 +1,75 @@
+{
+  "about": "Refused virtual runs, the run each was made from, and the code of its single violation.",
+  "checks": [
+    {
+      "document": "refused/actual-tampered.json",
+      "run": "g23-temp",
+      "code": "run.actual-mismatch"
+    },
+    {
+      "document": "refused/case-duplicate.json",
+      "run": "g23-temp",
+      "code": "run.case-duplicate"
+    },
+    {
+      "document": "refused/contract-other.json",
+      "run": "g23-temp",
+      "code": "run.contract-mismatch"
+    },
+    {
+      "document": "refused/digest-mismatch.json",
+      "run": "g23-temp",
+      "code": "digest.mismatch"
+    },
+    {
+      "document": "refused/kind-unknown.json",
+      "run": "g23-temp",
+      "code": "contract.kind-unknown"
+    },
+    {
+      "document": "refused/non-integer-number.json",
+      "run": "g23-temp",
+      "code": "jcs.non-integer-number"
+    },
+    {
+      "document": "refused/not-covered-trimmed.json",
+      "run": "g23-temp",
+      "code": "contract.schema"
+    },
+    {
+      "document": "refused/record-mapping-run.json",
+      "run": "g23-temp",
+      "code": "contract.schema"
+    },
+    {
+      "document": "refused/samples-changed.json",
+      "run": "g23-temp",
+      "code": "run.actual-mismatch"
+    },
+    {
+      "document": "refused/status-tampered.json",
+      "run": "g23-temp",
+      "code": "run.status-mismatch"
+    },
+    {
+      "document": "refused/summary-tampered.json",
+      "run": "g23-temp",
+      "code": "run.summary-mismatch"
+    },
+    {
+      "document": "refused/verdict-tampered.json",
+      "run": "g23-temp",
+      "code": "run.verdict-mismatch"
+    },
+    {
+      "document": "refused/version-unsupported.json",
+      "run": "g23-temp",
+      "code": "contract.version-unsupported"
+    },
+    {
+      "document": "refused/not-an-object.json",
+      "run": "g23-temp",
+      "code": "contract.not-an-object"
+    }
+  ]
+}

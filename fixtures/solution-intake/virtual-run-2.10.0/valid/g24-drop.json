@@ -1,0 +1,238 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g24-drop",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.4.0",
+      "id": "synthetic/gc24/contract-drop",
+      "version": "1.0.0",
+      "digest": "8de7deafdefe07bf2d2ba6391033a555eeb6861aade29fc6e599d234add3c36e"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "normal",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-press-in": {
+            "value": {
+              "typedValue": "350.0"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-c-press-out": {
+            "value": {
+              "typedValue": "320.5"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "29.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "29.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "equal",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-press-in": {
+            "value": {
+              "typedValue": "101.3"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-c-press-out": {
+            "value": {
+              "typedValue": "101.3"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "0",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "0",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "quality": "uncertain"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "reversed",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-press-in": {
+            "value": {
+              "typedValue": "300"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-c-press-out": {
+            "value": {
+              "typedValue": "320.5"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "value",
+          "value": "-20.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          }
+        },
+        "actual": {
+          "outcome": "value",
+          "value": "-20.5",
+          "type": "Double",
+          "unit": {
+            "status": "known",
+            "code": "kPa"
+          },
+          "quality": "good"
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "skew",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-press-in": {
+            "value": {
+              "typedValue": "350.0"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          },
+          "syn-c-press-out": {
+            "value": {
+              "typedValue": "320.5"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.700Z",
+            "serverTimestamp": "2026-12-18T00:00:00.700Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "time.skew-exceeded"
+          ]
+        },
+        "verdict": "match"
+      },
+      {
+        "caseId": "one-missing",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-c-press-in": {
+            "value": {
+              "typedValue": "350.0"
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "sample.missing"
+          ]
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 5,
+      "matched": 5,
+      "mismatched": 0,
+      "valueOutcomes": 3,
+      "blockedOutcomes": 2
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "90d0252b91fe5dd774394bbe7851fe265af7e749630a832248461f6af5fbf6d7"
+}

@@ -1,0 +1,638 @@
+{
+  "about": "Cases (inputs only) for editor 2.10.0 virtual runs; expected results are in oracle.json.",
+  "runs": [
+    {
+      "run": "g23-temp",
+      "contract": "generation-contract-2.3.0/valid/temp.json",
+      "cases": [
+        {
+          "caseId": "normal",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-temp": {
+              "value": {
+                "typedValue": "21.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "negative",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-temp": {
+              "value": {
+                "typedValue": "-3.25"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "out-of-range",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-temp": {
+              "value": {
+                "typedValue": "1234"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "bad-quality",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-temp": {
+              "value": {
+                "typedValue": "21.5"
+              },
+              "quality": "bad",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "stale",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-temp": {
+              "value": {
+                "typedValue": "21.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-17T23:59:55.000Z",
+              "serverTimestamp": "2026-12-17T23:59:55.000Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "boolean-value",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-temp": {
+              "value": {
+                "typedValue": true
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g23-speed",
+      "contract": "generation-contract-2.3.0/valid/speed.json",
+      "cases": [
+        {
+          "caseId": "normal",
+          "evaluation": null,
+          "samples": {
+            "syn-l1-speed": {
+              "typedValue": "1450.5"
+            }
+          }
+        },
+        {
+          "caseId": "negative",
+          "evaluation": null,
+          "samples": {
+            "syn-l1-speed": {
+              "typedValue": "-1"
+            }
+          }
+        },
+        {
+          "caseId": "text-value",
+          "evaluation": null,
+          "samples": {
+            "syn-l1-speed": {
+              "typedValue": "fast"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g23-mode",
+      "contract": "generation-contract-2.3.0/valid/mode.json",
+      "cases": [
+        {
+          "caseId": "zero",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-mode": {
+              "value": {
+                "typedValue": 0
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "two",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-mode": {
+              "value": {
+                "typedValue": 2
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "large",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-mode": {
+              "value": {
+                "typedValue": 1234
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "minus-one",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-l1-mode": {
+              "value": {
+                "typedValue": -1
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g24-drop",
+      "contract": "generation-contract-2.4.0/valid/drop.json",
+      "cases": [
+        {
+          "caseId": "normal",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-press-in": {
+              "value": {
+                "typedValue": "350.0"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            },
+            "syn-c-press-out": {
+              "value": {
+                "typedValue": "320.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "equal",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-press-in": {
+              "value": {
+                "typedValue": "101.3"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            },
+            "syn-c-press-out": {
+              "value": {
+                "typedValue": "101.3"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "reversed",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-press-in": {
+              "value": {
+                "typedValue": "300"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            },
+            "syn-c-press-out": {
+              "value": {
+                "typedValue": "320.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "skew",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-press-in": {
+              "value": {
+                "typedValue": "350.0"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            },
+            "syn-c-press-out": {
+              "value": {
+                "typedValue": "320.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.700Z",
+              "serverTimestamp": "2026-12-18T00:00:00.700Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "one-missing",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-press-in": {
+              "value": {
+                "typedValue": "350.0"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g24-temp",
+      "contract": "generation-contract-2.4.0/valid/temp.json",
+      "cases": [
+        {
+          "caseId": "raw-215",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-temp-raw": {
+              "value": {
+                "typedValue": 215
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "raw-zero",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-temp-raw": {
+              "value": {
+                "typedValue": 0
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g25-temp",
+      "contract": "generation-contract-2.5.0/valid/temp.json",
+      "cases": [
+        {
+          "caseId": "normal",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-temp": {
+              "value": {
+                "typedValue": "21.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "uncertain",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-temp": {
+              "value": {
+                "typedValue": "21.5"
+              },
+              "quality": "uncertain",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g25-drop",
+      "contract": "generation-contract-2.5.0/valid/drop.json",
+      "cases": [
+        {
+          "caseId": "normal",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-press-in": {
+              "value": {
+                "typedValue": "350.0"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            },
+            "syn-c-press-out": {
+              "value": {
+                "typedValue": "320.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "bad-in",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-c-press-in": {
+              "value": {
+                "typedValue": "350.0"
+              },
+              "quality": "bad",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            },
+            "syn-c-press-out": {
+              "value": {
+                "typedValue": "320.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g27-p-temp",
+      "contract": "generation-contract-2.7.0/valid/p-temp.json",
+      "cases": [
+        {
+          "caseId": "normal",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-p-temp": {
+              "value": {
+                "typedValue": "21.5"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g27-y-count",
+      "contract": "generation-contract-2.7.0/valid/y-count.json",
+      "cases": [
+        {
+          "caseId": "count",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-y-count-raw": {
+              "value": {
+                "typedValue": 1234
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "int32-max",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-y-count-raw": {
+              "value": {
+                "typedValue": 2147483647
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        },
+        {
+          "caseId": "negative",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-y-count-raw": {
+              "value": {
+                "typedValue": -5
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g27-k-speed",
+      "contract": "generation-contract-2.7.0/valid/k-speed.json",
+      "cases": [
+        {
+          "caseId": "normal",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-k-speed": {
+              "value": {
+                "typedValue": "1450"
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "g27-x-temp-int",
+      "contract": "generation-contract-2.7.0/valid/x-temp-int.json",
+      "cases": [
+        {
+          "caseId": "raw-215",
+          "evaluation": {
+            "at": "2026-12-18T00:00:01.000Z",
+            "triggerSequence": null
+          },
+          "samples": {
+            "syn-x-temp-raw": {
+              "value": {
+                "typedValue": 215
+              },
+              "quality": "good",
+              "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+              "serverTimestamp": "2026-12-18T00:00:00.500Z",
+              "sequence": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "kind": "virtual-run",
+  "contractVersion": "2.10.0",
+  "id": "syn-v210.g27-x-temp-int",
+  "version": "1.0.0",
+  "body": {
+    "contract": {
+      "kind": "generation-contract",
+      "contractVersion": "2.7.0",
+      "id": "synthetic/gc27/contract-x-temp-int",
+      "version": "1.0.0",
+      "digest": "3a2d3b98657d5a9de87b7bfb3bc6cac2ce925bfd79d13c61718ccbee4210eed8"
+    },
+    "engine": "preview",
+    "cases": [
+      {
+        "caseId": "raw-215",
+        "evaluation": {
+          "at": "2026-12-18T00:00:01.000Z",
+          "triggerSequence": null
+        },
+        "samples": {
+          "syn-x-temp-raw": {
+            "value": {
+              "typedValue": 215
+            },
+            "quality": "good",
+            "sourceTimestamp": "2026-12-18T00:00:00.500Z",
+            "serverTimestamp": "2026-12-18T00:00:00.500Z",
+            "sequence": null
+          }
+        },
+        "expected": {
+          "outcome": "blocked"
+        },
+        "actual": {
+          "outcome": "blocked",
+          "codes": [
+            "graph.input-invalid",
+            "graph.output-unit",
+            "mapping.input-invalid"
+          ]
+        },
+        "verdict": "match"
+      }
+    ],
+    "summary": {
+      "cases": 1,
+      "matched": 1,
+      "mismatched": 0,
+      "valueOutcomes": 0,
+      "blockedOutcomes": 1
+    },
+    "status": "passed-in-scope",
+    "notCovered": [
+      "inputs-outside-cases",
+      "product-behaviour",
+      "vendor-scale-text"
+    ]
+  },
+  "digest": "54ab5b017a249217fbaf20dfcc92a2e0c82e0e5e696f95fc50c29e506f02f718"
+}
