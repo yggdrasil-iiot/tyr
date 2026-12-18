@@ -98,6 +98,13 @@ class World:
 class Interrupted(Exception): pass
 
 
+def damage(store, role):
+    """One byte added to a stored evidence body; its stored SHA-256 stays."""
+    with store.connect() as c:
+        body, = c.execute(f"SELECT body FROM {ia.EVIDENCE} WHERE role=?", (role,)).fetchone()
+        c.execute(f"UPDATE {ia.EVIDENCE} SET body=? WHERE role=?", (bytes(body) + b" ", role))
+
+
 class Adoption(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.store = fresh_store(self.tmp.name)
@@ -194,6 +201,16 @@ class Adoption(unittest.TestCase):
         self.assertEqual(ia.adopt(self.store, request(), server.Conflict), r); self.assertEqual(path.read_bytes(), first)
         self.assertEqual(r["receiptSha256"], sha(first)); self.assertEqual(self.store.read()["revision"], 3)
 
+    def test_damaged_evidence_is_reported_not_dropped(self):
+        ia.adopt(self.store, request(), server.Conflict); path = ia.receipt_path(self.store, "d0-line1-counter"); path.unlink()
+        damage(self.store, "oracle-result")
+        with self.store.connect() as c: row = ia.stored(c)["d0-line1-counter"]
+        self.assertEqual((row["damaged"], len(row["files"]), "oracle-result" in row["files"]), (["oracle-result"], 13, False))
+        with self.assertRaises(ia.Refused) as e: ia.adopt(self.store, request(), server.Conflict)
+        self.assertEqual(e.exception.code, "adoption.evidence-damaged"); self.assertIn("oracle-result", str(e.exception))
+        self.assertFalse(path.exists())  # no receipt that leaves the damaged evidence out
+        self.assertEqual(self.store.read()["revision"], 3)
+
     def test_records_are_immutable_and_only_an_adoption_adds_one(self):
         ia.adopt(self.store, request(), server.Conflict); snap = self.store.read()
         dropped = copy.deepcopy(snap["workspace"]); del dropped[ia.SECTION]
@@ -259,6 +276,11 @@ class ForcedManifest(unittest.TestCase):
     def test_missing_evidence_rows_refuse_the_export(self):
         with self.store.connect() as c: c.execute(f"DELETE FROM {ia.EVIDENCE} WHERE role='oracle-result'")
         with self.assertRaisesRegex(ValueError, "evidence missing or stale"): self.export()
+        self.assertEqual(self.submissions(), (0, []))
+
+    def test_damaged_evidence_rows_refuse_the_export_by_name(self):
+        damage(self.store, "decision-1")
+        with self.assertRaisesRegex(ValueError, "evidence damaged: the stored bytes of decision-1 no longer match"): self.export()
         self.assertEqual(self.submissions(), (0, []))
 
     def test_an_adopted_document_changed_after_adoption_is_refused(self):
