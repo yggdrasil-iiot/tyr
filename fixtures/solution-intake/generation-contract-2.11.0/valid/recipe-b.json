@@ -1,0 +1,241 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.11.0",
+  "id": "synthetic/g211/contract-recipe-b",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-structure-raw/snapshot",
+      "version": "1.0.0",
+      "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-structure-raw/bundle",
+      "version": "1.0.0",
+      "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-structure-raw/profile",
+      "version": "1.0.0",
+      "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/g211/context-b",
+      "version": "1.0.0",
+      "digest": "be75059278493a72ceab4c9350e8662e46c77225b4b9f6bb501d5a20d09d80bf",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.r-obj-b",
+      "nodeKey": {
+        "namespace": "synthetic-structure-raw",
+        "nativeId": "Press2.Recipe.B"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.r-obj-b",
+        "n.r-plc"
+      ],
+      "edgeIds": [
+        "e.r-obj-b-plc"
+      ],
+      "digest": "11873c417bb7f588b60ccef7b95cf8ff2334947b529db37688b8069aa7305ef0"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "source",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-g211-b",
+          "version": "1.0.0",
+          "sha256": "72219818a43f7c2dc401d25d12c945e75e07fdbd5cd93fc879ded027d0372d20"
+        }
+      ],
+      "graphs": [],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-g211-press",
+        "version": "1.0.0",
+        "sha256": "685a23d4fdbc73881351bbae9e0bf7f7e03424f5d5fde7aabee4eb04b9e23439"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-g211-press2",
+        "version": "1.0.0",
+        "sha256": "b4e4e485a9a0d3372daad71ff5ce936b86d96116f34530cda87a8554fa8507c1"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-g211-mapping",
+        "version": "1.0.0",
+        "sha256": "aae90b2294cb575b803efbeac64042acde50f21321b019622fa4c1803c4fa6f1"
+      },
+      "mappingId": "b",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "recipe"
+        },
+        {
+          "kind": "member",
+          "memberId": "b"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-g211-b",
+        "nativeNodeId": "n.r-obj-b",
+        "addressDecisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/g211/decision-b-address",
+          "version": "1.0.0",
+          "digest": "b3a66a9171e0b5d2bc9f17d2021610ccbadab457abf224f5ee125024cb3cefa6"
+        }
+      }
+    ],
+    "structure": {
+      "words": [],
+      "arrayElements": []
+    },
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g211-b"
+        },
+        "field": "valueType",
+        "wireValue": "Int16",
+        "claimsConsidered": [
+          "c.r-obj-b-type"
+        ],
+        "basis": {
+          "claimIds": [
+            "c.r-obj-b-type"
+          ]
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-g211-b"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g211/decision-b-facts",
+            "version": "1.0.0",
+            "digest": "1ea269caae28dab3b007db9393cd31991e33948268c4b509cc54fde00b256ef4"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Double",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g211/decision-b-facts",
+            "version": "1.0.0",
+            "digest": "1ea269caae28dab3b007db9393cd31991e33948268c4b509cc54fde00b256ef4"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/g211/decision-b-facts",
+            "version": "1.0.0",
+            "digest": "1ea269caae28dab3b007db9393cd31991e33948268c4b509cc54fde00b256ef4"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.r-obj-b",
+        "account": "source-input",
+        "reason": "read as Press2.Recipe.B"
+      },
+      {
+        "nodeId": "n.r-plc",
+        "account": "computed-by-product",
+        "reason": "the product reads the PLC"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.r-obj-b-address",
+        "role": "address",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.r-obj-b-type",
+        "role": "dataType",
+        "reason": "as stated"
+      },
+      {
+        "claimId": "c.r-plc-address",
+        "role": "address",
+        "reason": "as stated"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/g211/decision-b-fit",
+        "version": "1.0.0",
+        "digest": "cdef4155f0d33c1ec6eaacce75fdda3aee8d46b7ba2a48a69c5b9ac3fc1a8129"
+      }
+    },
+    "interpretationLoss": "none",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "d62ac2c7f42e62c0d277d3a639a02bf28274ac65ad069c6eb4f6c260c59ab763"
+}
