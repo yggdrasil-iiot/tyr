@@ -1,0 +1,109 @@
+{
+  "kind": "mapping-set",
+  "schemaVersion": "2.12.0",
+  "id": "syn-cmp27-b-oven1",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-cmp27-oven1",
+  "targetInstanceRef": {
+    "id": "syn-cmp27-oven1",
+    "version": "1.0.0"
+  },
+  "mappings": [
+    {
+      "mappingId": "temp",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-cmp27-b-temp",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Double",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-cmp27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    },
+    {
+      "mappingId": "temp-int",
+      "valueRef": {
+        "kind": "graph",
+        "graphRef": {
+          "id": "syn-cmp27-b-temp",
+          "version": "1.0.0"
+        },
+        "nodeId": "temp"
+      },
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ],
+      "transform": [
+        {
+          "op": "cast",
+          "to": "Int32",
+          "overflow": "error",
+          "rounding": "half-even"
+        }
+      ],
+      "outputUnit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "invalidValuePolicy": "bad-quality",
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-cmp27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "temporalPolicy": {
+        "timestampBasis": "source",
+        "maxAgeMs": 5000,
+        "maxSkewMs": 0,
+        "uncertainInput": "reject",
+        "missingInput": "reject",
+        "badInput": "propagate",
+        "assembly": "latest"
+      }
+    }
+  ]
+}

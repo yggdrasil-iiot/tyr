@@ -1,0 +1,438 @@
+{
+  "note": "Hand-derived from compare-2.7.0/RULES.md, 2.7.0/2.4.0/2.3.0 rules and wire/contract files; no repository code read or run. Sides sorted by ascending contract digest (hex string order).",
+  "pairs": [
+    {
+      "pair": "converge",
+      "expected": {
+        "relation": "candidate",
+        "differs": [],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-temp",
+              "version": "1.0.0",
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Temp"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "representable",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp",
+              "version": "1.0.0",
+              "digest": "a2066ee738348bf5507977fe06b332edd54920076d9a254ba0a33d346fdd912a"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": [
+            "inputStage",
+            "ops",
+            "representation"
+          ]
+        }
+      }
+    },
+    {
+      "pair": "converge-one-confirmed",
+      "expected": {
+        "relation": "candidate",
+        "differs": [],
+        "confirmation": "one",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-temp",
+              "version": "1.0.0",
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Temp"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "representable",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp-unknown-fit",
+              "version": "1.0.0",
+              "digest": "fe9e8804423f65edfd8a1d89bbec65aabe441913f84fc11ce23976027ae791e9"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "unknown"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": [
+            "inputStage",
+            "ops",
+            "representation"
+          ]
+        }
+      }
+    },
+    {
+      "pair": "different-output",
+      "expected": {
+        "relation": "different-output",
+        "differs": [],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-temp",
+              "version": "1.0.0",
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Temp"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "representable",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp-int",
+              "version": "1.0.0",
+              "digest": "b274bf59aa2a08cf82147f4260c332c6b9a63457819b786bdc8f0d7650478f30"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Int32",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": [
+            "inputStage",
+            "ops",
+            "representation"
+          ]
+        }
+      }
+    },
+    {
+      "pair": "same-tag-other-equipment",
+      "expected": {
+        "relation": "not-comparable",
+        "differs": [
+          "targetInstance",
+          "equipment"
+        ],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-temp",
+              "version": "1.0.0",
+              "digest": "15ae995307606b99b21b288ef0f9a64b2436c3542c210aabba53af9ebc49d5ea"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Temp"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "representable",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-temp-oven2",
+              "version": "1.0.0",
+              "digest": "294253cf40c50d31aa8d392c84f683f535b033379336532722870dbb80e4a5db"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Temp"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "representable",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": []
+        }
+      }
+    },
+    {
+      "pair": "other-member",
+      "expected": {
+        "relation": "not-comparable",
+        "differs": [
+          "memberPath",
+          "semanticContext"
+        ],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-setpoint",
+              "version": "1.0.0",
+              "digest": "1bae9ca22181e08df195e205f340bf8949f739016968ce21a9f602551a4b108a"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Setpoint"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "representable",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp",
+              "version": "1.0.0",
+              "digest": "a2066ee738348bf5507977fe06b332edd54920076d9a254ba0a33d346fdd912a"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": [
+            "inputStage",
+            "ops",
+            "representation"
+          ]
+        }
+      }
+    },
+    {
+      "pair": "same-contract",
+      "expected": {
+        "relation": "candidate",
+        "differs": [],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp",
+              "version": "1.0.0",
+              "digest": "a2066ee738348bf5507977fe06b332edd54920076d9a254ba0a33d346fdd912a"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp",
+              "version": "1.0.0",
+              "digest": "a2066ee738348bf5507977fe06b332edd54920076d9a254ba0a33d346fdd912a"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": []
+        }
+      }
+    },
+    {
+      "pair": "register-double-and-int",
+      "expected": {
+        "relation": "different-output",
+        "differs": [],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp",
+              "version": "1.0.0",
+              "digest": "a2066ee738348bf5507977fe06b332edd54920076d9a254ba0a33d346fdd912a"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Double",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp-int",
+              "version": "1.0.0",
+              "digest": "b274bf59aa2a08cf82147f4260c332c6b9a63457819b786bdc8f0d7650478f30"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Int32",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": [
+            "ops"
+          ]
+        }
+      }
+    },
+    {
+      "pair": "both-int-outputs",
+      "expected": {
+        "relation": "different-output",
+        "differs": [],
+        "confirmation": "both",
+        "sides": [
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-a-temp-int",
+              "version": "1.0.0",
+              "digest": "b0a69c98401756668fce0c44be88a53b1601a016af523109143d38bd5d33f5d0"
+            },
+            "snapshotDigest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121",
+            "endpoint": {
+              "namespace": "synthetic-oven-tag-like",
+              "nativeId": "Oven1.Temp"
+            },
+            "output": {
+              "valueType": "Int32",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          },
+          {
+            "contract": {
+              "id": "synthetic/cmp27/contract-b-temp-int",
+              "version": "1.0.0",
+              "digest": "b274bf59aa2a08cf82147f4260c332c6b9a63457819b786bdc8f0d7650478f30"
+            },
+            "snapshotDigest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740",
+            "endpoint": {
+              "namespace": "synthetic-oven-register-like",
+              "nativeId": "Ch1.Oven1.Temperature"
+            },
+            "output": {
+              "valueType": "Int32",
+              "unit": "Cel"
+            },
+            "representation": "lossy",
+            "businessContextFit": "confirmed"
+          }
+        ],
+        "inputTransform": {
+          "compared": "not-compared",
+          "differences": [
+            "inputStage",
+            "ops"
+          ]
+        }
+      }
+    },
+    {
+      "pair": "version-2-4-0",
+      "expected": {
+        "refused": "contract.version-unsupported"
+      }
+    }
+  ]
+}

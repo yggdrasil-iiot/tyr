@@ -1,0 +1,21 @@
+{
+  "kind": "target-instance",
+  "schemaVersion": "2.0.0",
+  "id": "syn-cmp27-oven1",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-cmp27-oven1",
+  "label": "Synthetic oven1 (comparison fixture)",
+  "semanticDefinitionRef": {
+    "id": "syn-cmp27-oven",
+    "version": "1.0.0"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "synthetic-cmp27-notes",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}

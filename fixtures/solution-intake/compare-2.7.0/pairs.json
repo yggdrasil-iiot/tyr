@@ -1,0 +1,141 @@
+{
+  "note": "Synthetic SI02 pairs. Each side names its editor 2.7.0 contract (2.4.0 in the version case), snapshot set, review decisions and context, and uses wire/manifest.json unless it names another. Each side is checked first, then the pair is compared. Expected results are in oracle.json.",
+  "pairs": [
+    {
+      "pair": "converge",
+      "a": {
+        "contract": "contracts/a-temp.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "converge-one-confirmed",
+      "a": {
+        "contract": "contracts/a-temp.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp-unknown-fit.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "different-output",
+      "a": {
+        "contract": "contracts/a-temp.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp-int.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "same-tag-other-equipment",
+      "a": {
+        "contract": "contracts/a-temp.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/a-temp-oven2.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "other-member",
+      "a": {
+        "contract": "contracts/a-setpoint.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/setpoint.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "same-contract",
+      "a": {
+        "contract": "contracts/b-temp.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "register-double-and-int",
+      "a": {
+        "contract": "contracts/b-temp.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp-int.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "both-int-outputs",
+      "a": {
+        "contract": "contracts/a-temp-int.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "contracts/b-temp-int.json",
+        "set": "set-oven-register",
+        "decisions": "decisions-b.json",
+        "context": "contexts/temp.json"
+      }
+    },
+    {
+      "pair": "version-2-4-0",
+      "a": {
+        "contract": "contracts/a-temp.json",
+        "set": "set-oven-tag",
+        "decisions": "decisions-a.json",
+        "context": "contexts/temp.json"
+      },
+      "b": {
+        "contract": "../generation-contract-2.4.0/valid/temp.json",
+        "set": "../generation-contract-2.4.0/set",
+        "decisions": "../generation-contract-2.4.0/decisions.json",
+        "context": "../generation-contract-2.4.0/contexts/temp.json",
+        "wire": "../generation-contract-2.4.0/wire/manifest.json"
+      }
+    }
+  ]
+}

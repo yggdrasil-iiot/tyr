@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/a-decision-temp-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-tag-like/snapshot",
+        "version": "1.0.0",
+        "digest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.a-oven1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Oven1.Temp is read as Double in Cel.",
+      "decidedAt": "2026-12-18T13:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "1f40c69e77058b6525989b8e1fe7c85edb58e3f9249807f222587ca038886293"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/a-decision-temp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-tag-like/snapshot",
+        "version": "1.0.0",
+        "digest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.a-oven1-temp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Oven1.Temp is the oven temperature the context describes.",
+      "decidedAt": "2026-12-18T13:00:01Z",
+      "previousDecisionDigest": "1f40c69e77058b6525989b8e1fe7c85edb58e3f9249807f222587ca038886293",
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "5d661fe5801351947f576d2b589cac0d3312522fdeb6a61b85d1fff568c45b1f"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/a-decision-sp-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-tag-like/snapshot",
+        "version": "1.0.0",
+        "digest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.a-oven1-sp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Oven1.Setpoint is read as Double in Cel.",
+      "decidedAt": "2026-12-18T13:00:02Z",
+      "previousDecisionDigest": "5d661fe5801351947f576d2b589cac0d3312522fdeb6a61b85d1fff568c45b1f",
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "90d00b922ef000551c903fd026bf1febbdd3a6514c2514bcac6f8e97e2fafa31"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/cmp27/a-decision-sp-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-oven-tag-like/snapshot",
+        "version": "1.0.0",
+        "digest": "207fd80bcb9453341907a2f9ff453dd65222644a62aadbc5c37afec892cca121"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.a-oven1-sp"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-b",
+      "reason": "Oven1.Setpoint is the set temperature the context describes.",
+      "decidedAt": "2026-12-18T13:00:03Z",
+      "previousDecisionDigest": "90d00b922ef000551c903fd026bf1febbdd3a6514c2514bcac6f8e97e2fafa31",
+      "evidenceRefs": [
+        "synthetic oven notes"
+      ]
+    },
+    "digest": "52b324e13a38b4fd45d7c33b42e74c3e12d0f889924ae213535824dc1d4593f8"
+  }
+]

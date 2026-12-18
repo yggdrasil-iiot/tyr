@@ -1,0 +1,261 @@
+{
+  "kind": "generation-contract",
+  "contractVersion": "2.7.0",
+  "id": "synthetic/cmp27/contract-b-temp-int",
+  "version": "1.0.0",
+  "body": {
+    "snapshotRef": {
+      "kind": "interpretation-snapshot",
+      "id": "synthetic/synthetic-oven-register-like/snapshot",
+      "version": "1.0.0",
+      "digest": "ca939ac615f75b70c4353d859b65bc4959016770fdbc93992ab9c52c2451c740"
+    },
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-oven-register-like/bundle",
+      "version": "1.0.0",
+      "digest": "66cc5e4e096af8c2e38a71430e6bd4c6999b4e857269642244a2c426b1534f58"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-oven-register-like/profile",
+      "version": "1.0.0",
+      "digest": "cc853cadf961c8ff7c439a54c2e8c6642b34ec9c97f19a4df396e8b37dbfb5fa"
+    },
+    "semanticContextRef": {
+      "kind": "semantic-context",
+      "id": "synthetic/cmp27/context-temp",
+      "version": "1.0.0",
+      "digest": "bedb77f2190c31512ea7f0a881a5ed45f6bcb5056cff355a366bc45b8b526453",
+      "contractVersion": "2.3.0"
+    },
+    "endpoint": {
+      "nativeNodeId": "n.b-oven1-temp",
+      "nodeKey": {
+        "namespace": "synthetic-oven-register-like",
+        "nativeId": "Ch1.Oven1.Temperature"
+      }
+    },
+    "closure": {
+      "nodeIds": [
+        "n.b-ch1",
+        "n.b-oven1-reg",
+        "n.b-oven1-temp"
+      ],
+      "edgeIds": [
+        "e.b-oven1-reg-ch1",
+        "e.b-oven1-temp-reg"
+      ],
+      "digest": "e0295811b90183878210e051a27c1c74fde4f4d2e5d3bc987efba54d408811a4"
+    },
+    "captureScope": "declared-complete",
+    "exclusions": [],
+    "assembly": {
+      "shape": "graph",
+      "sources": [
+        {
+          "kind": "source-definition",
+          "id": "syn-cmp27-b-reg",
+          "version": "1.0.0",
+          "sha256": "9109af49ae8ea91a5991dee55c152f7e76736fa2cd63a8aa566a917acda1d919"
+        }
+      ],
+      "graphs": [
+        {
+          "kind": "value-graph",
+          "id": "syn-cmp27-b-temp",
+          "version": "1.0.0",
+          "sha256": "137ccd67a8814c567b69d617ad512f35d9d78931b6f5ba3f170cbe5d368d5872"
+        }
+      ],
+      "semanticDefinition": {
+        "kind": "semantic-definition",
+        "id": "syn-cmp27-oven",
+        "version": "1.0.0",
+        "sha256": "0d722fdc633c526d2e755f34b0cb425773c5627314c32336bedffc1a4459aa34"
+      },
+      "targetInstance": {
+        "kind": "target-instance",
+        "id": "syn-cmp27-oven1",
+        "version": "1.0.0",
+        "sha256": "b65c679b95d46c151ecb8d16c8b99a10956a62313cab4321b38484b0a3b1f4dc"
+      },
+      "mappingSet": {
+        "kind": "mapping-set",
+        "id": "syn-cmp27-b-oven1",
+        "version": "1.0.0",
+        "sha256": "244f264940a5c8a6c77820ffdee5660af7343ef78e95af693179428a216f3fa6"
+      },
+      "mappingId": "temp-int",
+      "memberPath": [
+        {
+          "kind": "member",
+          "memberId": "temp"
+        }
+      ]
+    },
+    "inputBindings": [
+      {
+        "sourceId": "syn-cmp27-b-reg",
+        "nativeNodeId": "n.b-oven1-reg"
+      }
+    ],
+    "valueFacts": [
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-cmp27-b-reg"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/b-decision-reg-facts",
+            "version": "1.0.0",
+            "digest": "5152f1f26c280e8ba76f6cd9d28edbd72ce863cf241b9173fe57fb4e14e83e1b"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "input",
+          "sourceId": "syn-cmp27-b-reg"
+        },
+        "field": "unit",
+        "wireValue": "1",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/b-decision-reg-facts",
+            "version": "1.0.0",
+            "digest": "5152f1f26c280e8ba76f6cd9d28edbd72ce863cf241b9173fe57fb4e14e83e1b"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "valueType",
+        "wireValue": "Int32",
+        "claimsConsidered": [],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/b-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "d44628d2ac6154f595468a78a6c0ea485ce508a86c0ab3f532a1a48e5be49211"
+          }
+        }
+      },
+      {
+        "target": {
+          "kind": "output"
+        },
+        "field": "unit",
+        "wireValue": "Cel",
+        "claimsConsidered": [
+          "c.b-oven1-temp-unit"
+        ],
+        "basis": {
+          "decisionRef": {
+            "kind": "review-decision",
+            "id": "synthetic/cmp27/b-decision-temp-facts",
+            "version": "1.0.0",
+            "digest": "d44628d2ac6154f595468a78a6c0ea485ce508a86c0ab3f532a1a48e5be49211"
+          }
+        }
+      }
+    ],
+    "nodeAccounts": [
+      {
+        "nodeId": "n.b-oven1-temp",
+        "account": "represented-by-graph",
+        "reason": "the linear node is the scale",
+        "graphNodes": [
+          {
+            "graphId": "syn-cmp27-b-temp",
+            "nodeId": "temp"
+          }
+        ],
+        "decisionRef": {
+          "kind": "review-decision",
+          "id": "synthetic/cmp27/b-decision-temp-node",
+          "version": "1.0.0",
+          "digest": "d3393be115f502555a70c978938851b96041e8ec7d2a842fa473e6bc27ea2606"
+        }
+      },
+      {
+        "nodeId": "n.b-oven1-reg",
+        "account": "source-input",
+        "reason": "read as the raw register"
+      },
+      {
+        "nodeId": "n.b-ch1",
+        "account": "computed-by-product",
+        "reason": "the product reads the channel"
+      }
+    ],
+    "claimAccounts": [
+      {
+        "claimId": "c.b-oven1-temp-scale",
+        "role": "scale",
+        "reason": "the product's scale"
+      },
+      {
+        "claimId": "c.b-oven1-temp-unit",
+        "role": "unit",
+        "reason": "published unit"
+      },
+      {
+        "claimId": "c.b-oven1-reg-address",
+        "role": "address",
+        "reason": "register address"
+      },
+      {
+        "claimId": "c.b-ch1-address",
+        "role": "address",
+        "reason": "channel address"
+      }
+    ],
+    "containedNodes": [],
+    "inboundWrites": [],
+    "policies": {
+      "selection": {
+        "status": "not-applicable",
+        "reason": "one source, no record"
+      },
+      "condition": {
+        "status": "not-applicable",
+        "reason": "no condition"
+      },
+      "time": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      },
+      "error": {
+        "status": "referenced",
+        "field": "invalidValuePolicy"
+      },
+      "quality": {
+        "status": "referenced",
+        "field": "temporalPolicy"
+      }
+    },
+    "businessFit": {
+      "status": "confirmed",
+      "decisionRef": {
+        "kind": "review-decision",
+        "id": "synthetic/cmp27/b-decision-temp-fit",
+        "version": "1.0.0",
+        "digest": "3c614d5792b86d764c76909356a258b3f5bf495841a74902526db958e82e3b65"
+      }
+    },
+    "interpretationLoss": "lossy",
+    "virtualEquivalence": "not-run"
+  },
+  "digest": "b274bf59aa2a08cf82147f4260c332c6b9a63457819b786bdc8f0d7650478f30"
+}
