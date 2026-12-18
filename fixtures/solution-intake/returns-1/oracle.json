@@ -1,0 +1,3299 @@
+{
+ "about": "Expected replies for cases.json, written by a separate reviewer from RULES.md, the review, explore and sidecar rules and oracles, docs/P4-F-CLOSURE.md, the editor contract and the fixture documents only, without reading the implementation. One text was corrected afterwards; see ORACLE-NOTES.md.",
+ "cases": [
+  {
+   "id": "kepware-reviewed",
+   "replies": [
+    {
+     "step": 6,
+     "http": 200,
+     "code": null,
+     "fileName": "interpretation-ae9a5e4751ab-r6.json",
+     "mediaType": "application/json",
+     "json": {
+      "kind": "tyr-interpretation-return",
+      "formatVersion": "1.0.0",
+      "snapshot": {
+       "kind": "interpretation-snapshot",
+       "id": "synthetic/synthetic-kepware-like/snapshot",
+       "version": "1.0.0",
+       "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+      },
+      "bundle": {
+       "kind": "source-bundle",
+       "id": "synthetic/synthetic-kepware-like/bundle",
+       "version": "1.0.0",
+       "digest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd"
+      },
+      "profile": {
+       "kind": "interpretation-profile",
+       "id": "synthetic/synthetic-kepware-like/profile",
+       "version": "1.0.0",
+       "digest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21"
+      },
+      "sidecarRevision": 6,
+      "coverage": {
+       "capture": "unknown",
+       "artifactsRead": 1,
+       "artifactsSkipped": 0
+      },
+      "summary": {
+       "endpoints": 8,
+       "noIssues": 3,
+       "open": 5,
+       "held": 0,
+       "settled": 0,
+       "unresolved": 2,
+       "unresolvedOpen": 1,
+       "decisions": 4
+      },
+      "endpoints": [
+       {
+        "nodeId": "n.k-alias",
+        "nativeId": "Ch1.Dev1.Alias",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "edge-missing",
+          "ref": "e.k-alias"
+         },
+         {
+          "code": "unresolved-issue",
+          "ref": "u.k-alias"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "issue",
+           "id": "u.k-alias"
+          },
+          "codes": [
+           "unresolved-issue"
+          ],
+          "status": "needs-correction"
+         },
+         {
+          "target": {
+           "type": "edge",
+           "id": "e.k-alias"
+          },
+          "codes": [
+           "edge-missing"
+          ],
+          "status": "open"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.k-alias",
+          "nativeId": "Ch1.Dev1.Alias",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 13
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.k-alias",
+          "owner": "n.k-alias",
+          "field": "source",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "missing",
+          "targetText": "Ch1.Dev9.Speed",
+          "targetNodeId": null
+         }
+        ]
+       },
+       {
+        "nodeId": "n.k-d1-speed",
+        "nativeId": "Ch1.Dev1.Speed",
+        "completeness": "complete",
+        "reasons": [],
+        "reviewState": "no-issues",
+        "issues": [],
+        "assessment": {
+         "digest": "5eb23908bdd174b92d03e1a2b00bf79aa93ea81643181cbbd937067d526fe13b",
+         "axes": {
+          "capture": "unknown",
+          "structure": "complete",
+          "representation": "conditional",
+          "virtualEquivalence": "not-tested",
+          "meaning": "unconfirmed",
+          "approval": "not-submitted"
+         }
+        },
+        "nodes": [
+         {
+          "nodeId": "n.k-ch1",
+          "nativeId": "Ch1",
+          "kind": "connection",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 1
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-ch1-driver",
+            "field": "driver",
+            "value": "synthetic-serial",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 2
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-d1-speed",
+          "nativeId": "Ch1.Dev1.Speed",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 5
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-d1-speed-address",
+            "field": "address",
+            "value": "400010",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 7
+              }
+             }
+            ]
+           },
+           {
+            "claimId": "c.k-d1-speed-scale",
+            "field": "scaling",
+            "value": "linear 0..4000 -> 0..1500",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 8
+              }
+             }
+            ]
+           },
+           {
+            "claimId": "c.k-d1-speed-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 6
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-dev1",
+          "nativeId": "Ch1.Dev1",
+          "kind": "group",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 3
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.k-d1-speed-dev",
+          "owner": "n.k-d1-speed",
+          "field": "device",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-dev1",
+          "targetNodeId": "n.k-dev1"
+         },
+         {
+          "edgeId": "e.k-dev1-ch1",
+          "owner": "n.k-dev1",
+          "field": "channel",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-ch1",
+          "targetNodeId": "n.k-ch1"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.k-d2-speed",
+        "nativeId": "Ch1.Dev2.Speed",
+        "completeness": "complete",
+        "reasons": [],
+        "reviewState": "no-issues",
+        "issues": [],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.k-ch1",
+          "nativeId": "Ch1",
+          "kind": "connection",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 1
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-ch1-driver",
+            "field": "driver",
+            "value": "synthetic-serial",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 2
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-d2-speed",
+          "nativeId": "Ch1.Dev2.Speed",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 9
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-d2-speed-address",
+            "field": "address",
+            "value": "400020",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 11
+              }
+             }
+            ]
+           },
+           {
+            "claimId": "c.k-d2-speed-scale",
+            "field": "scaling",
+            "value": "linear 0..4000 -> 0..1500",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 12
+              }
+             }
+            ]
+           },
+           {
+            "claimId": "c.k-d2-speed-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 10
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-dev2",
+          "nativeId": "Ch1.Dev2",
+          "kind": "group",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 4
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.k-d2-speed-dev",
+          "owner": "n.k-d2-speed",
+          "field": "device",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-dev2",
+          "targetNodeId": "n.k-dev2"
+         },
+         {
+          "edgeId": "e.k-dev2-ch1",
+          "owner": "n.k-dev2",
+          "field": "channel",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-ch1",
+          "targetNodeId": "n.k-ch1"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.k-delta",
+        "nativeId": "Ch1.Dev1.Delta",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "depth-limit",
+          "ref": "n.k-dev1"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "node",
+           "id": "n.k-dev1"
+          },
+          "codes": [
+           "depth-limit"
+          ],
+          "status": "open"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.k-d1-speed",
+          "nativeId": "Ch1.Dev1.Speed",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 5
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-d1-speed-address",
+            "field": "address",
+            "value": "400010",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 7
+              }
+             }
+            ]
+           },
+           {
+            "claimId": "c.k-d1-speed-scale",
+            "field": "scaling",
+            "value": "linear 0..4000 -> 0..1500",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 8
+              }
+             }
+            ]
+           },
+           {
+            "claimId": "c.k-d1-speed-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 6
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-delta",
+          "nativeId": "Ch1.Dev1.Delta",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 21
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.k-delta-op",
+          "nativeId": "Ch1.Dev1.Delta#op",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 19
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-delta-op-state",
+            "field": "state",
+            "value": "stateful",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 20
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-dev1",
+          "nativeId": "Ch1.Dev1",
+          "kind": "group",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 3
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.k-d1-speed-dev",
+          "owner": "n.k-d1-speed",
+          "field": "device",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-dev1",
+          "targetNodeId": "n.k-dev1"
+         },
+         {
+          "edgeId": "e.k-delta-op",
+          "owner": "n.k-delta",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-delta-op",
+          "targetNodeId": "n.k-delta-op"
+         },
+         {
+          "edgeId": "e.k-delta-op-speed",
+          "owner": "n.k-delta-op",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-d1-speed",
+          "targetNodeId": "n.k-d1-speed"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.k-final",
+        "nativeId": "Ch1.Dev1.Final",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "depth-limit",
+          "ref": "n.k-calc2"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "node",
+           "id": "n.k-calc2"
+          },
+          "codes": [
+           "depth-limit"
+          ],
+          "status": "open"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.k-calc2",
+          "nativeId": "Ch1.Dev1.Calc2",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 27
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-calc2-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 28
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-calc3",
+          "nativeId": "Ch1.Dev1.Calc3",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 29
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-calc3-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 30
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-calc4",
+          "nativeId": "Ch1.Dev1.Calc4",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 31
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-calc4-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 32
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-final",
+          "nativeId": "Ch1.Dev1.Final",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 33
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.k-calc3",
+          "owner": "n.k-calc3",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-calc2",
+          "targetNodeId": "n.k-calc2"
+         },
+         {
+          "edgeId": "e.k-calc4",
+          "owner": "n.k-calc4",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-calc3",
+          "targetNodeId": "n.k-calc3"
+         },
+         {
+          "edgeId": "e.k-final",
+          "owner": "n.k-final",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-calc4",
+          "targetNodeId": "n.k-calc4"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.k-hint",
+        "nativeId": "Ch1.Dev1.Hint",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "unexplained-leaf",
+          "ref": "n.k-hint"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "node",
+           "id": "n.k-hint"
+          },
+          "codes": [
+           "unexplained-leaf"
+          ],
+          "status": "open"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.k-hint",
+          "nativeId": "Ch1.Dev1.Hint",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 34
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-hint",
+            "field": "address",
+            "value": "4000??",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "partial",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 35
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "edges": []
+       },
+       {
+        "nodeId": "n.k-ontime",
+        "nativeId": "Ch1.Dev1.OnTime",
+        "completeness": "complete",
+        "reasons": [],
+        "reviewState": "no-issues",
+        "issues": [],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.k-ontime",
+          "nativeId": "Ch1.Dev1.OnTime",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 24
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.k-status",
+          "nativeId": "Ch1.Dev1.Status",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 17
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-status-address",
+            "field": "address",
+            "value": "400030",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 18
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-timer-op",
+          "nativeId": "Ch1.Dev1.OnTime#op",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 22
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-timer-op-state",
+            "field": "state",
+            "value": "stateful",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 23
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.k-trigger",
+          "nativeId": "Ch1.Dev1.Trigger",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 15
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.k-trigger-address",
+            "field": "address",
+            "value": "000005",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "prj",
+              "at": {
+               "kind": "text-line",
+               "line": 16
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.k-ontime-op",
+          "owner": "n.k-ontime",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-timer-op",
+          "targetNodeId": "n.k-timer-op"
+         },
+         {
+          "edgeId": "e.k-status-trigger",
+          "owner": "n.k-status",
+          "field": "trigger",
+          "relation": "reference",
+          "access": "event",
+          "resolution": "resolved",
+          "targetText": "n.k-trigger",
+          "targetNodeId": "n.k-trigger"
+         },
+         {
+          "edgeId": "e.k-timer-op-status",
+          "owner": "n.k-timer-op",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "n.k-status",
+          "targetNodeId": "n.k-status"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.k-pick",
+        "nativeId": "Ch1.Dev1.Pick",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "access-unknown",
+          "ref": "e.k-pick"
+         },
+         {
+          "code": "edge-ambiguous",
+          "ref": "e.k-pick"
+         },
+         {
+          "code": "unresolved-issue",
+          "ref": "u.k-pick"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "issue",
+           "id": "u.k-pick"
+          },
+          "codes": [
+           "unresolved-issue"
+          ],
+          "status": "open"
+         },
+         {
+          "target": {
+           "type": "edge",
+           "id": "e.k-pick"
+          },
+          "codes": [
+           "access-unknown",
+           "edge-ambiguous"
+          ],
+          "status": "hold"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.k-pick",
+          "nativeId": "Ch1.Dev1.Pick",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "prj",
+           "at": {
+            "kind": "text-line",
+            "line": 14
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.k-pick",
+          "owner": "n.k-pick",
+          "field": "source",
+          "relation": "reference",
+          "access": "unknown",
+          "resolution": "ambiguous",
+          "targetText": "Speed",
+          "targetNodeId": null
+         }
+        ]
+       }
+      ],
+      "unresolved": [
+       {
+        "issueId": "u.k-alias",
+        "code": "missing",
+        "reason": "the aliased device is not in the project",
+        "status": "needs-correction",
+        "endpoints": [
+         "n.k-alias"
+        ],
+        "locator": null
+       },
+       {
+        "issueId": "u.k-pick",
+        "code": "ambiguous",
+        "reason": "Speed exists on two devices and the access is not stated",
+        "status": "open",
+        "endpoints": [
+         "n.k-pick"
+        ],
+        "locator": null
+       }
+      ],
+      "decisions": [
+       {
+        "digest": "#1",
+        "id": "synthetic/gc27/kep-decision-speed-facts",
+        "target": {
+         "type": "node",
+         "id": "n.k-d1-speed"
+        },
+        "decision": "confirm",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "Ch1.Dev1.Speed is read as Double in rpm.",
+        "decidedAt": "2026-12-18T12:00:00Z",
+        "evidenceRefs": [
+         "synthetic line notes"
+        ]
+       },
+       {
+        "digest": "#2",
+        "id": "synthetic/gc27/kep-decision-speed-fit",
+        "target": {
+         "type": "node",
+         "id": "n.k-d1-speed"
+        },
+        "decision": "confirm",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "Dev1.Speed is the motor speed the context describes.",
+        "decidedAt": "2026-12-18T12:00:01Z",
+        "evidenceRefs": [
+         "synthetic line notes"
+        ]
+       },
+       {
+        "digest": "#3",
+        "id": "tyr/review/ae9a5e4751ab/0003",
+        "target": {
+         "type": "issue",
+         "id": "u.k-alias"
+        },
+        "decision": "needs-correction",
+        "reviewer": "reviewer <a>",
+        "reason": "Alias should point at \"Dev2\" & not Dev1 <b>.",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+         "wiring list",
+         "note <2>"
+        ],
+        "proposedCorrection": {
+         "field": "device",
+         "value": "Dev2"
+        }
+       },
+       {
+        "digest": "#4",
+        "id": "tyr/review/ae9a5e4751ab/0004",
+        "target": {
+         "type": "edge",
+         "id": "e.k-pick"
+        },
+        "decision": "hold",
+        "reviewer": "reviewer-b",
+        "reason": "Which device?",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "http": 200,
+     "code": null,
+     "fileName": "interpretation-ae9a5e4751ab-r6.html",
+     "mediaType": "text/html; charset=utf-8",
+     "html": {
+      "pins": [
+       [
+        "snapshot",
+        "interpretation-snapshot",
+        "synthetic/synthetic-kepware-like/snapshot",
+        "1.0.0",
+        "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+       ],
+       [
+        "bundle",
+        "source-bundle",
+        "synthetic/synthetic-kepware-like/bundle",
+        "1.0.0",
+        "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd"
+       ],
+       [
+        "profile",
+        "interpretation-profile",
+        "synthetic/synthetic-kepware-like/profile",
+        "1.0.0",
+        "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21"
+       ]
+      ],
+      "summary": [
+       [
+        "endpoints",
+        "8"
+       ],
+       [
+        "noIssues",
+        "3"
+       ],
+       [
+        "open",
+        "5"
+       ],
+       [
+        "held",
+        "0"
+       ],
+       [
+        "settled",
+        "0"
+       ],
+       [
+        "unresolved",
+        "2"
+       ],
+       [
+        "unresolvedOpen",
+        "1"
+       ],
+       [
+        "decisions",
+        "4"
+       ]
+      ],
+      "endpoints": [
+       [
+        "n.k-alias",
+        "Ch1.Dev1.Alias",
+        "incomplete",
+        "open",
+        "2",
+        "-"
+       ],
+       [
+        "n.k-d1-speed",
+        "Ch1.Dev1.Speed",
+        "complete",
+        "no-issues",
+        "0",
+        "5eb23908bdd174b92d03e1a2b00bf79aa93ea81643181cbbd937067d526fe13b"
+       ],
+       [
+        "n.k-d2-speed",
+        "Ch1.Dev2.Speed",
+        "complete",
+        "no-issues",
+        "0",
+        "-"
+       ],
+       [
+        "n.k-delta",
+        "Ch1.Dev1.Delta",
+        "incomplete",
+        "open",
+        "1",
+        "-"
+       ],
+       [
+        "n.k-final",
+        "Ch1.Dev1.Final",
+        "incomplete",
+        "open",
+        "1",
+        "-"
+       ],
+       [
+        "n.k-hint",
+        "Ch1.Dev1.Hint",
+        "incomplete",
+        "open",
+        "1",
+        "-"
+       ],
+       [
+        "n.k-ontime",
+        "Ch1.Dev1.OnTime",
+        "complete",
+        "no-issues",
+        "0",
+        "-"
+       ],
+       [
+        "n.k-pick",
+        "Ch1.Dev1.Pick",
+        "incomplete",
+        "open",
+        "2",
+        "-"
+       ]
+      ],
+      "generation": [
+       [
+        "n.k-alias",
+        "n.k-alias",
+        "Ch1.Dev1.Alias",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":13}"
+       ],
+       [
+        "n.k-d1-speed",
+        "n.k-ch1",
+        "Ch1",
+        "connection",
+        "prj {\"kind\":\"text-line\",\"line\":1}"
+       ],
+       [
+        "n.k-d1-speed",
+        "n.k-d1-speed",
+        "Ch1.Dev1.Speed",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":5}"
+       ],
+       [
+        "n.k-d1-speed",
+        "n.k-dev1",
+        "Ch1.Dev1",
+        "group",
+        "prj {\"kind\":\"text-line\",\"line\":3}"
+       ],
+       [
+        "n.k-d2-speed",
+        "n.k-ch1",
+        "Ch1",
+        "connection",
+        "prj {\"kind\":\"text-line\",\"line\":1}"
+       ],
+       [
+        "n.k-d2-speed",
+        "n.k-d2-speed",
+        "Ch1.Dev2.Speed",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":9}"
+       ],
+       [
+        "n.k-d2-speed",
+        "n.k-dev2",
+        "Ch1.Dev2",
+        "group",
+        "prj {\"kind\":\"text-line\",\"line\":4}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-d1-speed",
+        "Ch1.Dev1.Speed",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":5}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-delta",
+        "Ch1.Dev1.Delta",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":21}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-delta-op",
+        "Ch1.Dev1.Delta#op",
+        "operation",
+        "prj {\"kind\":\"text-line\",\"line\":19}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-dev1",
+        "Ch1.Dev1",
+        "group",
+        "prj {\"kind\":\"text-line\",\"line\":3}"
+       ],
+       [
+        "n.k-final",
+        "n.k-calc2",
+        "Ch1.Dev1.Calc2",
+        "operation",
+        "prj {\"kind\":\"text-line\",\"line\":27}"
+       ],
+       [
+        "n.k-final",
+        "n.k-calc3",
+        "Ch1.Dev1.Calc3",
+        "operation",
+        "prj {\"kind\":\"text-line\",\"line\":29}"
+       ],
+       [
+        "n.k-final",
+        "n.k-calc4",
+        "Ch1.Dev1.Calc4",
+        "operation",
+        "prj {\"kind\":\"text-line\",\"line\":31}"
+       ],
+       [
+        "n.k-final",
+        "n.k-final",
+        "Ch1.Dev1.Final",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":33}"
+       ],
+       [
+        "n.k-hint",
+        "n.k-hint",
+        "Ch1.Dev1.Hint",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":34}"
+       ],
+       [
+        "n.k-ontime",
+        "n.k-ontime",
+        "Ch1.Dev1.OnTime",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":24}"
+       ],
+       [
+        "n.k-ontime",
+        "n.k-status",
+        "Ch1.Dev1.Status",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":17}"
+       ],
+       [
+        "n.k-ontime",
+        "n.k-timer-op",
+        "Ch1.Dev1.OnTime#op",
+        "operation",
+        "prj {\"kind\":\"text-line\",\"line\":22}"
+       ],
+       [
+        "n.k-ontime",
+        "n.k-trigger",
+        "Ch1.Dev1.Trigger",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":15}"
+       ],
+       [
+        "n.k-pick",
+        "n.k-pick",
+        "Ch1.Dev1.Pick",
+        "tag",
+        "prj {\"kind\":\"text-line\",\"line\":14}"
+       ]
+      ],
+      "claims": [
+       [
+        "n.k-d1-speed",
+        "n.k-ch1",
+        "c.k-ch1-driver",
+        "driver",
+        "\"synthetic-serial\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":2}"
+       ],
+       [
+        "n.k-d1-speed",
+        "n.k-d1-speed",
+        "c.k-d1-speed-address",
+        "address",
+        "\"400010\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":7}"
+       ],
+       [
+        "n.k-d1-speed",
+        "n.k-d1-speed",
+        "c.k-d1-speed-scale",
+        "scaling",
+        "\"linear 0..4000 -> 0..1500\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":8}"
+       ],
+       [
+        "n.k-d1-speed",
+        "n.k-d1-speed",
+        "c.k-d1-speed-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":6}"
+       ],
+       [
+        "n.k-d2-speed",
+        "n.k-ch1",
+        "c.k-ch1-driver",
+        "driver",
+        "\"synthetic-serial\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":2}"
+       ],
+       [
+        "n.k-d2-speed",
+        "n.k-d2-speed",
+        "c.k-d2-speed-address",
+        "address",
+        "\"400020\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":11}"
+       ],
+       [
+        "n.k-d2-speed",
+        "n.k-d2-speed",
+        "c.k-d2-speed-scale",
+        "scaling",
+        "\"linear 0..4000 -> 0..1500\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":12}"
+       ],
+       [
+        "n.k-d2-speed",
+        "n.k-d2-speed",
+        "c.k-d2-speed-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":10}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-d1-speed",
+        "c.k-d1-speed-address",
+        "address",
+        "\"400010\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":7}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-d1-speed",
+        "c.k-d1-speed-scale",
+        "scaling",
+        "\"linear 0..4000 -> 0..1500\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":8}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-d1-speed",
+        "c.k-d1-speed-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":6}"
+       ],
+       [
+        "n.k-delta",
+        "n.k-delta-op",
+        "c.k-delta-op-state",
+        "state",
+        "\"stateful\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":20}"
+       ],
+       [
+        "n.k-final",
+        "n.k-calc2",
+        "c.k-calc2-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":28}"
+       ],
+       [
+        "n.k-final",
+        "n.k-calc3",
+        "c.k-calc3-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":30}"
+       ],
+       [
+        "n.k-final",
+        "n.k-calc4",
+        "c.k-calc4-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":32}"
+       ],
+       [
+        "n.k-hint",
+        "n.k-hint",
+        "c.k-hint",
+        "address",
+        "\"4000??\"",
+        "observed-in-artifact",
+        "partial",
+        "prj {\"kind\":\"text-line\",\"line\":35}"
+       ],
+       [
+        "n.k-ontime",
+        "n.k-status",
+        "c.k-status-address",
+        "address",
+        "\"400030\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":18}"
+       ],
+       [
+        "n.k-ontime",
+        "n.k-timer-op",
+        "c.k-timer-op-state",
+        "state",
+        "\"stateful\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":23}"
+       ],
+       [
+        "n.k-ontime",
+        "n.k-trigger",
+        "c.k-trigger-address",
+        "address",
+        "\"000005\"",
+        "observed-in-artifact",
+        "asserted",
+        "prj {\"kind\":\"text-line\",\"line\":16}"
+       ]
+      ],
+      "references": [
+       [
+        "n.k-alias",
+        "e.k-alias",
+        "n.k-alias.source",
+        "reference",
+        "read",
+        "missing",
+        "Ch1.Dev9.Speed",
+        "-"
+       ],
+       [
+        "n.k-d1-speed",
+        "e.k-d1-speed-dev",
+        "n.k-d1-speed.device",
+        "reference",
+        "read",
+        "resolved",
+        "n.k-dev1",
+        "n.k-dev1"
+       ],
+       [
+        "n.k-d1-speed",
+        "e.k-dev1-ch1",
+        "n.k-dev1.channel",
+        "reference",
+        "read",
+        "resolved",
+        "n.k-ch1",
+        "n.k-ch1"
+       ],
+       [
+        "n.k-d2-speed",
+        "e.k-d2-speed-dev",
+        "n.k-d2-speed.device",
+        "reference",
+        "read",
+        "resolved",
+        "n.k-dev2",
+        "n.k-dev2"
+       ],
+       [
+        "n.k-d2-speed",
+        "e.k-dev2-ch1",
+        "n.k-dev2.channel",
+        "reference",
+        "read",
+        "resolved",
+        "n.k-ch1",
+        "n.k-ch1"
+       ],
+       [
+        "n.k-delta",
+        "e.k-d1-speed-dev",
+        "n.k-d1-speed.device",
+        "reference",
+        "read",
+        "resolved",
+        "n.k-dev1",
+        "n.k-dev1"
+       ],
+       [
+        "n.k-delta",
+        "e.k-delta-op",
+        "n.k-delta.source",
+        "input",
+        "read",
+        "resolved",
+        "n.k-delta-op",
+        "n.k-delta-op"
+       ],
+       [
+        "n.k-delta",
+        "e.k-delta-op-speed",
+        "n.k-delta-op.source",
+        "input",
+        "read",
+        "resolved",
+        "n.k-d1-speed",
+        "n.k-d1-speed"
+       ],
+       [
+        "n.k-final",
+        "e.k-calc3",
+        "n.k-calc3.source",
+        "input",
+        "read",
+        "resolved",
+        "n.k-calc2",
+        "n.k-calc2"
+       ],
+       [
+        "n.k-final",
+        "e.k-calc4",
+        "n.k-calc4.source",
+        "input",
+        "read",
+        "resolved",
+        "n.k-calc3",
+        "n.k-calc3"
+       ],
+       [
+        "n.k-final",
+        "e.k-final",
+        "n.k-final.source",
+        "input",
+        "read",
+        "resolved",
+        "n.k-calc4",
+        "n.k-calc4"
+       ],
+       [
+        "n.k-ontime",
+        "e.k-ontime-op",
+        "n.k-ontime.source",
+        "input",
+        "read",
+        "resolved",
+        "n.k-timer-op",
+        "n.k-timer-op"
+       ],
+       [
+        "n.k-ontime",
+        "e.k-status-trigger",
+        "n.k-status.trigger",
+        "reference",
+        "event",
+        "resolved",
+        "n.k-trigger",
+        "n.k-trigger"
+       ],
+       [
+        "n.k-ontime",
+        "e.k-timer-op-status",
+        "n.k-timer-op.source",
+        "input",
+        "read",
+        "resolved",
+        "n.k-status",
+        "n.k-status"
+       ],
+       [
+        "n.k-pick",
+        "e.k-pick",
+        "n.k-pick.source",
+        "reference",
+        "unknown",
+        "ambiguous",
+        "Speed",
+        "-"
+       ]
+      ],
+      "issues": [
+       [
+        "n.k-alias",
+        "issue",
+        "u.k-alias",
+        "unresolved-issue",
+        "needs-correction"
+       ],
+       [
+        "n.k-alias",
+        "edge",
+        "e.k-alias",
+        "edge-missing",
+        "open"
+       ],
+       [
+        "n.k-delta",
+        "node",
+        "n.k-dev1",
+        "depth-limit",
+        "open"
+       ],
+       [
+        "n.k-final",
+        "node",
+        "n.k-calc2",
+        "depth-limit",
+        "open"
+       ],
+       [
+        "n.k-hint",
+        "node",
+        "n.k-hint",
+        "unexplained-leaf",
+        "open"
+       ],
+       [
+        "n.k-pick",
+        "issue",
+        "u.k-pick",
+        "unresolved-issue",
+        "open"
+       ],
+       [
+        "n.k-pick",
+        "edge",
+        "e.k-pick",
+        "access-unknown, edge-ambiguous",
+        "hold"
+       ]
+      ],
+      "unresolved": [
+       [
+        "u.k-alias",
+        "missing",
+        "the aliased device is not in the project",
+        "needs-correction",
+        "n.k-alias",
+        "-"
+       ],
+       [
+        "u.k-pick",
+        "ambiguous",
+        "Speed exists on two devices and the access is not stated",
+        "open",
+        "n.k-pick",
+        "-"
+       ]
+      ],
+      "assessments": [
+       [
+        "n.k-d1-speed",
+        "5eb23908bdd174b92d03e1a2b00bf79aa93ea81643181cbbd937067d526fe13b",
+        "unknown",
+        "complete",
+        "conditional",
+        "not-tested",
+        "unconfirmed",
+        "not-submitted"
+       ]
+      ],
+      "decisions": [
+       [
+        "1",
+        "2026-12-18T12:00:00Z",
+        "synthetic-reviewer-a",
+        "node",
+        "n.k-d1-speed",
+        "confirm",
+        "Ch1.Dev1.Speed is read as Double in rpm.",
+        "-",
+        "synthetic line notes"
+       ],
+       [
+        "2",
+        "2026-12-18T12:00:01Z",
+        "synthetic-reviewer-a",
+        "node",
+        "n.k-d1-speed",
+        "confirm",
+        "Dev1.Speed is the motor speed the context describes.",
+        "-",
+        "synthetic line notes"
+       ],
+       [
+        "3",
+        "2026-12-18T09:00:00Z",
+        "reviewer <a>",
+        "issue",
+        "u.k-alias",
+        "needs-correction",
+        "Alias should point at \"Dev2\" & not Dev1 <b>.",
+        "device = \"Dev2\"",
+        "wiring list; note <2>"
+       ],
+       [
+        "4",
+        "2026-12-18T09:00:00Z",
+        "reviewer-b",
+        "edge",
+        "e.k-pick",
+        "hold",
+        "Which device?",
+        "-",
+        "-"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "closure-c",
+   "replies": [
+    {
+     "step": 2,
+     "http": 200,
+     "code": null,
+     "fileName": "interpretation-20cb5ba6c928-r2.json",
+     "mediaType": "application/json",
+     "json": {
+      "kind": "tyr-interpretation-return",
+      "formatVersion": "1.0.0",
+      "snapshot": {
+       "kind": "interpretation-snapshot",
+       "id": "synthetic/closure-c/snapshot",
+       "version": "1.0.0",
+       "digest": "20cb5ba6c9283548ae39ecbdfa738e95edfd77ba86479390bda4db8528558d3b"
+      },
+      "bundle": {
+       "kind": "source-bundle",
+       "id": "synthetic/closure-c/bundle",
+       "version": "1.0.0",
+       "digest": "bb80d704712445191e27249e834a30caf087cce9db04fef828741e7d353f4840"
+      },
+      "profile": {
+       "kind": "interpretation-profile",
+       "id": "synthetic/closure-c/profile",
+       "version": "1.0.0",
+       "digest": "7b8276c8bc92d7a4b2443aa581ae170c1c37d1d591448c9113e129599994b776"
+      },
+      "sidecarRevision": 2,
+      "coverage": {
+       "capture": "declared-complete",
+       "artifactsRead": 1,
+       "artifactsSkipped": 0
+      },
+      "summary": {
+       "endpoints": 7,
+       "noIssues": 4,
+       "open": 3,
+       "held": 0,
+       "settled": 0,
+       "unresolved": 3,
+       "unresolvedOpen": 2,
+       "decisions": 1
+      },
+      "endpoints": [
+       {
+        "nodeId": "n.c-alarm",
+        "nativeId": "Line1.Alarm",
+        "completeness": "complete",
+        "reasons": [],
+        "reviewState": "no-issues",
+        "issues": [],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.c-alarm",
+          "nativeId": "Line1.Alarm",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 8
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-plc",
+          "nativeId": "plc",
+          "kind": "connection",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 1
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-plc-address",
+            "field": "address",
+            "value": "10.0.0.9",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 2
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.c-raw",
+          "nativeId": "Line1.Raw",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 3
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-trigger",
+          "nativeId": "Line1.Trigger",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 6
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-trigger-address",
+            "field": "address",
+            "value": "M10",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 7
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.alarm-raw",
+          "owner": "n.c-alarm",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Raw",
+          "targetNodeId": "n.c-raw"
+         },
+         {
+          "edgeId": "e.alarm-trigger",
+          "owner": "n.c-alarm",
+          "field": "onChange",
+          "relation": "input",
+          "access": "event",
+          "resolution": "resolved",
+          "targetText": "Line1.Trigger",
+          "targetNodeId": "n.c-trigger"
+         },
+         {
+          "edgeId": "e.raw-plc",
+          "owner": "n.c-raw",
+          "field": "device",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "plc",
+          "targetNodeId": "n.c-plc"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.c-chain",
+        "nativeId": "Line1.Chain",
+        "completeness": "complete",
+        "reasons": [],
+        "reviewState": "no-issues",
+        "issues": [],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.c-chain",
+          "nativeId": "Line1.Chain",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 15
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-plc",
+          "nativeId": "plc",
+          "kind": "connection",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 1
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-plc-address",
+            "field": "address",
+            "value": "10.0.0.9",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 2
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.c-raw",
+          "nativeId": "Line1.Raw",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 3
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-script",
+          "nativeId": "Line1.Script",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 11
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-script-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 11
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.c-total",
+          "nativeId": "Line1.Total",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 12
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-total-state",
+            "field": "state",
+            "value": "stateful",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 12
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.chain-script",
+          "owner": "n.c-chain",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Script",
+          "targetNodeId": "n.c-script"
+         },
+         {
+          "edgeId": "e.chain-total",
+          "owner": "n.c-chain",
+          "field": "count",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Total",
+          "targetNodeId": "n.c-total"
+         },
+         {
+          "edgeId": "e.raw-plc",
+          "owner": "n.c-raw",
+          "field": "device",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "plc",
+          "targetNodeId": "n.c-plc"
+         },
+         {
+          "edgeId": "e.script-raw",
+          "owner": "n.c-script",
+          "field": "input",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Raw",
+          "targetNodeId": "n.c-raw"
+         },
+         {
+          "edgeId": "e.total-raw",
+          "owner": "n.c-total",
+          "field": "input",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Raw",
+          "targetNodeId": "n.c-raw"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.c-deep",
+        "nativeId": "Line1.Deep",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "depth-limit",
+          "ref": "n.c-script"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "node",
+           "id": "n.c-script"
+          },
+          "codes": [
+           "depth-limit"
+          ],
+          "status": "open"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.c-deep",
+          "nativeId": "Line1.Deep",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 17
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-deep1",
+          "nativeId": "Line1.Deep1",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 18
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-deep2",
+          "nativeId": "Line1.Deep2",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 19
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-script",
+          "nativeId": "Line1.Script",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 11
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-script-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 11
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.deep-1",
+          "owner": "n.c-deep",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Deep1",
+          "targetNodeId": "n.c-deep1"
+         },
+         {
+          "edgeId": "e.deep1-2",
+          "owner": "n.c-deep1",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Deep2",
+          "targetNodeId": "n.c-deep2"
+         },
+         {
+          "edgeId": "e.deep2-script",
+          "owner": "n.c-deep2",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Script",
+          "targetNodeId": "n.c-script"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.c-guess",
+        "nativeId": "Line1.Guess",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "access-unknown",
+          "ref": "e.guess-plc"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "edge",
+           "id": "e.guess-plc"
+          },
+          "codes": [
+           "access-unknown"
+          ],
+          "status": "open"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.c-guess",
+          "nativeId": "Line1.Guess",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 14
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.guess-plc",
+          "owner": "n.c-guess",
+          "field": "device",
+          "relation": "reference",
+          "access": "unknown",
+          "resolution": "resolved",
+          "targetText": "plc",
+          "targetNodeId": "n.c-plc"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.c-out",
+        "nativeId": "Line1.Out",
+        "completeness": "complete",
+        "reasons": [],
+        "reviewState": "no-issues",
+        "issues": [],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.c-out",
+          "nativeId": "Line1.Out",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 9
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-out-address",
+            "field": "address",
+            "value": "D900",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 10
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "edges": []
+       },
+       {
+        "nodeId": "n.c-read",
+        "nativeId": "Line1.Read",
+        "completeness": "complete",
+        "reasons": [],
+        "reviewState": "no-issues",
+        "issues": [],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.c-plc",
+          "nativeId": "plc",
+          "kind": "connection",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 1
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-plc-address",
+            "field": "address",
+            "value": "10.0.0.9",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 2
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "nodeId": "n.c-raw",
+          "nativeId": "Line1.Raw",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 3
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-read",
+          "nativeId": "Line1.Read",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 5
+           }
+          },
+          "claims": []
+         },
+         {
+          "nodeId": "n.c-scale",
+          "nativeId": "Line1.Scale",
+          "kind": "operation",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 4
+           }
+          },
+          "claims": [
+           {
+            "claimId": "c.c-scale-state",
+            "field": "state",
+            "value": "stateless",
+            "evidenceBasis": "observed-in-artifact",
+            "status": "asserted",
+            "locators": [
+             {
+              "artifactId": "cfg",
+              "at": {
+               "kind": "text-line",
+               "line": 4
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.raw-plc",
+          "owner": "n.c-raw",
+          "field": "device",
+          "relation": "reference",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "plc",
+          "targetNodeId": "n.c-plc"
+         },
+         {
+          "edgeId": "e.read-scale",
+          "owner": "n.c-read",
+          "field": "source",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Scale",
+          "targetNodeId": "n.c-scale"
+         },
+         {
+          "edgeId": "e.scale-raw",
+          "owner": "n.c-scale",
+          "field": "input",
+          "relation": "input",
+          "access": "read",
+          "resolution": "resolved",
+          "targetText": "Line1.Raw",
+          "targetNodeId": "n.c-raw"
+         }
+        ]
+       },
+       {
+        "nodeId": "n.c-vague",
+        "nativeId": "Line1.Vague",
+        "completeness": "incomplete",
+        "reasons": [
+         {
+          "code": "access-unknown",
+          "ref": "e.vague-gone"
+         },
+         {
+          "code": "edge-missing",
+          "ref": "e.vague-gone"
+         },
+         {
+          "code": "unresolved-issue",
+          "ref": "u.vague-gone"
+         }
+        ],
+        "reviewState": "open",
+        "issues": [
+         {
+          "target": {
+           "type": "issue",
+           "id": "u.vague-gone"
+          },
+          "codes": [
+           "unresolved-issue"
+          ],
+          "status": "confirm"
+         },
+         {
+          "target": {
+           "type": "edge",
+           "id": "e.vague-gone"
+          },
+          "codes": [
+           "access-unknown",
+           "edge-missing"
+          ],
+          "status": "open"
+         }
+        ],
+        "assessment": null,
+        "nodes": [
+         {
+          "nodeId": "n.c-vague",
+          "nativeId": "Line1.Vague",
+          "kind": "tag",
+          "locator": {
+           "artifactId": "cfg",
+           "at": {
+            "kind": "text-line",
+            "line": 16
+           }
+          },
+          "claims": []
+         }
+        ],
+        "edges": [
+         {
+          "edgeId": "e.vague-gone",
+          "owner": "n.c-vague",
+          "field": "source",
+          "relation": "input",
+          "access": "unknown",
+          "resolution": "missing",
+          "targetText": "Line1.Gone",
+          "targetNodeId": null
+         }
+        ]
+       }
+      ],
+      "unresolved": [
+       {
+        "issueId": "u.blind",
+        "code": "behavior-unknown",
+        "reason": "the script is not executed",
+        "status": "open",
+        "endpoints": [],
+        "locator": null
+       },
+       {
+        "issueId": "u.script-gone",
+        "code": "missing",
+        "reason": "the write target is not in the export",
+        "status": "open",
+        "endpoints": [],
+        "locator": null
+       },
+       {
+        "issueId": "u.vague-gone",
+        "code": "missing",
+        "reason": "the source is not in the export",
+        "status": "confirm",
+        "endpoints": [
+         "n.c-vague"
+        ],
+        "locator": null
+       }
+      ],
+      "decisions": [
+       {
+        "digest": "#1",
+        "id": "tyr/review/20cb5ba6c928/0001",
+        "target": {
+         "type": "issue",
+         "id": "u.vague-gone"
+        },
+        "decision": "confirm",
+        "reviewer": "reviewer-c",
+        "reason": "Removed on purpose.",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "http": 200,
+     "code": null,
+     "fileName": "interpretation-20cb5ba6c928-r2.html",
+     "mediaType": "text/html; charset=utf-8",
+     "html": {
+      "pins": [
+       [
+        "snapshot",
+        "interpretation-snapshot",
+        "synthetic/closure-c/snapshot",
+        "1.0.0",
+        "20cb5ba6c9283548ae39ecbdfa738e95edfd77ba86479390bda4db8528558d3b"
+       ],
+       [
+        "bundle",
+        "source-bundle",
+        "synthetic/closure-c/bundle",
+        "1.0.0",
+        "bb80d704712445191e27249e834a30caf087cce9db04fef828741e7d353f4840"
+       ],
+       [
+        "profile",
+        "interpretation-profile",
+        "synthetic/closure-c/profile",
+        "1.0.0",
+        "7b8276c8bc92d7a4b2443aa581ae170c1c37d1d591448c9113e129599994b776"
+       ]
+      ],
+      "summary": [
+       [
+        "endpoints",
+        "7"
+       ],
+       [
+        "noIssues",
+        "4"
+       ],
+       [
+        "open",
+        "3"
+       ],
+       [
+        "held",
+        "0"
+       ],
+       [
+        "settled",
+        "0"
+       ],
+       [
+        "unresolved",
+        "3"
+       ],
+       [
+        "unresolvedOpen",
+        "2"
+       ],
+       [
+        "decisions",
+        "1"
+       ]
+      ],
+      "endpoints": [
+       [
+        "n.c-alarm",
+        "Line1.Alarm",
+        "complete",
+        "no-issues",
+        "0",
+        "-"
+       ],
+       [
+        "n.c-chain",
+        "Line1.Chain",
+        "complete",
+        "no-issues",
+        "0",
+        "-"
+       ],
+       [
+        "n.c-deep",
+        "Line1.Deep",
+        "incomplete",
+        "open",
+        "1",
+        "-"
+       ],
+       [
+        "n.c-guess",
+        "Line1.Guess",
+        "incomplete",
+        "open",
+        "1",
+        "-"
+       ],
+       [
+        "n.c-out",
+        "Line1.Out",
+        "complete",
+        "no-issues",
+        "0",
+        "-"
+       ],
+       [
+        "n.c-read",
+        "Line1.Read",
+        "complete",
+        "no-issues",
+        "0",
+        "-"
+       ],
+       [
+        "n.c-vague",
+        "Line1.Vague",
+        "incomplete",
+        "open",
+        "2",
+        "-"
+       ]
+      ],
+      "generation": [
+       [
+        "n.c-alarm",
+        "n.c-alarm",
+        "Line1.Alarm",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":8}"
+       ],
+       [
+        "n.c-alarm",
+        "n.c-plc",
+        "plc",
+        "connection",
+        "cfg {\"kind\":\"text-line\",\"line\":1}"
+       ],
+       [
+        "n.c-alarm",
+        "n.c-raw",
+        "Line1.Raw",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":3}"
+       ],
+       [
+        "n.c-alarm",
+        "n.c-trigger",
+        "Line1.Trigger",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":6}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-chain",
+        "Line1.Chain",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":15}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-plc",
+        "plc",
+        "connection",
+        "cfg {\"kind\":\"text-line\",\"line\":1}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-raw",
+        "Line1.Raw",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":3}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-script",
+        "Line1.Script",
+        "operation",
+        "cfg {\"kind\":\"text-line\",\"line\":11}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-total",
+        "Line1.Total",
+        "operation",
+        "cfg {\"kind\":\"text-line\",\"line\":12}"
+       ],
+       [
+        "n.c-deep",
+        "n.c-deep",
+        "Line1.Deep",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":17}"
+       ],
+       [
+        "n.c-deep",
+        "n.c-deep1",
+        "Line1.Deep1",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":18}"
+       ],
+       [
+        "n.c-deep",
+        "n.c-deep2",
+        "Line1.Deep2",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":19}"
+       ],
+       [
+        "n.c-deep",
+        "n.c-script",
+        "Line1.Script",
+        "operation",
+        "cfg {\"kind\":\"text-line\",\"line\":11}"
+       ],
+       [
+        "n.c-guess",
+        "n.c-guess",
+        "Line1.Guess",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":14}"
+       ],
+       [
+        "n.c-out",
+        "n.c-out",
+        "Line1.Out",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":9}"
+       ],
+       [
+        "n.c-read",
+        "n.c-plc",
+        "plc",
+        "connection",
+        "cfg {\"kind\":\"text-line\",\"line\":1}"
+       ],
+       [
+        "n.c-read",
+        "n.c-raw",
+        "Line1.Raw",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":3}"
+       ],
+       [
+        "n.c-read",
+        "n.c-read",
+        "Line1.Read",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":5}"
+       ],
+       [
+        "n.c-read",
+        "n.c-scale",
+        "Line1.Scale",
+        "operation",
+        "cfg {\"kind\":\"text-line\",\"line\":4}"
+       ],
+       [
+        "n.c-vague",
+        "n.c-vague",
+        "Line1.Vague",
+        "tag",
+        "cfg {\"kind\":\"text-line\",\"line\":16}"
+       ]
+      ],
+      "claims": [
+       [
+        "n.c-alarm",
+        "n.c-plc",
+        "c.c-plc-address",
+        "address",
+        "\"10.0.0.9\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":2}"
+       ],
+       [
+        "n.c-alarm",
+        "n.c-trigger",
+        "c.c-trigger-address",
+        "address",
+        "\"M10\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":7}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-plc",
+        "c.c-plc-address",
+        "address",
+        "\"10.0.0.9\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":2}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-script",
+        "c.c-script-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":11}"
+       ],
+       [
+        "n.c-chain",
+        "n.c-total",
+        "c.c-total-state",
+        "state",
+        "\"stateful\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":12}"
+       ],
+       [
+        "n.c-deep",
+        "n.c-script",
+        "c.c-script-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":11}"
+       ],
+       [
+        "n.c-out",
+        "n.c-out",
+        "c.c-out-address",
+        "address",
+        "\"D900\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":10}"
+       ],
+       [
+        "n.c-read",
+        "n.c-plc",
+        "c.c-plc-address",
+        "address",
+        "\"10.0.0.9\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":2}"
+       ],
+       [
+        "n.c-read",
+        "n.c-scale",
+        "c.c-scale-state",
+        "state",
+        "\"stateless\"",
+        "observed-in-artifact",
+        "asserted",
+        "cfg {\"kind\":\"text-line\",\"line\":4}"
+       ]
+      ],
+      "references": [
+       [
+        "n.c-alarm",
+        "e.alarm-raw",
+        "n.c-alarm.source",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Raw",
+        "n.c-raw"
+       ],
+       [
+        "n.c-alarm",
+        "e.alarm-trigger",
+        "n.c-alarm.onChange",
+        "input",
+        "event",
+        "resolved",
+        "Line1.Trigger",
+        "n.c-trigger"
+       ],
+       [
+        "n.c-alarm",
+        "e.raw-plc",
+        "n.c-raw.device",
+        "reference",
+        "read",
+        "resolved",
+        "plc",
+        "n.c-plc"
+       ],
+       [
+        "n.c-chain",
+        "e.chain-script",
+        "n.c-chain.source",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Script",
+        "n.c-script"
+       ],
+       [
+        "n.c-chain",
+        "e.chain-total",
+        "n.c-chain.count",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Total",
+        "n.c-total"
+       ],
+       [
+        "n.c-chain",
+        "e.raw-plc",
+        "n.c-raw.device",
+        "reference",
+        "read",
+        "resolved",
+        "plc",
+        "n.c-plc"
+       ],
+       [
+        "n.c-chain",
+        "e.script-raw",
+        "n.c-script.input",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Raw",
+        "n.c-raw"
+       ],
+       [
+        "n.c-chain",
+        "e.total-raw",
+        "n.c-total.input",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Raw",
+        "n.c-raw"
+       ],
+       [
+        "n.c-deep",
+        "e.deep-1",
+        "n.c-deep.source",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Deep1",
+        "n.c-deep1"
+       ],
+       [
+        "n.c-deep",
+        "e.deep1-2",
+        "n.c-deep1.source",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Deep2",
+        "n.c-deep2"
+       ],
+       [
+        "n.c-deep",
+        "e.deep2-script",
+        "n.c-deep2.source",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Script",
+        "n.c-script"
+       ],
+       [
+        "n.c-guess",
+        "e.guess-plc",
+        "n.c-guess.device",
+        "reference",
+        "unknown",
+        "resolved",
+        "plc",
+        "n.c-plc"
+       ],
+       [
+        "n.c-read",
+        "e.raw-plc",
+        "n.c-raw.device",
+        "reference",
+        "read",
+        "resolved",
+        "plc",
+        "n.c-plc"
+       ],
+       [
+        "n.c-read",
+        "e.read-scale",
+        "n.c-read.source",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Scale",
+        "n.c-scale"
+       ],
+       [
+        "n.c-read",
+        "e.scale-raw",
+        "n.c-scale.input",
+        "input",
+        "read",
+        "resolved",
+        "Line1.Raw",
+        "n.c-raw"
+       ],
+       [
+        "n.c-vague",
+        "e.vague-gone",
+        "n.c-vague.source",
+        "input",
+        "unknown",
+        "missing",
+        "Line1.Gone",
+        "-"
+       ]
+      ],
+      "issues": [
+       [
+        "n.c-deep",
+        "node",
+        "n.c-script",
+        "depth-limit",
+        "open"
+       ],
+       [
+        "n.c-guess",
+        "edge",
+        "e.guess-plc",
+        "access-unknown",
+        "open"
+       ],
+       [
+        "n.c-vague",
+        "issue",
+        "u.vague-gone",
+        "unresolved-issue",
+        "confirm"
+       ],
+       [
+        "n.c-vague",
+        "edge",
+        "e.vague-gone",
+        "access-unknown, edge-missing",
+        "open"
+       ]
+      ],
+      "unresolved": [
+       [
+        "u.blind",
+        "behavior-unknown",
+        "the script is not executed",
+        "open",
+        "-",
+        "-"
+       ],
+       [
+        "u.script-gone",
+        "missing",
+        "the write target is not in the export",
+        "open",
+        "-",
+        "-"
+       ],
+       [
+        "u.vague-gone",
+        "missing",
+        "the source is not in the export",
+        "confirm",
+        "n.c-vague",
+        "-"
+       ]
+      ],
+      "assessments": [],
+      "decisions": [
+       [
+        "1",
+        "2026-12-18T09:00:00Z",
+        "reviewer-c",
+        "issue",
+        "u.vague-gone",
+        "confirm",
+        "Removed on purpose.",
+        "-",
+        "-"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "refusals",
+   "replies": [
+    {
+     "step": 1,
+     "http": 422,
+     "code": "sidecar.request",
+     "note": "format \"pdf\" is outside json/html: shape check precedes the set lookup."
+    },
+    {
+     "step": 2,
+     "http": 422,
+     "code": "sidecar.set-unknown"
+    },
+    {
+     "step": 5,
+     "http": 409,
+     "code": "sidecar.review-damaged",
+     "note": "Tampering one decision byte leaves set integrity ok but review damaged (same as review-1 review-damaged), so the set check passes and the review check refuses."
+    }
+   ]
+  }
+ ]
+}
