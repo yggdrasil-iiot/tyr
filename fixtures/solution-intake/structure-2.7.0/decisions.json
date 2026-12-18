@@ -1,0 +1,534 @@
+[
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-total-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-total"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Total is published as Double.",
+      "decidedAt": "2026-12-18T14:00:00Z",
+      "previousDecisionDigest": null,
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "3db783bcdd46dc4952f2a3ef7810eb50ee907dbaf66cf82666206308cc062fec"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-total-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-total"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Total is the pressed-part count the context describes.",
+      "decidedAt": "2026-12-18T14:00:01Z",
+      "previousDecisionDigest": "3db783bcdd46dc4952f2a3ef7810eb50ee907dbaf66cf82666206308cc062fec",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "0b15042c5e6542235a06a23a0dcbdf853c57c0fb046c48bd27caefc92e95d684"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-low-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-low"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Total.Low is a raw Int32 register.",
+      "decidedAt": "2026-12-18T14:00:02Z",
+      "previousDecisionDigest": "0b15042c5e6542235a06a23a0dcbdf853c57c0fb046c48bd27caefc92e95d684",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "3cd92fdc2334ffe1be6823b7646b07765b79aa600db0587d4eca71e54494b6b2"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-high-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-high"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Total.High is a raw Int32 register.",
+      "decidedAt": "2026-12-18T14:00:03Z",
+      "previousDecisionDigest": "3cd92fdc2334ffe1be6823b7646b07765b79aa600db0587d4eca71e54494b6b2",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "2e1f525eb3d35c1de19f985805499e9b1e0fcbca05ce4da3fda7b8a5e8d5293c"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-total-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-total"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Total is the combined words; the graph's add node stands for it.",
+      "decidedAt": "2026-12-18T14:00:04Z",
+      "previousDecisionDigest": "2e1f525eb3d35c1de19f985805499e9b1e0fcbca05ce4da3fda7b8a5e8d5293c",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "cbd5176ab221b7e4d708d69e970b4b4b7c829bb4f21679089e87d4adc283e4d8"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-combine-node",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-combine"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The combining step joins the words; the graph's add node stands for it.",
+      "decidedAt": "2026-12-18T14:00:05Z",
+      "previousDecisionDigest": "cbd5176ab221b7e4d708d69e970b4b4b7c829bb4f21679089e87d4adc283e4d8",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "b307e1f5f498612d44dacfb53e7b680fe1c46fd57718307e94b220746ed1a636"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-low-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.s-low-word"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The word-role claim says which word this register is: a structure.",
+      "decidedAt": "2026-12-18T14:00:06Z",
+      "previousDecisionDigest": "b307e1f5f498612d44dacfb53e7b680fe1c46fd57718307e94b220746ed1a636",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "319a437e2bc15ab2698d41d2c4c8f396c375de181c104523a951b0f67b7d8ec1"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-high-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.s-high-word"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The word-role claim says which word this register is: a structure.",
+      "decidedAt": "2026-12-18T14:00:07Z",
+      "previousDecisionDigest": "319a437e2bc15ab2698d41d2c4c8f396c375de181c104523a951b0f67b7d8ec1",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "ab672fab3092c360d4e685a1a482a753701a6addd7d7fd703eafd6c131c27a71"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-order-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.s-combine-order"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The word-order claim states how the words are joined: a structure.",
+      "decidedAt": "2026-12-18T14:00:08Z",
+      "previousDecisionDigest": "ab672fab3092c360d4e685a1a482a753701a6addd7d7fd703eafd6c131c27a71",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "3baff51064c5879e6ded6a5a9162809b02aa9972aaddf84df1b64ad131b49f99"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-e2-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-arr-e2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Slots[2] is published as Double.",
+      "decidedAt": "2026-12-18T14:00:09Z",
+      "previousDecisionDigest": "3baff51064c5879e6ded6a5a9162809b02aa9972aaddf84df1b64ad131b49f99",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "857d1e215b3bf5409589e391692a61a6703d33c55f91a8719ac876a844325f94"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-e2-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-arr-e2"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Slot 2 is the slot value the context describes.",
+      "decidedAt": "2026-12-18T14:00:10Z",
+      "previousDecisionDigest": "857d1e215b3bf5409589e391692a61a6703d33c55f91a8719ac876a844325f94",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "7e3675464f2b57f43920ef626d2515f48fe0902b10d1964185a811613d15d5b5"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-arr-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-arr"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Slots is read as a raw Int32.",
+      "decidedAt": "2026-12-18T14:00:11Z",
+      "previousDecisionDigest": "7e3675464f2b57f43920ef626d2515f48fe0902b10d1964185a811613d15d5b5",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "d3ded72b1bda62903876bea231c3f78c7bd22ebdf0f30778771142ad28d1706e"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-lower-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.s-arr-lower"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The lower-bound claim states where the array starts: a structure.",
+      "decidedAt": "2026-12-18T14:00:12Z",
+      "previousDecisionDigest": "d3ded72b1bda62903876bea231c3f78c7bd22ebdf0f30778771142ad28d1706e",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "00f4e6920af3bd8f891622f9e51a8945a138eefc339baf855a7dec4592b0a57f"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-length-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.s-arr-length"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The length claim states how many slots there are: a structure.",
+      "decidedAt": "2026-12-18T14:00:13Z",
+      "previousDecisionDigest": "00f4e6920af3bd8f891622f9e51a8945a138eefc339baf855a7dec4592b0a57f",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "6f3b1f45bb351cea9a7074d38e55395550b88cf0ee9f78b9240616dd94818285"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-index-role",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "claim",
+        "id": "c.s-arr-e2-index"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "The index claim says which slot this is: a structure.",
+      "decidedAt": "2026-12-18T14:00:14Z",
+      "previousDecisionDigest": "6f3b1f45bb351cea9a7074d38e55395550b88cf0ee9f78b9240616dd94818285",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "ae5e8c3e28a98f6f102d10f51f5c9215efd247497fa3ce4764cb7693c85311aa"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-a-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-obj-a"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Recipe.A is published as Double.",
+      "decidedAt": "2026-12-18T14:00:15Z",
+      "previousDecisionDigest": "ae5e8c3e28a98f6f102d10f51f5c9215efd247497fa3ce4764cb7693c85311aa",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "4a086ff5502db842c4b365da238bd1610fe06426d8eb26e292ac2b5f96f53c6a"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-a-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-obj-a"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Recipe.A is the recipe parameter the context describes.",
+      "decidedAt": "2026-12-18T14:00:16Z",
+      "previousDecisionDigest": "4a086ff5502db842c4b365da238bd1610fe06426d8eb26e292ac2b5f96f53c6a",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "03f6e8613452aff552ccab8398a806dbc3fe811a99288ce2e2ab655bcb40036e"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-b-facts",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-obj-b"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Press1.Recipe.B is published as Double.",
+      "decidedAt": "2026-12-18T14:00:17Z",
+      "previousDecisionDigest": "03f6e8613452aff552ccab8398a806dbc3fe811a99288ce2e2ab655bcb40036e",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "1f91cd41802c861baefb657e244545e217e8183b339362840bf4a18b10332f6a"
+  },
+  {
+    "kind": "review-decision",
+    "contractVersion": "2.0.0",
+    "id": "synthetic/st27/decision-b-fit",
+    "version": "1.0.0",
+    "body": {
+      "snapshotRef": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/synthetic-structure-like/snapshot",
+        "version": "1.0.0",
+        "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+      },
+      "target": {
+        "type": "node",
+        "id": "n.s-obj-b"
+      },
+      "decision": "confirm",
+      "evidenceBasis": "declared-by-reviewer",
+      "reviewer": "synthetic-reviewer-c",
+      "reason": "Recipe.B is the recipe parameter the context describes.",
+      "decidedAt": "2026-12-18T14:00:18Z",
+      "previousDecisionDigest": "1f91cd41802c861baefb657e244545e217e8183b339362840bf4a18b10332f6a",
+      "evidenceRefs": [
+        "synthetic press notes"
+      ]
+    },
+    "digest": "31dd3586f7c3de570291a2638dfce57d648334db56ab86be85b29f9ccecf7a97"
+  }
+]

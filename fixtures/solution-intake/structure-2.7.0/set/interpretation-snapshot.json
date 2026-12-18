@@ -1,0 +1,524 @@
+{
+  "kind": "interpretation-snapshot",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-structure-like/snapshot",
+  "version": "1.0.0",
+  "body": {
+    "bundleRef": {
+      "kind": "source-bundle",
+      "id": "synthetic/synthetic-structure-like/bundle",
+      "version": "1.0.0",
+      "digest": "0e5eecb3a3f4d8e336bf4ea038fa49571e5bcbf1f46247c8f94b6430774ccd9c"
+    },
+    "profileRef": {
+      "kind": "interpretation-profile",
+      "id": "synthetic/synthetic-structure-like/profile",
+      "version": "1.0.0",
+      "digest": "0670a711e29c51b56119d849dfa87ccfe877dd1d8d585c83ddf82c4caa2794c1"
+    },
+    "inputManifest": [
+      {
+        "artifactId": "structure",
+        "sha256": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc1"
+      }
+    ],
+    "context": [],
+    "nativeNodes": [
+      {
+        "nodeId": "n.s-plc",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "PLC1",
+        "kind": "connection",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      },
+      {
+        "nodeId": "n.s-low",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Total.Low",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 3
+          }
+        }
+      },
+      {
+        "nodeId": "n.s-high",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Total.High",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 6
+          }
+        }
+      },
+      {
+        "nodeId": "n.s-combine",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Total#combine",
+        "kind": "operation",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 9
+          }
+        },
+        "state": "stateless",
+        "stateClaimId": "c.s-combine-state"
+      },
+      {
+        "nodeId": "n.s-total",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Total",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 12
+          }
+        }
+      },
+      {
+        "nodeId": "n.s-arr",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Slots",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 13
+          }
+        }
+      },
+      {
+        "nodeId": "n.s-arr-e2",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Slots[2]",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 17
+          }
+        }
+      },
+      {
+        "nodeId": "n.s-obj-a",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Recipe.A",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 19
+          }
+        }
+      },
+      {
+        "nodeId": "n.s-obj-b",
+        "namespace": "synthetic-structure-like",
+        "nativeId": "Press1.Recipe.B",
+        "kind": "tag",
+        "locator": {
+          "artifactId": "structure",
+          "at": {
+            "kind": "text-line",
+            "line": 21
+          }
+        }
+      }
+    ],
+    "referenceEdges": [
+      {
+        "edgeId": "e.s-low-plc",
+        "owner": {
+          "nodeId": "n.s-low",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.s-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-plc"
+      },
+      {
+        "edgeId": "e.s-high-plc",
+        "owner": {
+          "nodeId": "n.s-high",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.s-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-plc"
+      },
+      {
+        "edgeId": "e.s-combine-low",
+        "owner": {
+          "nodeId": "n.s-combine",
+          "field": "low"
+        },
+        "relation": "input",
+        "targetText": "n.s-low",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-low"
+      },
+      {
+        "edgeId": "e.s-combine-high",
+        "owner": {
+          "nodeId": "n.s-combine",
+          "field": "high"
+        },
+        "relation": "input",
+        "targetText": "n.s-high",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-high"
+      },
+      {
+        "edgeId": "e.s-total-combine",
+        "owner": {
+          "nodeId": "n.s-total",
+          "field": "source"
+        },
+        "relation": "input",
+        "targetText": "n.s-combine",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-combine"
+      },
+      {
+        "edgeId": "e.s-arr-plc",
+        "owner": {
+          "nodeId": "n.s-arr",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.s-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-plc"
+      },
+      {
+        "edgeId": "e.s-arr-e2-arr",
+        "owner": {
+          "nodeId": "n.s-arr-e2",
+          "field": "array"
+        },
+        "relation": "reference",
+        "targetText": "n.s-arr",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-arr"
+      },
+      {
+        "edgeId": "e.s-obj-a-plc",
+        "owner": {
+          "nodeId": "n.s-obj-a",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.s-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-plc"
+      },
+      {
+        "edgeId": "e.s-obj-b-plc",
+        "owner": {
+          "nodeId": "n.s-obj-b",
+          "field": "device"
+        },
+        "relation": "reference",
+        "targetText": "n.s-plc",
+        "resolution": "resolved",
+        "basis": "synthetic",
+        "access": "read",
+        "targetNodeId": "n.s-plc"
+      }
+    ],
+    "claims": [
+      {
+        "claimId": "c.s-plc-address",
+        "subject": {
+          "nodeId": "n.s-plc",
+          "field": "address"
+        },
+        "value": "192.0.2.50",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 2
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-low-address",
+        "subject": {
+          "nodeId": "n.s-low",
+          "field": "address"
+        },
+        "value": "40701",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 4
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-low-word",
+        "subject": {
+          "nodeId": "n.s-low",
+          "field": "wordRole"
+        },
+        "value": "low",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 5
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-high-address",
+        "subject": {
+          "nodeId": "n.s-high",
+          "field": "address"
+        },
+        "value": "40702",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 7
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-high-word",
+        "subject": {
+          "nodeId": "n.s-high",
+          "field": "wordRole"
+        },
+        "value": "high",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 8
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-combine-state",
+        "subject": {
+          "nodeId": "n.s-combine",
+          "field": "state"
+        },
+        "value": "stateless",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 10
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-combine-order",
+        "subject": {
+          "nodeId": "n.s-combine",
+          "field": "wordOrder"
+        },
+        "value": "high-first",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 11
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-arr-address",
+        "subject": {
+          "nodeId": "n.s-arr",
+          "field": "address"
+        },
+        "value": "40801",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 14
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-arr-lower",
+        "subject": {
+          "nodeId": "n.s-arr",
+          "field": "lowerBound"
+        },
+        "value": "1",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 15
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-arr-length",
+        "subject": {
+          "nodeId": "n.s-arr",
+          "field": "length"
+        },
+        "value": "4",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 16
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-arr-e2-index",
+        "subject": {
+          "nodeId": "n.s-arr-e2",
+          "field": "index"
+        },
+        "value": "2",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 18
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-obj-a-address",
+        "subject": {
+          "nodeId": "n.s-obj-a",
+          "field": "address"
+        },
+        "value": "41001",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 20
+            }
+          }
+        ]
+      },
+      {
+        "claimId": "c.s-obj-b-address",
+        "subject": {
+          "nodeId": "n.s-obj-b",
+          "field": "address"
+        },
+        "value": "45001",
+        "evidenceBasis": "observed-in-artifact",
+        "status": "asserted",
+        "locators": [
+          {
+            "artifactId": "structure",
+            "at": {
+              "kind": "text-line",
+              "line": 22
+            }
+          }
+        ]
+      }
+    ],
+    "unresolved": [],
+    "coverage": {
+      "capture": "declared-complete",
+      "artifactsRead": 1,
+      "artifactsSkipped": 0
+    },
+    "diagnostics": []
+  },
+  "digest": "17c41baf38c0f356306e012b1982363809ebe4d2029e1f2e92e38b5272e1d585"
+}

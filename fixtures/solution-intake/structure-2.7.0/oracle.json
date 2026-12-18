@@ -1,0 +1,221 @@
+{
+  "note": "Hand-derived oracle for structure-2.7.0 from the RULES files, snapshot set, wire files, contexts and decisions; no repository code read or run. Scripts only computed SHA-256/JCS digests to confirm pins.",
+  "cases": [
+    {
+      "case": "total",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.s-total"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.s-combine",
+            "n.s-high",
+            "n.s-low",
+            "n.s-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "total-imitation",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.s-high",
+            "n.s-low"
+          ],
+          "after-read": [
+            "n.s-combine",
+            "n.s-total"
+          ],
+          "before-read": [
+            "n.s-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unsupported",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "node-not-represented:n.s-combine",
+          "representation:unsupported",
+          "interpretation-loss:unsupported",
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "unsupported",
+          "reasons": [
+            "structure-not-represented:n.s-combine",
+            "precision:Decimal->Double"
+          ]
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "slot-2",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.s-arr-e2"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.s-arr",
+            "n.s-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "recipe-a",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.s-obj-a"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.s-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "recipe-b",
+      "expected": {
+        "closure": "complete",
+        "zones": {
+          "input": [
+            "n.s-obj-b"
+          ],
+          "after-read": [],
+          "before-read": [
+            "n.s-plc"
+          ]
+        },
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ],
+        "representation": {
+          "status": "representable",
+          "reasons": []
+        },
+        "unitRelation": "unclaimed",
+        "scaleValues": []
+      }
+    },
+    {
+      "case": "total-decode",
+      "expected": {
+        "refused": "editor.graph-op-unsupported"
+      }
+    },
+    {
+      "case": "total-combine-represented",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "total-low-address-unaccounted",
+      "expected": {
+        "refused": "editor.claim-accounts-mismatch"
+      }
+    },
+    {
+      "case": "total-word-role-undecided",
+      "expected": {
+        "refused": "editor.claim-role-invalid"
+      }
+    },
+    {
+      "case": "total-imitation-loss-none",
+      "expected": {
+        "refused": "editor.loss-overclaimed"
+      }
+    },
+    {
+      "case": "slot-2-element",
+      "expected": {
+        "refused": "editor.graph-op-unsupported"
+      }
+    },
+    {
+      "case": "recipe-a-as-b",
+      "expected": {
+        "refused": "pin.semantic-context-mismatch"
+      }
+    }
+  ]
+}

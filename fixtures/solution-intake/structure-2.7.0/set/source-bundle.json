@@ -1,0 +1,31 @@
+{
+  "kind": "source-bundle",
+  "contractVersion": "1.1.0",
+  "id": "synthetic/synthetic-structure-like/bundle",
+  "version": "1.0.0",
+  "body": {
+    "origin": "synthetic",
+    "captureScope": "declared-complete",
+    "artifacts": [
+      {
+        "artifactId": "structure",
+        "path": "artifacts/structure.txt",
+        "sha256": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc1",
+        "sizeBytes": 1,
+        "role": "configuration",
+        "obtained": {
+          "at": "2026-12-18T00:00:00Z",
+          "method": "handed-over"
+        }
+      }
+    ],
+    "productClaims": [
+      {
+        "subject": "product",
+        "value": "synthetic-structure-like",
+        "basis": "stated-by-provider"
+      }
+    ]
+  },
+  "digest": "0e5eecb3a3f4d8e336bf4ea038fa49571e5bcbf1f46247c8f94b6430774ccd9c"
+}

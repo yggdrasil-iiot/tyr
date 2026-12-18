@@ -1,0 +1,67 @@
+{
+  "note": "Synthetic SI04 cases judged by the editor 2.7.0 rules. Every case uses set/, decisions.json and wire/manifest.json, and the context it names. Expected results are in oracle.json.",
+  "set": "set",
+  "decisions": "decisions.json",
+  "cases": [
+    {
+      "case": "total",
+      "contract": "valid/total.json",
+      "context": "contexts/total.json"
+    },
+    {
+      "case": "total-imitation",
+      "contract": "valid/total-imitation.json",
+      "context": "contexts/total.json"
+    },
+    {
+      "case": "slot-2",
+      "contract": "valid/slot-2.json",
+      "context": "contexts/e2.json"
+    },
+    {
+      "case": "recipe-a",
+      "contract": "valid/recipe-a.json",
+      "context": "contexts/a.json"
+    },
+    {
+      "case": "recipe-b",
+      "contract": "valid/recipe-b.json",
+      "context": "contexts/b.json"
+    },
+    {
+      "case": "total-decode",
+      "contract": "refused/total-decode.json",
+      "context": "contexts/total.json"
+    },
+    {
+      "case": "total-combine-represented",
+      "contract": "refused/total-combine-represented.json",
+      "context": "contexts/total.json"
+    },
+    {
+      "case": "total-low-address-unaccounted",
+      "contract": "refused/total-low-address-unaccounted.json",
+      "context": "contexts/total.json"
+    },
+    {
+      "case": "total-word-role-undecided",
+      "contract": "refused/total-word-role-undecided.json",
+      "context": "contexts/total.json"
+    },
+    {
+      "case": "total-imitation-loss-none",
+      "contract": "refused/total-imitation-loss-none.json",
+      "context": "contexts/total.json"
+    },
+    {
+      "case": "slot-2-element",
+      "contract": "refused/slot-2-element.json",
+      "context": "contexts/e2.json"
+    },
+    {
+      "case": "recipe-a-as-b",
+      "contract": "refused/recipe-a-as-b.json",
+      "context": "contexts/a.json"
+    }
+  ]
+}

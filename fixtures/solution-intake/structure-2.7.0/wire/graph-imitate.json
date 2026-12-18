@@ -1,0 +1,69 @@
+{
+  "kind": "value-graph",
+  "schemaVersion": "2.17.0",
+  "id": "syn-st27-imitate",
+  "version": "1.0.0",
+  "equipmentInstanceId": "syn-st27-press1",
+  "nodes": [
+    {
+      "nodeId": "high-part",
+      "op": "linear",
+      "inputs": {
+        "value": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-st27-high",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Decimal",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-st27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ],
+      "factor": "65536",
+      "offset": "0"
+    },
+    {
+      "nodeId": "total",
+      "op": "add",
+      "inputs": {
+        "left": {
+          "kind": "node",
+          "nodeId": "high-part"
+        },
+        "right": {
+          "kind": "source",
+          "sourceRef": {
+            "id": "syn-st27-low",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "valueType": "Decimal",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-st27-notes",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ]
+}

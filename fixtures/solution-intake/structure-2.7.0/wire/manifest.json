@@ -1,0 +1,80 @@
+[
+  {
+    "file": "semantic.json",
+    "kind": "semantic-definition",
+    "id": "syn-st27-press",
+    "version": "1.0.0"
+  },
+  {
+    "file": "target.json",
+    "kind": "target-instance",
+    "id": "syn-st27-press1",
+    "version": "1.0.0"
+  },
+  {
+    "file": "mapping-set.json",
+    "kind": "mapping-set",
+    "id": "syn-st27-mapping",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-total.json",
+    "kind": "source-definition",
+    "id": "syn-st27-total",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-low.json",
+    "kind": "source-definition",
+    "id": "syn-st27-low",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-high.json",
+    "kind": "source-definition",
+    "id": "syn-st27-high",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-e2.json",
+    "kind": "source-definition",
+    "id": "syn-st27-e2",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-arr.json",
+    "kind": "source-definition",
+    "id": "syn-st27-arr",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-a.json",
+    "kind": "source-definition",
+    "id": "syn-st27-a",
+    "version": "1.0.0"
+  },
+  {
+    "file": "source-b.json",
+    "kind": "source-definition",
+    "id": "syn-st27-b",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-decode.json",
+    "kind": "value-graph",
+    "id": "syn-st27-decode",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-imitate.json",
+    "kind": "value-graph",
+    "id": "syn-st27-imitate",
+    "version": "1.0.0"
+  },
+  {
+    "file": "graph-element.json",
+    "kind": "value-graph",
+    "id": "syn-st27-element",
+    "version": "1.0.0"
+  }
+]

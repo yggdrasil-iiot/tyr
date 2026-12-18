@@ -1,5 +1,5 @@
 {
-  "about": "Which stage A part of each SI (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) these sets cover on Tyr's side, and what is left to other stages or to Mimir. SI02 is covered by test_p4f_compare27 on its own oven sets (compare-2.7.0), SI04 comes with the general generation contracts, and the verdict part of SI09 with editor 2.7.0; SI11 is covered by test_p4f_transfer; SI13 to SI15 and SI18 are B and D.",
+  "about": "Which stage A part of each SI (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) these sets cover on Tyr's side, and what is left to other stages or to Mimir. SI02 is covered by test_p4f_compare27 on its own oven sets (compare-2.7.0), SI04 by test_p4f_structure27 on its own set (structure-2.7.0), and the verdict part of SI09 with editor 2.7.0; SI11 is covered by test_p4f_transfer; SI13 to SI15 and SI18 are B and D.",
   "rows": [
     {
       "si": "SI01",
@@ -66,6 +66,15 @@
         "test_p4f_synthetic.Oracle.test_matches_the_oracle"
       ],
       "elsewhere": "Meaning convergence across sets (SI02): stage A contract pull request."
+    },
+    {
+      "si": "SI04",
+      "aShare": "Words, an array element and an object at scattered addresses keep every structure and address claim in the claim accounts of editor 2.7.0 contracts; word decoding and array elements are refused in a graph, and an imitation of a join is unsupported. The cases are in structure-2.7.0, not in these sets.",
+      "cases": [],
+      "tests": [
+        "test_p4f_structure27.Oracle.test_matches_the_oracle"
+      ],
+      "elsewhere": "Assembling the structure and checking independent virtual values, including word overflow and out-of-range indices: C."
     },
     {
       "si": "SI05",

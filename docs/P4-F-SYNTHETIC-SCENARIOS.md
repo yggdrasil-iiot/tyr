@@ -33,7 +33,7 @@ Tyr 세트에서는 contains로 묶인 스크립트 중 값을 계산하는 쪽�
 
 ## 5. SI 추적
 
-`si-trace.json`은 SI 11개(SI01, SI03, SI05, SI06, SI07, SI08, SI09, SI10, SI12, SI16, SI17)의 목록을 담는다. 각 항목에는 이 사례들이 다루는 stage A 몫, 연결된 사례와 시험, B·C·D 또는 Mimir에 남긴 몫을 적는다. SI02·SI04와 SI09의 판정 부분은 의미·생성 계약 일반화와 함께 다룬다. SI11은 `scripts/test_p4f_transfer.py`가 다루고, SI13~SI15와 SI18은 B와 D의 몫이다. 시험은 모든 사례가 추적되는지, 추적된 사례가 모두 있는지, 이름이 적힌 시험이 모두 있는지 확인한다.
+`si-trace.json`은 SI 13개(SI01, SI02, SI03, SI04, SI05, SI06, SI07, SI08, SI09, SI10, SI12, SI16, SI17)의 목록을 담는다. 각 항목에는 이 사례들이 다루는 stage A 몫, 연결된 사례와 시험, B·C·D 또는 Mimir에 남긴 몫을 적는다. SI02는 `fixtures/solution-intake/compare-2.7.0`의 사례로, SI04는 `fixtures/solution-intake/structure-2.7.0`의 사례로, SI09의 판정 부분은 editor 2.7.0 생성 계약으로 다룬다. SI02·SI04 행의 사례는 이 세트가 아니라 각 폴더에 있다. SI11은 `scripts/test_p4f_transfer.py`가 다루고, SI13~SI15와 SI18은 B와 D의 몫이다. 시험은 모든 사례가 추적되는지, 추적된 사례가 모두 있는지, 이름이 적힌 시험이 모두 있는지 확인한다.
 
 ## 6. 검증
 
