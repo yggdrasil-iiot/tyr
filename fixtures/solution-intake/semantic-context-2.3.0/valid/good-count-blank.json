@@ -1,0 +1,84 @@
+{
+  "kind": "semantic-context",
+  "contractVersion": "2.3.0",
+  "id": "synthetic/context/good-count-blank",
+  "version": "1.0.0",
+  "body": {
+    "semanticDefinition": {
+      "kind": "semantic-definition",
+      "id": "syn-line-model",
+      "version": "1.0.0",
+      "sha256": "0c7a048624780f0ef19a2ac5999d1c84282429429f1faeaa741bd0fa46fb30df"
+    },
+    "memberPath": [
+      {
+        "kind": "member",
+        "memberId": "good-count"
+      }
+    ],
+    "previousContextRef": null,
+    "businessDefinition": {
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "identityBasis": {
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "workScope": {
+      "value": "unknown",
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "observation": {
+      "value": "unknown",
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "period": {
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "quantityCategory": {
+      "value": "unknown",
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "validity": {
+      "absent": {
+        "value": "unknown",
+        "confirmation": {
+          "status": "unknown",
+          "reason": "not reviewed"
+        }
+      },
+      "undefinedCode": {
+        "value": "unknown",
+        "confirmation": {
+          "status": "unknown",
+          "reason": "not reviewed"
+        }
+      }
+    },
+    "codeDictionary": {
+      "entries": [],
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    }
+  },
+  "digest": "eb38032fe0c47a0d5a2e10327e3f344bc77c4891a693ed9766528eae4e879eaf"
+}

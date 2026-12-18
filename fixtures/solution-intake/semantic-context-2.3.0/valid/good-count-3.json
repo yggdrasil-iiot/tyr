@@ -1,0 +1,141 @@
+{
+  "kind": "semantic-context",
+  "contractVersion": "2.3.0",
+  "id": "synthetic/context/good-count",
+  "version": "3.0.0",
+  "body": {
+    "semanticDefinition": {
+      "kind": "semantic-definition",
+      "id": "syn-line-model",
+      "version": "2.0.0",
+      "sha256": "cd4c1f9fe268db1bd8366138ebe556f6e27abdb16fd15909337a661d94ca928c"
+    },
+    "memberPath": [
+      {
+        "kind": "member",
+        "memberId": "good-count"
+      }
+    ],
+    "previousContextRef": {
+      "kind": "semantic-context",
+      "contractVersion": "2.3.0",
+      "id": "synthetic/context/good-count",
+      "version": "2.0.0",
+      "digest": "73bf9d1f6ee1a8c9fcef27a86eeb6faed816850d279115ca37e59110ec512698"
+    },
+    "businessDefinition": {
+      "text": "All parts the line completed since it was installed.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "new definition with a new URI",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "identityBasis": {
+      "text": "One production line.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "one model per line",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "workScope": {
+      "value": "lifetime",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "now counts over the machine's life",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "observation": {
+      "value": "cumulative",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "never restarts",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "period": {
+      "text": "Since installation.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic production rules",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "quantityCategory": {
+      "value": "total",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "rejects included",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "validity": {
+      "absent": {
+        "value": "error",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "missing count is an error",
+          "decidedAt": "2026-12-18T09:00:00Z",
+          "evidenceRefs": [
+            "synthetic review note"
+          ]
+        }
+      },
+      "undefinedCode": {
+        "value": "not-applicable",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "no codes",
+          "decidedAt": "2026-12-18T09:00:00Z",
+          "evidenceRefs": [
+            "synthetic review note"
+          ]
+        }
+      }
+    },
+    "codeDictionary": {
+      "entries": [],
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    }
+  },
+  "digest": "2d52aa9d36d92e914f2b7280b82a66a9cb06c61e44e38a81db37de3c7b09e8e0"
+}

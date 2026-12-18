@@ -1,0 +1,102 @@
+{
+  "kind": "semantic-definition",
+  "schemaVersion": "2.12.0",
+  "id": "syn-line-model",
+  "version": "1.0.0",
+  "members": [
+    {
+      "memberId": "temp",
+      "name": "temp",
+      "semanticId": "urn:tyr:concept:syn.line-temperature",
+      "description": "Synthetic member temp.",
+      "valueType": "Double",
+      "unit": {
+        "status": "known",
+        "code": "Cel"
+      },
+      "role": "measurement",
+      "range": {
+        "low": "-50",
+        "high": "250"
+      }
+    },
+    {
+      "memberId": "good-count",
+      "name": "good-count",
+      "semanticId": "urn:tyr:concept:syn.good-count-work-order",
+      "description": "Synthetic member good-count.",
+      "valueType": "Int32",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "role": "measurement",
+      "range": null
+    },
+    {
+      "memberId": "state",
+      "name": "state",
+      "semanticId": "urn:tyr:concept:syn.operation-state",
+      "description": "Synthetic member state.",
+      "valueType": "Int32",
+      "unit": {
+        "status": "known",
+        "code": "1"
+      },
+      "role": "status",
+      "range": {
+        "low": "0",
+        "high": "2"
+      }
+    },
+    {
+      "memberId": "order",
+      "name": "order",
+      "semanticId": "urn:tyr:concept:syn.work-order",
+      "description": "Synthetic work-order structure.",
+      "valueType": "Structure",
+      "members": [
+        {
+          "memberId": "product-code",
+          "name": "product-code",
+          "semanticId": "urn:tyr:concept:syn.product-code",
+          "description": "Synthetic member product-code.",
+          "valueType": "String",
+          "unit": {
+            "status": "not-applicable"
+          },
+          "role": "measurement",
+          "range": null
+        }
+      ]
+    },
+    {
+      "memberId": "zones",
+      "name": "zones",
+      "semanticId": "urn:tyr:concept:syn.zones",
+      "description": "Synthetic zone array.",
+      "valueType": "StructureArray",
+      "shape": [
+        3
+      ],
+      "lowerBounds": [
+        1
+      ],
+      "members": [
+        {
+          "memberId": "temp",
+          "name": "temp",
+          "semanticId": "urn:tyr:concept:syn.zone-temperature",
+          "description": "Synthetic member temp.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "role": "measurement",
+          "range": null
+        }
+      ]
+    }
+  ]
+}

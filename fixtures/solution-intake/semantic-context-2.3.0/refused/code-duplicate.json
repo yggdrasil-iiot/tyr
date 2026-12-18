@@ -1,0 +1,145 @@
+{
+  "kind": "semantic-context",
+  "contractVersion": "2.3.0",
+  "id": "synthetic/context/state",
+  "version": "1.0.0",
+  "body": {
+    "semanticDefinition": {
+      "kind": "semantic-definition",
+      "id": "syn-line-model",
+      "version": "1.0.0",
+      "sha256": "0c7a048624780f0ef19a2ac5999d1c84282429429f1faeaa741bd0fa46fb30df"
+    },
+    "memberPath": [
+      {
+        "kind": "member",
+        "memberId": "state"
+      }
+    ],
+    "previousContextRef": null,
+    "businessDefinition": {
+      "text": "Operating state of the line; an active alarm wins over the running bit.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic state rules",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "identityBasis": {
+      "text": "One production line.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "one model per line",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "workScope": {
+      "value": "unscoped",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "state is not tied to work",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "observation": {
+      "value": "not-applicable",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "a state code is not a measured amount",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "period": {
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "quantityCategory": {
+      "value": "not-a-quantity",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "a state code is not a count",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "validity": {
+      "absent": {
+        "value": "error",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "a missing state is an error, never STOP",
+          "decidedAt": "2026-12-18T09:00:00Z",
+          "evidenceRefs": [
+            "synthetic review note"
+          ]
+        }
+      },
+      "undefinedCode": {
+        "value": "unknown-state",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "an undefined code is an unknown state, never STOP",
+          "decidedAt": "2026-12-18T09:00:00Z",
+          "evidenceRefs": [
+            "synthetic review note"
+          ]
+        }
+      }
+    },
+    "codeDictionary": {
+      "entries": [
+        {
+          "code": 0,
+          "meaning": "STOP",
+          "priority": 1
+        },
+        {
+          "code": 0,
+          "meaning": "IDLE",
+          "priority": 0
+        }
+      ],
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic state table",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    }
+  },
+  "digest": "1984d2294acef916fd7fe44c73a8bae6d29027d315b50b1a6d58c0c72b72b296"
+}

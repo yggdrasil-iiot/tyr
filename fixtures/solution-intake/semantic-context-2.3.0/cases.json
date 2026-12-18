@@ -1,0 +1,306 @@
+{
+  "note": "Synthetic editor 2.3.0 semantic-context cases. Expected results are in oracle.json.",
+  "cases": [
+    {
+      "case": "temp",
+      "context": "valid/temp.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "good-count-1",
+      "context": "valid/good-count-1.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "good-count-2",
+      "context": "valid/good-count-2.json",
+      "previous": [
+        "valid/good-count-1.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "good-count-3",
+      "context": "valid/good-count-3.json",
+      "previous": [
+        "valid/good-count-2.json",
+        "valid/good-count-1.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "state",
+      "context": "valid/state.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "zone-2-temp",
+      "context": "valid/zone-2-temp.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "product-code",
+      "context": "valid/product-code.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "good-count-blank",
+      "context": "valid/good-count-blank.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "state-disputed",
+      "context": "valid/state-disputed.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "digest-not-restamped",
+      "context": "refused/digest-not-restamped.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "version-2-2-0",
+      "context": "refused/version-2-2-0.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "extra-field",
+      "context": "refused/extra-field.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "confirmed-without-reviewer",
+      "context": "refused/confirmed-without-reviewer.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "evidence-basis-from-interpreter",
+      "context": "refused/evidence-basis-from-interpreter.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "wire-bytes-changed",
+      "context": "refused/wire-bytes-changed.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "wire-missing",
+      "context": "refused/wire-missing.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "wire-mislabelled",
+      "context": "refused/wire-mislabelled.json",
+      "previous": [],
+      "wire": "wire/manifest-mislabelled.json"
+    },
+    {
+      "case": "wire-schema-version-unsupported",
+      "context": "refused/wire-schema-version-unsupported.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "wire-schema-invalid",
+      "context": "refused/wire-schema-invalid.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "path-to-structure",
+      "context": "refused/path-to-structure.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "path-array-without-index",
+      "context": "refused/path-array-without-index.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "path-index-out-of-range",
+      "context": "refused/path-index-out-of-range.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "path-member-missing",
+      "context": "refused/path-member-missing.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "unknown-but-confirmed",
+      "context": "refused/unknown-but-confirmed.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "text-missing-but-confirmed",
+      "context": "refused/text-missing-but-confirmed.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "value-but-unconfirmed",
+      "context": "refused/value-but-unconfirmed.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "other-scope-without-text",
+      "context": "refused/other-scope-without-text.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "quantity-on-status-code",
+      "context": "refused/quantity-on-status-code.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "quantity-on-string",
+      "context": "refused/quantity-on-string.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "not-applicable-observation-on-measurement",
+      "context": "refused/not-applicable-observation-on-measurement.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "not-applicable-undefined-code-on-status",
+      "context": "refused/not-applicable-undefined-code-on-status.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "status-without-codes",
+      "context": "refused/status-without-codes.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "codes-unconfirmed",
+      "context": "refused/codes-unconfirmed.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "code-duplicate",
+      "context": "refused/code-duplicate.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "code-type-string-for-int",
+      "context": "refused/code-type-string-for-int.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "code-null",
+      "context": "refused/code-null.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "code-out-of-range",
+      "context": "refused/code-out-of-range.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "code-priority-partial",
+      "context": "refused/code-priority-partial.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "code-priority-tie",
+      "context": "refused/code-priority-tie.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "meaning-changed-same-uri",
+      "context": "refused/meaning-changed-same-uri.json",
+      "previous": [
+        "valid/good-count-1.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "meaning-changed-same-uri-new-definition-version",
+      "context": "refused/meaning-changed-same-uri-new-definition-version.json",
+      "previous": [
+        "valid/good-count-1.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "previous-digest-wrong",
+      "context": "refused/previous-digest-wrong.json",
+      "previous": [
+        "valid/good-count-1.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "previous-version-not-lower",
+      "context": "refused/previous-version-not-lower.json",
+      "previous": [
+        "valid/good-count-1.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "previous-other-member",
+      "context": "refused/previous-other-member.json",
+      "previous": [
+        "valid/temp.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "previous-not-supplied",
+      "context": "refused/previous-not-supplied.json",
+      "previous": [],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "previous-supplied-but-not-named",
+      "context": "refused/previous-supplied-but-not-named.json",
+      "previous": [
+        "valid/good-count-1.json"
+      ],
+      "wire": "wire/manifest.json"
+    },
+    {
+      "case": "chain-break-deeper",
+      "context": "refused/chain-break-deeper.json",
+      "previous": [
+        "valid/good-count-2.json"
+      ],
+      "wire": "wire/manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "note": "Hand-derived from RULES.md, cases.json fixtures and schemas; no repository code used.",
+  "cases": [
+    {
+      "case": "temp",
+      "expected": {
+        "memberId": "temp",
+        "semanticId": "urn:tyr:concept:syn.line-temperature",
+        "businessStatus": "confirmed",
+        "unconfirmed": [
+          "period"
+        ],
+        "changes": []
+      }
+    },
+    {
+      "case": "good-count-1",
+      "expected": {
+        "memberId": "good-count",
+        "semanticId": "urn:tyr:concept:syn.good-count-work-order",
+        "businessStatus": "unknown",
+        "unconfirmed": [
+          "codeDictionary",
+          "identityBasis"
+        ],
+        "changes": []
+      }
+    },
+    {
+      "case": "good-count-2",
+      "expected": {
+        "memberId": "good-count",
+        "semanticId": "urn:tyr:concept:syn.good-count-work-order",
+        "businessStatus": "confirmed",
+        "unconfirmed": [
+          "codeDictionary"
+        ],
+        "changes": [
+          {
+            "from": "1.0.0",
+            "to": "2.0.0",
+            "changed": [],
+            "refined": [
+              "identityBasis"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "good-count-3",
+      "expected": {
+        "memberId": "good-count",
+        "semanticId": "urn:tyr:concept:syn.good-count-lifetime",
+        "businessStatus": "confirmed",
+        "unconfirmed": [
+          "codeDictionary"
+        ],
+        "changes": [
+          {
+            "from": "2.0.0",
+            "to": "3.0.0",
+            "changed": [
+              "businessDefinition",
+              "observation",
+              "period",
+              "quantityCategory",
+              "workScope"
+            ],
+            "refined": []
+          },
+          {
+            "from": "1.0.0",
+            "to": "2.0.0",
+            "changed": [],
+            "refined": [
+              "identityBasis"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "state",
+      "expected": {
+        "memberId": "state",
+        "semanticId": "urn:tyr:concept:syn.operation-state",
+        "businessStatus": "confirmed",
+        "unconfirmed": [
+          "period"
+        ],
+        "changes": []
+      }
+    },
+    {
+      "case": "zone-2-temp",
+      "expected": {
+        "memberId": "temp",
+        "semanticId": "urn:tyr:concept:syn.zone-temperature",
+        "businessStatus": "confirmed",
+        "unconfirmed": [
+          "period"
+        ],
+        "changes": []
+      }
+    },
+    {
+      "case": "product-code",
+      "expected": {
+        "memberId": "product-code",
+        "semanticId": "urn:tyr:concept:syn.product-code",
+        "businessStatus": "confirmed",
+        "unconfirmed": [
+          "period"
+        ],
+        "changes": []
+      }
+    },
+    {
+      "case": "good-count-blank",
+      "expected": {
+        "memberId": "good-count",
+        "semanticId": "urn:tyr:concept:syn.good-count-work-order",
+        "businessStatus": "unknown",
+        "unconfirmed": [
+          "businessDefinition",
+          "codeDictionary",
+          "identityBasis",
+          "observation",
+          "period",
+          "quantityCategory",
+          "validity.absent",
+          "validity.undefinedCode",
+          "workScope"
+        ],
+        "changes": []
+      }
+    },
+    {
+      "case": "state-disputed",
+      "expected": {
+        "memberId": "state",
+        "semanticId": "urn:tyr:concept:syn.operation-state",
+        "businessStatus": "disputed",
+        "unconfirmed": [
+          "period",
+          "workScope"
+        ],
+        "changes": []
+      }
+    },
+    {
+      "case": "digest-not-restamped",
+      "expected": {
+        "refused": "digest.mismatch"
+      }
+    },
+    {
+      "case": "version-2-2-0",
+      "expected": {
+        "refused": "contract.version-unsupported"
+      }
+    },
+    {
+      "case": "extra-field",
+      "expected": {
+        "refused": "contract.schema"
+      }
+    },
+    {
+      "case": "confirmed-without-reviewer",
+      "expected": {
+        "refused": "contract.schema"
+      }
+    },
+    {
+      "case": "evidence-basis-from-interpreter",
+      "expected": {
+        "refused": "contract.schema"
+      }
+    },
+    {
+      "case": "wire-bytes-changed",
+      "expected": {
+        "refused": "pin.wire-mismatch"
+      }
+    },
+    {
+      "case": "wire-missing",
+      "expected": {
+        "refused": "pin.wire-missing"
+      }
+    },
+    {
+      "case": "wire-mislabelled",
+      "expected": {
+        "refused": "pin.wire-identity"
+      }
+    },
+    {
+      "case": "wire-schema-version-unsupported",
+      "expected": {
+        "refused": "wire.schema-version-unsupported"
+      }
+    },
+    {
+      "case": "wire-schema-invalid",
+      "expected": {
+        "refused": "wire.schema"
+      }
+    },
+    {
+      "case": "path-to-structure",
+      "expected": {
+        "refused": "context.member-path"
+      }
+    },
+    {
+      "case": "path-array-without-index",
+      "expected": {
+        "refused": "context.member-path"
+      }
+    },
+    {
+      "case": "path-index-out-of-range",
+      "expected": {
+        "refused": "context.member-path"
+      }
+    },
+    {
+      "case": "path-member-missing",
+      "expected": {
+        "refused": "context.member-path"
+      }
+    },
+    {
+      "case": "unknown-but-confirmed",
+      "expected": {
+        "refused": "context.unknown-confirmed"
+      }
+    },
+    {
+      "case": "text-missing-but-confirmed",
+      "expected": {
+        "refused": "context.unknown-confirmed"
+      }
+    },
+    {
+      "case": "value-but-unconfirmed",
+      "expected": {
+        "refused": "context.value-unconfirmed"
+      }
+    },
+    {
+      "case": "other-scope-without-text",
+      "expected": {
+        "refused": "context.scope-text-missing"
+      }
+    },
+    {
+      "case": "quantity-on-status-code",
+      "expected": {
+        "refused": "context.quantity-invalid"
+      }
+    },
+    {
+      "case": "quantity-on-string",
+      "expected": {
+        "refused": "context.quantity-invalid"
+      }
+    },
+    {
+      "case": "not-applicable-observation-on-measurement",
+      "expected": {
+        "refused": "context.not-applicable-invalid"
+      }
+    },
+    {
+      "case": "not-applicable-undefined-code-on-status",
+      "expected": {
+        "refused": "context.not-applicable-invalid"
+      }
+    },
+    {
+      "case": "status-without-codes",
+      "expected": {
+        "refused": "context.code-dictionary-missing"
+      }
+    },
+    {
+      "case": "codes-unconfirmed",
+      "expected": {
+        "refused": "context.value-unconfirmed"
+      }
+    },
+    {
+      "case": "code-duplicate",
+      "expected": {
+        "refused": "context.code-duplicate"
+      }
+    },
+    {
+      "case": "code-type-string-for-int",
+      "expected": {
+        "refused": "context.code-type-mismatch"
+      }
+    },
+    {
+      "case": "code-null",
+      "expected": {
+        "refused": "context.code-type-mismatch"
+      }
+    },
+    {
+      "case": "code-out-of-range",
+      "expected": {
+        "refused": "context.code-out-of-range"
+      }
+    },
+    {
+      "case": "code-priority-partial",
+      "expected": {
+        "refused": "context.code-priority-ambiguous"
+      }
+    },
+    {
+      "case": "code-priority-tie",
+      "expected": {
+        "refused": "context.code-priority-ambiguous"
+      }
+    },
+    {
+      "case": "meaning-changed-same-uri",
+      "expected": {
+        "refused": "context.meaning-changed-same-uri"
+      }
+    },
+    {
+      "case": "meaning-changed-same-uri-new-definition-version",
+      "expected": {
+        "refused": "context.meaning-changed-same-uri"
+      }
+    },
+    {
+      "case": "previous-digest-wrong",
+      "expected": {
+        "refused": "context.previous-mismatch"
+      }
+    },
+    {
+      "case": "previous-version-not-lower",
+      "expected": {
+        "refused": "context.previous-version-order"
+      }
+    },
+    {
+      "case": "previous-other-member",
+      "expected": {
+        "refused": "context.previous-other-member"
+      }
+    },
+    {
+      "case": "previous-not-supplied",
+      "expected": {
+        "refused": "context.previous-missing"
+      }
+    },
+    {
+      "case": "previous-supplied-but-not-named",
+      "expected": {
+        "refused": "context.previous-unexpected"
+      }
+    },
+    {
+      "case": "chain-break-deeper",
+      "expected": {
+        "refused": "context.previous-missing"
+      }
+    }
+  ]
+}

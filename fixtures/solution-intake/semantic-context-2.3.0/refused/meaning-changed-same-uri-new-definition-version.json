@@ -1,0 +1,141 @@
+{
+  "kind": "semantic-context",
+  "contractVersion": "2.3.0",
+  "id": "synthetic/context/good-count",
+  "version": "2.0.0",
+  "body": {
+    "semanticDefinition": {
+      "kind": "semantic-definition",
+      "id": "syn-line-model",
+      "version": "1.1.0",
+      "sha256": "47048e45842628ab9d5046b9b0f2a6c0c58e85d689b65fc95a2d8ccde6fd7300"
+    },
+    "memberPath": [
+      {
+        "kind": "member",
+        "memberId": "good-count"
+      }
+    ],
+    "previousContextRef": {
+      "kind": "semantic-context",
+      "contractVersion": "2.3.0",
+      "id": "synthetic/context/good-count",
+      "version": "1.0.0",
+      "digest": "bc46874902f49871ff5acf5bf75df821bf104ca3b54229f12002bff40063cdd6"
+    },
+    "businessDefinition": {
+      "text": "Completed count of the selected work order minus the rejected count of the same order.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "checked again against synthetic rules",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note 2"
+        ]
+      }
+    },
+    "identityBasis": {
+      "text": "One production line.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "one model per line",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "workScope": {
+      "value": "work-order",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "count restarts per work order",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "observation": {
+      "value": "interval",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "counts over the work order",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "period": {
+      "text": "From the start of the work order to the moment of reading.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic production rules",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "quantityCategory": {
+      "value": "total",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "rejects included",
+        "decidedAt": "2026-12-18T09:00:00Z",
+        "evidenceRefs": [
+          "synthetic review note"
+        ]
+      }
+    },
+    "validity": {
+      "absent": {
+        "value": "error",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "missing count is an error",
+          "decidedAt": "2026-12-18T09:00:00Z",
+          "evidenceRefs": [
+            "synthetic review note"
+          ]
+        }
+      },
+      "undefinedCode": {
+        "value": "not-applicable",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "no codes",
+          "decidedAt": "2026-12-18T09:00:00Z",
+          "evidenceRefs": [
+            "synthetic review note"
+          ]
+        }
+      }
+    },
+    "codeDictionary": {
+      "entries": [],
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    }
+  },
+  "digest": "0f842e86a2601f5bddb0fe603e0f8cc3252759844902ab3d4337dc335b7eab07"
+}
