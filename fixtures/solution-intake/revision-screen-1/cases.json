@@ -1,0 +1,49 @@
+{
+  "about": "Revision read requests for RULES.md section 1. Each case starts from a fresh, empty workspace database and, unless 'noStart' is true, starts the sidecar (../sidecar-1), then runs its steps in order. 'sets' names snapshot sets (paths relative to fixtures/solution-intake, each holding interpretation-snapshot.json, source-bundle.json and interpretation-profile.json). Step 'import' imports a set; 'decision' stores the document decision-<n>.json of ../editor-2.0.0/valid on the set 's1' (as in ../transfer-1); 'transfer' stores a transfer as in ../transfer-1 with the named declaration input of ../revision-1.1.0 (its 'workspace' key removed); 'revision' sends PUT /api/interpretations-revision with the snapshot digests of the named sets ('unknown' is 64 zeros); 'raw' sends the given body as it is. Harness 'tamper-set' changes one byte near the end of the stored snapshot bytes of the named set; 'tamper-decision' changes one byte near the end of the stored bytes of the first decision of 's1'. Every reply is recorded as {step, http, code} (code only when http is not 200) plus 'reply' for a 200 of a 'revision' step. In a reply, the digest of a review-transfer pin and of every carried copy's 'to' pin is '#', as in ../transfer-1.",
+  "sets": {
+    "s1": "mimir-1.1.0/valid/pio-like",
+    "reorder": "revision-1.1.0/01-reorder/s2",
+    "address": "revision-1.1.0/02-address-change/s2",
+    "rename": "revision-1.1.0/03-rename/s2",
+    "deletion": "revision-1.1.0/04-deletion/s2",
+    "twins": "revision-1.1.0/05-twins/s2"
+  },
+  "cases": [
+    {"id": "keys", "steps": [
+      {"import": "s1"}, {"import": "reorder"}, {"import": "address"}, {"import": "rename"}, {"import": "deletion"}, {"import": "twins"},
+      {"revision": {"from": "s1", "to": "reorder"}},
+      {"revision": {"from": "s1", "to": "address"}},
+      {"revision": {"from": "s1", "to": "rename"}},
+      {"revision": {"from": "rename", "to": "s1"}},
+      {"revision": {"from": "s1", "to": "deletion"}},
+      {"revision": {"from": "s1", "to": "twins"}}
+    ]},
+    {"id": "blocked", "steps": [
+      {"import": "s1"}, {"decision": "1"}, {"decision": "2"}, {"import": "rename"}, {"import": "reorder"},
+      {"revision": {"from": "s1", "to": "rename"}},
+      {"transfer": {"from": "s1", "to": "rename", "input": "03-rename/transfer-input-a.json"}},
+      {"revision": {"from": "s1", "to": "rename"}},
+      {"revision": {"from": "reorder", "to": "rename"}},
+      {"revision": {"from": "rename", "to": "s1"}},
+      {"revision": {"from": "rename", "to": "reorder"}}
+    ]},
+    {"id": "review-damaged", "steps": [
+      {"import": "s1"}, {"decision": "1"}, {"import": "reorder"}, {"harness": "tamper-decision"},
+      {"revision": {"from": "s1", "to": "reorder"}}
+    ]},
+    {"id": "refusals", "steps": [
+      {"import": "s1"}, {"import": "rename"},
+      {"raw": {"fromDigest": "s1"}},
+      {"raw": {"fromDigest": "s1", "toDigest": "rename", "extra": 1}},
+      {"raw": {"fromDigest": 1, "toDigest": "rename"}},
+      {"revision": {"from": "s1", "to": "s1"}},
+      {"revision": {"from": "s1", "to": "unknown"}},
+      {"harness": "tamper-set", "set": "rename"},
+      {"revision": {"from": "s1", "to": "rename"}},
+      {"revision": {"from": "rename", "to": "s1"}}
+    ]},
+    {"id": "not-started", "noStart": true, "steps": [
+      {"revision": {"from": "s1", "to": "rename"}}
+    ]}
+  ]
+}

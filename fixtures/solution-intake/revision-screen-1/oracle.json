@@ -1,0 +1,709 @@
+{
+  "about": "Expected replies for cases.json, written from RULES.md, ../transfer-1, ../revision-1.1.0, ../sidecar-1, ../sidecar-2, ../explore-1 and the fixture documents by a separate reviewer who did not read the implementation. See ORACLE-NOTES.md.",
+  "cases": [
+    {
+      "id": "keys",
+      "replies": [
+        {
+          "step": 0,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 1,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 2,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 3,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 4,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 5,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 6,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+            },
+            "onlyInFrom": [],
+            "onlyInTo": [],
+            "transfer": null,
+            "blocked": null
+          }
+        },
+        {
+          "step": 7,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "21ab61743141df89d9abbc4eda47a927db91393fa5fe42fb4054c03e900d5508"
+            },
+            "onlyInFrom": [],
+            "onlyInTo": [],
+            "transfer": null,
+            "blocked": null
+          }
+        },
+        {
+          "step": 8,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temperature",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": null,
+            "blocked": null
+          }
+        },
+        {
+          "step": 9,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temperature",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": null,
+            "blocked": null
+          }
+        },
+        {
+          "step": 10,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "b7c895ffe1cff1e9c558baafded82db0b4db274a094a820b85ad8fb2cf08e685"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Count",
+                "nodes": [
+                  {
+                    "nodeId": "n.line1-count",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [],
+            "transfer": null,
+            "blocked": null
+          }
+        },
+        {
+          "step": 11,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "22c2af37a9ccf643a28a45f836b95ff32994c35cc52c0c9f675b7e7f16a297a7"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.TempA",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-tempa",
+                    "kind": "map-entry"
+                  }
+                ]
+              },
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.TempB",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-tempb",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": null,
+            "blocked": null
+          },
+          "note": "plc1 is held by two nodes in twins but by one in s1: key on both sides, in neither list"
+        }
+      ]
+    },
+    {
+      "id": "blocked",
+      "replies": [
+        {
+          "step": 0,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 1,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 2,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 3,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 4,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 5,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temperature",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": null,
+            "blocked": null
+          }
+        },
+        {
+          "step": 6,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 7,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temperature",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": {
+              "transfer": {
+                "kind": "review-transfer",
+                "id": "tyr/transfer/8da4a5164576-5bce7849a738",
+                "version": "1.0.0",
+                "digest": "#"
+              },
+              "from": {
+                "kind": "interpretation-snapshot",
+                "id": "synthetic/pio-like/snapshot",
+                "version": "1.0.0",
+                "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+              },
+              "to": {
+                "kind": "interpretation-snapshot",
+                "id": "synthetic/pio-like/snapshot",
+                "version": "2.0.0",
+                "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+              },
+              "sidecarRevision": 6,
+              "integrity": "ok",
+              "carried": [
+                {
+                  "from": {
+                    "kind": "review-decision",
+                    "id": "synthetic/pio-like/decision-2",
+                    "version": "1.0.0",
+                    "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+                  },
+                  "to": {
+                    "kind": "review-decision",
+                    "id": "synthetic/pio-like/decision-2.carried.5bce7849a738",
+                    "version": "1.0.0",
+                    "digest": "#"
+                  }
+                }
+              ],
+              "verdicts": [
+                {
+                  "kind": "review-decision",
+                  "id": "synthetic/pio-like/decision-1",
+                  "verdict": "orphaned",
+                  "target": {
+                    "type": "claim",
+                    "fromId": "c.temp-scale",
+                    "toId": null
+                  },
+                  "reasons": [
+                    "target-absent"
+                  ]
+                },
+                {
+                  "kind": "review-decision",
+                  "id": "synthetic/pio-like/decision-2",
+                  "verdict": "carried",
+                  "target": {
+                    "type": "issue",
+                    "fromId": "u.count-source",
+                    "toId": "u2.count-source"
+                  },
+                  "reasons": []
+                }
+              ],
+              "reReview": [
+                {
+                  "kind": "review-decision",
+                  "id": "synthetic/pio-like/decision-1",
+                  "verdict": "orphaned",
+                  "target": {
+                    "type": "claim",
+                    "toId": null
+                  },
+                  "reasons": [
+                    "target-absent"
+                  ]
+                }
+              ]
+            },
+            "blocked": "sidecar.transfer-exists"
+          }
+        },
+        {
+          "step": 8,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temperature",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": null,
+            "blocked": "sidecar.transfer-exists"
+          },
+          "note": "the stored transfer into rename comes from s1, so it is not shown for reorder"
+        },
+        {
+          "step": 9,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temperature",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": null,
+            "blocked": "sidecar.transfer-target-reviewed"
+          },
+          "note": "s1 has decisions 1 and 2"
+        },
+        {
+          "step": 10,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+            },
+            "onlyInFrom": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temperature",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "onlyInTo": [
+              {
+                "namespace": "synthetic-pio-like",
+                "nativeId": "Line1.Temp",
+                "nodes": [
+                  {
+                    "nodeId": "n2.line1-temp",
+                    "kind": "map-entry"
+                  }
+                ]
+              }
+            ],
+            "transfer": null,
+            "blocked": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "review-damaged",
+      "replies": [
+        {
+          "step": 0,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 1,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 2,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 4,
+          "http": 200,
+          "code": null,
+          "reply": {
+            "from": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+            },
+            "to": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/pio-like/snapshot",
+              "version": "2.0.0",
+              "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+            },
+            "onlyInFrom": [],
+            "onlyInTo": [],
+            "transfer": null,
+            "blocked": "sidecar.set-damaged"
+          },
+          "note": "Corrected after the first comparison: the set's documents still hold, only its review record is damaged, so RULES.md section 1 gives 200 with blocked sidecar.set-damaged. See ORACLE-NOTES.md."
+        }
+      ]
+    },
+    {
+      "id": "refusals",
+      "replies": [
+        {
+          "step": 0,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 1,
+          "http": 200,
+          "code": null
+        },
+        {
+          "step": 2,
+          "http": 422,
+          "code": "sidecar.request"
+        },
+        {
+          "step": 3,
+          "http": 422,
+          "code": "sidecar.request"
+        },
+        {
+          "step": 4,
+          "http": 422,
+          "code": "sidecar.request"
+        },
+        {
+          "step": 5,
+          "http": 422,
+          "code": "sidecar.request"
+        },
+        {
+          "step": 6,
+          "http": 422,
+          "code": "sidecar.set-unknown"
+        },
+        {
+          "step": 8,
+          "http": 409,
+          "code": "sidecar.set-damaged"
+        },
+        {
+          "step": 9,
+          "http": 409,
+          "code": "sidecar.set-damaged"
+        }
+      ]
+    },
+    {
+      "id": "not-started",
+      "replies": [
+        {
+          "step": 0,
+          "http": 409,
+          "code": "sidecar.absent"
+        }
+      ]
+    }
+  ]
+}
