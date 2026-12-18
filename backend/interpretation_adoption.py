@@ -240,14 +240,19 @@ def _tables(connection):
 
 
 def stored(connection):
-    """{key: {"record", "afterRevision", "afterWorkspaceSha256", "files": {role: bytes}}}; empty if never adopted."""
+    """{key: {"record", "afterRevision", "afterWorkspaceSha256", "files": {role: bytes}, "damaged": [role]}}; empty if never
+    adopted. A row whose bytes no longer match its stored SHA-256 is not handed out as a file; its role is listed in
+    `damaged` so every reader can say so instead of treating the evidence as never stored."""
     if _tables(connection) != {ADOPTIONS, EVIDENCE}: return {}
     out = {}
     for key, record, rev, wsha in connection.execute(f"SELECT idempotency_key, record, after_revision, after_workspace_sha256 FROM {ADOPTIONS}"):
-        out[key] = {"record": json.loads(record), "afterRevision": rev, "afterWorkspaceSha256": wsha, "files": {}}
+        out[key] = {"record": json.loads(record), "afterRevision": rev, "afterWorkspaceSha256": wsha, "files": {}, "damaged": []}
     for key, role, h, body in connection.execute(f"SELECT idempotency_key, role, sha256, body FROM {EVIDENCE}"):
         body = bytes(body)
-        if key in out and sha(body) == h: out[key]["files"][role] = body
+        if key not in out: continue
+        if sha(body) == h: out[key]["files"][role] = body
+        else: out[key]["damaged"].append(role)
+    for row in out.values(): row["damaged"].sort()
     return out
 
 
@@ -310,6 +315,7 @@ def result(store, key):
     """The adoption's result, regenerated from the stored record; writes the receipt file if it is missing or differs."""
     with store.connect() as c: row = stored(c).get(key)
     if row is None: raise Refused("adoption.missing", key)
+    if row["damaged"]: raise Refused("adoption.evidence-damaged", ", ".join(row["damaged"]))
     record = row["record"]
     body = {"kind": "interpretation-adoption-receipt", "storage": STORAGE, "record": record,
             "after": {"revision": row["afterRevision"], "workspaceSha256": row["afterWorkspaceSha256"]},
@@ -356,6 +362,7 @@ def carry(state, records, selected, hashed, evidence):
         raise ValueError("Adopted interpretation documents travel only in a 2.28.0 proposal with the interpretation-evidence manifest built from the stored adoption record")
     row = evidence.get(r["idempotencyKey"])
     if row is None or row["record"] != r: raise ValueError("Adoption evidence missing or stale; adopt again")
+    if row["damaged"]: raise ValueError("Adoption evidence damaged: the stored bytes of " + ", ".join(row["damaged"]) + " no longer match their SHA-256")
     for g in r["generated"]:
         key = (g["kind"], g["id"], g["version"])
         if key not in selected: raise ValueError("Adopted documents travel together: " + g["kind"] + ":" + g["id"] + " is not selected or changed version")
