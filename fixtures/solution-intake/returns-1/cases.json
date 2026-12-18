@@ -1,0 +1,30 @@
+{
+  "about": "Cases for RULES.md. Each case starts from a fresh, empty workspace database and a started sidecar, then runs its steps; steps are as in ../review-1/cases.json (import, decision, assessment, judge with a frozen server clock at 2026-12-18T09:00:00Z, harness tamper-decision). 'return' asks for the file of 'snapshot' (default kepware) in 'format'; 'raw' sends the given body instead. Only return steps are compared. Decision digests are masked as in ../review-1 ('#' and the 1-based chain position) wherever they appear in the JSON report, and in the HTML 'decisions' and every other cell holding a decision digest; the reply's sha256 and the HTML's 'JSON 보고서 sha256' are checked by the harness against the bytes and against the JSON reply of the same state, not by the oracle. For an HTML reply the oracle gives the cell texts of every section's rows.",
+  "sets": {
+    "kepware": "synthetic-1.1.0/synthetic-kepware-like",
+    "closure-c": "closure-1.1.0/closure-c"
+  },
+  "cases": [
+    {"id": "kepware-reviewed", "steps": [
+      {"import": "kepware"},
+      {"decision": "decisions/d1.json"},
+      {"decision": "decisions/d2.json"},
+      {"assessment": "assessments/a1.json"},
+      {"judge": {"target": {"type": "issue", "id": "u.k-alias"}, "decision": "needs-correction", "proposedCorrection": {"field": "device", "value": "Dev2"}, "reviewer": "reviewer <a>", "reason": "Alias should point at \"Dev2\" & not Dev1 <b>.", "evidenceRefs": ["wiring list", "note <2>"]}},
+      {"judge": {"target": {"type": "edge", "id": "e.k-pick"}, "decision": "hold", "reviewer": "reviewer-b", "reason": "Which device?", "evidenceRefs": []}},
+      {"return": {"format": "json"}},
+      {"return": {"format": "html"}}]},
+    {"id": "closure-c", "steps": [
+      {"import": "closure-c"},
+      {"judge": {"target": {"type": "issue", "id": "u.vague-gone"}, "decision": "confirm", "reviewer": "reviewer-c", "reason": "Removed on purpose.", "evidenceRefs": []}, "snapshot": "closure-c"},
+      {"return": {"format": "json", "snapshot": "closure-c"}},
+      {"return": {"format": "html", "snapshot": "closure-c"}}]},
+    {"id": "refusals", "steps": [
+      {"import": "kepware"},
+      {"return": {"raw": {"snapshotDigest": "x", "format": "pdf"}}},
+      {"return": {"raw": {"snapshotDigest": "0000000000000000000000000000000000000000000000000000000000000000", "format": "json"}}},
+      {"decision": "decisions/d1.json"},
+      {"harness": "tamper-decision"},
+      {"return": {"format": "html"}}]}
+  ]
+}

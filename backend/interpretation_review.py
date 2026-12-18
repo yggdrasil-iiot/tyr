@@ -79,18 +79,22 @@ def build(pins, revision, docs, decisions, assessments):
             "endpoints": endpoints, "unresolved": items, "decisions": [_decision_view(d) for d in decisions]}
 
 
-def report(store, value):
-    db = store.path; sc._ready(db)
-    if not isinstance(value, dict) or set(value) != {"snapshotDigest"} or not isinstance(value["snapshotDigest"], str):
-        raise sc.Refused(422, "sidecar.request", "keys")
-    with closing(sc._open(sc.path(db), "ro")) as c:
+def load(store, digest):
+    """The checked state a report is built from: refuses a set whose bytes or review history no longer hold."""
+    with closing(sc._open(sc.path(store.path), "ro")) as c:
         meta = sc._meta(c)
-        row = c.execute(f"SELECT {sc.SET_COLUMNS} FROM sets WHERE snapshot_digest=? ORDER BY seq LIMIT 1", (value["snapshotDigest"],)).fetchone()
+        row = c.execute(f"SELECT {sc.SET_COLUMNS} FROM sets WHERE snapshot_digest=? ORDER BY seq LIMIT 1", (digest,)).fetchone()
         if row is None: raise sc.Refused(422, "sidecar.set-unknown")
         try: docs = sc._set_docs(c, row)
         except sc.BAD: raise sc.Refused(409, "sidecar.set-damaged", "integrity")
         if sc._review(c, row, docs) != "ok": raise sc.Refused(409, "sidecar.review-damaged")
         decisions = [sc._doc(c, h) for _, h, _ in sc._chain(c, row[1])]
         assessments = [(d, e, sc._doc(c, h)) for d, e, h, _ in sc._assessments(c, row[1])]
-    pins = sc._pins(docs)
-    return build(pins, meta["revision"], docs, decisions, assessments)
+    return sc._pins(docs), meta["revision"], docs, decisions, assessments
+
+
+def report(store, value):
+    sc._ready(store.path)
+    if not isinstance(value, dict) or set(value) != {"snapshotDigest"} or not isinstance(value["snapshotDigest"], str):
+        raise sc.Refused(422, "sidecar.request", "keys")
+    return build(*load(store, value["snapshotDigest"]))
