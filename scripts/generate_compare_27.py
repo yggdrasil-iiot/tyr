@@ -194,7 +194,8 @@ def contracts(docs, ds):
 
 SIDE = {"a": "set-oven-tag", "b": "set-oven-register"}
 PAIRS = [("converge", "a-temp", "b-temp"), ("converge-one-confirmed", "a-temp", "b-temp-unknown-fit"), ("different-output", "a-temp", "b-temp-int"),
-         ("same-tag-other-equipment", "a-temp", "a-temp-oven2"), ("other-member", "a-setpoint", "b-temp"), ("same-contract", "b-temp", "b-temp")]
+         ("same-tag-other-equipment", "a-temp", "a-temp-oven2"), ("other-member", "a-setpoint", "b-temp"), ("same-contract", "b-temp", "b-temp"),
+         ("register-double-and-int", "b-temp", "b-temp-int")]
 
 
 def files():
