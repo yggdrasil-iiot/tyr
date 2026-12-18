@@ -1,0 +1,424 @@
+{
+  "about": "Expected closures for closure-d, derived by hand from RULES.md and docs/P4-F-CLOSURE.md without reading the implementation.",
+  "cases": [
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-self",
+      "expected": {
+        "nodeIds": [
+          "n.d-self"
+        ],
+        "edgeIds": [
+          "e.self"
+        ],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "evaluation-cycle",
+            "ref": "n.d-self"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-wloop-a",
+      "expected": {
+        "nodeIds": [
+          "n.d-wloop-a",
+          "n.d-wloop-b"
+        ],
+        "edgeIds": [
+          "e.wloop-read"
+        ],
+        "completeness": "complete",
+        "reasons": [],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [
+          {
+            "edgeId": "e.wloop-write",
+            "owner": "n.d-wloop-b",
+            "targetText": "n.d-wloop-a",
+            "resolution": "resolved",
+            "targetNodeId": "n.d-wloop-a"
+          }
+        ],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-wonly",
+      "expected": {
+        "nodeIds": [
+          "n.d-wonly"
+        ],
+        "edgeIds": [],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "unexplained-leaf",
+            "ref": "n.d-wonly"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [
+          {
+            "edgeId": "e.wonly",
+            "owner": "n.d-wonly",
+            "targetText": "n.d-wtarget",
+            "resolution": "resolved",
+            "targetNodeId": "n.d-wtarget"
+          }
+        ],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-wonly-ok",
+      "expected": {
+        "nodeIds": [
+          "n.d-wonly-ok"
+        ],
+        "edgeIds": [],
+        "completeness": "complete",
+        "reasons": [],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [
+          {
+            "edgeId": "e.wonly-ok",
+            "owner": "n.d-wonly-ok",
+            "targetText": "n.d-wtarget",
+            "resolution": "resolved",
+            "targetNodeId": "n.d-wtarget"
+          }
+        ],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-ev-a",
+      "expected": {
+        "nodeIds": [
+          "n.d-ev-a",
+          "n.d-ev-b"
+        ],
+        "edgeIds": [
+          "e.ev-ab",
+          "e.ev-ba"
+        ],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "evaluation-cycle",
+            "ref": "n.d-ev-a,n.d-ev-b"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [
+          "e.ev-ab"
+        ],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-upstream",
+      "expected": {
+        "nodeIds": [
+          "n.d-cyc-x",
+          "n.d-cyc-y",
+          "n.d-upstream"
+        ],
+        "edgeIds": [
+          "e.up-x",
+          "e.x-y",
+          "e.y-x"
+        ],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "evaluation-cycle",
+            "ref": "n.d-cyc-x,n.d-cyc-y"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-dc0",
+      "expected": {
+        "nodeIds": [
+          "n.d-dc0",
+          "n.d-dc1",
+          "n.d-dc2",
+          "n.d-dc3"
+        ],
+        "edgeIds": [
+          "e.dc01",
+          "e.dc12",
+          "e.dc23"
+        ],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "depth-limit",
+            "ref": "n.d-dc3"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-ok",
+      "expected": {
+        "nodeIds": [
+          "n.d-lf-ok"
+        ],
+        "edgeIds": [],
+        "completeness": "complete",
+        "reasons": [],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-partial",
+      "expected": {
+        "nodeIds": [
+          "n.d-lf-partial"
+        ],
+        "edgeIds": [],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "unexplained-leaf",
+            "ref": "n.d-lf-partial"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-edge",
+      "expected": {
+        "nodeIds": [
+          "n.d-lf-edge"
+        ],
+        "edgeIds": [],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "unexplained-leaf",
+            "ref": "n.d-lf-edge"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-loop",
+      "expected": {
+        "nodeIds": [
+          "n.d-lf-loop"
+        ],
+        "edgeIds": [],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "unexplained-leaf",
+            "ref": "n.d-lf-loop"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-mixed",
+      "expected": {
+        "nodeIds": [
+          "n.d-lf-mixed"
+        ],
+        "edgeIds": [],
+        "completeness": "complete",
+        "reasons": [],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-unknown",
+      "expected": {
+        "nodeIds": [
+          "n.d-lf-unknown"
+        ],
+        "edgeIds": [],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "unexplained-leaf",
+            "ref": "n.d-lf-unknown"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-misc",
+      "expected": {
+        "nodeIds": [
+          "n.d-misc",
+          "n.d-src"
+        ],
+        "edgeIds": [
+          "e.misc-gone",
+          "e.misc-guess",
+          "e.misc-src"
+        ],
+        "completeness": "incomplete",
+        "reasons": [
+          {
+            "code": "access-unknown",
+            "ref": "e.misc-guess"
+          },
+          {
+            "code": "edge-missing",
+            "ref": "e.misc-gone"
+          },
+          {
+            "code": "unresolved-issue",
+            "ref": "u.misc-gone"
+          },
+          {
+            "code": "unresolved-issue",
+            "ref": "u.misc-guess"
+          }
+        ],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 1,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-plain",
+      "expected": {
+        "nodeIds": [
+          "n.d-plain"
+        ],
+        "edgeIds": [],
+        "completeness": "complete",
+        "reasons": [],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-twin1",
+      "expected": {
+        "nodeIds": [
+          "n.d-twin1"
+        ],
+        "edgeIds": [],
+        "completeness": "complete",
+        "reasons": [],
+        "captureScope": "unknown",
+        "statefulNodeIds": [],
+        "structuralCycles": [],
+        "outsideUnresolved": 3,
+        "eventEdgeIds": [],
+        "writeTargets": [],
+        "stateUnknownNodeIds": []
+      }
+    }
+  ]
+}

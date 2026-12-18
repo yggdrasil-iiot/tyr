@@ -4,7 +4,7 @@
 작성일: 2026년 10월 17일
 기준 설계: [DESIGN.md](DESIGN.md)
 
-2026-10-20 다음 우선순위: [P4-F PIO·Kepware 공통 수용 모델과 제품별 해석기](docs/P4-F-SOLUTION-INTERPRETATION.md). **설계 반영 완료, A1(Mimir 계약)과 A2는 2026-10-22 완료, A의 나머지와 B 이후는 미착수**이며, 기존 P0~P7 구현/합성 수용 실적과 별도다. 매핑 표현력 확대보다 설정 단독 수용 → 최종 태그 생성 과정 설명 → 쟁점 검토 → 익숙한 산출물 반환을 우선한다. 구체 제품/버전/driver/실제 원본 형식과 현장 PoV는 미확정이다. 2026-12-18 담당자 결정으로 P4-F에 착수해 A의 의미·생성 계약 뒤 D0(E02 교차 연결 슬라이스)를 먼저 진행하고, 나머지는 A·B·C·D 순으로 이어 간다.
+2026-10-20 다음 우선순위: [P4-F PIO·Kepware 공통 수용 모델과 제품별 해석기](docs/P4-F-SOLUTION-INTERPRETATION.md). **설계 반영 완료, A1(Mimir 계약)과 A2는 2026-10-22 완료, A의 나머지와 B 이후는 미착수**이며, 기존 P0~P7 구현/합성 수용 실적과 별도다. 매핑 표현력 확대보다 설정 단독 수용 → 최종 태그 생성 과정 설명 → 쟁점 검토 → 익숙한 산출물 반환을 우선한다. 구체 제품/버전/driver/실제 원본 형식과 현장 PoV는 미확정이다. 2026-12-18 담당자 결정으로 P4-F에 착수해 A의 의미·생성 계약 뒤 D0(E02 교차 연결 슬라이스)를 먼저 마쳤고(2026-12-18), 나머지는 A·B·C·D 순으로 이어 간다.
 
 이 계획의 구현 대상은 문서·설정·수동 입력에서 PLC 접근 정의를 만들고, 공통 의미에 매핑하며, 근거·변경을 검토한 뒤 Bifrost에 제출하는 오프라인 도구다. P0·P1의 계약·fixture·게이트는 구현했으며, P2~P5의 제한된 오프라인 작성·미리보기·가져오기·변경 검토를 구현했으며, P6 오프라인 승인/파일 발행 연계는 구현했고 P7 fixture 수용 결과는 별도 기록했으며 실제 자료 PoV와 운영 활성화는 후속이다.
 
@@ -803,7 +803,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 - [x] 외부 값 저장 수정 확인·5프로퍼티 객체/독립 결과 스키마 작성·혼합 입력 배열/템플릿 저장·정상/중복 키 미리보기·SQLite 시나리오·검토/로컬 제출 직접 완료. revision16, Bifrost accepted=true/오류0/승인 대기. [직접 검증 기록](docs/verification/EMPTY-UX-WALKTHROUGH-RESULTS.md).
 - [ ] 실제 현장 자료/작업자 PoV. 장치 통신·외부 SQL·쓰기 실행·활성화 제외.
 
-## P4-F PIO·Kepware 외부 정의 수용 (2026-10-20 설계, A1·A2·endpoint closure·SI11 구현, D0 착수(2026-12-18), 나머지 미착수)
+## P4-F PIO·Kepware 외부 정의 수용 (2026-10-20 설계, A1·A2·endpoint closure·SI11·closure 경계 구현, D0 완료(2026-12-18), 나머지 미착수)
 
 [상세 설계·논리 모델·경계·SI01~SI18](docs/P4-F-SOLUTION-INTERPRETATION.md). 아래는 신규 작업이며 기존 P4-A/P4-A B 완료를 실제품 parser 지원으로 확대하지 않는다. 제조사 자료 제공은 선행 조건이 아니다. 허가된 현장 사본·오프라인 시험 자료를 확보하면 제품별 E를 진행한다.
 
@@ -826,7 +826,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 - [ ] SemanticContextContract/GenerationContract의 신규 editor 계약과 기존 semantic/source/graph/mapping/record/template 대응·pin·검증 분리. 업무 문맥·코드 사전·유효성/기간/수량 범주와 입력/생성 정책을 분리하고 기존 schema를 바꾸지 않는다.
 - [x] A1 (Mimir): SourceBundle/InterpretationProfile/Snapshot/NativeNode/ReferenceEdge/Claim/UnresolvedItem의 해석 스냅샷 wire Schema·version/hash/locator·한도. Mimir가 소유하고 Tyr는 사본을 번들한다. 2026-10-22에 yggdrasil-iiot/mimir PR #3(머지 커밋 `f8691d0`) 머지로 완료됐으며, 스키마 6개(`contracts/interpretation/1.0.0/`), Java 검사기, 표준 라이브러리만 쓰는 독립 Python digest 스크립트, 합성 fixture 두 세트와 거부 사례 목록(`fixtures/interpretation/1.0.0/invalid/cases.json`)이 들어갔다. 해석기(파서)와 실제 제품 자료는 아직 없으며, Tyr 사본 번들은 A2에서 한다.
 - [x] A2 (Tyr): ReviewDecision/EndpointAssessment/ConversionPlan의 새 editor Schema와 스냅샷 수신·pin 재검증(재파싱 없음)·evidenceBasis 소유 위반 거부(SI19). 기존 계약은 수정하지 않는다. 구현: [P4-F A2](docs/P4-F-A2-INTAKE.md), 2026-10-22 tyr PR #4 머지(`fb5f3f7`, CI 통과). SI19의 저장 쪽 절반은 B에서 함께 시험한다.
-- [ ] native ID/모호한 참조·누락 파일/unknown capture scope·평가 순환/비평가 순환·근거 전이와 endpoint closure 검증. endpoint closure 계산은 [P4-F closure](docs/P4-F-CLOSURE.md)에서 구현해 tyr PR #7로 병합했고, Mimir 계약 1.1.0(읽기·쓰기·event access와 선언된 상태, 계획 차단)까지 확장했다. 개정 간 native ID 동일성과 검토 문서의 유지 또는 재검토를 다루는 SI11은 `review-transfer` 2.1.0 계약, 순수 함수, 검사기 및 12개 변형에 대한 독립 oracle과 함께 [P4-F SI11](docs/P4-F-SI11-TRANSFER.md)로 구현했으며, SI11이 남긴 이전된 근거 계산(A는 분류만 처리)은 `docs/P4-F-SI11-TRANSFER.md` 8절에 맞춰 B로 넘기고, 이 A 항목에는 native ID·모호한 참조·누락 파일·unknown capture scope·평가 순환/비평가 순환 검증과 픽스처가 남는다.
+- [x] native ID/모호한 참조·누락 파일/unknown capture scope·평가 순환/비평가 순환·근거 전이와 endpoint closure 검증: endpoint closure는 tyr PR #7에서 구현하고 Mimir 계약 1.1.0으로 확장했으며, 리비전 사이의 native ID 동일성은 SI11(`review-transfer` 2.1.0)이 다룬다. 이 항목의 남은 경계(write 전용 leaf, 단일 스냅샷 안의 근거 의존, 순환 경계, unknown capture, locator로만 붙은 항목, native key 공유, capture 축 검사, native key 검사)는 [P4-F closure](docs/P4-F-CLOSURE.md) §8의 규칙과 픽스처로 확정했고, 16건 독립 oracle이 구현과 일치했다. 리비전 사이의 근거 전이는 B(`docs/P4-F-SI11-TRANSFER.md` 8절)에 남긴다.
 - [ ] synthetic-pio-like/synthetic-kepware-like 독립 입력·oracle 작성. 해석기 쪽 SI06·SI07·SI10·SI12 결정성·SI17 공격 파일 부분은 Mimir 시험으로 둔다. **실제 제품 export 형식이 아닌 가상 프로파일**로 표시. SI01~SI12·SI16·SI17의 계약/결정성/차단 부분을 검증. closure 용 합성 스냅샷 두 세트와 별도 검토자가 쓴 독립 oracle(12건, 구현과 일치)은 tyr PR #7로 병합했다. synthetic-pio-like·kepware-like 독립 입력과 나머지 SI 는 남아 있다.
 - [x] E02 입력 적합성 시험: E02 통합 게이트의 Mimir 스냅샷은 합성 pio-like/kepware-like 입력이 아니라 Ignition 8.3.10 소스(`fixtures/ignition/8.3.10/dev-1/export.json`, Tyr 사본 `fixtures/mi02/valid/`, 계약 1.1.0)다. closure 완전성, endpoint별 표현 가능 여부와 차단 사유, 평가 edge 없이 읽기 방향으로만 매핑하는 단일 스칼라 tag endpoint(예: `Line1/Counter`), closure 밖 미해석 항목을 시험으로 고정한다. 합성 D 완료가 이 입력의 전환 가능성을 증명하지 않는다. `scripts/test_p4f_mi02.py`에 시험 25건을 구현해 MI-02 전체 endpoint의 closure, edge가 없고 capture가 `unknown`인 Counter closure `{n.4}`, closure 밖 미해석 항목 22건을 고정했다. `n.4`에 읽기 전용 claim과 상태 필드가 없고, `n.4`에 포함된 이벤트 스크립트 `n.5`가 `Line1/Mode`를 쓰면서 closure 밖에 남는다는 점도 함께 고정했다.
 

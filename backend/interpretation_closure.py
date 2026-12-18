@@ -2,7 +2,8 @@
 
 Breadth-first over evaluation edges to the profile's maxReferenceDepth; contains edges are structural and
 never followed for evaluation. A closure is complete only when no reason says otherwise, and a leaf counts
-as explained only by an asserted claim: having no unresolved edge is not evidence. The capture scope is
+as explained only by an asserted claim: having no unresolved edge is not evidence. In 1.1.0 a node that owns only
+write edges is a leaf, and a claim explains it only when everything it dependsOn holds (closure-boundaries RULES.md). The capture scope is
 reported beside completeness, never folded into it.
 
 Snapshot 1.0.0 has no access kind and no state marker: every evaluation edge is followed, and an opaque node
@@ -47,6 +48,25 @@ def _cycles(nodes, adjacency):
     return sorted(out)
 
 
+def _supported_subjects(body):
+    """Nodes with a claim that supports them (1.1.0): asserted, with every dependsOn claim supporting in turn and every
+    dependsOn edge resolved with a known access. A claim on a dependsOn cycle does not support. Evidence dependencies
+    are never followed as evaluation edges."""
+    claims = {c["claimId"]: c for c in body["claims"]}; edges = {e["edgeId"]: e for e in body["referenceEdges"]}
+    memo = {}
+
+    def supports(i):
+        if i in memo: return memo[i]
+        memo[i] = False                                   # in progress: a dependsOn cycle does not support
+        c = claims.get(i); deps = c.get("dependsOn", {}) if c else {}
+        ok = (c is not None and c["status"] == "asserted"
+              and all(edges.get(e, {}).get("resolution") == "resolved" and edges[e].get("access") != "unknown" for e in deps.get("edgeIds", []))
+              and all(supports(d) for d in deps.get("claimIds", [])))
+        memo[i] = ok
+        return ok
+    return {claims[i]["subject"]["nodeId"] for i in sorted(claims) if supports(i)}
+
+
 def closure(snapshot, endpoint, max_depth):
     b = snapshot["body"]; marked = snapshot["contractVersion"] != "1.0.0"
     owned = {}
@@ -87,9 +107,14 @@ def closure(snapshot, endpoint, max_depth):
         if u.get("nodeId") in nodes or u.get("edgeId") in edges or nodes & set(u["affectedNodeIds"]):
             reasons.add(("unresolved-issue", u["issueId"])); counted.add(u["issueId"])
 
-    asserted = {c["subject"]["nodeId"] for c in b["claims"] if c["status"] == "asserted"}
+    if marked:
+        explained = _supported_subjects(b)
+        inputs = lambda n: any(e["relation"] in EVALUATION and e.get("access") != "write" for e in owned.get(n, []))
+    else:
+        explained = {c["subject"]["nodeId"] for c in b["claims"] if c["status"] == "asserted"}
+        inputs = lambda n: any(e["relation"] in EVALUATION for e in owned.get(n, []))
     for n in nodes:
-        if not any(e["relation"] in EVALUATION for e in owned.get(n, [])) and n not in asserted:
+        if not inputs(n) and n not in explained:
             reasons.add(("unexplained-leaf", n))
 
     if marked:

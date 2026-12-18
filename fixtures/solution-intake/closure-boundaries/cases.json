@@ -1,0 +1,69 @@
+{
+  "about": "Endpoints in the closure-d snapshot whose closures the oracle states (rules: RULES.md). The expected results live in oracle.json, written independently of the implementation.",
+  "cases": [
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-self"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-wloop-a"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-wonly"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-wonly-ok"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-ev-a"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-upstream"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-dc0"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-ok"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-partial"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-edge"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-loop"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-mixed"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-lf-unknown"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-misc"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-plain"
+    },
+    {
+      "snapshot": "closure-d",
+      "endpoint": "n.d-twin1"
+    }
+  ]
+}
