@@ -1,0 +1,143 @@
+{
+  "kind": "semantic-context",
+  "contractVersion": "2.3.0",
+  "id": "synthetic/gc23/context-mode",
+  "version": "1.0.0",
+  "body": {
+    "semanticDefinition": {
+      "kind": "semantic-definition",
+      "id": "syn-pio-line1-model",
+      "version": "1.0.0",
+      "sha256": "7052d3e284080703b38861de37fdb799577c167162e681d3996de36f01195a21"
+    },
+    "memberPath": [
+      {
+        "kind": "member",
+        "memberId": "mode"
+      }
+    ],
+    "previousContextRef": null,
+    "businessDefinition": {
+      "text": "Operating mode of Line1.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic line notes",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "identityBasis": {
+      "text": "One synthetic line.",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "one model per line",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "workScope": {
+      "value": "unscoped",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "not tied to work",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "observation": {
+      "value": "not-applicable",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "as read",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "period": {
+      "confirmation": {
+        "status": "unknown",
+        "reason": "not reviewed"
+      }
+    },
+    "quantityCategory": {
+      "value": "not-a-quantity",
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "not a count",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    },
+    "validity": {
+      "absent": {
+        "value": "error",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "missing is an error",
+          "decidedAt": "2026-12-18T10:00:00Z",
+          "evidenceRefs": [
+            "synthetic line notes"
+          ]
+        }
+      },
+      "undefinedCode": {
+        "value": "unknown-state",
+        "confirmation": {
+          "status": "confirmed",
+          "evidenceBasis": "declared-by-reviewer",
+          "reviewer": "synthetic-reviewer-a",
+          "reason": "as stated",
+          "decidedAt": "2026-12-18T10:00:00Z",
+          "evidenceRefs": [
+            "synthetic line notes"
+          ]
+        }
+      }
+    },
+    "codeDictionary": {
+      "entries": [
+        {
+          "code": 0,
+          "meaning": "AUTO"
+        },
+        {
+          "code": 1,
+          "meaning": "MANUAL"
+        }
+      ],
+      "confirmation": {
+        "status": "confirmed",
+        "evidenceBasis": "declared-by-reviewer",
+        "reviewer": "synthetic-reviewer-a",
+        "reason": "synthetic code table",
+        "decidedAt": "2026-12-18T10:00:00Z",
+        "evidenceRefs": [
+          "synthetic line notes"
+        ]
+      }
+    }
+  },
+  "digest": "78a864e248dd7d0945dca5d5ca51ab7a23413e5138e52d3b91bc85022b0ab1cc"
+}

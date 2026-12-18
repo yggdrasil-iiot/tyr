@@ -1,0 +1,322 @@
+{
+  "note": "Hand-derived from generation-contract-2.3.0/RULES.md, semantic-context-2.3.0/RULES.md, closure docs and the fixtures; no repository code read or run. Only SHA-256 and JCS digests were computed by script.",
+  "cases": [
+    {
+      "case": "temp",
+      "expected": {
+        "closure": "complete",
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ]
+      }
+    },
+    {
+      "case": "speed",
+      "expected": {
+        "closure": "complete",
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "lossy",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "node-not-represented:n.p-deadband",
+          "policy:quality:unknown",
+          "policy:time:unknown",
+          "interpretation-loss:lossy",
+          "virtual-equivalence-not-run"
+        ]
+      }
+    },
+    {
+      "case": "mode",
+      "expected": {
+        "closure": "complete",
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "none",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "virtual-equivalence-not-run"
+        ]
+      }
+    },
+    {
+      "case": "reset",
+      "expected": {
+        "closure": "complete",
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "unknown",
+        "contextStatus": "unknown",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "write:e.p-reset-script-write",
+          "inbound-write:e.p-mode-script-write",
+          "business-fit:unknown",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ]
+      }
+    },
+    {
+      "case": "version-2-2-0",
+      "expected": {
+        "refused": "contract.version-unsupported"
+      }
+    },
+    {
+      "case": "digest-not-restamped",
+      "expected": {
+        "refused": "digest.mismatch"
+      }
+    },
+    {
+      "case": "virtual-equivalence-claimed",
+      "expected": {
+        "refused": "contract.schema"
+      }
+    },
+    {
+      "case": "snapshot-1-0-0",
+      "expected": {
+        "refused": "editor.snapshot-version-unsupported"
+      }
+    },
+    {
+      "case": "snapshot-ref-wrong",
+      "expected": {
+        "refused": "pin.snapshot-mismatch"
+      }
+    },
+    {
+      "case": "context-ref-wrong",
+      "expected": {
+        "refused": "pin.semantic-context-mismatch"
+      }
+    },
+    {
+      "case": "context-of-another-member",
+      "expected": {
+        "refused": "pin.semantic-context-mismatch"
+      }
+    },
+    {
+      "case": "node-key-wrong",
+      "expected": {
+        "refused": "editor.node-key-mismatch"
+      }
+    },
+    {
+      "case": "closure-short",
+      "expected": {
+        "refused": "editor.closure-mismatch"
+      }
+    },
+    {
+      "case": "capture-raised",
+      "expected": {
+        "refused": "editor.capture-mismatch"
+      }
+    },
+    {
+      "case": "exclusions-dropped",
+      "expected": {
+        "refused": "editor.exclusions-mismatch"
+      }
+    },
+    {
+      "case": "source-bytes-changed",
+      "expected": {
+        "refused": "pin.wire-mismatch"
+      }
+    },
+    {
+      "case": "mapping-missing",
+      "expected": {
+        "refused": "wire.mapping-missing"
+      }
+    },
+    {
+      "case": "other-line-same-name",
+      "expected": {
+        "refused": "wire.tag-path-mismatch"
+      }
+    },
+    {
+      "case": "other-equipment",
+      "expected": {
+        "refused": "wire.equipment-mismatch"
+      }
+    },
+    {
+      "case": "value-fact-missing",
+      "expected": {
+        "refused": "editor.value-fact-missing"
+      }
+    },
+    {
+      "case": "value-fact-wire-mismatch",
+      "expected": {
+        "refused": "editor.value-fact-wire-mismatch"
+      }
+    },
+    {
+      "case": "claims-unaccounted",
+      "expected": {
+        "refused": "editor.claims-unaccounted"
+      }
+    },
+    {
+      "case": "conflicting-claims-as-basis",
+      "expected": {
+        "refused": "editor.value-fact-basis-invalid"
+      }
+    },
+    {
+      "case": "scale-claim-as-basis",
+      "expected": {
+        "refused": "editor.value-fact-basis-invalid"
+      }
+    },
+    {
+      "case": "decision-about-another-node",
+      "expected": {
+        "refused": "editor.decision-endpoint-mismatch"
+      }
+    },
+    {
+      "case": "scale-applied-twice-raw-stage",
+      "expected": {
+        "refused": "editor.scale-applied-twice"
+      }
+    },
+    {
+      "case": "scale-applied-twice-transform",
+      "expected": {
+        "refused": "editor.scale-applied-twice"
+      }
+    },
+    {
+      "case": "node-account-missing",
+      "expected": {
+        "refused": "editor.node-accounts-mismatch"
+      }
+    },
+    {
+      "case": "node-account-claim-invented",
+      "expected": {
+        "refused": "editor.node-account-invalid"
+      }
+    },
+    {
+      "case": "contained-not-listed",
+      "expected": {
+        "refused": "editor.contained-mismatch"
+      }
+    },
+    {
+      "case": "contained-without-decision",
+      "expected": {
+        "refused": "editor.contained-claim-invalid"
+      }
+    },
+    {
+      "case": "contained-decision-about-endpoint",
+      "expected": {
+        "refused": "editor.decision-endpoint-mismatch"
+      }
+    },
+    {
+      "case": "inbound-write-not-listed",
+      "expected": {
+        "refused": "editor.inbound-writes-mismatch"
+      }
+    },
+    {
+      "case": "selection-referenced",
+      "expected": {
+        "refused": "editor.policy-invalid"
+      }
+    },
+    {
+      "case": "condition-unknown",
+      "expected": {
+        "refused": "editor.policy-invalid"
+      }
+    },
+    {
+      "case": "time-referenced-wrong-field",
+      "expected": {
+        "refused": "editor.policy-invalid"
+      }
+    },
+    {
+      "case": "time-referenced-but-absent",
+      "expected": {
+        "refused": "editor.policy-reference-missing"
+      }
+    },
+    {
+      "case": "fit-confirmed-without-decision",
+      "expected": {
+        "refused": "editor.business-fit-overclaimed"
+      }
+    },
+    {
+      "case": "fit-confirmed-over-unknown-context",
+      "expected": {
+        "refused": "editor.business-fit-overclaimed"
+      }
+    },
+    {
+      "case": "loss-none-over-lossy",
+      "expected": {
+        "refused": "editor.loss-overclaimed"
+      }
+    },
+    {
+      "case": "loss-none-over-write",
+      "expected": {
+        "refused": "editor.loss-overclaimed"
+      }
+    },
+    {
+      "case": "contained-in-value",
+      "expected": {
+        "closure": "complete",
+        "staticFit": {
+          "type": "match",
+          "unit": "match"
+        },
+        "businessContextFit": "confirmed",
+        "contextStatus": "confirmed",
+        "interpretationLoss": "unknown",
+        "virtualEquivalence": "not-run",
+        "blockers": [
+          "contained:in-value:n.p-mode-script",
+          "interpretation-loss:unknown",
+          "virtual-equivalence-not-run"
+        ]
+      }
+    }
+  ]
+}
