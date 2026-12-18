@@ -18,3 +18,6 @@ import) agree with the rules as written and needed no change.
 Schema version 2 (B1b) made 2 the current version, so `newer-schema` now rewrites the recorded version to 99 instead of
 2, which is newer under both versions; the expected `schemaVersion` of that step became 99. A sidecar created by the current editor records the current
 schema version, so the `foreign` step of `moved-pair` now expects `schemaVersion: 2`. Nothing else changed.
+
+Schema version 3 (B4a) adds revision transfers; the `foreign` step of `moved-pair` now expects `schemaVersion: 3`.
+Nothing else changed.

@@ -1,0 +1,1945 @@
+{
+ "about": "Expected replies for cases.json, written by a separate reviewer from transfer-1/RULES.md, the SI11 rules and oracles under ../revision-1.1.0, the sidecar and review rules, the editor 2.1.0 contract and the fixture documents only, without reading the implementation. '?' marks a digest the reviewer could not compute without the implementation; see ORACLE-NOTES.md.",
+ "cases": [
+  {
+   "id": "chain",
+   "replies": [
+    {
+     "step": 0,
+     "http": 200,
+     "code": null,
+     "revision": 1
+    },
+    {
+     "step": 1,
+     "http": 200,
+     "code": null,
+     "revision": 2
+    },
+    {
+     "step": 2,
+     "http": 200,
+     "code": null,
+     "revision": 3
+    },
+    {
+     "step": 3,
+     "http": 200,
+     "code": null,
+     "revision": 4
+    },
+    {
+     "step": 4,
+     "http": 200,
+     "code": null,
+     "revision": 5
+    },
+    {
+     "step": 5,
+     "http": 200,
+     "code": null,
+     "revision": 6
+    },
+    {
+     "step": 6,
+     "http": 200,
+     "code": null,
+     "revision": 7
+    },
+    {
+     "step": 7,
+     "http": 200,
+     "code": null,
+     "revision": 8
+    },
+    {
+     "step": 8,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "revision": 9,
+      "transfer": {
+       "kind": "review-transfer",
+       "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+       "version": "1.0.0",
+       "digest": "#"
+      },
+      "carried": [
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "version": "1.0.0",
+         "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       },
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2",
+         "version": "1.0.0",
+         "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       },
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3",
+         "version": "1.0.0",
+         "digest": "75e21591e997f0c3f348790c2a17e5211e4e154d733454d817528baece56c739"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       }
+      ],
+      "verdicts": [
+       {
+        "kind": "endpoint-assessment",
+        "id": "synthetic/pio-like/assessment-line1-count",
+        "verdict": "reusable",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-count",
+         "toId": "n2.line1-count"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "endpoint-assessment",
+        "id": "synthetic/pio-like/assessment-line1-temp",
+        "verdict": "reusable",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-temp",
+         "toId": "n2.line1-temp"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-1",
+        "verdict": "carried",
+        "target": {
+         "type": "claim",
+         "fromId": "c.temp-scale",
+         "toId": "c2.temp-scale"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-2",
+        "verdict": "carried",
+        "target": {
+         "type": "issue",
+         "fromId": "u.count-source",
+         "toId": "u2.count-source"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-3",
+        "verdict": "carried",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-temp",
+         "toId": "n2.line1-temp"
+        },
+        "reasons": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 9,
+     "http": 200,
+     "code": null,
+     "revision": 10,
+     "note": "judged id tyr/review/1b5225201f1c/0004; decidedAt frozen clock"
+    },
+    {
+     "step": 10,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "revision": 11,
+      "transfer": {
+       "kind": "review-transfer",
+       "id": "tyr/transfer/1b5225201f1c-5bce7849a738",
+       "version": "1.0.0",
+       "digest": "#"
+      },
+      "carried": [
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "12dcd0555b9c708b85ebe7951ad9f359560a4846930645bb76395072ce851e27"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.5bce7849a738",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       },
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "4cb68aee090c8d933bde4120a6669ade21718a3bbcfc1713c1429b274f5e7c2e"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2.carried.5bce7849a738",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       },
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "887b7bba2a8669879dfc45cd4feca65f5153f2e49a7c8f240f1cfb69b57c8c6b"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3.carried.5bce7849a738",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       },
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "tyr/review/1b5225201f1c/0004",
+         "version": "1.0.0",
+         "digest": "?"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "tyr/review/1b5225201f1c/0004.carried.5bce7849a738",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       }
+      ],
+      "verdicts": [
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+        "verdict": "carried",
+        "target": {
+         "type": "claim",
+         "fromId": "c2.temp-scale",
+         "toId": "c2.temp-scale"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+        "verdict": "carried",
+        "target": {
+         "type": "issue",
+         "fromId": "u2.count-source",
+         "toId": "u2.count-source"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+        "verdict": "carried",
+        "target": {
+         "type": "node",
+         "fromId": "n2.line1-temp",
+         "toId": "n2.line1-temp"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "tyr/review/1b5225201f1c/0004",
+        "verdict": "carried",
+        "target": {
+         "type": "issue",
+         "fromId": "u2.avg-script",
+         "toId": "u2.avg-script"
+        },
+        "reasons": []
+       }
+      ]
+     },
+     "note": "carried[].from for the judged decision has digest \"?\" (Tyr-composed). Computed candidate by my own composition: 36b6263daaa7f601d28d07c074baf6939d4411fbc75a2fb01f10228bdcef2935. S2 copy digests computed via JCS+SHA-256 (decision-1 digest reproduces from fixture)."
+    },
+    {
+     "step": 11,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96",
+      "incoming": null,
+      "outgoing": [
+       {
+        "transfer": {
+         "kind": "review-transfer",
+         "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "#"
+        },
+        "from": {
+         "kind": "interpretation-snapshot",
+         "id": "synthetic/pio-like/snapshot",
+         "version": "1.0.0",
+         "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+        },
+        "to": {
+         "kind": "interpretation-snapshot",
+         "id": "synthetic/pio-like/snapshot",
+         "version": "2.0.0",
+         "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+        },
+        "sidecarRevision": 9,
+        "integrity": "ok",
+        "carried": [
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-1",
+           "version": "1.0.0",
+           "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         },
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-2",
+           "version": "1.0.0",
+           "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         },
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-3",
+           "version": "1.0.0",
+           "digest": "75e21591e997f0c3f348790c2a17e5211e4e154d733454d817528baece56c739"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         }
+        ],
+        "verdicts": [
+         {
+          "kind": "endpoint-assessment",
+          "id": "synthetic/pio-like/assessment-line1-count",
+          "verdict": "reusable",
+          "target": {
+           "type": "node",
+           "fromId": "n.line1-count",
+           "toId": "n2.line1-count"
+          },
+          "reasons": []
+         },
+         {
+          "kind": "endpoint-assessment",
+          "id": "synthetic/pio-like/assessment-line1-temp",
+          "verdict": "reusable",
+          "target": {
+           "type": "node",
+           "fromId": "n.line1-temp",
+           "toId": "n2.line1-temp"
+          },
+          "reasons": []
+         },
+         {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1",
+          "verdict": "carried",
+          "target": {
+           "type": "claim",
+           "fromId": "c.temp-scale",
+           "toId": "c2.temp-scale"
+          },
+          "reasons": []
+         },
+         {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2",
+          "verdict": "carried",
+          "target": {
+           "type": "issue",
+           "fromId": "u.count-source",
+           "toId": "u2.count-source"
+          },
+          "reasons": []
+         },
+         {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-3",
+          "verdict": "carried",
+          "target": {
+           "type": "node",
+           "fromId": "n.line1-temp",
+           "toId": "n2.line1-temp"
+          },
+          "reasons": []
+         }
+        ],
+        "reReview": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 12,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e",
+      "incoming": {
+       "transfer": {
+        "kind": "review-transfer",
+        "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+        "version": "1.0.0",
+        "digest": "#"
+       },
+       "from": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+       },
+       "to": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "2.0.0",
+        "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+       },
+       "sidecarRevision": 9,
+       "integrity": "ok",
+       "carried": [
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1",
+          "version": "1.0.0",
+          "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        },
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2",
+          "version": "1.0.0",
+          "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        },
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-3",
+          "version": "1.0.0",
+          "digest": "75e21591e997f0c3f348790c2a17e5211e4e154d733454d817528baece56c739"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        }
+       ],
+       "verdicts": [
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-count",
+         "verdict": "reusable",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-count",
+          "toId": "n2.line1-count"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-temp",
+         "verdict": "reusable",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-temp",
+          "toId": "n2.line1-temp"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "verdict": "carried",
+         "target": {
+          "type": "claim",
+          "fromId": "c.temp-scale",
+          "toId": "c2.temp-scale"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2",
+         "verdict": "carried",
+         "target": {
+          "type": "issue",
+          "fromId": "u.count-source",
+          "toId": "u2.count-source"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3",
+         "verdict": "carried",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-temp",
+          "toId": "n2.line1-temp"
+         },
+         "reasons": []
+        }
+       ],
+       "reReview": []
+      },
+      "outgoing": [
+       {
+        "transfer": {
+         "kind": "review-transfer",
+         "id": "tyr/transfer/1b5225201f1c-5bce7849a738",
+         "version": "1.0.0",
+         "digest": "#"
+        },
+        "from": {
+         "kind": "interpretation-snapshot",
+         "id": "synthetic/pio-like/snapshot",
+         "version": "2.0.0",
+         "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+        },
+        "to": {
+         "kind": "interpretation-snapshot",
+         "id": "synthetic/pio-like/snapshot",
+         "version": "2.0.0",
+         "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+        },
+        "sidecarRevision": 11,
+        "integrity": "ok",
+        "carried": [
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+           "version": "1.0.0",
+           "digest": "12dcd0555b9c708b85ebe7951ad9f359560a4846930645bb76395072ce851e27"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-1.carried.5bce7849a738",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         },
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+           "version": "1.0.0",
+           "digest": "4cb68aee090c8d933bde4120a6669ade21718a3bbcfc1713c1429b274f5e7c2e"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-2.carried.5bce7849a738",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         },
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+           "version": "1.0.0",
+           "digest": "887b7bba2a8669879dfc45cd4feca65f5153f2e49a7c8f240f1cfb69b57c8c6b"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-3.carried.5bce7849a738",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         },
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "tyr/review/1b5225201f1c/0004",
+           "version": "1.0.0",
+           "digest": "?"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "tyr/review/1b5225201f1c/0004.carried.5bce7849a738",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         }
+        ],
+        "verdicts": [
+         {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+          "verdict": "carried",
+          "target": {
+           "type": "claim",
+           "fromId": "c2.temp-scale",
+           "toId": "c2.temp-scale"
+          },
+          "reasons": []
+         },
+         {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+          "verdict": "carried",
+          "target": {
+           "type": "issue",
+           "fromId": "u2.count-source",
+           "toId": "u2.count-source"
+          },
+          "reasons": []
+         },
+         {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+          "verdict": "carried",
+          "target": {
+           "type": "node",
+           "fromId": "n2.line1-temp",
+           "toId": "n2.line1-temp"
+          },
+          "reasons": []
+         },
+         {
+          "kind": "review-decision",
+          "id": "tyr/review/1b5225201f1c/0004",
+          "verdict": "carried",
+          "target": {
+           "type": "issue",
+           "fromId": "u2.avg-script",
+           "toId": "u2.avg-script"
+          },
+          "reasons": []
+         }
+        ],
+        "reReview": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 13,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124",
+      "incoming": {
+       "transfer": {
+        "kind": "review-transfer",
+        "id": "tyr/transfer/1b5225201f1c-5bce7849a738",
+        "version": "1.0.0",
+        "digest": "#"
+       },
+       "from": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "2.0.0",
+        "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+       },
+       "to": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "2.0.0",
+        "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+       },
+       "sidecarRevision": 11,
+       "integrity": "ok",
+       "carried": [
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "12dcd0555b9c708b85ebe7951ad9f359560a4846930645bb76395072ce851e27"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1.carried.5bce7849a738",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        },
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "4cb68aee090c8d933bde4120a6669ade21718a3bbcfc1713c1429b274f5e7c2e"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2.carried.5bce7849a738",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        },
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "887b7bba2a8669879dfc45cd4feca65f5153f2e49a7c8f240f1cfb69b57c8c6b"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-3.carried.5bce7849a738",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        },
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "tyr/review/1b5225201f1c/0004",
+          "version": "1.0.0",
+          "digest": "?"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "tyr/review/1b5225201f1c/0004.carried.5bce7849a738",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        }
+       ],
+       "verdicts": [
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+         "verdict": "carried",
+         "target": {
+          "type": "claim",
+          "fromId": "c2.temp-scale",
+          "toId": "c2.temp-scale"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2.carried.1b5225201f1c",
+         "verdict": "carried",
+         "target": {
+          "type": "issue",
+          "fromId": "u2.count-source",
+          "toId": "u2.count-source"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3.carried.1b5225201f1c",
+         "verdict": "carried",
+         "target": {
+          "type": "node",
+          "fromId": "n2.line1-temp",
+          "toId": "n2.line1-temp"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "tyr/review/1b5225201f1c/0004",
+         "verdict": "carried",
+         "target": {
+          "type": "issue",
+          "fromId": "u2.avg-script",
+          "toId": "u2.avg-script"
+         },
+         "reasons": []
+        }
+       ],
+       "reReview": []
+      },
+      "outgoing": []
+     }
+    },
+    {
+     "step": 14,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "state": "ready",
+      "schemaVersion": 3,
+      "revision": 11,
+      "sets": 3,
+      "backups": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "dependency-changed",
+   "replies": [
+    {
+     "step": 0,
+     "http": 200,
+     "code": null,
+     "revision": 1
+    },
+    {
+     "step": 1,
+     "http": 200,
+     "code": null,
+     "revision": 2
+    },
+    {
+     "step": 2,
+     "http": 200,
+     "code": null,
+     "revision": 3
+    },
+    {
+     "step": 3,
+     "http": 200,
+     "code": null,
+     "revision": 4
+    },
+    {
+     "step": 4,
+     "http": 200,
+     "code": null,
+     "revision": 5
+    },
+    {
+     "step": 5,
+     "http": 200,
+     "code": null,
+     "revision": 6
+    },
+    {
+     "step": 6,
+     "http": 200,
+     "code": null,
+     "revision": 7
+    },
+    {
+     "step": 7,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "revision": 8,
+      "transfer": {
+       "kind": "review-transfer",
+       "id": "tyr/transfer/8da4a5164576-21ab61743141",
+       "version": "1.0.0",
+       "digest": "#"
+      },
+      "carried": [
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "version": "1.0.0",
+         "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.21ab61743141",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       },
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2",
+         "version": "1.0.0",
+         "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2.carried.21ab61743141",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       }
+      ],
+      "verdicts": [
+       {
+        "kind": "endpoint-assessment",
+        "id": "synthetic/pio-like/assessment-line1-count",
+        "verdict": "reusable",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-count",
+         "toId": "n2.line1-count"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "endpoint-assessment",
+        "id": "synthetic/pio-like/assessment-line1-temp",
+        "verdict": "stale",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-temp",
+         "toId": "n2.line1-temp"
+        },
+        "reasons": [
+         "closure-changed",
+         "decision-not-carried",
+         "evidence-changed",
+         "evidence-changed"
+        ]
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-1",
+        "verdict": "carried",
+        "target": {
+         "type": "claim",
+         "fromId": "c.temp-scale",
+         "toId": "c2.temp-scale"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-2",
+        "verdict": "carried",
+        "target": {
+         "type": "issue",
+         "fromId": "u.count-source",
+         "toId": "u2.count-source"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-3",
+        "verdict": "re-review",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-temp",
+         "toId": "n2.line1-temp"
+        },
+        "reasons": [
+         "closure-changed",
+         "evidence-changed",
+         "evidence-changed"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "21ab61743141df89d9abbc4eda47a927db91393fa5fe42fb4054c03e900d5508",
+      "incoming": {
+       "transfer": {
+        "kind": "review-transfer",
+        "id": "tyr/transfer/8da4a5164576-21ab61743141",
+        "version": "1.0.0",
+        "digest": "#"
+       },
+       "from": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+       },
+       "to": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "2.0.0",
+        "digest": "21ab61743141df89d9abbc4eda47a927db91393fa5fe42fb4054c03e900d5508"
+       },
+       "sidecarRevision": 8,
+       "integrity": "ok",
+       "carried": [
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1",
+          "version": "1.0.0",
+          "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1.carried.21ab61743141",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        },
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2",
+          "version": "1.0.0",
+          "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2.carried.21ab61743141",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        }
+       ],
+       "verdicts": [
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-count",
+         "verdict": "reusable",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-count",
+          "toId": "n2.line1-count"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-temp",
+         "verdict": "stale",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-temp",
+          "toId": "n2.line1-temp"
+         },
+         "reasons": [
+          "closure-changed",
+          "decision-not-carried",
+          "evidence-changed",
+          "evidence-changed"
+         ]
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "verdict": "carried",
+         "target": {
+          "type": "claim",
+          "fromId": "c.temp-scale",
+          "toId": "c2.temp-scale"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2",
+         "verdict": "carried",
+         "target": {
+          "type": "issue",
+          "fromId": "u.count-source",
+          "toId": "u2.count-source"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3",
+         "verdict": "re-review",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-temp",
+          "toId": "n2.line1-temp"
+         },
+         "reasons": [
+          "closure-changed",
+          "evidence-changed",
+          "evidence-changed"
+         ]
+        }
+       ],
+       "reReview": [
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-temp",
+         "verdict": "stale",
+         "target": {
+          "type": "node",
+          "toId": "n2.line1-temp"
+         },
+         "reasons": [
+          "closure-changed",
+          "decision-not-carried",
+          "evidence-changed",
+          "evidence-changed"
+         ]
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3",
+         "verdict": "re-review",
+         "target": {
+          "type": "node",
+          "toId": "n2.line1-temp"
+         },
+         "reasons": [
+          "closure-changed",
+          "evidence-changed",
+          "evidence-changed"
+         ]
+        }
+       ]
+      },
+      "outgoing": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "rename-unmapped",
+   "replies": [
+    {
+     "step": 0,
+     "http": 200,
+     "code": null,
+     "revision": 1
+    },
+    {
+     "step": 1,
+     "http": 200,
+     "code": null,
+     "revision": 2
+    },
+    {
+     "step": 2,
+     "http": 200,
+     "code": null,
+     "revision": 3
+    },
+    {
+     "step": 3,
+     "http": 200,
+     "code": null,
+     "revision": 4
+    },
+    {
+     "step": 4,
+     "http": 200,
+     "code": null,
+     "revision": 5
+    },
+    {
+     "step": 5,
+     "http": 200,
+     "code": null,
+     "revision": 6
+    },
+    {
+     "step": 6,
+     "http": 200,
+     "code": null,
+     "revision": 7
+    },
+    {
+     "step": 7,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "revision": 8,
+      "transfer": {
+       "kind": "review-transfer",
+       "id": "tyr/transfer/8da4a5164576-5bce7849a738",
+       "version": "1.0.0",
+       "digest": "#"
+      },
+      "carried": [
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2",
+         "version": "1.0.0",
+         "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2.carried.5bce7849a738",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       }
+      ],
+      "verdicts": [
+       {
+        "kind": "endpoint-assessment",
+        "id": "synthetic/pio-like/assessment-line1-count",
+        "verdict": "reusable",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-count",
+         "toId": "n2.line1-count"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "endpoint-assessment",
+        "id": "synthetic/pio-like/assessment-line1-temp",
+        "verdict": "orphaned",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-temp",
+         "toId": null
+        },
+        "reasons": [
+         "decision-not-carried",
+         "decision-not-carried",
+         "scope-item-absent",
+         "target-absent"
+        ]
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-1",
+        "verdict": "orphaned",
+        "target": {
+         "type": "claim",
+         "fromId": "c.temp-scale",
+         "toId": null
+        },
+        "reasons": [
+         "target-absent"
+        ]
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-2",
+        "verdict": "carried",
+        "target": {
+         "type": "issue",
+         "fromId": "u.count-source",
+         "toId": "u2.count-source"
+        },
+        "reasons": []
+       },
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-3",
+        "verdict": "orphaned",
+        "target": {
+         "type": "node",
+         "fromId": "n.line1-temp",
+         "toId": null
+        },
+        "reasons": [
+         "scope-item-absent",
+         "scope-item-absent",
+         "scope-item-absent",
+         "scope-item-absent",
+         "scope-item-absent",
+         "target-absent"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124",
+      "incoming": {
+       "transfer": {
+        "kind": "review-transfer",
+        "id": "tyr/transfer/8da4a5164576-5bce7849a738",
+        "version": "1.0.0",
+        "digest": "#"
+       },
+       "from": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+       },
+       "to": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "2.0.0",
+        "digest": "5bce7849a7383690c03c969b14f570ef7f3959b05c593b8963ccfeed2e6fc124"
+       },
+       "sidecarRevision": 8,
+       "integrity": "ok",
+       "carried": [
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2",
+          "version": "1.0.0",
+          "digest": "b7989c6283b4b1d006c9c66e6315baa5ae9168ce5503141d77346846c43440e9"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-2.carried.5bce7849a738",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        }
+       ],
+       "verdicts": [
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-count",
+         "verdict": "reusable",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-count",
+          "toId": "n2.line1-count"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-temp",
+         "verdict": "orphaned",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-temp",
+          "toId": null
+         },
+         "reasons": [
+          "decision-not-carried",
+          "decision-not-carried",
+          "scope-item-absent",
+          "target-absent"
+         ]
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "verdict": "orphaned",
+         "target": {
+          "type": "claim",
+          "fromId": "c.temp-scale",
+          "toId": null
+         },
+         "reasons": [
+          "target-absent"
+         ]
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-2",
+         "verdict": "carried",
+         "target": {
+          "type": "issue",
+          "fromId": "u.count-source",
+          "toId": "u2.count-source"
+         },
+         "reasons": []
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3",
+         "verdict": "orphaned",
+         "target": {
+          "type": "node",
+          "fromId": "n.line1-temp",
+          "toId": null
+         },
+         "reasons": [
+          "scope-item-absent",
+          "scope-item-absent",
+          "scope-item-absent",
+          "scope-item-absent",
+          "scope-item-absent",
+          "target-absent"
+         ]
+        }
+       ],
+       "reReview": [
+        {
+         "kind": "endpoint-assessment",
+         "id": "synthetic/pio-like/assessment-line1-temp",
+         "verdict": "orphaned",
+         "target": {
+          "type": "node",
+          "toId": null
+         },
+         "reasons": [
+          "decision-not-carried",
+          "decision-not-carried",
+          "scope-item-absent",
+          "target-absent"
+         ]
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "verdict": "orphaned",
+         "target": {
+          "type": "claim",
+          "toId": null
+         },
+         "reasons": [
+          "target-absent"
+         ]
+        },
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-3",
+         "verdict": "orphaned",
+         "target": {
+          "type": "node",
+          "toId": null
+         },
+         "reasons": [
+          "scope-item-absent",
+          "scope-item-absent",
+          "scope-item-absent",
+          "scope-item-absent",
+          "scope-item-absent",
+          "target-absent"
+         ]
+        }
+       ]
+      },
+      "outgoing": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "refusals",
+   "replies": [
+    {
+     "step": 0,
+     "http": 200,
+     "code": null,
+     "revision": 1
+    },
+    {
+     "step": 1,
+     "http": 200,
+     "code": null,
+     "revision": 2
+    },
+    {
+     "step": 2,
+     "http": 200,
+     "code": null,
+     "revision": 3
+    },
+    {
+     "step": 3,
+     "http": 200,
+     "code": null,
+     "revision": 4
+    },
+    {
+     "step": 4,
+     "http": 422,
+     "code": "sidecar.request",
+     "note": "fromDigest == toDigest"
+    },
+    {
+     "step": 5,
+     "http": 422,
+     "code": "sidecar.set-unknown"
+    },
+    {
+     "step": 6,
+     "http": 422,
+     "code": "sidecar.request",
+     "note": "declaration has four keys"
+    },
+    {
+     "step": 7,
+     "http": 422,
+     "code": "transfer.mapping-target-missing"
+    },
+    {
+     "step": 8,
+     "http": 422,
+     "code": "transfer.mapping-evidence-not-owned"
+    },
+    {
+     "step": 9,
+     "http": 409,
+     "code": "sidecar.stale"
+    },
+    {
+     "step": 10,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "revision": 5,
+      "transfer": {
+       "kind": "review-transfer",
+       "id": "tyr/transfer/8da4a5164576-21ab61743141",
+       "version": "1.0.0",
+       "digest": "#"
+      },
+      "carried": [
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "version": "1.0.0",
+         "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.21ab61743141",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       }
+      ],
+      "verdicts": [
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-1",
+        "verdict": "carried",
+        "target": {
+         "type": "claim",
+         "fromId": "c.temp-scale",
+         "toId": "c2.temp-scale"
+        },
+        "reasons": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "http": 409,
+     "code": "sidecar.transfer-exists"
+    },
+    {
+     "step": 12,
+     "http": 200,
+     "code": null,
+     "revision": 6
+    },
+    {
+     "step": 13,
+     "http": 409,
+     "code": "sidecar.transfer-target-reviewed"
+    },
+    {
+     "step": 14,
+     "http": 422,
+     "code": "sidecar.set-unknown"
+    }
+   ]
+  },
+  {
+   "id": "damaged-record",
+   "replies": [
+    {
+     "step": 0,
+     "http": 200,
+     "code": null,
+     "revision": 1
+    },
+    {
+     "step": 1,
+     "http": 200,
+     "code": null,
+     "revision": 2
+    },
+    {
+     "step": 2,
+     "http": 200,
+     "code": null,
+     "revision": 3
+    },
+    {
+     "step": 3,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "revision": 4,
+      "transfer": {
+       "kind": "review-transfer",
+       "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+       "version": "1.0.0",
+       "digest": "#"
+      },
+      "carried": [
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "version": "1.0.0",
+         "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       }
+      ],
+      "verdicts": [
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-1",
+        "verdict": "carried",
+        "target": {
+         "type": "claim",
+         "fromId": "c.temp-scale",
+         "toId": "c2.temp-scale"
+        },
+        "reasons": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e",
+      "incoming": {
+       "transfer": {
+        "kind": "review-transfer",
+        "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+        "version": "1.0.0",
+        "digest": "#"
+       },
+       "from": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+       },
+       "to": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "2.0.0",
+        "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+       },
+       "sidecarRevision": 4,
+       "integrity": "damaged",
+       "carried": [
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1",
+          "version": "1.0.0",
+          "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        }
+       ],
+       "verdicts": [
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "verdict": "carried",
+         "target": {
+          "type": "claim",
+          "fromId": "c.temp-scale",
+          "toId": "c2.temp-scale"
+         },
+         "reasons": []
+        }
+       ],
+       "reReview": []
+      },
+      "outgoing": []
+     },
+     "note": "assumes the tampered byte leaves the record parseable and the view lists the record as originally written"
+    },
+    {
+     "step": 6,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96",
+      "incoming": null,
+      "outgoing": [
+       {
+        "transfer": {
+         "kind": "review-transfer",
+         "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "#"
+        },
+        "from": {
+         "kind": "interpretation-snapshot",
+         "id": "synthetic/pio-like/snapshot",
+         "version": "1.0.0",
+         "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+        },
+        "to": {
+         "kind": "interpretation-snapshot",
+         "id": "synthetic/pio-like/snapshot",
+         "version": "2.0.0",
+         "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+        },
+        "sidecarRevision": 4,
+        "integrity": "damaged",
+        "carried": [
+         {
+          "from": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-1",
+           "version": "1.0.0",
+           "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+          },
+          "to": {
+           "kind": "review-decision",
+           "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+           "version": "1.0.0",
+           "digest": "#"
+          }
+         }
+        ],
+        "verdicts": [
+         {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1",
+          "verdict": "carried",
+          "target": {
+           "type": "claim",
+           "fromId": "c.temp-scale",
+           "toId": "c2.temp-scale"
+          },
+          "reasons": []
+         }
+        ],
+        "reReview": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "migrate-v2",
+   "replies": [
+    {
+     "step": 1,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "state": "older",
+      "schemaVersion": 2
+     },
+     "note": "non-ready reply: no revision/sets/backups fields exist in the real reply"
+    },
+    {
+     "step": 2,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "state": "ready",
+      "schemaVersion": 3,
+      "revision": 2,
+      "sets": 1,
+      "backups": [
+       "v2-r1-xxxxxxxxxxxx.sqlite3"
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "state": "ready",
+      "schemaVersion": 3,
+      "revision": 2,
+      "sets": 1,
+      "backups": [
+       "v2-r1-xxxxxxxxxxxx.sqlite3"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "http": 200,
+     "code": null,
+     "revision": 3
+    },
+    {
+     "step": 5,
+     "http": 200,
+     "code": null,
+     "revision": 4
+    },
+    {
+     "step": 6,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "revision": 5,
+      "transfer": {
+       "kind": "review-transfer",
+       "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+       "version": "1.0.0",
+       "digest": "#"
+      },
+      "carried": [
+       {
+        "from": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "version": "1.0.0",
+         "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+        },
+        "to": {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+         "version": "1.0.0",
+         "digest": "#"
+        }
+       }
+      ],
+      "verdicts": [
+       {
+        "kind": "review-decision",
+        "id": "synthetic/pio-like/decision-1",
+        "verdict": "carried",
+        "target": {
+         "type": "claim",
+         "fromId": "c.temp-scale",
+         "toId": "c2.temp-scale"
+        },
+        "reasons": []
+       }
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "http": 200,
+     "code": null,
+     "reply": {
+      "snapshotDigest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e",
+      "incoming": {
+       "transfer": {
+        "kind": "review-transfer",
+        "id": "tyr/transfer/8da4a5164576-1b5225201f1c",
+        "version": "1.0.0",
+        "digest": "#"
+       },
+       "from": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "1.0.0",
+        "digest": "8da4a51645761e01196c43c13562a51c311e2a72f23d660073fb9e8d25d4ee96"
+       },
+       "to": {
+        "kind": "interpretation-snapshot",
+        "id": "synthetic/pio-like/snapshot",
+        "version": "2.0.0",
+        "digest": "1b5225201f1cd685ab2ad48d8e7ef3b892d5d4642b11ee4c267ed2b503c3e44e"
+       },
+       "sidecarRevision": 5,
+       "integrity": "ok",
+       "carried": [
+        {
+         "from": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1",
+          "version": "1.0.0",
+          "digest": "1e3f72bf17a51a5cfca1535d6e690fc1ec1fb6f9d4538bd4a7be9b6281ab1ebf"
+         },
+         "to": {
+          "kind": "review-decision",
+          "id": "synthetic/pio-like/decision-1.carried.1b5225201f1c",
+          "version": "1.0.0",
+          "digest": "#"
+         }
+        }
+       ],
+       "verdicts": [
+        {
+         "kind": "review-decision",
+         "id": "synthetic/pio-like/decision-1",
+         "verdict": "carried",
+         "target": {
+          "type": "claim",
+          "fromId": "c.temp-scale",
+          "toId": "c2.temp-scale"
+         },
+         "reasons": []
+        }
+       ],
+       "reReview": []
+      },
+      "outgoing": []
+     }
+    }
+   ]
+  }
+ ]
+}

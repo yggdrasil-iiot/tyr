@@ -39,6 +39,6 @@
     {"id": "migrate-absent", "steps": [{"op": "migrate"}, {"op": "status"}]},
     {"id": "migrate-foreign", "steps": [{"op": "create-v1"}, {"op": "move-pair"}, {"op": "status"}, {"op": "migrate"}]},
     {"id": "restore-v1-backup", "steps": [{"op": "create-v1"}, {"op": "migrate"}, {"op": "restore", "expectedRevision": 2, "backup": {"v1": true}}]},
-    {"id": "newer", "steps": [{"op": "start"}, {"op": "set-schema-version", "value": 3}, {"op": "status"}, {"op": "migrate"}, {"op": "decision", "key": "k1", "expectedRevision": 0, "snapshot": "kepware", "doc": "decisions/d1.json"}]}
+    {"id": "newer", "steps": [{"op": "start"}, {"op": "set-schema-version", "value": 4}, {"op": "status"}, {"op": "migrate"}, {"op": "decision", "key": "k1", "expectedRevision": 0, "snapshot": "kepware", "doc": "decisions/d1.json"}]}
   ]
 }

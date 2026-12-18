@@ -6,11 +6,12 @@ A reviewer's mapping is the only way a renamed node keeps its identity: nothing 
 compared as interpreted content (claims, edges, state), not as file hashes, which change on every revision. S1
 documents are never edited: a judgment that carries is copied onto S2, and the review-transfer records the act.
 """
-import hashlib
+import hashlib, re
 import interpretation_closure as cl
 import interpretation_intake as ii
 
 RULE = "si11-1"
+CARRIED = re.compile(r"\.carried\.[0-9a-f]{12}$")
 
 
 def _plain(x):
@@ -279,7 +280,7 @@ def _plan_verdict(c, m, g, assessments, decision_ok, workspace):
 def _carry(d, s2, target_id, previous):
     copy = {k: v for k, v in d.items() if k not in ("digest", "envelope")}
     body = dict(d["body"]); copy["body"] = body
-    copy["id"] = f"{d['id']}.carried.{s2['digest'][:12]}"; copy["version"] = "1.0.0"
+    copy["id"] = f"{CARRIED.sub('', d['id'])}.carried.{s2['digest'][:12]}"; copy["version"] = "1.0.0"  # one suffix over any chain
     body["snapshotRef"] = ii._pin(s2); body["target"] = {"type": d["body"]["target"]["type"], "id": target_id}
     body["previousDecisionDigest"] = previous
     body["evidenceRefs"] = list(d["body"]["evidenceRefs"]) + [f"carried-from:review-decision:{d['id']}@{d['digest']}"]
