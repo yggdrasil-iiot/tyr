@@ -327,6 +327,14 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
             self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'")
             self.end_headers()
             self.wfile.write(body)
+        def discard_body(self):
+            # A refusal must still read the body it was sent: closing a socket with unread bytes makes some systems
+            # (Windows) reset the connection, so the client sees an aborted connection instead of the refusal.
+            # Only a body of the accepted size is read; the connection is closed after the reply either way.
+            self.close_connection = True
+            try: length = int(self.headers.get("Content-Length", "-1"))
+            except ValueError: return
+            if 0 <= length <= MAX_BODY: self.rfile.read(length)
         def do_GET(self):
             if not self.origin_ok():
                 return self.reply(403, {"error": "Local origin required"})
@@ -359,14 +367,17 @@ def make_server(store, port=8765, bifrost_jar=None, mapping_registry=None):
                 return self.reply(422, {"error": str(e)})
         def do_PUT(self):
             if not self.origin_ok() or self.headers.get("X-Tyr-Editor") != "1":
+                self.discard_body()
                 return self.reply(403, {"error": "Local editor request required"})
             if self.path not in ("/api/equipment-hierarchy-plan","/api/equipment-hierarchy-apply","/api/command-binding-plan","/api/command-binding-apply","/api/attribution-rule-plan","/api/attribution-rule-apply","/api/server-certificate-import","/api/result-schema-plan","/api/result-schema-apply","/api/broadcast-compose","/api/broadcast-preview","/api/broadcast-scenarios","/api/mixed-object-compose","/api/mixed-object-apply","/api/record-compose","/api/record-plan","/api/record-apply","/api/record-preview","/api/record-scenarios","/api/template-capture","/api/template-save","/api/template-choices","/api/template-plan","/api/template-apply","/api/semantic-lifecycle-apply","/api/expression-compile","/api/expression-apply","/api/workspace","/api/migrate","/api/preview","/api/logical-preview","/api/scenarios","/api/array-index","/api/import-review","/api/import-adopt-reviewed","/api/import-merge-preview","/api/import-merge-apply","/api/import-preview","/api/import-apply","/api/review-baselines","/api/review-diff","/api/reviews","/api/interpretation-adoption","/api/interpretations-start","/api/interpretations-import","/api/interpretations-decision","/api/interpretations-assessment","/api/interpretations-backup","/api/interpretations-restore","/api/interpretations-migrate","/api/interpretations-explore","/api/interpretations-judge","/api/interpretations-report","/api/interpretations-return","/api/interpretations-transfer","/api/interpretations-transfers","/api/interpretations-revision","/api/submissions","/api/submission-refresh","/api/submission-download","/api/submission-maintenance","/api/pov-template","/api/pov-evaluate"):
+                self.discard_body()
                 return self.reply(404, {"error": "Not found"})
             try:
                 length = int(self.headers.get("Content-Length", "-1"))
                 require(0 <= length <= MAX_BODY, "Request must be <= 2 MiB")
+                body = self.rfile.read(length)
                 require(self.headers.get("Content-Type", "").split(";")[0] == "application/json", "JSON required")
-                raw = self.rfile.read(length).decode("utf-8")
+                raw = body.decode("utf-8")
                 value = json.loads(raw, object_pairs_hook=contracts.pairs, parse_constant=lambda x: (_ for _ in ()).throw(Invalid("Nonfinite JSON")))
                 if self.path == "/api/equipment-hierarchy-plan":return self.reply(200,hierarchy_authoring.plan(store,value,Conflict,check_state)[0])
                 if self.path == "/api/equipment-hierarchy-apply":return self.reply(200,hierarchy_authoring.apply(store,value,Conflict))
