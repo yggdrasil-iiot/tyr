@@ -37,6 +37,8 @@ def build(state,folder,legacy_build):
             rel=directory+"/"+str(i)+".json";vc.save(folder/rel,d)
             p["files"].append({"path":rel,"kind":d["kind"],"id":d["id"],"version":d["version"],"sha256":vc.hashed(folder/rel)})
     import_files.build(state,folder,p)
+    import interpretation_adoption_216
+    interpretation_adoption_216.build(state,folder,p)
     if state.get("writes") or any(r["definition"].get("schemaVersion") in ("2.7.0","2.10.0") for r in state["sources"]):p["schemaVersion"]="2.7.0"
     if state.get("semanticLifecycles"):
         (folder/"lifecycle").mkdir(exist_ok=True)

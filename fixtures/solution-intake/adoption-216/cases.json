@@ -1,0 +1,424 @@
+{
+  "about": "Cases for D3a-1, RULES.md section 6. Each case runs the standard setup on a fresh workspace store with one change.",
+  "cases": [
+    {
+      "case": "valid-g23-temp",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "none"
+      }
+    },
+    {
+      "case": "valid-g211-recipe-a",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "none"
+      }
+    },
+    {
+      "case": "no-record",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "drop-record"
+      }
+    },
+    {
+      "case": "no-record-211",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "drop-record"
+      }
+    },
+    {
+      "case": "no-connection",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "drop-connection"
+      }
+    },
+    {
+      "case": "no-equipment",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "drop-equipment"
+      }
+    },
+    {
+      "case": "no-equipment-211",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "drop-equipment"
+      }
+    },
+    {
+      "case": "record-version-1",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/recordVersion",
+        "value": "1.0.0"
+      }
+    },
+    {
+      "case": "record-storage",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/storage",
+        "value": "d0-interim"
+      }
+    },
+    {
+      "case": "record-key",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/idempotencyKey",
+        "value": "D3a"
+      }
+    },
+    {
+      "case": "record-request-sha",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/requestSha256",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "case": "record-time",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/adoptedAt",
+        "value": "2026-12-20T00:00:00+09:00"
+      }
+    },
+    {
+      "case": "record-plan-kind",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/plan/kind",
+        "value": "generation-contract"
+      }
+    },
+    {
+      "case": "record-plan-extra",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/plan/sha256",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "case": "record-evidence-empty",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/evidence",
+        "value": {}
+      }
+    },
+    {
+      "case": "record-evidence-role",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/evidence/oracle",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "case": "record-evidence-decision",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/evidence/decision-12",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "case": "record-generated-kind",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/generated/0/kind",
+        "value": "evidence-artifact"
+      }
+    },
+    {
+      "case": "record-generated-kind-last",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/generated/6/kind",
+        "value": "evidence-artifact"
+      }
+    },
+    {
+      "case": "record-generated-sha",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/generated/0/sha256",
+        "value": "0"
+      }
+    },
+    {
+      "case": "record-generated-order",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/generated/0",
+        "value": {
+          "kind": "mapping-set",
+          "id": "syn-g211-mapping",
+          "version": "1.0.0",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
+    },
+    {
+      "case": "record-generated-order-last",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/generated/14/kind",
+        "value": "source-definition"
+      }
+    },
+    {
+      "case": "record-generated-empty",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/generated",
+        "value": []
+      }
+    },
+    {
+      "case": "record-artifact-reserved",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/citedArtifacts",
+        "value": [
+          "manual-syn-l1-temp",
+          "synthetic-pio-like-manual"
+        ]
+      }
+    },
+    {
+      "case": "record-artifact-order",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/citedArtifacts",
+        "value": [
+          "synthetic-pio-like-manual",
+          "a-note"
+        ]
+      }
+    },
+    {
+      "case": "record-artifact-extra",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/citedArtifacts",
+        "value": [
+          "a-note",
+          "synthetic-pio-like-manual"
+        ]
+      }
+    },
+    {
+      "case": "record-artifact-missing",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/citedArtifacts",
+        "value": []
+      }
+    },
+    {
+      "case": "record-after",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/after/revision",
+        "value": 3
+      }
+    },
+    {
+      "case": "record-before-zero",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "record-set",
+        "pointer": "/before/revision",
+        "value": 0
+      }
+    },
+    {
+      "case": "record-before-zero-after-one",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-set",
+        "pointer": "/before/revision",
+        "value": 0,
+        "also": [
+          [
+            "/after/revision",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "case": "source-not-generated",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-remove-generated",
+        "kind": "source-definition",
+        "id": "syn-l1-mode"
+      }
+    },
+    {
+      "case": "mapping-not-generated",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "record-remove-generated",
+        "kind": "mapping-set",
+        "id": "syn-pio-line1-mapping"
+      }
+    },
+    {
+      "case": "source-cites-other",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "source-cite",
+        "id": "syn-l1-reset",
+        "artifactId": "other-note"
+      }
+    },
+    {
+      "case": "source-cites-manual",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "source-cite",
+        "id": "syn-g211-b",
+        "artifactId": "manual-syn-g211-b"
+      }
+    },
+    {
+      "case": "second-same-key",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "second-record",
+        "members": {
+          "generated": [
+            {
+              "kind": "source-definition",
+              "id": "syn-other",
+              "version": "1.0.0",
+              "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          ],
+          "citedArtifacts": [
+            "other-note"
+          ]
+        }
+      }
+    },
+    {
+      "case": "second-same-document",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "second-record",
+        "members": {
+          "idempotencyKey": "d3a-second",
+          "citedArtifacts": [
+            "other-note"
+          ]
+        }
+      }
+    },
+    {
+      "case": "second-same-artifact",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "second-record",
+        "members": {
+          "idempotencyKey": "d3a-second",
+          "generated": [
+            {
+              "kind": "source-definition",
+              "id": "syn-other",
+              "version": "1.0.0",
+              "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "second-disjoint",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "second-record",
+        "members": {
+          "idempotencyKey": "d3a-second",
+          "generated": [
+            {
+              "kind": "source-definition",
+              "id": "syn-other",
+              "version": "1.0.0",
+              "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          ],
+          "citedArtifacts": [
+            "other-note"
+          ]
+        }
+      }
+    },
+    {
+      "case": "second-empty-generated",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "second-record",
+        "members": {
+          "idempotencyKey": "d3a-second",
+          "generated": [],
+          "citedArtifacts": [
+            "other-note"
+          ]
+        }
+      }
+    },
+    {
+      "case": "normal-save-adds-record",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "normal-save-adds-record"
+      }
+    },
+    {
+      "case": "export",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "export"
+      }
+    },
+    {
+      "case": "export-211",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "export"
+      }
+    }
+  ]
+}
