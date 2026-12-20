@@ -26,7 +26,7 @@ NUMERIC={"Int16","UInt16","Int32","UInt32","Int64","Float32","Float64","Double",
 INTEGER={"Int16":16,"UInt16":16,"Int32":32,"UInt32":32,"Int64":64}
 def schema_errors(kind,doc):
     v=doc.get("schemaVersion")
-    if v=='2.28.0' and kind in ('mapping-proposal','interpretation-evidence'):return list(vc.schema_validator(kind,v).iter_errors(doc))
+    if v in ('2.28.0','2.29.0') and kind in ('mapping-proposal','interpretation-evidence'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v=='2.27.0' and kind in ('mapping-proposal','attribution-rule','impact-rule','source-definition'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v in ('2.25.0','2.26.0') and kind in ('mapping-proposal','command-binding'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v=='2.24.0' and kind in ('mapping-proposal','metric-definition'):return list(vc.schema_validator(kind,v).iter_errors(doc))
@@ -51,7 +51,7 @@ def interpretation_evidence(proposal,docs,add):
     pinned file hash and an interp- id; every target it names is a proposal entry with the pinned hash. Bifrost's
     receiving check (P4-F D0) judges the content; this only keeps Tyr from exporting a dangling manifest."""
     found=[d for d in docs.values() if d['kind']=='interpretation-evidence']
-    if len(found)!=1:add('interpretation-evidence.cardinality','proposal.json');return
+    if len(found)!=1 or found[0]['schemaVersion']!='2.28.0':add('interpretation-evidence.cardinality','proposal.json');return
     m=found[0];path='interpretation-evidence:'+m['id']
     art={(d['id'],d['version']):d for d in docs.values() if d['kind']=='evidence-artifact'}
     pins=[*(m['mimir'][k] for k in ('snapshot','bundle','profile')),m['inputManifest'],m['editor']['assessment'],*m['editor']['decisions'],
@@ -63,6 +63,36 @@ def interpretation_evidence(proposal,docs,add):
     for key,kind in (('sourceDefinition','source-definition'),('semanticDefinition','semantic-definition'),('targetInstance','target-instance'),('mappingSet','mapping-set')):
         t=m['targets'][key]
         if entries.get((kind,t['id'],t['version']))!=t['sha256']:add('interpretation-evidence.target',path)
+MEDIA_229={'interp-snapshot':'application/vnd.yggdrasil.mimir.interpretation-snapshot+json','interp-bundle':'application/vnd.yggdrasil.mimir.source-bundle+json',
+           'interp-profile':'application/vnd.yggdrasil.mimir.interpretation-profile+json','interp-semantic-context':'application/vnd.yggdrasil.tyr.semantic-context+json',
+           'interp-generation-contract':'application/vnd.yggdrasil.tyr.generation-contract+json','interp-virtual-run':'application/vnd.yggdrasil.tyr.virtual-run+json',
+           'interp-conversion-plan':'application/vnd.yggdrasil.tyr.conversion-plan+json'}
+SUBJECTS_229={('2.3.0','mapping'),('2.11.0','source')}
+def interpretation_evidence_229(root,proposal,docs,add):
+    """Tyr's preflight for the 2.29.0 manifest (fixtures/solution-intake/interpretation-evidence-2.29.0/RULES.md section 6):
+    envelope, supported subject, carried evidence, wire targets and plan inputs. Bifrost's receiving check judges the
+    content in its own code; this only keeps Tyr from exporting a dangling or inconsistent manifest."""
+    found=[d for d in docs.values() if d['kind']=='interpretation-evidence']
+    if len(found)!=1 or found[0]['schemaVersion']!='2.29.0':add('interpretation-evidence.cardinality','proposal.json');return
+    m=found[0];path='interpretation-evidence:'+m['id'];e=m['editor']
+    gc=e['generationContract']['document']
+    if (gc['contractVersion'],m['targets']['shape']) not in SUBJECTS_229:add('evidence.subject-unsupported',path);return
+    art={(d['id'],d['version']):d for d in docs.values() if d['kind']=='evidence-artifact'}
+    pins=[m['mimir'][k] for k in ('snapshot','bundle','profile')]+[e['semanticContext'],*e['decisions'],e['generationContract'],e['virtualRun'],e['conversionPlan']]
+    for p in pins:
+        i=p['evidence']['id'];a=art.get((i,p['evidence']['version']))
+        media=MEDIA_229.get(i,'application/vnd.yggdrasil.tyr.review-decision+json' if i.startswith('interp-decision-') else None)
+        ok=a is not None and a.get('schemaVersion')=='1.1.0' and a['file']['sha256']==p['sha256'] and a['file']['mediaType']==media
+        if ok:
+            try:ok=vc.hashed(vc.safe(root,a['file']['path']))==p['sha256']
+            except (OSError,ValueError):ok=False
+        if not ok:add('interpretation-evidence.evidence',path);return
+    entries={(x['kind'],x['id'],x['version']):x['sha256'] for x in proposal['files']}
+    t=m['targets'];wire=[*t.get('sources',[]),*t.get('graphs',[]),*([t['sourceDefinition']] if 'sourceDefinition' in t else []),t['semanticDefinition'],t['targetInstance'],t['mappingSet']]
+    if any(entries.get((w['kind'],w['id'],w['version']))!=w['sha256'] for w in wire):add('interpretation-evidence.target',path);return
+    rows={(r['kind'],r['id'],r['version']):r['sha256'] for r in m['planInputs']}
+    if any(rows.get((p['document']['kind'],p['document']['id'],p['document']['version']))!=p['document']['digest'] for p in pins[:-1]):add('evidence.plan-inputs',path);return
+    if any(k in entries and entries[k]!=h for k,h in rows.items() if k[0] in ('source-definition','value-graph','semantic-definition','target-instance','mapping-set')):add('evidence.plan-inputs',path)
 def validate_package(root):
     root=Path(root);errors=[];signatures={};lineage={}
     def add(rule,path=None):errors.append({"ruleCode":rule,"path":path})
@@ -96,6 +126,8 @@ def validate_package(root):
     if any(d.get('schemaVersion')=='2.27.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.27.0','2.28.0'):add('rule.envelope','proposal.json')
     # P4-F D0: a 2.28.0 proposal carries exactly one interpretation-evidence manifest, and what it names is in the bundle.
     if proposal['schemaVersion']=='2.28.0':interpretation_evidence(proposal,docs,add)
+    # P4-F D1a: a 2.29.0 proposal carries exactly one 2.29.0 manifest (proposals before 2.28.0 cannot list one).
+    if proposal['schemaVersion']=='2.29.0':interpretation_evidence_229(root,proposal,docs,add)
     if errors:return errors,{}
     def resolve(kind,ref,path):
         d=docs.get((kind,ref["id"],ref["version"]))

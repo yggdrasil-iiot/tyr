@@ -1,0 +1,457 @@
+{
+  "workspaceVersion": "2.0.0",
+  "equipment": [
+    {
+      "id": "syn-pio-line1",
+      "label": "syn-pio-line1 (synthetic D1a fixture)"
+    }
+  ],
+  "connections": [],
+  "sources": [
+    {
+      "definition": {
+        "kind": "source-definition",
+        "schemaVersion": "2.7.0",
+        "id": "syn-l1-mode",
+        "version": "1.0.0",
+        "sourceKind": "solution-tag",
+        "accessMode": "read",
+        "equipmentInstanceId": "syn-pio-line1",
+        "connectionProfileRef": null,
+        "accessProfileRef": "solution-tag-v1",
+        "status": "ready",
+        "rawAddressText": "solution-tag:Line1.Mode",
+        "addressRadix": null,
+        "access": {
+          "kind": "solution-tag",
+          "solutionInstanceRef": "syn-pio-1",
+          "solutionName": "synthetic-pio-like",
+          "solutionVersion": "1",
+          "tagPath": "Line1.Mode"
+        },
+        "rawRepresentation": {
+          "mode": "typed",
+          "valueType": "Int32"
+        },
+        "inputStage": "raw",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "evidenceRefs": [
+          {
+            "artifactId": "synthetic-pio-like-manual",
+            "locator": {
+              "kind": "text-line",
+              "line": 1
+            }
+          }
+        ],
+        "viewOf": null
+      },
+      "label": "syn-l1-mode",
+      "note": "synthetic D1a fixture",
+      "origin": "synthetic",
+      "capturedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "definition": {
+        "kind": "source-definition",
+        "schemaVersion": "2.7.0",
+        "id": "syn-l1-reset",
+        "version": "1.0.0",
+        "sourceKind": "solution-tag",
+        "accessMode": "read",
+        "equipmentInstanceId": "syn-pio-line1",
+        "connectionProfileRef": null,
+        "accessProfileRef": "solution-tag-v1",
+        "status": "ready",
+        "rawAddressText": "solution-tag:Line1.Reset",
+        "addressRadix": null,
+        "access": {
+          "kind": "solution-tag",
+          "solutionInstanceRef": "syn-pio-1",
+          "solutionName": "synthetic-pio-like",
+          "solutionVersion": "1",
+          "tagPath": "Line1.Reset"
+        },
+        "rawRepresentation": {
+          "mode": "typed",
+          "valueType": "Int32"
+        },
+        "inputStage": "raw",
+        "unit": {
+          "status": "known",
+          "code": "1"
+        },
+        "evidenceRefs": [
+          {
+            "artifactId": "synthetic-pio-like-manual",
+            "locator": {
+              "kind": "text-line",
+              "line": 1
+            }
+          }
+        ],
+        "viewOf": null
+      },
+      "label": "syn-l1-reset",
+      "note": "synthetic D1a fixture",
+      "origin": "synthetic",
+      "capturedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "definition": {
+        "kind": "source-definition",
+        "schemaVersion": "2.7.0",
+        "id": "syn-l1-speed",
+        "version": "1.0.0",
+        "sourceKind": "solution-tag",
+        "accessMode": "read",
+        "equipmentInstanceId": "syn-pio-line1",
+        "connectionProfileRef": null,
+        "accessProfileRef": "solution-tag-v1",
+        "status": "ready",
+        "rawAddressText": "solution-tag:Line1.Motor1.Speed",
+        "addressRadix": null,
+        "access": {
+          "kind": "solution-tag",
+          "solutionInstanceRef": "syn-pio-1",
+          "solutionName": "synthetic-pio-like",
+          "solutionVersion": "1",
+          "tagPath": "Line1.Motor1.Speed"
+        },
+        "rawRepresentation": {
+          "mode": "typed",
+          "valueType": "Double"
+        },
+        "inputStage": "raw",
+        "unit": {
+          "status": "known",
+          "code": "rpm"
+        },
+        "evidenceRefs": [
+          {
+            "artifactId": "synthetic-pio-like-manual",
+            "locator": {
+              "kind": "text-line",
+              "line": 1
+            }
+          }
+        ],
+        "viewOf": null
+      },
+      "label": "syn-l1-speed",
+      "note": "synthetic D1a fixture",
+      "origin": "synthetic",
+      "capturedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "definition": {
+        "kind": "source-definition",
+        "schemaVersion": "2.7.0",
+        "id": "syn-l1-temp",
+        "version": "1.0.0",
+        "sourceKind": "solution-tag",
+        "accessMode": "read",
+        "equipmentInstanceId": "syn-pio-line1",
+        "connectionProfileRef": null,
+        "accessProfileRef": "solution-tag-v1",
+        "status": "ready",
+        "rawAddressText": "solution-tag:Line1.Temp",
+        "addressRadix": null,
+        "access": {
+          "kind": "solution-tag",
+          "solutionInstanceRef": "syn-pio-1",
+          "solutionName": "synthetic-pio-like",
+          "solutionVersion": "1",
+          "tagPath": "Line1.Temp"
+        },
+        "rawRepresentation": {
+          "mode": "typed",
+          "valueType": "Double"
+        },
+        "inputStage": "already-engineered",
+        "unit": {
+          "status": "known",
+          "code": "Cel"
+        },
+        "evidenceRefs": [
+          {
+            "artifactId": "synthetic-pio-like-manual",
+            "locator": {
+              "kind": "text-line",
+              "line": 1
+            }
+          }
+        ],
+        "viewOf": null
+      },
+      "label": "syn-l1-temp",
+      "note": "synthetic D1a fixture",
+      "origin": "synthetic",
+      "capturedAt": "2026-12-19T00:00:00Z"
+    }
+  ],
+  "semantics": [
+    {
+      "kind": "semantic-definition",
+      "schemaVersion": "2.12.0",
+      "id": "syn-pio-line1-model",
+      "version": "1.0.0",
+      "members": [
+        {
+          "memberId": "temp",
+          "name": "temp",
+          "semanticId": "urn:tyr:concept:syn-pio.temp",
+          "description": "Synthetic Line1 temp.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "role": "measurement",
+          "range": {
+            "low": "-50",
+            "high": "250"
+          }
+        },
+        {
+          "memberId": "speed",
+          "name": "speed",
+          "semanticId": "urn:tyr:concept:syn-pio.speed",
+          "description": "Synthetic Line1 speed.",
+          "valueType": "Double",
+          "unit": {
+            "status": "known",
+            "code": "rpm"
+          },
+          "role": "measurement",
+          "range": null
+        },
+        {
+          "memberId": "mode",
+          "name": "mode",
+          "semanticId": "urn:tyr:concept:syn-pio.mode",
+          "description": "Synthetic Line1 mode.",
+          "valueType": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "role": "status",
+          "range": {
+            "low": "0",
+            "high": "1"
+          }
+        },
+        {
+          "memberId": "reset",
+          "name": "reset",
+          "semanticId": "urn:tyr:concept:syn-pio.reset",
+          "description": "Synthetic Line1 reset.",
+          "valueType": "Int32",
+          "unit": {
+            "status": "known",
+            "code": "1"
+          },
+          "role": "status",
+          "range": {
+            "low": "0",
+            "high": "1"
+          }
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "kind": "target-instance",
+      "schemaVersion": "2.0.0",
+      "id": "syn-pio-line1",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-pio-line1",
+      "label": "Synthetic Line1 (generation contract fixture)",
+      "semanticDefinitionRef": {
+        "id": "syn-pio-line1-model",
+        "version": "1.0.0"
+      },
+      "evidenceRefs": [
+        {
+          "artifactId": "synthetic-pio-like-manual",
+          "locator": {
+            "kind": "text-line",
+            "line": 1
+          }
+        }
+      ]
+    }
+  ],
+  "graphs": [],
+  "mappings": [
+    {
+      "kind": "mapping-set",
+      "schemaVersion": "2.12.0",
+      "id": "syn-pio-line1-mapping",
+      "version": "1.0.0",
+      "equipmentInstanceId": "syn-pio-line1",
+      "targetInstanceRef": {
+        "id": "syn-pio-line1",
+        "version": "1.0.0"
+      },
+      "mappings": [
+        {
+          "mappingId": "temp",
+          "valueRef": {
+            "kind": "source",
+            "sourceRef": {
+              "id": "syn-l1-temp",
+              "version": "1.0.0"
+            }
+          },
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "temp"
+            }
+          ],
+          "transform": [],
+          "outputUnit": {
+            "status": "known",
+            "code": "Cel"
+          },
+          "invalidValuePolicy": "bad-quality",
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-pio-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ],
+          "temporalPolicy": {
+            "timestampBasis": "source",
+            "maxAgeMs": 5000,
+            "maxSkewMs": 0,
+            "uncertainInput": "reject",
+            "missingInput": "reject",
+            "badInput": "propagate",
+            "assembly": "latest"
+          }
+        },
+        {
+          "mappingId": "speed",
+          "valueRef": {
+            "kind": "source",
+            "sourceRef": {
+              "id": "syn-l1-speed",
+              "version": "1.0.0"
+            }
+          },
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "speed"
+            }
+          ],
+          "transform": [],
+          "outputUnit": {
+            "status": "known",
+            "code": "rpm"
+          },
+          "invalidValuePolicy": "bad-quality",
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-pio-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ]
+        },
+        {
+          "mappingId": "mode",
+          "valueRef": {
+            "kind": "source",
+            "sourceRef": {
+              "id": "syn-l1-mode",
+              "version": "1.0.0"
+            }
+          },
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "mode"
+            }
+          ],
+          "transform": [],
+          "outputUnit": {
+            "status": "known",
+            "code": "1"
+          },
+          "invalidValuePolicy": "bad-quality",
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-pio-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ],
+          "temporalPolicy": {
+            "timestampBasis": "source",
+            "maxAgeMs": 5000,
+            "maxSkewMs": 0,
+            "uncertainInput": "reject",
+            "missingInput": "reject",
+            "badInput": "propagate",
+            "assembly": "latest"
+          }
+        },
+        {
+          "mappingId": "reset",
+          "valueRef": {
+            "kind": "source",
+            "sourceRef": {
+              "id": "syn-l1-reset",
+              "version": "1.0.0"
+            }
+          },
+          "memberPath": [
+            {
+              "kind": "member",
+              "memberId": "reset"
+            }
+          ],
+          "transform": [],
+          "outputUnit": {
+            "status": "known",
+            "code": "1"
+          },
+          "invalidValuePolicy": "bad-quality",
+          "evidenceRefs": [
+            {
+              "artifactId": "synthetic-pio-like-manual",
+              "locator": {
+                "kind": "text-line",
+                "line": 1
+              }
+            }
+          ],
+          "temporalPolicy": {
+            "timestampBasis": "source",
+            "maxAgeMs": 5000,
+            "maxSkewMs": 0,
+            "uncertainInput": "reject",
+            "missingInput": "reject",
+            "badInput": "propagate",
+            "assembly": "latest"
+          }
+        }
+      ]
+    }
+  ]
+}
