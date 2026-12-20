@@ -10,7 +10,8 @@
     "For a second-record case the workspace saved at revision 2 is the standard workspace with the section holding both records; the second record's syn-other source is not in the workspace, so it has no adopted document present.",
     "The workspace check (section 3 steps 1 to 4) runs before the save's section rule, so record.append is reported only when the workspace itself passes (normal-save-adds-record).",
     "The g211 connection row matches the sources' accessProfileRef and access kind (melsec-device-v1, device-register), so no-record-211 fails only on the manual evidence.",
-    "Package check (step 4) passes for every case that reaches it, as Tyr's package check passes for the D1a bundles."
+    "Package check (step 4) passes for every case that reaches it, as Tyr's package check passes for the D1a bundles.",
+    "The export cases write their record without stored evidence bytes, so the D3b export refuses with export.evidence-missing as section 5 names it (the export reads the stored rows itself and the record's key has none), not with export.no-evidence, which submission-229 reserves for a build given no stored rows at all."
   ],
   "cases": [
     {
@@ -195,11 +196,11 @@
     },
     {
       "case": "export",
-      "result": "export.until-d3b"
+      "result": "export.evidence-missing"
     },
     {
       "case": "export-211",
-      "result": "export.until-d3b"
+      "result": "export.evidence-missing"
     }
   ]
 }

@@ -358,11 +358,12 @@ def adopted_in(state, selected):
     return [r for r in state.get(SECTION, []) if any((g["kind"], g["id"]) in keys for g in r["generated"])]
 
 
-def carry(state, records, selected, hashed, evidence):
-    """The 2.28.0 additions for one adoption: [(path, bytes)], proposal entries and the manifest. `hashed` maps each
-    selected (kind, id, version) to the SHA-256 of the bytes the bundle carries; `evidence` is stored(connection)."""
-    if any(ia216.is_candidate(r) for r in records):
-        raise ValueError("Adopted interpretation candidates (stage D3a) are not submitted before stage D3b: leave their documents out of the selection")
+def carry(state, records, selected, raw, evidence):
+    """The interpretation additions for one adoption: [(path, bytes)], proposal entries and the manifest. `raw` maps
+    each selected (kind, id, version) to the bytes the bundle carries; `evidence` is stored(connection). A 2.0.0 record
+    (D3a-2) goes out as 2.29.0 (interpretation_adoption_216.carry); a D0 record as 2.28.0; never both in one proposal."""
+    if any(ia216.is_candidate(r) for r in records): return ia216.carry(records, selected, raw, evidence)
+    hashed = {k: sha(b) for k, b in raw.items()}
     if len(records) != 1: raise ValueError("A 2.28.0 proposal carries one interpretation-evidence manifest: select one adoption's documents")
     r = records[0]
     if evidence is None:

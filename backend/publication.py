@@ -148,10 +148,11 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         for k in selected:
             if k[0]=="evidence-artifact" and k[1].startswith(cb.PREFIX):require(read_binding({"id":k[1],"version":k[2]})["streamId"]==stream,"read-binding.stream")
         # P4-F D0: whether the selection holds adopted interpretation documents is read from the workspace section, not a
-        # flag. Such a selection goes out only as a 2.28.0 proposal with the manifest built from the stored adoption record
-        # and evidence bytes (adoption_evidence, read in the export transaction); anything else is refused before building.
+        # flag. Such a selection goes out only as a 2.28.0 (D0 record) or 2.29.0 (D3a-2 record, D3b) proposal with the
+        # manifest built from the stored adoption record and evidence bytes (adoption_evidence, read in the export
+        # transaction); anything else is refused before building.
         adopted=ia.adopted_in(state,selected)
-        if adopted:carried,carried_entries,_=ia.carry(state,adopted,selected,{k:vc.hashed(root/entries[k]["path"]) for k in selected},adoption_evidence)
+        if adopted:carried,carried_entries,carried_manifest=ia.carry(state,adopted,selected,{k:(root/entries[k]["path"]).read_bytes() for k in selected},adoption_evidence)
         folder.mkdir(parents=True,exist_ok=False)
         p["files"]=[entries[k] for k in sorted(selected)]
         p["baseRelease"]=copy.deepcopy(base)
@@ -163,7 +164,7 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         if adopted:
             for rel,raw in carried:
                 dest=vc.safe(folder,rel);require(not dest.exists(),"Interpretation evidence path collision");dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
-            p["files"]+=carried_entries;p["schemaVersion"]="2.28.0"
+            p["files"]+=carried_entries;p["schemaVersion"]=carried_manifest["schemaVersion"]
         vc.save(folder/"proposal.json",p)
     submission={"kind":"mapping-submission","schemaVersion":"2.9.0","id":id,"streamId":stream,"version":"1.0.0","workspaceSha256":sq.digest(state),"proposalSha256":vc.hashed(folder/"proposal.json"),"baseRelease":base,"proposedBy":by,"execution":"excluded","context":{"equipment":copy.deepcopy(state["equipment"]),"connections":copy.deepcopy(state["connections"])}}
     schema("mapping-submission",submission);vc.save(folder/"submission.json",submission)

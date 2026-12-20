@@ -13,8 +13,11 @@ adopted documents and receipts share one namespace. This module holds what the w
 
 D3a-2 adds the adoption itself (`adopt`, fixtures/solution-intake/adoption-216-api/RULES.md): one request names one
 stored candidate plan; its wire documents and their references are committed to the workspace in one save, with the
-record and the bytes the plan was computed with. Nothing submits: a selection holding adopted candidate documents is
-refused by interpretation_adoption.carry until D3b.
+record and the bytes the plan was computed with.
+
+D3b submits (`carry`, fixtures/solution-intake/submission-229/RULES.md): a selection holding the documents of one
+2.0.0 record goes out as a 2.29.0 proposal whose manifest the D1b builder assembles from the stored evidence bytes,
+the record's adoption values and the adopted bytes; nothing is read from the sidecar.
 """
 import re
 import validate_contracts as vc
@@ -286,3 +289,35 @@ def _result(store, key):
     import interpretation_adoption as ia
     try: return ia.result(store, key)
     except ia.Refused as e: _refuse(409, e.code, str(e))
+
+
+def carry(records, selected, raw, evidence):
+    """D3b (submission-229 RULES.md section 2): the 2.29.0 additions for the one 2.0.0 adoption whose documents the
+    selection holds. `raw` maps each selected (kind, id, version) to the bytes the bundle carries; `evidence` is
+    interpretation_adoption.stored(connection). Returns ([(path, bytes)], proposal entries, manifest)."""
+    import hashlib, json, interpretation_evidence as ie, interpretation_sidecar as sc
+    def sha(b): return hashlib.sha256(b).hexdigest()
+    if len(records) != 1 or not is_candidate(records[0]):
+        raise ValueError("A 2.29.0 proposal carries one interpretation-evidence manifest: select the documents of one adoption")
+    r = records[0]; key = r["idempotencyKey"]
+    if evidence is None:
+        raise ValueError("Adopted interpretation documents travel only in a 2.29.0 proposal with the manifest built from the stored adoption record")
+    row = evidence.get(key)
+    if row is None or row["record"] != r: raise ValueError("Adoption evidence missing or stale; adopt again")
+    if row["damaged"]: raise ValueError("Adoption evidence damaged: the stored bytes of " + ", ".join(sorted(row["damaged"])) + " no longer match their SHA-256")
+    files = row["files"]
+    if set(files) != set(r["evidence"]) or any(sha(files[role]) != h for role, h in r["evidence"].items()):
+        raise ValueError("Adoption evidence missing or stale; adopt again")
+    wire = {}
+    for g in r["generated"]:
+        k = (g["kind"], g["id"], g["version"])
+        if k not in selected: raise ValueError("Adopted documents travel together: " + g["kind"] + ":" + g["id"] + " is not selected or changed version")
+        if sha(raw[k]) != g["sha256"]: raise ValueError("Adopted document changed since adoption: " + g["kind"] + ":" + g["id"])
+        wire[k] = raw[k]
+    n = sum(1 for role in files if role.startswith("decision-"))
+    carried = {role: files[role] for role in ("snapshot", "bundle", "profile", "context", "contract", "run", "plan")}
+    carried["decisions"] = [files[f"decision-{i}"] for i in range(1, n + 1)]
+    plan_wire = {(x[0], x[1], x[2]): x[3] for x in json.loads(files["plan-wire"])}
+    adoption = {"workspaceRevision": row["afterRevision"], "workspaceSha256": row["afterWorkspaceSha256"], "idempotencyKey": key}
+    try: return ie.assemble(carried, plan_wire, wire, adoption, r["adoptedAt"])
+    except sc.Refused as e: raise ValueError(f"The interpretation evidence manifest cannot be built ({e.code}): adopt again") from e

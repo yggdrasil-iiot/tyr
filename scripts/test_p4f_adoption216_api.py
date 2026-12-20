@@ -93,7 +93,8 @@ def run_case(case, tmp):
                                    "includeWrites": False}, server.Conflict, server.build_package, pub.Adapter())
                 return {"status": 200, "code": "ok"}
             except ValueError as e:
-                return {"status": 422, "code": "export.until-d3b" if "not submitted before stage D3b" in str(e) else "unexpected: " + str(e)[:200]}
+                from test_p4f_submission229 import code
+                return {"status": 422, "code": code(e)}
         before = store.read()["revision"]
         status, code, result = call(store, request)
     out = {"status": status, "code": code}
