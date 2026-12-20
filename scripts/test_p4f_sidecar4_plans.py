@@ -52,14 +52,17 @@ def interrupted(store, body, at):
     raise AssertionError("the write was not interrupted at " + at)
 
 
-def _steps(steps, start, seen):
+def _steps(steps, start, seen, extra=None):
     """Run steps[start:] on the files under ROOT/a. Plan, decision, backup and restore steps here; every other step
-    through the sidecar-4 harness, one step at a time on the same files."""
+    through the sidecar-4 harness, one step at a time on the same files. `extra(editor, step, sid)` may observe a step
+    kind of another test module (it returns the observation, or None for a step it does not know)."""
     db = ROOT/"a"/"editor.sqlite3"; editor = Editor(db); names = {}
     try:
         for i in range(start, len(steps)):
             step = steps[i]; st = sc.status(db); sid = st.get("sidecarId", "none")
-            if step["op"] == "plan":
+            seen_extra = extra(editor, step, sid) if extra else None
+            if seen_extra is not None: seen.append(seen_extra)
+            elif step["op"] == "plan":
                 body = plan_body(step, sid)
                 seen.append(interrupted(editor.store, body, step["interrupt"]) if "interrupt" in step else observe(*editor.call("/api/interpretations-plan", body)))
             elif step["op"] == "decision":
@@ -83,10 +86,10 @@ def _steps(steps, start, seen):
     return seen
 
 
-def run_case(case):
+def run_case(case, extra=None):
     shutil.rmtree(ROOT/"a", ignore_errors=True)
     steps = case["steps"]; n = len(gen.CHAIN)
-    if steps[:n] != gen.CHAIN: return _steps(steps, 0, [])
+    if steps[:n] != gen.CHAIN: return _steps(steps, 0, [], extra)
     if "chain" not in CACHE:
         seen = _steps(gen.CHAIN, 0, [])
         CACHE["chain"] = (seen, {p.name: p.read_bytes() for p in (ROOT/"a").iterdir() if p.is_file()})
@@ -94,7 +97,7 @@ def run_case(case):
     seen, files = CACHE["chain"]
     (ROOT/"a").mkdir()
     for name, body in files.items(): (ROOT/"a"/name).write_bytes(body)
-    return _steps(steps, n, [dict(s) for s in seen])
+    return _steps(steps, n, [dict(s) for s in seen], extra)
 
 
 class OracleCases(unittest.TestCase):

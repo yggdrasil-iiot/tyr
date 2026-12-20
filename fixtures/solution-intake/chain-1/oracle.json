@@ -1,0 +1,5137 @@
+{
+  "about": "Expected observations for chain-1/cases.json, written from RULES.md, cases.json and the fixture documents by a separate reviewer who did not read the implementation (backend/, scripts/). See ORACLE-NOTES.md.",
+  "cases": [
+    {
+      "id": "chain-candidate",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "stored": true,
+          "revision": 40,
+          "documentId": "plans/recipe-a-no-run",
+          "status": "blocked",
+          "blockers": [
+            "virtual-equivalence-not-run"
+          ]
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "fileName": "interpretation-chain-bfaf684c8d93-r40.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 40,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "First parameter of the active recipe.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/recipe-a",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "candidate",
+                    "blockers": [],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    }
+                  },
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/recipe-a-no-run",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "blocked",
+                    "blockers": [
+                      "virtual-equivalence-not-run"
+                    ],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "not-run",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": null
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "fileName": "interpretation-chain-bfaf684c8d93-r40.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 40",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-structure-raw/snapshot",
+                "1.0.0",
+                "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-structure-raw/bundle",
+                "1.0.0",
+                "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-structure-raw/profile",
+                "1.0.0",
+                "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "2.11.0",
+                "ok",
+                "ok",
+                "n.r-obj-a",
+                "declared-complete",
+                "n.r-obj-a, n.r-plc",
+                "confirmed",
+                "synthetic/g211/context-a",
+                "ok"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "businessDefinition",
+                "First parameter of the active recipe.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "identityBasis",
+                "One synthetic line.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "workScope",
+                "unscoped",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "observation",
+                "instantaneous",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "period",
+                "-",
+                "unknown",
+                "-",
+                "-"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "quantityCategory",
+                "not-a-quantity",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.absent",
+                "error",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.undefinedCode",
+                "not-applicable",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "codeDictionary",
+                "0",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "syn-v213.g211-recipe-a",
+                "2.13.0",
+                "ok",
+                "ok",
+                "passed-in-scope",
+                "2",
+                "2",
+                "0"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "plans/recipe-a",
+                "ok",
+                "ok",
+                "candidate",
+                "syn-v213.g211-recipe-a",
+                "-",
+                "complete",
+                "interpreted",
+                "representable",
+                "passed-in-scope",
+                "confirmed",
+                "not-requested"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "plans/recipe-a-no-run",
+                "ok",
+                "ok",
+                "blocked",
+                "-",
+                "virtual-equivalence-not-run",
+                "complete",
+                "interpreted",
+                "representable",
+                "not-run",
+                "confirmed",
+                "not-requested"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-stale",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "decision",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "revision": 40
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "fileName": "interpretation-chain-bfaf684c8d93-r40.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 40,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "First parameter of the active recipe.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/recipe-a",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "plan.stale",
+                    "status": "candidate",
+                    "blockers": [],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    }
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-two-contracts",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "synthetic/g211/context-count",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "stored": true,
+          "revision": 40,
+          "documentId": "synthetic/g211/contract-count",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 41,
+          "stored": true,
+          "revision": 41,
+          "documentId": "syn-v213.g211-count",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 42,
+          "stored": true,
+          "revision": 42,
+          "documentId": "plans/count",
+          "status": "blocked",
+          "blockers": [
+            "interpretation-loss:unknown",
+            "representation:conditional"
+          ]
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 42,
+          "fileName": "interpretation-chain-bfaf684c8d93-r42.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 42,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "First parameter of the active recipe.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": []
+              },
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-count",
+                  "version": "1.0.0",
+                  "digest": "12fd1c2a4e77a7240bdd5eca277faf20b86099b5d9b08bb2ffced4d860785268"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.r-count",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-count",
+                  "n.r-high",
+                  "n.r-join",
+                  "n.r-low",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-count",
+                    "version": "1.0.0",
+                    "digest": "1de4d3bc92c6b531cde2cbd7bd66e3dd6b1c4d19cd3b5acc800514c284c26f64"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "Parts pressed since the counter was last reset.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-count",
+                      "version": "1.0.0",
+                      "digest": "f34af84d17cd7335ef693bb98d9009e2a01d20acef1fd7c8253dc6ca8e5eeae1"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 5,
+                    "matched": 5,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/count",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "blocked",
+                    "blockers": [
+                      "interpretation-loss:unknown",
+                      "representation:conditional"
+                    ],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "blocked",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-count",
+                      "version": "1.0.0",
+                      "digest": "f34af84d17cd7335ef693bb98d9009e2a01d20acef1fd7c8253dc6ca8e5eeae1"
+                    }
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 42,
+          "fileName": "interpretation-chain-bfaf684c8d93-r42.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 42",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-structure-raw/snapshot",
+                "1.0.0",
+                "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-structure-raw/bundle",
+                "1.0.0",
+                "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-structure-raw/profile",
+                "1.0.0",
+                "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "2.11.0",
+                "ok",
+                "ok",
+                "n.r-obj-a",
+                "declared-complete",
+                "n.r-obj-a, n.r-plc",
+                "confirmed",
+                "synthetic/g211/context-a",
+                "ok"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "2.11.0",
+                "ok",
+                "ok",
+                "n.r-count",
+                "declared-complete",
+                "n.r-count, n.r-high, n.r-join, n.r-low, n.r-plc",
+                "confirmed",
+                "synthetic/g211/context-count",
+                "ok"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "businessDefinition",
+                "First parameter of the active recipe.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "identityBasis",
+                "One synthetic line.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "workScope",
+                "unscoped",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "observation",
+                "instantaneous",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "period",
+                "-",
+                "unknown",
+                "-",
+                "-"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "quantityCategory",
+                "not-a-quantity",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.absent",
+                "error",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.undefinedCode",
+                "not-applicable",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "codeDictionary",
+                "0",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "businessDefinition",
+                "Parts pressed since the counter was last reset.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "identityBasis",
+                "One synthetic line.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "workScope",
+                "unscoped",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "observation",
+                "instantaneous",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "period",
+                "-",
+                "unknown",
+                "-",
+                "-"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "quantityCategory",
+                "not-a-quantity",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "validity.absent",
+                "error",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "validity.undefinedCode",
+                "not-applicable",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "synthetic/g211/context-count",
+                "codeDictionary",
+                "0",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "syn-v213.g211-recipe-a",
+                "2.13.0",
+                "ok",
+                "ok",
+                "passed-in-scope",
+                "2",
+                "2",
+                "0"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "syn-v213.g211-count",
+                "2.13.0",
+                "ok",
+                "ok",
+                "passed-in-scope",
+                "5",
+                "5",
+                "0"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ],
+              [
+                "synthetic/g211/contract-count",
+                "plans/count",
+                "ok",
+                "ok",
+                "blocked",
+                "syn-v213.g211-count",
+                "interpretation-loss:unknown, representation:conditional",
+                "complete",
+                "interpreted",
+                "blocked",
+                "passed-in-scope",
+                "confirmed",
+                "not-requested"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-earlier",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 10,
+          "revision": 10
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 11,
+          "stored": true,
+          "revision": 11,
+          "documentId": "synthetic/gc23/context-temp",
+          "wireStored": 11
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 12,
+          "stored": true,
+          "revision": 12,
+          "documentId": "synthetic/gc23/contract-temp",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 13,
+          "stored": true,
+          "revision": 13,
+          "documentId": "syn-v210.g23-temp",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 14,
+          "stored": true,
+          "revision": 14,
+          "documentId": "plans/temp",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 14,
+          "fileName": "interpretation-chain-bcb10e40f0f7-r14.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-pio-like/bundle",
+              "version": "1.0.0",
+              "digest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-pio-like/profile",
+              "version": "1.0.0",
+              "digest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 14,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.3.0",
+                  "id": "synthetic/gc23/contract-temp",
+                  "version": "1.0.0",
+                  "digest": "b7137a4013cfcbff42b9b3f528fddc8c939c0708e49c0aeb53ac876c2c8ea6cb"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.p-l1-temp",
+                "captureScope": "partial",
+                "closureNodes": [
+                  "n.p-l1-raw",
+                  "n.p-l1-temp",
+                  "n.p-plc1"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/gc23/context-temp",
+                    "version": "1.0.0",
+                    "digest": "7c4e49666e90d967079bef2fe692a370e10f7c850edae74f426a300c89a4c8a4"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "Temperature of Line1 as the product reports it, already scaled.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.10.0",
+                      "id": "syn-v210.g23-temp",
+                      "version": "1.0.0",
+                      "digest": "f807e17c6561d9ce5c7c4b61c4bcbd798ce19e2343969f43f20f7d24cdc9e323"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 6,
+                    "matched": 6,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/temp",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "candidate",
+                    "blockers": [],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.10.0",
+                      "id": "syn-v210.g23-temp",
+                      "version": "1.0.0",
+                      "digest": "f807e17c6561d9ce5c7c4b61c4bcbd798ce19e2343969f43f20f7d24cdc9e323"
+                    }
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 14,
+          "fileName": "interpretation-chain-bcb10e40f0f7-r14.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-pio-like/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 14",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-pio-like/snapshot",
+                "1.0.0",
+                "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-pio-like/bundle",
+                "1.0.0",
+                "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-pio-like/profile",
+                "1.0.0",
+                "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "2.3.0",
+                "ok",
+                "ok",
+                "n.p-l1-temp",
+                "partial",
+                "n.p-l1-raw, n.p-l1-temp, n.p-plc1",
+                "confirmed",
+                "synthetic/gc23/context-temp",
+                "ok"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "businessDefinition",
+                "Temperature of Line1 as the product reports it, already scaled.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "identityBasis",
+                "One synthetic line.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "workScope",
+                "unscoped",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "observation",
+                "instantaneous",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "period",
+                "-",
+                "unknown",
+                "-",
+                "-"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "quantityCategory",
+                "not-a-quantity",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "validity.absent",
+                "error",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "validity.undefinedCode",
+                "not-applicable",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "synthetic/gc23/context-temp",
+                "codeDictionary",
+                "0",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "syn-v210.g23-temp",
+                "2.10.0",
+                "ok",
+                "ok",
+                "passed-in-scope",
+                "6",
+                "6",
+                "0"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ],
+              [
+                "synthetic/gc23/contract-temp",
+                "plans/temp",
+                "ok",
+                "ok",
+                "candidate",
+                "syn-v210.g23-temp",
+                "-",
+                "complete",
+                "interpreted",
+                "representable",
+                "passed-in-scope",
+                "confirmed",
+                "not-requested"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-plan",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "tamper-editor",
+          "http": null,
+          "code": null,
+          "revisionAfter": 39
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 39,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "First parameter of the active recipe.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": []
+              }
+            ],
+            "damaged": [
+              {
+                "kind": "conversion-plan",
+                "id": "plans/recipe-a",
+                "version": "1.0.0",
+                "digest": "<plan>"
+              }
+            ]
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-structure-raw/snapshot",
+                "1.0.0",
+                "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-structure-raw/bundle",
+                "1.0.0",
+                "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-structure-raw/profile",
+                "1.0.0",
+                "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "2.11.0",
+                "ok",
+                "ok",
+                "n.r-obj-a",
+                "declared-complete",
+                "n.r-obj-a, n.r-plc",
+                "confirmed",
+                "synthetic/g211/context-a",
+                "ok"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "businessDefinition",
+                "First parameter of the active recipe.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "identityBasis",
+                "One synthetic line.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "workScope",
+                "unscoped",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "observation",
+                "instantaneous",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "period",
+                "-",
+                "unknown",
+                "-",
+                "-"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "quantityCategory",
+                "not-a-quantity",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.absent",
+                "error",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.undefinedCode",
+                "not-applicable",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "codeDictionary",
+                "0",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "syn-v213.g211-recipe-a",
+                "2.13.0",
+                "ok",
+                "ok",
+                "passed-in-scope",
+                "2",
+                "2",
+                "0"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "conversion-plan",
+                "plans/recipe-a",
+                "1.0.0",
+                "ebfe77e5d699306473a301a7805f14a1bf1706ad77604037803dab8f54ca3c94"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-contract",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "tamper-editor",
+          "http": null,
+          "code": null,
+          "revisionAfter": 39
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 39,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "damaged",
+                "check": "sidecar.input-damaged",
+                "endpoint": null,
+                "captureScope": null,
+                "closureNodes": null,
+                "businessFit": null,
+                "context": null,
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "sidecar.input-damaged",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/recipe-a",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "sidecar.input-damaged",
+                    "status": "candidate",
+                    "blockers": [],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    }
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-structure-raw/snapshot",
+                "1.0.0",
+                "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-structure-raw/bundle",
+                "1.0.0",
+                "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-structure-raw/profile",
+                "1.0.0",
+                "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "2.11.0",
+                "damaged",
+                "sidecar.input-damaged",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "syn-v213.g211-recipe-a",
+                "2.13.0",
+                "ok",
+                "sidecar.input-damaged",
+                "passed-in-scope",
+                "2",
+                "2",
+                "0"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "plans/recipe-a",
+                "ok",
+                "sidecar.input-damaged",
+                "candidate",
+                "syn-v213.g211-recipe-a",
+                "-",
+                "complete",
+                "interpreted",
+                "representable",
+                "passed-in-scope",
+                "confirmed",
+                "not-requested"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-context",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "tamper-editor",
+          "http": null,
+          "code": null,
+          "revisionAfter": 39
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 39,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "sidecar.input-damaged",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "damaged",
+                  "check": "sidecar.input-damaged",
+                  "chain": [],
+                  "fields": []
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/recipe-a",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "sidecar.input-damaged",
+                    "status": "candidate",
+                    "blockers": [],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    }
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-structure-raw/snapshot",
+                "1.0.0",
+                "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-structure-raw/bundle",
+                "1.0.0",
+                "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-structure-raw/profile",
+                "1.0.0",
+                "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "2.11.0",
+                "ok",
+                "sidecar.input-damaged",
+                "n.r-obj-a",
+                "declared-complete",
+                "n.r-obj-a, n.r-plc",
+                "confirmed",
+                "synthetic/g211/context-a",
+                "sidecar.input-damaged"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "syn-v213.g211-recipe-a",
+                "2.13.0",
+                "ok",
+                "ok",
+                "passed-in-scope",
+                "2",
+                "2",
+                "0"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "plans/recipe-a",
+                "ok",
+                "sidecar.input-damaged",
+                "candidate",
+                "syn-v213.g211-recipe-a",
+                "-",
+                "complete",
+                "interpreted",
+                "representable",
+                "passed-in-scope",
+                "confirmed",
+                "not-requested"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-set",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "tamper-set",
+          "http": null,
+          "code": null,
+          "revisionAfter": 39
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "damaged",
+              "review": "damaged"
+            },
+            "sidecarRevision": 39,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "sidecar.input-damaged",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "First parameter of the active recipe.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/recipe-a",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "sidecar.input-damaged",
+                    "status": "candidate",
+                    "blockers": [],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    }
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-empty",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "fileName": "interpretation-chain-bfaf684c8d93-r35.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 35,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "fileName": "interpretation-chain-bfaf684c8d93-r35.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 35",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-structure-raw/snapshot",
+                "1.0.0",
+                "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-structure-raw/bundle",
+                "1.0.0",
+                "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-structure-raw/profile",
+                "1.0.0",
+                "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-other-set",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "revision": 40
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 49,
+          "revision": 49
+        },
+        {
+          "op": "tamper-editor",
+          "http": null,
+          "code": null,
+          "revisionAfter": 49
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 49,
+          "fileName": "interpretation-chain-bcb10e40f0f7-r49.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-pio-like/bundle",
+              "version": "1.0.0",
+              "digest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-pio-like/profile",
+              "version": "1.0.0",
+              "digest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 49,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 49,
+          "fileName": "interpretation-chain-bfaf684c8d93-r49.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 49,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "First parameter of the active recipe.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": []
+              }
+            ],
+            "damaged": [
+              {
+                "kind": "conversion-plan",
+                "id": "plans/recipe-a",
+                "version": "1.0.0",
+                "digest": "<plan>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-converge",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 7,
+          "revision": 7
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 8,
+          "revision": 8
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 13,
+          "revision": 13
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 14,
+          "stored": true,
+          "revision": 14,
+          "documentId": "synthetic/gc27/context-speed",
+          "wireStored": 20
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 15,
+          "stored": true,
+          "revision": 15,
+          "documentId": "synthetic/gc27/contract-p-motor",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 16,
+          "stored": true,
+          "revision": 16,
+          "documentId": "synthetic/gc27/contract-k-speed",
+          "wireStored": 0
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 16,
+          "fileName": "interpretation-chain-bcb10e40f0f7-r16.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-pio-like/snapshot",
+              "version": "1.0.0",
+              "digest": "bcb10e40f0f71cd86e773b72bc5865a7d3382bbd3fe40de7154376d4d7462954"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-pio-like/bundle",
+              "version": "1.0.0",
+              "digest": "e539be7102f1d4678963f361811d2af38ca75b62363c3afddacb0c2932763bbb"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-pio-like/profile",
+              "version": "1.0.0",
+              "digest": "b7a92b5b883ecd9c6df7568901a3deed93004dae17c9bbf75b8f0fb9f4dcc9cf"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 16,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.7.0",
+                  "id": "synthetic/gc27/contract-p-motor",
+                  "version": "1.0.0",
+                  "digest": "9709ae91ba1015b5eac056a043fe1b6debb9cc38f6403232d8a56936084555f5"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.p-m1-speed",
+                "captureScope": "partial",
+                "closureNodes": [
+                  "n.p-deadband",
+                  "n.p-m1-override",
+                  "n.p-m1-raw",
+                  "n.p-m1-speed",
+                  "n.p-plc1",
+                  "n.p-tpl"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/gc27/context-speed",
+                    "version": "1.0.0",
+                    "digest": "b2e71e4f9e50aa838297b387a506831c87d555c21fb01bd2e6dd281c46e539ca"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "Rotational speed of the motor.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [],
+                "plans": []
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 16,
+          "fileName": "interpretation-chain-ae9a5e4751ab-r16.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-kepware-like/snapshot",
+              "version": "1.0.0",
+              "digest": "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-kepware-like/bundle",
+              "version": "1.0.0",
+              "digest": "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-kepware-like/profile",
+              "version": "1.0.0",
+              "digest": "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 16,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.7.0",
+                  "id": "synthetic/gc27/contract-k-speed",
+                  "version": "1.0.0",
+                  "digest": "9eedb69d39e63bf44f25400bc527e81417f1de8126551950de97f4ba87df8773"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.k-d1-speed",
+                "captureScope": "unknown",
+                "closureNodes": [
+                  "n.k-ch1",
+                  "n.k-d1-speed",
+                  "n.k-dev1"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/gc27/context-speed",
+                    "version": "1.0.0",
+                    "digest": "b2e71e4f9e50aa838297b387a506831c87d555c21fb01bd2e6dd281c46e539ca"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "Rotational speed of the motor.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [],
+                "plans": []
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 16,
+          "fileName": "interpretation-chain-ae9a5e4751ab-r16.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-kepware-like/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 16",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-kepware-like/snapshot",
+                "1.0.0",
+                "ae9a5e4751ab310790bc498b488431593edab1a04aa75ddb882e31c1cb4e1eeb"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-kepware-like/bundle",
+                "1.0.0",
+                "1b2922c9bacf496c58bca454e43b56b4ea8203637385ca2d6d1a5d11dc86befd"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-kepware-like/profile",
+                "1.0.0",
+                "3213952ef34e59f86a0eea35dcde84e087235cd66eb4d9c892970c60601b0a21"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "2.7.0",
+                "ok",
+                "ok",
+                "n.k-d1-speed",
+                "unknown",
+                "n.k-ch1, n.k-d1-speed, n.k-dev1",
+                "confirmed",
+                "synthetic/gc27/context-speed",
+                "ok"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "businessDefinition",
+                "Rotational speed of the motor.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "identityBasis",
+                "One synthetic line.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "workScope",
+                "unscoped",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "observation",
+                "instantaneous",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "period",
+                "-",
+                "unknown",
+                "-",
+                "-"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "quantityCategory",
+                "not-a-quantity",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "validity.absent",
+                "error",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "validity.undefinedCode",
+                "not-applicable",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/gc27/contract-k-speed",
+                "synthetic/gc27/context-speed",
+                "codeDictionary",
+                "0",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain-refusals",
+      "steps": [
+        {
+          "op": "chain",
+          "http": 409,
+          "code": "sidecar.absent",
+          "revisionAfter": null
+        },
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "chain",
+          "http": 422,
+          "code": "sidecar.set-unknown",
+          "revisionAfter": 0
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "chain",
+          "http": 422,
+          "code": "sidecar.request",
+          "revisionAfter": 1
+        },
+        {
+          "op": "chain",
+          "http": 422,
+          "code": "sidecar.request",
+          "revisionAfter": 1
+        },
+        {
+          "op": "chain",
+          "http": 422,
+          "code": "sidecar.set-unknown",
+          "revisionAfter": 1
+        },
+        {
+          "op": "chain",
+          "http": 422,
+          "code": "sidecar.request",
+          "revisionAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-read-only",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "plan",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "plans/recipe-a",
+          "status": "candidate",
+          "blockers": []
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 39,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "conversion-plan",
+              "id": "plans/recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
+          "report": {
+            "kind": "tyr-interpretation-chain",
+            "formatVersion": "1.0.0",
+            "snapshot": {
+              "kind": "interpretation-snapshot",
+              "id": "synthetic/synthetic-structure-raw/snapshot",
+              "version": "1.0.0",
+              "digest": "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+            },
+            "bundle": {
+              "kind": "source-bundle",
+              "id": "synthetic/synthetic-structure-raw/bundle",
+              "version": "1.0.0",
+              "digest": "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+            },
+            "profile": {
+              "kind": "interpretation-profile",
+              "id": "synthetic/synthetic-structure-raw/profile",
+              "version": "1.0.0",
+              "digest": "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+            },
+            "set": {
+              "integrity": "ok",
+              "review": "ok"
+            },
+            "sidecarRevision": 39,
+            "scope": {
+              "approval": "not-requested",
+              "adoption": "disabled-until-stage-d",
+              "virtualRuns": "in-scope-cases-only"
+            },
+            "contracts": [
+              {
+                "contract": {
+                  "kind": "generation-contract",
+                  "contractVersion": "2.11.0",
+                  "id": "synthetic/g211/contract-recipe-a",
+                  "version": "1.0.0",
+                  "digest": "a5603aadfb6b00854dd2a82524b4d1d2bf2cdc8399776f836a63ca617f5c352b"
+                },
+                "integrity": "ok",
+                "check": "ok",
+                "endpoint": "n.r-obj-a",
+                "captureScope": "declared-complete",
+                "closureNodes": [
+                  "n.r-obj-a",
+                  "n.r-plc"
+                ],
+                "businessFit": "confirmed",
+                "context": {
+                  "document": {
+                    "kind": "semantic-context",
+                    "contractVersion": "2.3.0",
+                    "id": "synthetic/g211/context-a",
+                    "version": "1.0.0",
+                    "digest": "4c1a6d5735a8e318398683e83a7799430ac494501327f3b17bae837e8b2f57e9"
+                  },
+                  "integrity": "ok",
+                  "check": "ok",
+                  "chain": [],
+                  "fields": [
+                    {
+                      "field": "businessDefinition",
+                      "value": "First parameter of the active recipe.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "identityBasis",
+                      "value": "One synthetic line.",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "workScope",
+                      "value": "unscoped",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "observation",
+                      "value": "instantaneous",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "period",
+                      "value": null,
+                      "status": "unknown",
+                      "evidenceBasis": null,
+                      "reviewer": null
+                    },
+                    {
+                      "field": "quantityCategory",
+                      "value": "not-a-quantity",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.absent",
+                      "value": "error",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "validity.undefinedCode",
+                      "value": "not-applicable",
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    },
+                    {
+                      "field": "codeDictionary",
+                      "value": 0,
+                      "status": "confirmed",
+                      "evidenceBasis": "declared-by-reviewer",
+                      "reviewer": "synthetic-reviewer-a"
+                    }
+                  ]
+                },
+                "runs": [
+                  {
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "passed-in-scope",
+                    "cases": 2,
+                    "matched": 2,
+                    "mismatched": 0
+                  }
+                ],
+                "plans": [
+                  {
+                    "plan": {
+                      "kind": "conversion-plan",
+                      "contractVersion": "2.16.0",
+                      "id": "plans/recipe-a",
+                      "version": "1.0.0",
+                      "digest": "<plan>"
+                    },
+                    "integrity": "ok",
+                    "check": "ok",
+                    "status": "candidate",
+                    "blockers": [],
+                    "axes": {
+                      "dependencies": "complete",
+                      "structure": "interpreted",
+                      "representability": "representable",
+                      "virtualTest": "passed-in-scope",
+                      "meaning": "confirmed",
+                      "approval": "not-requested"
+                    },
+                    "run": {
+                      "kind": "virtual-run",
+                      "contractVersion": "2.13.0",
+                      "id": "syn-v213.g211-recipe-a",
+                      "version": "1.0.0",
+                      "digest": "a86a04f4c5ed1d3fff0de4d35e0f3dce19555c51d1c80be8db5211af333e1836"
+                    }
+                  }
+                ]
+              }
+            ],
+            "damaged": []
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
+          "paragraphs": [
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.",
+            "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
+            "JSON 보고서 sha256 <sha256>"
+          ],
+          "tables": {
+            "pins": [
+              [
+                "역할",
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ],
+              [
+                "snapshot",
+                "interpretation-snapshot",
+                "synthetic/synthetic-structure-raw/snapshot",
+                "1.0.0",
+                "bfaf684c8d93ce12bf995000188f39a01caa990d8f1d88f21af25e532d11772b"
+              ],
+              [
+                "bundle",
+                "source-bundle",
+                "synthetic/synthetic-structure-raw/bundle",
+                "1.0.0",
+                "b7c37a45c5037a966560e1d91ed5735e7adc20688c6cd96ca1a9b5f354f36ca9"
+              ],
+              [
+                "profile",
+                "interpretation-profile",
+                "synthetic/synthetic-structure-raw/profile",
+                "1.0.0",
+                "04c829118c21ba65d3dba563a5d076073767d02e0df4f885be790d438f20d1d8"
+              ]
+            ],
+            "contracts": [
+              [
+                "계약",
+                "버전",
+                "무결성",
+                "검사",
+                "endpoint",
+                "capture",
+                "closure 노드",
+                "업무 적합성",
+                "의미 문맥",
+                "의미 문맥 검사"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "2.11.0",
+                "ok",
+                "ok",
+                "n.r-obj-a",
+                "declared-complete",
+                "n.r-obj-a, n.r-plc",
+                "confirmed",
+                "synthetic/g211/context-a",
+                "ok"
+              ]
+            ],
+            "meaning": [
+              [
+                "계약",
+                "의미 문맥",
+                "항목",
+                "값",
+                "확인 상태",
+                "근거",
+                "검토자"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "businessDefinition",
+                "First parameter of the active recipe.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "identityBasis",
+                "One synthetic line.",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "workScope",
+                "unscoped",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "observation",
+                "instantaneous",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "period",
+                "-",
+                "unknown",
+                "-",
+                "-"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "quantityCategory",
+                "not-a-quantity",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.absent",
+                "error",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "validity.undefinedCode",
+                "not-applicable",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "synthetic/g211/context-a",
+                "codeDictionary",
+                "0",
+                "confirmed",
+                "declared-by-reviewer",
+                "synthetic-reviewer-a"
+              ]
+            ],
+            "runs": [
+              [
+                "계약",
+                "실행",
+                "버전",
+                "무결성",
+                "검사",
+                "상태",
+                "사례",
+                "일치",
+                "불일치"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "syn-v213.g211-recipe-a",
+                "2.13.0",
+                "ok",
+                "ok",
+                "passed-in-scope",
+                "2",
+                "2",
+                "0"
+              ]
+            ],
+            "plans": [
+              [
+                "계약",
+                "계획",
+                "무결성",
+                "검사",
+                "상태",
+                "실행",
+                "차단 사유",
+                "dependencies",
+                "structure",
+                "representability",
+                "virtualTest",
+                "meaning",
+                "approval"
+              ],
+              [
+                "synthetic/g211/contract-recipe-a",
+                "plans/recipe-a",
+                "ok",
+                "ok",
+                "candidate",
+                "syn-v213.g211-recipe-a",
+                "-",
+                "complete",
+                "interpreted",
+                "representable",
+                "passed-in-scope",
+                "confirmed",
+                "not-requested"
+              ]
+            ],
+            "damaged": [
+              [
+                "kind",
+                "id",
+                "version",
+                "digest"
+              ]
+            ]
+          }
+        },
+        {
+          "op": "chain",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "fileName": "interpretation-chain-bfaf684c8d93-r39.xlsx",
+          "sheets": [
+            "info",
+            "pins",
+            "contracts",
+            "meaning",
+            "runs",
+            "plans",
+            "damaged"
+          ]
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 39,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "conversion-plan",
+              "id": "plans/recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    }
+  ]
+}
