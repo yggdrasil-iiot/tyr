@@ -123,3 +123,36 @@ async function itChainDownload(format){const r=await itApi('/api/interpretations
 const itRenderBeforeChain=itRender;itRender=function(){if(itStatus&&itStatus.state!=='ready')itChain=null;if(itChain&&(itView||itShowReport))itChain=null;itRenderBeforeChain();if(itChain){$('view').insertAdjacentHTML('beforeend',itChainView());itChainFill();}};
 document.addEventListener('click',e=>{if(tab!=='interpretations')return;const t=e.target.closest('[data-it-chain],[data-it-chain-return]');if(!t)return;
  (t.dataset.itChainReturn?itChainDownload(t.dataset.itChainReturn):itChainLoad(t.dataset.itChain)).catch(x=>message(x.message,true));});
+/* P4-F D4b: conversion and adoption below the chain (fixtures/solution-intake/adoption-screen-1/RULES.md). The chain stays read
+   only; this section writes only when a person presses one of its buttons: a review decision or editor document upload, a
+   conversion plan for one stored generation contract, or the adoption of one candidate plan. The adopted mapping set then
+   opens on the submission screen, which exports it as before. Values come from the chain's JSON form and are escaped. */
+let itAct=null,itAdopted=null,itSubmitPick=null;
+const itPlanStates={candidate:'후보',blocked:'차단'};
+function itPinText(p){return p?esc(p.kind)+' '+esc(p.id)+' @ '+esc(p.version):'-';}
+function itActView(){const a=itAct.model;return '<section class="card" id="it-act"><h2>전환과 채택</h2><p class="hint">위 대조표는 읽기만 합니다. 이 구역은 버튼을 누를 때만 sidecar나 작업 공간에 씁니다. 채택은 후보 전환 계획 하나를 골라 작업 공간에 고정하는 일이며 승인이 아닙니다. 제출과 Bifrost 검사는 제출 화면에서 합니다.</p>'
+ +'<h3>문서 올리기</h3><form id="it-upload"><label for="it-upload-kind">종류<select id="it-upload-kind"><option value="decision">검토 판단 문서</option><option value="editor">편집 문서 (의미 문맥·생성 계약·가상 실행)</option></select></label><label for="it-upload-doc">문서<input id="it-upload-doc" type="file" accept=".json,application/json" required></label><label for="it-upload-wire">함께 올릴 wire 문서 (편집 문서만)<input id="it-upload-wire" type="file" accept=".json,application/json" multiple></label><div class="actions"><button type="submit">문서 저장</button></div></form>'
+ +'<h3>생성 계약과 전환 계획</h3>'+(a.contracts.length?a.contracts.map((c,i)=>'<article class="card" data-it-contract="'+i+'"><h4>'+itPinText(c.contract)+'</h4><p class="hint">endpoint '+esc(c.endpoint)+' · 무결성 '+esc(c.integrity)+' · 검사 '+esc(c.check)+'</p>'
+  +'<form class="it-plan-form" data-it-contract="'+i+'"><label>계획 id<input class="it-plan-id" required maxlength="200" value="plans/'+esc(c.contract.id.split('/').pop().replace(/[^a-z0-9._-]/g,'-'))+'"></label><label>가상 실행<select class="it-plan-run"><option value="">없음</option>'+c.runs.map((r,j)=>'<option value="'+j+'">'+itPinText(r.run)+' · '+esc(r.status)+'</option>').join('')+'</select></label><div class="actions"><button type="submit" class="secondary">전환 계획 만들기</button></div></form>'
+  +(c.plans.length?'<table><thead><tr><th>전환 계획</th><th>상태</th><th>막는 항목</th><th></th></tr></thead><tbody>'+c.plans.map((p,j)=>'<tr data-it-plan="'+esc(p.plan.id)+'"><td>'+itPinText(p.plan)+'</td><td>'+esc(itPlanStates[p.status]||p.status)+'</td><td>'+esc(p.blockers.join(', ')||'-')+'</td><td>'+(p.status==='candidate'&&p.integrity==='ok'&&p.check==='ok'?'<button type="button" data-it-adopt="'+i+':'+j+'">채택</button>':'')+'</td></tr>').join('')+'</tbody></table>':'<p class="empty">저장된 전환 계획이 없습니다.</p>')+'</article>').join(''):'<p class="empty">이 자료에 저장된 생성 계약이 없습니다.</p>')
+ +(itAdopted?'<article class="card" id="it-adopted"><h3>채택 결과</h3><p>작업 공간 revision '+esc(String(itAdopted.revision))+' · 채택 키 <code>'+esc(itAdopted.idempotencyKey)+'</code> · 영수증 sha256 '+esc(itAdopted.receiptSha256.slice(0,12))+'…</p><ul>'+itAdopted.record.generated.map(g=>'<li>'+esc(g.kind)+' <code>'+esc(g.id)+'</code> @ '+esc(g.version)+'</li>').join('')+'</ul><div class="actions"><button type="button" data-it-to-submission="1">이 매핑 제출 화면에서 열기</button></div></article>':'')+'</section>';}
+async function itActLoad(digest){const r=await itApi('/api/interpretations-chain',{snapshotDigest:digest,format:'json'});itAct={digest,model:JSON.parse(r.content)};}
+const itChainLoadBeforeAct=itChainLoad;itChainLoad=async function(digest){if(!itChain||itChain.digest!==digest)itAdopted=null;await itActLoad(digest);await itChainLoadBeforeAct(digest);};
+const itRenderBeforeAct=itRender;itRender=function(){itRenderBeforeAct();if(itChain&&itAct&&itAct.digest===itChain.digest)$('view').insertAdjacentHTML('beforeend',itActView());};
+async function itWrite(path,body){const r=await itApi(path,Object.assign({sidecarId:itStatus.sidecarId,expectedRevision:itStatus.revision,idempotencyKey:itKey()},body));itStatus=await itApi('/api/interpretations');await itChainLoad(itChain.digest);return r;}
+async function itUpload(){const doc=$('it-upload-doc').files[0];if(!doc)throw Error('문서 파일을 고르세요.');const kind=$('it-upload-kind').value,wire=[...$('it-upload-wire').files];
+ if(kind==='decision'){if(wire.length)throw Error('검토 판단 문서에는 wire 문서를 함께 올리지 않습니다.');await itWrite('/api/interpretations-decision',{snapshotDigest:itChain.digest,document:await itFile(doc)});}
+ else await itWrite('/api/interpretations-editor',{document:await itFile(doc),wire:await Promise.all(wire.map(itFile))});
+ message(doc.name+' 문서를 저장했습니다. sidecar revision '+itStatus.revision);}
+async function itPlan(form){const c=itAct.model.contracts[Number(form.dataset.itContract)],j=form.querySelector('.it-plan-run').value;
+ const r=await itWrite('/api/interpretations-plan',{planId:form.querySelector('.it-plan-id').value.trim(),subject:c.contract,run:j===''?null:c.runs[Number(j)].run});
+ message((r.stored?'전환 계획을 저장했습니다. ':'같은 전환 계획이 이미 있습니다. ')+'상태 '+(itPlanStates[r.status]||r.status)+(r.blockers.length?' · 막는 항목 '+r.blockers.join(', '):'')+' · sidecar revision '+itStatus.revision);}
+async function itAdopt(at){const [i,j]=at.split(':').map(Number),p=itAct.model.contracts[i].plans[j].plan,w=await itApi('/api/scenarios');
+ const r=await itApi('/api/interpretations-adopt',{idempotencyKey:itKey(),expectedRevision:w.workspaceRevision,workspaceSha256:w.workspaceSha256,plan:{kind:p.kind,contractVersion:p.contractVersion,id:p.id,version:p.version,digest:p.digest}});
+ display(await request('GET'));dirty=false;conflict=false;itAdopted=r;itRender();message('전환 계획을 채택했습니다. 작업 공간 revision '+r.revision+'. 제출은 제출 화면에서 합니다.');const x=$('it-adopted');if(x)x.scrollIntoView();}
+document.addEventListener('click',e=>{if(tab!=='interpretations')return;const t=e.target.closest('[data-it-adopt],[data-it-to-submission]');if(!t)return;
+ if(t.dataset.itToSubmission){const m=itAdopted.record.generated.find(g=>g.kind==='mapping-set');itSubmitPick=m?[m.id]:null;tab='publication';editing=null;render();return;}
+ if(busy)return;busy=true;itAdopt(t.dataset.itAdopt).catch(x=>message(x.message,true)).finally(()=>{busy=false;});});
+document.addEventListener('submit',e=>{if(tab!=='interpretations')return;const f=e.target;if(f.id!=='it-upload'&&!f.classList.contains('it-plan-form'))return;e.preventDefault();
+ (f.id==='it-upload'?itUpload():itPlan(f)).catch(x=>message(x.message,true));});
+const publicationViewBeforeAdopt=publicationView;publicationView=function(){publicationViewBeforeAdopt();if(itSubmitPick&&$('submission-mapping')){for(const o of $('submission-mapping').options)o.selected=itSubmitPick.includes(o.value);itSubmitPick=null;}};

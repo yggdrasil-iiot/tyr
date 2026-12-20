@@ -870,12 +870,12 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 
 ### D Bifrost 근거 closure·명시 채택·회귀 (A~C 이후, 현장 자료 불필요)
 
-- [ ] MG08: 의미 문맥과 생성 계약·전환 대응/근거를 각각 고정하고 독립 수신 검증한다. 구2.19 본문 포획/적용본·구 SQLite/시나리오·기존 제안/승인/발행 회귀를 유지한다. 업무 의미 적합성·가상 시험·서명 승인·실제 운영 확인을 별도로 표시한다.
+- [x] MG08: 의미 문맥과 생성 계약·전환 대응/근거를 각각 고정하고 독립 수신 검증한다. 구2.19 본문 포획/적용본·구 SQLite/시나리오·기존 제안/승인/발행 회귀를 유지한다. 업무 의미 적합성·가상 시험·서명 승인·실제 운영 확인을 별도로 표시한다. [D1a](docs/P4-F-D1A-EVIDENCE.md)가 2.29.0 manifest에 의미 문맥, 생성 계약, 전환 계획, 판단 문서를 별도로 핀 고정하고, D2a와 D2b가 Bifrost에서 이를 따로 검증하며, D4a가 기존 회귀 시험을 유지하고, [D4b](docs/P4-F-D4B-ADOPTION-SCREEN.md)에서 네 상태를 서로 분리해 표시한다.
 
 - [x] editor와 별도의 opt-in wire/version·출처/결정/전환/정준 후보 근거 manifest·제출 scope 정의. 타 앱 간 공유 코드 없이 독립 구현. [D1a](docs/P4-F-D1A-EVIDENCE.md)에서 깨끗한 합성 시나리오 두 개와 함께 wire 2.29.0과 manifest, 단일 엔드포인트 제출 범위, Tyr 사전 점검을 제안했으며, sidecar에서 manifest를 조립하는 작업(D1b)과 Bifrost 수신 검증(D2)이 끝나기 전까지 이 항목은 열어 둔다. [D1b](docs/P4-F-D1B-BUILDER.md)가 D1a fixture와 같은 조립으로 sidecar에서 manifest를 만드는 읽기 전용 빌더를 추가했고, Bifrost의 자체 수신 검증(D2a, D2b)과 함께 이 항목을 마쳤다.
 - [x] Bifrost 참조/무결성·지원 규칙·미해석/손실·기존 타입/의미 검증과 unsupported 거부. 원본 제품 동작의 정답/실시간 일치를 gate PASS로 주장하지 않음. Bifrost D2a(참조, 무결성, 미지원 버전 거절)와 D2b(폐쇄성, 가상 실행 기록, 계획 축, 상태, 생성 계약과 wire 매핑 대조)가 Bifrost 자체 코드로 2.29.0 제안서를 검증하며, PASS는 제품 지원으로 내세우지 않는다.
 - [x] 수신 검증 준비 후 명시 채택 해제: 완전한 정의/필수 원본·근거를 workspace commit에 고정. sidecar receipt 실패는 workspace 결과에서 복구·중복 방지. 기존 importRef로 위장하지 않음. [D3a-1](docs/P4-F-D3A1-ADOPTION-RECORDS.md)은 작업 공간이 채택 기록과 계획이 고정한 근거 참조를 담은 채택 문서를 보관하게 했고, [D3a-2](docs/P4-F-D3A2-ADOPTION.md)는 요청당 저장된 후보 하나를 채택해 작업 공간 저장 한 번에 계획의 wire 문서와 참조 문서 전부, 채택 기록, 근거 바이트를 고정한다. 영수증은 저장 기록에서 재생성되고 같은 멱등성 키·요청에는 새 리비전 없이 저장 결과를 돌려주며, 채택 행에는 importRef를 두지 않고 제출은 D3b까지 비활성이다.
-- [ ] SI14/SI15/SI18, 구 wire/SQLite·기존 제출/서명 승인/불변 발행·재개방 회귀와 OS 격리 검증. 직접 화면의 자료→쟁점→전환→검토/제출 경로 수용.
+- [x] SI14/SI15/SI18, 구 wire/SQLite·기존 제출/서명 승인/불변 발행·재개방 회귀와 OS 격리 검증. 직접 화면의 자료→쟁점→전환→검토/제출 경로 수용. [D4a](docs/P4-F-D4A-REGRESSION.md)가 SI14, SI15, SI18 회귀 시험과 OS 격리를 다루고, [D4b](docs/P4-F-D4B-ADOPTION-SCREEN.md)가 격리 브라우저에서 원자료에서 제출과 Bifrost 검증까지 이어지는 화면 직접 경로를 실행한다.
 
 종료 조건: 새 합성 해석 기반 제안을 독립 검증하고 기존 승인 경계를 유지한다. 제품 자료 없이 가능한 A~D 완료와 실제 PIO/Kepware 지원은 분리해 기록한다.
 
