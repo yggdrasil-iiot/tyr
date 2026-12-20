@@ -15,3 +15,4 @@
   computed the three S2 carried-copy digests with RFC 8785 and SHA-256; they equal the stored ones.
 - Readings the reviewer stated: a status reply that is not `ready` is compared as `{state, schemaVersion}` only; the
   version 2 sidecar of `migrate-v2` is at revision 1; a mapping refusal takes the SI11 checker's code.
+- Schema version 4 (C4b-1) made 4 the current version: the three `ready` replies that report `schemaVersion` (the last step of `chain`, and the two status replies of `migrate-v2` after the migration) now expect 4. Nothing else changed.

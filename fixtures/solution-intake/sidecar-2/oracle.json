@@ -1183,7 +1183,7 @@
      "code": null,
      "state": "newer",
      "revisionAfter": null,
-     "schemaVersion": 4
+     "schemaVersion": 5
     },
     {
      "op": "migrate",
