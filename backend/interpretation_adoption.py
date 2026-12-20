@@ -28,6 +28,7 @@ import base64, binascii, copy, hashlib, json, re
 from datetime import datetime, timezone
 from pathlib import Path
 import interpretation_intake as ii
+import interpretation_adoption_216 as ia216
 import sample_quality as sq
 
 SECTION = "interpretationAdoptions"
@@ -190,8 +191,11 @@ def check_section(state):
     if not isinstance(records, list) or not 1 <= len(records) <= MAX_RECORDS: raise ValueError(SECTION + ": expected list (1 to 64)")
     keys, generated = set(), set()
     for r in records:
-        try: _record(r, keys, generated)
+        # D3a-1: a 2.0.0 record is an adopted 2.16.0 candidate (interpretation_adoption_216); keys and adopted
+        # documents are one namespace across both versions.
+        try: (ia216.check_record if ia216.is_candidate(r) else _record)(r, keys, generated)
         except (KeyError, TypeError, AttributeError): raise ValueError(SECTION + ": invalid record")
+    ia216.check_workspace(state)
 
 
 def _record(r, keys, generated):
@@ -356,6 +360,8 @@ def adopted_in(state, selected):
 def carry(state, records, selected, hashed, evidence):
     """The 2.28.0 additions for one adoption: [(path, bytes)], proposal entries and the manifest. `hashed` maps each
     selected (kind, id, version) to the SHA-256 of the bytes the bundle carries; `evidence` is stored(connection)."""
+    if any(ia216.is_candidate(r) for r in records):
+        raise ValueError("Adopted interpretation candidates (stage D3a) are not submitted before stage D3b: leave their documents out of the selection")
     if len(records) != 1: raise ValueError("A 2.28.0 proposal carries one interpretation-evidence manifest: select one adoption's documents")
     r = records[0]
     if evidence is None:

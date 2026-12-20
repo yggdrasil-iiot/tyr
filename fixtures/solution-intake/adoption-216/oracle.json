@@ -1,0 +1,205 @@
+{
+  "about": "Written by an independent reviewer from RULES.md, cases.json and the fixture files only, without reading the code under test.",
+  "assumptions": [
+    "The scenario workspaces of the D1a bundles pass every editor check on the projection, including any check that a mapping's evidenceRefs agree with its sources (valid cases are ok); changing which mapping-set or other non-source document a record lists in generated does not change the outcome of step 1, since only source rows are projected.",
+    "In the standard record, generated is sorted by kind order then by id with plain string comparison, so generated/0 is the source definition syn-l1-mode (g23-temp) or syn-g211-a (g211-recipe-a); a record-set on /generated/0 that changes its kind (or replaces the entry) removes that source from the projection's exemption, so the editor check refuses that source with workspace.manual-evidence before the section is checked.",
+    "An entry whose recordVersion is set to 1.0.0 grants no exemption, so step 1 refuses first (workspace.manual-evidence).",
+    "An empty citedArtifacts list is a valid member (section 2 does not require it to be non-empty); a record that names no artifact while its documents cite one gives record.artifact-unnamed.",
+    "The D1a wire files are written as Tyr writes documents, so the package entries of the adopted semantic definition, target instance, graphs and mapping set (written as before) and of the adopted sources (written as they are) carry the SHA-256 listed in generated: packageBytesEqual is true for every ok case reported.",
+    "notes lists only artifacts of citedArtifacts that an adopted document still in the workspace cites; an extra named artifact (a-note) gets no note.",
+    "For a second-record case the workspace saved at revision 2 is the standard workspace with the section holding both records; the second record's syn-other source is not in the workspace, so it has no adopted document present.",
+    "The workspace check (section 3 steps 1 to 4) runs before the save's section rule, so record.append is reported only when the workspace itself passes (normal-save-adds-record).",
+    "The g211 connection row matches the sources' accessProfileRef and access kind (melsec-device-v1, device-register), so no-record-211 fails only on the manual evidence.",
+    "Package check (step 4) passes for every case that reaches it, as Tyr's package check passes for the D1a bundles."
+  ],
+  "cases": [
+    {
+      "case": "valid-g23-temp",
+      "result": "ok",
+      "packageBytesEqual": true,
+      "notes": [
+        "synthetic-pio-like-manual"
+      ]
+    },
+    {
+      "case": "valid-g211-recipe-a",
+      "result": "ok",
+      "packageBytesEqual": true,
+      "notes": [
+        "synthetic-g211-notes"
+      ]
+    },
+    {
+      "case": "no-record",
+      "result": "workspace.manual-evidence"
+    },
+    {
+      "case": "no-record-211",
+      "result": "workspace.manual-evidence"
+    },
+    {
+      "case": "no-connection",
+      "result": "workspace.connection"
+    },
+    {
+      "case": "no-equipment",
+      "result": "workspace.equipment"
+    },
+    {
+      "case": "no-equipment-211",
+      "result": "workspace.equipment"
+    },
+    {
+      "case": "record-version-1",
+      "result": "workspace.manual-evidence"
+    },
+    {
+      "case": "record-storage",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-key",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-request-sha",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-time",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-plan-kind",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-plan-extra",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-evidence-empty",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-evidence-role",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-evidence-decision",
+      "result": "ok",
+      "packageBytesEqual": true,
+      "notes": [
+        "synthetic-pio-like-manual"
+      ]
+    },
+    {
+      "case": "record-generated-kind",
+      "result": "workspace.manual-evidence"
+    },
+    {
+      "case": "record-generated-kind-last",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-generated-sha",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-generated-order",
+      "result": "workspace.manual-evidence"
+    },
+    {
+      "case": "record-generated-order-last",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-generated-empty",
+      "result": "workspace.manual-evidence"
+    },
+    {
+      "case": "record-artifact-reserved",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-artifact-order",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-artifact-extra",
+      "result": "ok",
+      "packageBytesEqual": true,
+      "notes": [
+        "synthetic-pio-like-manual"
+      ]
+    },
+    {
+      "case": "record-artifact-missing",
+      "result": "record.artifact-unnamed"
+    },
+    {
+      "case": "record-after",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-before-zero",
+      "result": "record.invalid"
+    },
+    {
+      "case": "record-before-zero-after-one",
+      "result": "record.invalid"
+    },
+    {
+      "case": "source-not-generated",
+      "result": "workspace.manual-evidence"
+    },
+    {
+      "case": "mapping-not-generated",
+      "result": "ok",
+      "packageBytesEqual": true,
+      "notes": [
+        "synthetic-pio-like-manual"
+      ]
+    },
+    {
+      "case": "source-cites-other",
+      "result": "record.artifact-unnamed"
+    },
+    {
+      "case": "source-cites-manual",
+      "result": "record.artifact-unnamed"
+    },
+    {
+      "case": "second-same-key",
+      "result": "record.invalid"
+    },
+    {
+      "case": "second-same-document",
+      "result": "record.invalid"
+    },
+    {
+      "case": "second-same-artifact",
+      "result": "record.artifact-shared"
+    },
+    {
+      "case": "second-disjoint",
+      "result": "ok"
+    },
+    {
+      "case": "second-empty-generated",
+      "result": "record.invalid"
+    },
+    {
+      "case": "normal-save-adds-record",
+      "result": "record.append"
+    },
+    {
+      "case": "export",
+      "result": "export.until-d3b"
+    },
+    {
+      "case": "export-211",
+      "result": "export.until-d3b"
+    }
+  ]
+}

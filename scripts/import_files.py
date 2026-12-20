@@ -169,8 +169,12 @@ def parse(q,state):
 def request_of(b):return {k:b[k] for k in KEYS}
 def projection(state):
  s=copy.deepcopy(state);s.pop('imports',None);s.pop('writes',None)
+ # P4-F D3a-1: a source adopted from a 2.16.0 candidate keeps the evidence references the plan pinned; like an
+ # imported row, the manual-evidence rule is checked on this projection (interpretation_adoption_216, RULES.md section 3).
+ import interpretation_adoption_216 as ia216
+ adopted=ia216.adopted_sources(state)
  for r in s['sources']:
-  if r.pop('importRef',None):r['definition']['evidenceRefs']=[{'artifactId':'manual-'+r['definition']['id'],'locator':{'kind':'text-line','line':1}}]
+  if r.pop('importRef',None) or r['definition'].get('id') in adopted:r['definition']['evidenceRefs']=[{'artifactId':'manual-'+r['definition']['id'],'locator':{'kind':'text-line','line':1}}]
  return s
 def check(state):
  batches=state.get('imports',[])
