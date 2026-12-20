@@ -120,6 +120,11 @@ def to_xlsx(m, json_sha):
     sheets = [("info", [["항목", "값"], ["문서", "설정 기반 데이터 정의서 대조표"], ["상태", STATEMENT], ["snapshot", f'{s["id"]} @ {s["version"]}'],
                         ["snapshot digest", s["digest"]], ["sidecar revision", m["sidecarRevision"]], ["JSON 보고서 sha256", json_sha]])]
     sheets += [(sid, [list(head)] + rows) for sid, _, head, rows in _rows(m)]
+    return workbook(sheets)
+
+
+def workbook(sheets):
+    """A deterministic xlsx package of (name, rows) sheets, every cell an inline string (returns-2/RULES.md section 2)."""
     parts = [("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
               '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
               '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'

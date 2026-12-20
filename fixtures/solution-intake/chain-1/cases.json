@@ -1,0 +1,890 @@
+{
+  "about": "Operation sequences for the interpretation chain report (RULES.md). Each case starts from a fresh, empty workspace database (workspace revision 0) with no sidecar. Paths are relative to fixtures/solution-intake/. Expected observations are in oracle.json.",
+  "sets": {
+    "g211": "generation-contract-2.11.0/set",
+    "pio": "synthetic-1.1.0/synthetic-pio-like",
+    "pio27": "synthetic-1.1.0/synthetic-pio-like",
+    "kep27": "synthetic-1.1.0/synthetic-kepware-like"
+  },
+  "decisions": {
+    "g211": "generation-contract-2.11.0/decisions.json",
+    "pio": "generation-contract-2.3.0/decisions.json",
+    "pio27": "generation-contract-2.7.0/decisions-pio.json",
+    "kep27": "generation-contract-2.7.0/decisions-kep.json"
+  },
+  "wire": {
+    "g211": [
+      "generation-contract-2.11.0/wire/semantic.json",
+      "generation-contract-2.11.0/wire/target.json",
+      "generation-contract-2.11.0/wire/mapping-set.json",
+      "generation-contract-2.11.0/wire/source-low.json",
+      "generation-contract-2.11.0/wire/source-high.json",
+      "generation-contract-2.11.0/wire/source-low-count.json",
+      "generation-contract-2.11.0/wire/source-high-count.json",
+      "generation-contract-2.11.0/wire/source-arr.json",
+      "generation-contract-2.11.0/wire/source-a.json",
+      "generation-contract-2.11.0/wire/source-b.json",
+      "generation-contract-2.11.0/wire/source-temp.json",
+      "generation-contract-2.11.0/wire/source-temp-count.json",
+      "generation-contract-2.11.0/wire/graph-count.json",
+      "generation-contract-2.11.0/wire/graph-count-units.json",
+      "generation-contract-2.11.0/wire/graph-element.json",
+      "generation-contract-2.11.0/wire/graph-temp.json",
+      "generation-contract-2.11.0/wire/graph-temp-count.json"
+    ],
+    "g23": [
+      "generation-contract-2.3.0/wire/semantic.json",
+      "generation-contract-2.3.0/wire/target.json",
+      "generation-contract-2.3.0/wire/mapping-set.json",
+      "generation-contract-2.3.0/wire/source-temp.json",
+      "generation-contract-2.3.0/wire/source-speed.json",
+      "generation-contract-2.3.0/wire/source-mode.json",
+      "generation-contract-2.3.0/wire/source-reset.json",
+      "generation-contract-2.3.0/wire/source-temp-line2.json",
+      "generation-contract-2.3.0/wire/source-temp-raw-stage.json",
+      "generation-contract-2.3.0/wire/source-temp-other-equipment.json",
+      "generation-contract-2.3.0/wire/source-plc.json"
+    ],
+    "sc23": [
+      "semantic-context-2.3.0/wire/line-1.0.0.json",
+      "semantic-context-2.3.0/wire/line-1.1.0.json",
+      "semantic-context-2.3.0/wire/line-2.0.0.json",
+      "semantic-context-2.3.0/wire/line-3.0.0-unsupported-version.json",
+      "semantic-context-2.3.0/wire/line-4.0.0-no-role.json"
+    ],
+    "g27": [
+      "generation-contract-2.7.0/wire/semantic.json",
+      "generation-contract-2.7.0/wire/target-pio.json",
+      "generation-contract-2.7.0/wire/target-kep.json",
+      "generation-contract-2.7.0/wire/target-chain.json",
+      "generation-contract-2.7.0/wire/mapping-set-pio.json",
+      "generation-contract-2.7.0/wire/mapping-set-kep.json",
+      "generation-contract-2.7.0/wire/mapping-set-chain.json",
+      "generation-contract-2.7.0/wire/source-p-temp.json",
+      "generation-contract-2.7.0/wire/source-p-temp-raw.json",
+      "generation-contract-2.7.0/wire/source-p-motor.json",
+      "generation-contract-2.7.0/wire/source-k-speed.json",
+      "generation-contract-2.7.0/wire/source-k-speed-raw.json",
+      "generation-contract-2.7.0/wire/source-x-raw.json",
+      "generation-contract-2.7.0/wire/source-y-raw.json",
+      "generation-contract-2.7.0/wire/graph-p-temp.json",
+      "generation-contract-2.7.0/wire/graph-k-speed.json",
+      "generation-contract-2.7.0/wire/graph-x-temp.json",
+      "generation-contract-2.7.0/wire/graph-x-swapped.json",
+      "generation-contract-2.7.0/wire/graph-x-coef.json",
+      "generation-contract-2.7.0/wire/graph-y-count.json"
+    ]
+  },
+  "harness": {
+    "start": "PUT /api/interpretations-start with {}",
+    "status": "GET /api/interpretations",
+    "import": "PUT /api/interpretations-import with the three files of SETS[set]",
+    "decisions": "PUT /api/interpretations-decision once for each decision of DECISIONS[set], in file order, with expectedRevision counting up from the step's value and keys d0, d1, ...; observed as the last reply",
+    "editor": "PUT /api/interpretations-editor; `document` and each `wire` entry are fixture paths (or `raw:<text>` for those bytes); `wire` given as a set name means every wire document of WIRE[name]; `wireNotList` sends `wire` as a string; `wireObject` sends `wire` as an empty object {}; `sidecarId` replaces the sidecar id",
+    "tamper-set": "flip one byte near the end of the snapshot bytes of the set at that position (as in sidecar-2)",
+    "tamper-wire": "flip one byte near the end of the stored bytes of the wire document at that position (kind, id, version order)",
+    "tamper-editor": "flip one byte near the end of the stored bytes of the editor document at that position (storing order)",
+    "backup": "PUT /api/interpretations-backup",
+    "restore": "PUT /api/interpretations-restore; `backup` names the backup made at step `fromStep`, or the one whose name starts with `prefix`",
+    "create-v3": "write a schema version 3 sidecar holding the g211 set, as Tyr wrote them before C4b-1",
+    "create-v1": "write a schema version 1 sidecar holding the g211 set",
+    "migrate": "PUT /api/interpretations-migrate with {}",
+    "set-schema-version": "rewrite the schema version recorded inside the sidecar to value",
+    "plan": "PUT /api/interpretations-plan; `subject` and `run` are fixture paths (or null) sent as the pin of that document ({kind, contractVersion, id, version, digest}); `subjectSet` replaces values in the subject pin; `subjectDrop` removes that key from it; `runRaw` sends that value as `run`; `extraKey` adds the key \"note\": \"x\"; `sidecarId` replaces the sidecar id; `interrupt` makes the process stop at that point of the write (before-commit: after the rows are written, before the commit; after-commit: after the commit, before the reply), so no reply is observed",
+    "decision": "PUT /api/interpretations-decision with the decision document at that path, about the snapshot of the set imported first",
+    "chain": "PUT /api/interpretations-chain with {\"snapshotDigest\": the snapshot digest of SETS[set], \"format\": format}; `extraKey` adds the key \"note\": \"x\"; `digestRaw` sends that value as snapshotDigest. Observed: http, code, fileName; for json the parsed report with the digest of every conversion plan pin replaced by \"<plan>\"; for html the three paragraphs before the tables with the JSON sha256 replaced by \"<sha256>\", and each section's table as rows of cell texts (header row first); for xlsx only the sheet names",
+    "decisions (keyPrefix)": "a decisions step with keyPrefix sends the idempotency keys <keyPrefix>0, <keyPrefix>1, ... instead of d0, d1, ..."
+  },
+  "cases": [
+    {
+      "id": "chain-candidate",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "plan",
+          "key": "p2",
+          "expectedRevision": 39,
+          "planId": "plans/recipe-a-no-run",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": null
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-stale",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "decision",
+          "document": "sidecar-4-plans/variants/decision-extra.json",
+          "key": "d99",
+          "expectedRevision": 39
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "id": "chain-two-contracts",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e4",
+          "expectedRevision": 38,
+          "document": "generation-contract-2.11.0/contexts/count.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e5",
+          "expectedRevision": 39,
+          "document": "generation-contract-2.11.0/valid/count.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e6",
+          "expectedRevision": 40,
+          "document": "virtual-run-2.13.0/valid/g211-count.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 41,
+          "planId": "plans/count",
+          "subject": "generation-contract-2.11.0/valid/count.json",
+          "run": "virtual-run-2.13.0/valid/g211-count.json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-earlier",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "pio"
+        },
+        {
+          "op": "decisions",
+          "set": "pio",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 10,
+          "document": "generation-contract-2.3.0/contexts/temp.json",
+          "wire": "g23"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 11,
+          "document": "generation-contract-2.3.0/valid/temp.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 12,
+          "document": "virtual-run-2.10.0/valid/g23-temp.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 13,
+          "planId": "plans/temp",
+          "subject": "generation-contract-2.3.0/valid/temp.json",
+          "run": "virtual-run-2.10.0/valid/g23-temp.json"
+        },
+        {
+          "op": "chain",
+          "set": "pio",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "pio",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-plan",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "tamper-editor",
+          "index": 3
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-contract",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "tamper-editor",
+          "index": 1
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-context",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "tamper-editor",
+          "index": 0
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-damaged-set",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "tamper-set",
+          "set": 0
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "id": "chain-empty",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-other-set",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "import",
+          "key": "k2",
+          "expectedRevision": 39,
+          "set": "pio"
+        },
+        {
+          "op": "decisions",
+          "set": "pio",
+          "expectedRevision": 40,
+          "keyPrefix": "dp"
+        },
+        {
+          "op": "tamper-editor",
+          "index": 3
+        },
+        {
+          "op": "chain",
+          "set": "pio",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "id": "chain-converge",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "pio27"
+        },
+        {
+          "op": "decisions",
+          "set": "pio27",
+          "expectedRevision": 1
+        },
+        {
+          "op": "import",
+          "key": "k2",
+          "expectedRevision": 7,
+          "set": "kep27"
+        },
+        {
+          "op": "decisions",
+          "set": "kep27",
+          "expectedRevision": 8,
+          "keyPrefix": "dk"
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 13,
+          "document": "generation-contract-2.7.0/contexts/speed.json",
+          "wire": "g27"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 14,
+          "document": "generation-contract-2.7.0/valid/p-motor.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 15,
+          "document": "generation-contract-2.7.0/valid/k-speed.json",
+          "wire": []
+        },
+        {
+          "op": "chain",
+          "set": "pio27",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "kep27",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "kep27",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "chain-refusals",
+      "steps": [
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "start"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "pdf"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json",
+          "extraKey": true
+        },
+        {
+          "op": "chain",
+          "set": "pio",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json",
+          "digestRaw": 7
+        }
+      ]
+    },
+    {
+      "id": "chain-read-only",
+      "steps": [
+        {
+          "op": "start"
+        },
+        {
+          "op": "import",
+          "key": "k1",
+          "expectedRevision": 0,
+          "set": "g211"
+        },
+        {
+          "op": "decisions",
+          "set": "g211",
+          "expectedRevision": 1
+        },
+        {
+          "op": "editor",
+          "key": "e1",
+          "expectedRevision": 35,
+          "document": "generation-contract-2.11.0/contexts/a.json",
+          "wire": "g211"
+        },
+        {
+          "op": "editor",
+          "key": "e2",
+          "expectedRevision": 36,
+          "document": "generation-contract-2.11.0/valid/recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "editor",
+          "key": "e3",
+          "expectedRevision": 37,
+          "document": "virtual-run-2.13.0/valid/g211-recipe-a.json",
+          "wire": []
+        },
+        {
+          "op": "plan",
+          "key": "p1",
+          "expectedRevision": 38,
+          "planId": "plans/recipe-a",
+          "subject": "generation-contract-2.11.0/valid/recipe-a.json",
+          "run": "virtual-run-2.13.0/valid/g211-recipe-a.json"
+        },
+        {
+          "op": "status"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "json"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "html"
+        },
+        {
+          "op": "chain",
+          "set": "g211",
+          "format": "xlsx"
+        },
+        {
+          "op": "status"
+        }
+      ]
+    }
+  ]
+}
