@@ -872,7 +872,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 
 - [ ] MG08: 의미 문맥과 생성 계약·전환 대응/근거를 각각 고정하고 독립 수신 검증한다. 구2.19 본문 포획/적용본·구 SQLite/시나리오·기존 제안/승인/발행 회귀를 유지한다. 업무 의미 적합성·가상 시험·서명 승인·실제 운영 확인을 별도로 표시한다.
 
-- [ ] editor와 별도의 opt-in wire/version·출처/결정/전환/정준 후보 근거 manifest·제출 scope 정의. 타 앱 간 공유 코드 없이 독립 구현.
+- [ ] editor와 별도의 opt-in wire/version·출처/결정/전환/정준 후보 근거 manifest·제출 scope 정의. 타 앱 간 공유 코드 없이 독립 구현. [D1a](docs/P4-F-D1A-EVIDENCE.md)에서 깨끗한 합성 시나리오 두 개와 함께 wire 2.29.0과 manifest, 단일 엔드포인트 제출 범위, Tyr 사전 점검을 제안했으며, sidecar에서 manifest를 조립하는 작업(D1b)과 Bifrost 수신 검증(D2)이 끝나기 전까지 이 항목은 열어 둔다.
 - [ ] Bifrost 참조/무결성·지원 규칙·미해석/손실·기존 타입/의미 검증과 unsupported 거부. 원본 제품 동작의 정답/실시간 일치를 gate PASS로 주장하지 않음.
 - [ ] 수신 검증 준비 후 명시 채택 해제: 완전한 정의/필수 원본·근거를 workspace commit에 고정. sidecar receipt 실패는 workspace 결과에서 복구·중복 방지. 기존 importRef로 위장하지 않음.
 - [ ] SI14/SI15/SI18, 구 wire/SQLite·기존 제출/서명 승인/불변 발행·재개방 회귀와 OS 격리 검증. 직접 화면의 자료→쟁점→전환→검토/제출 경로 수용.

@@ -1,0 +1,267 @@
+{
+  "about": "Cases for RULES.md section 8: a valid bundle, or one change applied to it; every proposal entry's SHA-256 is recomputed after the change.",
+  "cases": [
+    {
+      "case": "valid-g23-temp",
+      "base": "valid/g23-temp",
+      "change": null
+    },
+    {
+      "case": "valid-g211-recipe-a",
+      "base": "valid/g211-recipe-a",
+      "change": null
+    },
+    {
+      "case": "proposal-2-28-0",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "proposal.json",
+        "pointer": "/schemaVersion",
+        "value": "2.28.0"
+      }
+    },
+    {
+      "case": "manifest-2-28-0",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/schemaVersion",
+        "value": "2.28.0"
+      }
+    },
+    {
+      "case": "two-manifests",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "copy",
+        "file": "interpretation/0.json",
+        "to": "interpretation/1.json",
+        "pointer": "/id",
+        "value": "interp-d1a-copy"
+      }
+    },
+    {
+      "case": "subject-2-4-0",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/editor/generationContract/document/contractVersion",
+        "value": "2.4.0"
+      }
+    },
+    {
+      "case": "subject-shape",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/targets/shape",
+        "value": "source"
+      }
+    },
+    {
+      "case": "pin-hash",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/editor/semanticContext/sha256",
+        "value": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "case": "media-type",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "evidence/interp-virtual-run.json",
+        "pointer": "/file/mediaType",
+        "value": "application/json"
+      }
+    },
+    {
+      "case": "target-hash",
+      "base": "valid/g211-recipe-a",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/targets/mappingSet/sha256",
+        "value": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "case": "target-source-missing",
+      "base": "valid/g211-recipe-a",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/targets/sources/0/id",
+        "value": "syn-g211-missing"
+      }
+    },
+    {
+      "case": "plan-input-dropped",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "remove",
+        "file": "interpretation/0.json",
+        "pointer": "/planInputs/13"
+      }
+    },
+    {
+      "case": "plan-input-wire",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/planInputs/3/sha256",
+        "value": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "case": "approval-claimed",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/status/signedApproval",
+        "value": "approved"
+      }
+    },
+    {
+      "case": "runtime-confirmed",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/status/runtimeConfirmation",
+        "value": "confirmed"
+      }
+    },
+    {
+      "case": "business-fit-unknown",
+      "base": "valid/g211-recipe-a",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/status/businessFit",
+        "value": "unknown"
+      }
+    },
+    {
+      "case": "virtual-test-not-run",
+      "base": "valid/g211-recipe-a",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/status/virtualTest",
+        "value": "not-run"
+      }
+    },
+    {
+      "case": "product-profile",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/mimir/profileClass",
+        "value": "product"
+      }
+    },
+    {
+      "case": "bytes-carried",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/inputManifest/bytesCarried",
+        "value": true
+      }
+    },
+    {
+      "case": "not-candidate",
+      "base": "valid/g211-recipe-a",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/planBasis/workspace",
+        "value": null
+      }
+    },
+    {
+      "case": "d0-manifest",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "replace",
+        "file": "interpretation/0.json",
+        "from": "fixtures/p4f-d0/wire-2.28.0/interpretation-evidence.json"
+      }
+    },
+    {
+      "case": "proposal-2-27-0",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "proposal.json",
+        "pointer": "/schemaVersion",
+        "value": "2.27.0"
+      }
+    },
+    {
+      "case": "artifact-hash",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "evidence/interp-semantic-context.json",
+        "pointer": "/file/sha256",
+        "value": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "case": "data-changed",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "data/interp/interp-semantic-context.json",
+        "pointer": "/id",
+        "value": "synthetic/gc23/context-other"
+      }
+    },
+    {
+      "case": "decision-pin-hash",
+      "base": "valid/g211-recipe-a",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/editor/decisions/0/sha256",
+        "value": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "case": "pin-hash-and-digest",
+      "base": "valid/g23-temp",
+      "change": {
+        "op": "set",
+        "file": "interpretation/0.json",
+        "pointer": "/editor/semanticContext",
+        "value": {
+          "evidence": {
+            "id": "interp-semantic-context",
+            "version": "1.0.0"
+          },
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+          "document": {
+            "kind": "semantic-context",
+            "contractVersion": "2.3.0",
+            "id": "synthetic/gc23/context-temp",
+            "version": "1.0.0",
+            "digest": "0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        }
+      }
+    }
+  ]
+}

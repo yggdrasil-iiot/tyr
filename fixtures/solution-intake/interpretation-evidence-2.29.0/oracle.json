@@ -1,0 +1,223 @@
+{
+  "about": "Written by an independent reviewer from RULES.md, cases.json, the two valid bundles, the 2.29.0/1.1.0 schemas and conversion-plan-2.16.0 RULES section 4 only, with its own hash/JCS/mini-schema code and without reading the code under test.",
+  "cases": [
+    {
+      "case": "valid-g23-temp",
+      "result": "ok"
+    },
+    {
+      "case": "valid-g211-recipe-a",
+      "result": "ok"
+    },
+    {
+      "case": "proposal-2-28-0",
+      "result": [
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "manifest-2-28-0",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "two-manifests",
+      "result": [
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "subject-2-4-0",
+      "result": [
+        "evidence.subject-unsupported"
+      ]
+    },
+    {
+      "case": "subject-shape",
+      "result": [
+        "evidence.subject-unsupported"
+      ]
+    },
+    {
+      "case": "pin-hash",
+      "result": [
+        "interpretation-evidence.evidence"
+      ]
+    },
+    {
+      "case": "media-type",
+      "result": [
+        "interpretation-evidence.evidence"
+      ]
+    },
+    {
+      "case": "target-hash",
+      "result": [
+        "interpretation-evidence.target"
+      ]
+    },
+    {
+      "case": "target-source-missing",
+      "result": [
+        "interpretation-evidence.target"
+      ]
+    },
+    {
+      "case": "plan-input-dropped",
+      "result": [
+        "evidence.plan-inputs"
+      ]
+    },
+    {
+      "case": "plan-input-wire",
+      "result": [
+        "evidence.plan-inputs"
+      ]
+    },
+    {
+      "case": "approval-claimed",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "runtime-confirmed",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "business-fit-unknown",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "virtual-test-not-run",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "product-profile",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "bytes-carried",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "not-candidate",
+      "result": [
+        "schema",
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "d0-manifest",
+      "result": [
+        "interpretation-evidence.cardinality"
+      ]
+    },
+    {
+      "case": "proposal-2-27-0",
+      "result": [
+        "schema"
+      ]
+    },
+    {
+      "case": "artifact-hash",
+      "result": [
+        "interpretation-evidence.evidence"
+      ]
+    },
+    {
+      "case": "data-changed",
+      "result": [
+        "interpretation-evidence.evidence"
+      ]
+    },
+    {
+      "case": "decision-pin-hash",
+      "result": [
+        "interpretation-evidence.evidence"
+      ]
+    },
+    {
+      "case": "pin-hash-and-digest",
+      "result": [
+        "interpretation-evidence.evidence"
+      ]
+    }
+  ],
+  "scenarios": {
+    "g23-temp": {
+      "unconfirmed": [
+        "capture scope is partial; no final-value equivalence is claimed",
+        "no input bytes are carried: the Mimir set is synthetic",
+        "semantic context period is unknown",
+        "the virtual run does not cover inputs-outside-cases",
+        "the virtual run does not cover product-behaviour",
+        "the virtual run does not cover vendor-scale-text",
+        "runtime operation is not confirmed"
+      ],
+      "planWorkspace": "1210ee58b995344ebec5e751028b097b27c75626af56d458eb98305dcdb977ab",
+      "planInputs": 22,
+      "decisions": 9,
+      "caseIds": [
+        "normal",
+        "negative",
+        "out-of-range",
+        "bad-quality",
+        "stale",
+        "boolean-value"
+      ],
+      "status": {
+        "businessFit": "confirmed",
+        "virtualTest": "passed-in-scope",
+        "signedApproval": "not-requested",
+        "runtimeConfirmation": "unknown"
+      },
+      "mappingId": "temp"
+    },
+    "g211-recipe-a": {
+      "unconfirmed": [
+        "no input bytes are carried: the Mimir set is synthetic",
+        "semantic context period is unknown",
+        "the virtual run does not cover inputs-outside-cases",
+        "the virtual run does not cover product-behaviour",
+        "the virtual run does not cover vendor-scale-text",
+        "the virtual run does not cover product-overflow",
+        "the virtual run does not cover product-out-of-range-index",
+        "the virtual run does not cover unselected-candidates",
+        "runtime operation is not confirmed"
+      ],
+      "planWorkspace": "322947d8caee7d17aa40bb8085ae0d2cc739a07eb51138738bdf9c8322384735",
+      "planInputs": 55,
+      "decisions": 34,
+      "caseIds": [
+        "min",
+        "max"
+      ],
+      "status": {
+        "businessFit": "confirmed",
+        "virtualTest": "passed-in-scope",
+        "signedApproval": "not-requested",
+        "runtimeConfirmation": "unknown"
+      },
+      "mappingId": "a"
+    }
+  }
+}
