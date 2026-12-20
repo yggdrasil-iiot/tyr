@@ -7,7 +7,8 @@ version 1 file. Schema version 3 (B4a, transfer-1/RULES.md) adds the SI11 review
 whose carried decisions start the later snapshot's chain. Schema version 4 (C4b-1, sidecar-4/RULES.md) adds the
 editor documents of stages A to C (semantic contexts, generation contracts, virtual runs) and the wire documents their
 checks read; each is checked by its merged checker against what is stored before it is kept, and checked again on every
-read. Migration takes any earlier version to the current one after a backup named `v<old>-...`. Nothing here touches the workspace database: the workspace is only read, for the provenance recorded at
+read. Conversion plans (C4b-2, sidecar-4-plans/RULES.md) are computed here from the stored documents, kept as editor
+documents and checked again on every read (stale plans stay listed). Migration takes any earlier version to the current one after a backup named `v<old>-...`. Nothing here touches the workspace database: the workspace is only read, for the provenance recorded at
 creation and at each import. The workspace Store never calls this module, so an editor that never starts the feature
 never opens, creates or reads the sidecar.
 
@@ -325,11 +326,16 @@ def _write(store, value, request, apply):
             if value["expectedRevision"] != meta["revision"]: raise Refused(409, "sidecar.stale")
             reply = apply(c, meta)
             c.execute("INSERT INTO requests VALUES (?,?,?)", (value["idempotencyKey"], request_sha, json.dumps(reply, sort_keys=True)))
+            _fault("before-commit")
             c.execute("COMMIT")
+            _fault("after-commit")
             return reply
         except BaseException:
             if c.in_transaction: c.execute("ROLLBACK")
             raise
+
+
+def _fault(point): pass  # Test-only process interruption seam ("before-commit", "after-commit"); sidecar-4-plans/RULES.md section 4.
 
 
 def _bump(c, meta):
@@ -634,6 +640,7 @@ def _context_chain(c, context):
 def _editor_check(c, doc, wire):
     """Section 2 steps 9 and 10 for one editor document with the wire documents `wire`. Returns its snapshot digest."""
     kind = doc["kind"]
+    if kind == cp.KIND: return _plan_check(c, doc)
     if kind == "semantic-context":
         c23.check_semantic_context_23(doc, wire, _context_chain(c, doc)); return None
     if kind == "generation-contract":
@@ -708,6 +715,73 @@ def editor_document(store, value):
                 "wire": [{"kind": k, "id": i, "version": v, "sha256": h} for (k, i, v), h in sorted(new.items())]}
     return _write(store, value, {"op": "editor", "sidecarId": value["sidecarId"], "expectedRevision": value["expectedRevision"],
                                  "document": sha(raw), "wire": [sha(w) for w in wires]}, apply)
+
+
+# ---- conversion plans (schema version 4, sidecar-4-plans/RULES.md) --------------------------------------------------
+PLAN_KEYS = ("sidecarId", "expectedRevision", "idempotencyKey", "planId", "subject", "run")
+PLAN_ID = re.compile(r"^[a-z][a-z0-9._/-]*$")
+
+
+def _is_pin(p): return isinstance(p, dict) and set(p) == set(cp.PIN_KEYS) and all(isinstance(p[k], str) for k in cp.PIN_KEYS)
+
+
+def _plan_inputs(c, contract):
+    """The inputs of a plan about a stored contract (RULES.md section 1): what the contract's own check reads, as stored now."""
+    b = contract["body"]
+    _, docs, decisions = _writable_set(c, b["snapshotRef"]["digest"])
+    context = _stored_editor(c, "semantic-context", b["semanticContextRef"])
+    if context is None: raise Refused(422, "sidecar.context-unknown", b["semanticContextRef"].get("id"))
+    return {"inputs": {"snapshot": docs["snapshot"], "bundle": docs["bundle"], "profile": docs["profile"], "decisions": decisions,
+                       "context": context, "chain": _context_chain(c, context)}, "wire": _stored_wire(c)}
+
+
+def _plan_parts(c, subject_pin, run_pin):
+    """The stored subject and run the pins name (contract version included); Refused when one is not stored."""
+    subject = _stored_editor(c, "generation-contract", subject_pin)
+    if subject is None or _editor_pin(subject) != subject_pin: raise Refused(422, "sidecar.contract-unknown", str(subject_pin.get("id")))
+    if run_pin is None: return subject, None
+    run = _stored_editor(c, v210.KIND, run_pin)
+    if run is None or _editor_pin(run) != run_pin: raise Refused(422, "sidecar.run-unknown", str(run_pin.get("id")))
+    return subject, run
+
+
+def _plan_check(c, doc):
+    """RULES.md section 3: the conversion plan check of a stored plan against what is stored now. Returns the subject's snapshot digest."""
+    b = doc["body"]
+    try: subject, run = _plan_parts(c, b["subject"], b["run"])
+    except Refused: raise ValueError("plan input")  # stored rows are immutable: a pin that no longer resolves is damage
+    cp.check(doc, subject, _plan_inputs(c, subject), run)
+    return subject["body"]["snapshotRef"]["digest"]
+
+
+def plan(store, value):
+    _ready(store.path)
+    _shape(value, PLAN_KEYS)
+    pid = value["planId"]
+    if not isinstance(pid, str) or len(pid) > 200 or not PLAN_ID.fullmatch(pid): raise Refused(422, "sidecar.request", "planId")
+    if not _is_pin(value["subject"]): raise Refused(422, "sidecar.request", "subject")
+    if value["run"] is not None and not _is_pin(value["run"]): raise Refused(422, "sidecar.request", "run")
+
+    def apply(c, meta):
+        if value["subject"]["kind"] != "generation-contract" or (value["run"] is not None and value["run"]["kind"] != v210.KIND):
+            raise Refused(422, "sidecar.role-mismatch", "subject or run")
+        try:
+            subject, run = _plan_parts(c, value["subject"], value["run"])
+            doc = cp.build(pid, subject, _plan_inputs(c, subject), run)
+        except ii.Violation as e: raise Refused(422, e.code, str(e))
+        except ValueError: raise Refused(409, "sidecar.input-damaged")
+        out = {"document": _editor_pin(doc), "status": doc["body"]["status"], "blockers": doc["body"]["blockers"]}
+        row = c.execute("SELECT digest FROM editor_documents WHERE kind=? AND id=? AND version=?", (cp.KIND, doc["id"], doc["version"])).fetchone()
+        if row is not None:
+            if row[0] != doc["digest"]: raise Refused(409, "sidecar.document-conflict", doc["id"])
+            return {"stored": False, "revision": meta["revision"], **out}
+        raw = ii.jcs(doc).encode("utf-8"); rev = _bump(c, meta)
+        c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (sha(raw), raw))
+        c.execute("INSERT INTO editor_documents (kind, contract_version, id, version, digest, snapshot_digest, document_sha256, sidecar_revision)"
+                  " VALUES (?,?,?,?,?,?,?,?)", (doc["kind"], doc["contractVersion"], doc["id"], doc["version"], doc["digest"],
+                                                subject["body"]["snapshotRef"]["digest"], sha(raw), rev))
+        return {"stored": True, "revision": rev, **out}
+    return _write(store, value, {"op": "plan", **{k: value[k] for k in PLAN_KEYS if k != "idempotencyKey"}}, apply)
 
 
 # ---- backup, restore, migration -----------------------------------------------------------------------------------------

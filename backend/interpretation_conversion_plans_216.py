@@ -37,12 +37,14 @@ def _sha(v): return hashlib.sha256(ii.jcs(v).encode("utf-8")).hexdigest()
 
 
 def subject_result(subject, given):
-    """The subject's own check result, as merged. given: the inputs of a contract's check, or the parts of a template."""
+    """The subject's own check result, as merged. given: the inputs of a contract's check (an optional "chain" holds the
+    context's earlier contexts, newest first; it is fixed by the context's digest and not part of the workspace), or the
+    parts of a template."""
     if subject.get("kind") == t214.KIND: return t214.check(subject, given["parts"])
     checker = CHECKERS.get(subject.get("contractVersion"))
     if subject.get("kind") != "generation-contract" or checker is None: raise Violation("plan.subject-unsupported")
     i = given["inputs"]
-    return checker(subject, i["snapshot"], i["bundle"], i["profile"], i["decisions"], i["context"], given["wire"])
+    return checker(subject, i["snapshot"], i["bundle"], i["profile"], i["decisions"], i["context"], given["wire"], tuple(i.get("chain", ())))
 
 
 def workspace(subject, given, run):
