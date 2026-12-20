@@ -1,0 +1,92 @@
+{
+  "about": "P4-F D4a: each clause of SI14, SI15 and SI18 (docs/P4-F-SOLUTION-INTERPRETATION.md section 10) and the tests that check it. A test is file::Class.method; a case is cases.json#id. stage says which path a reference checks: earlier (sidecar, D0 or wire 2.7.0) or d (D3a-2 adoption, D3b 2.29.0 submission). d4a marks the tests this PR adds. test_p4f_d4a_regression.Trace checks that every reference exists.",
+  "rows": [
+    {"si": "SI14", "clause": "sidecar absent", "refs": [
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-1/cases.json#absent-status"},
+      {"stage": "earlier", "test": "scripts/test_p4f_sidecar1.py::Isolation.test_editor_without_the_feature_never_touches_the_sidecar"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g23-no-sidecar"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g211-no-sidecar"},
+      {"stage": "d", "test": "scripts/test_p4f_submission229.py::Submission.test_the_manifest_is_the_builders_from_the_stored_bytes"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::EarlierSubmissions.test_a_submission_is_kept_through_later_work"}]},
+    {"si": "SI14", "clause": "old sidecar schema", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p4f_sidecar2.py::Storage.test_migration_keeps_the_v1_file_as_a_backup"},
+      {"stage": "earlier", "test": "scripts/test_p4f_sidecar4.py::Storage.test_migration_keeps_every_earlier_row"},
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-4-plans/cases.json#migrate-v3"},
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-1/cases.json#newer-schema"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Reopen.test_a_sidecar_of_another_schema_refuses_the_adoption"}]},
+    {"si": "SI14", "clause": "existing database reopened", "refs": [
+      {"stage": "earlier", "test": "scripts/test_a07.py::StorageAPI.test_sqlite_reopen"},
+      {"stage": "earlier", "test": "scripts/test_p6.py::Adapter.test_reopen"},
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::Adoption.test_an_old_database_gets_nothing_until_adoption_is_used"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Reopen.test_earlier_rows_survive_an_adoption_on_a_reopened_store"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Reopen.test_replay_and_export_after_reopening"}]},
+    {"si": "SI14", "clause": "CAS", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p4f_sidecar1.py::Isolation.test_two_windows_importing_on_the_same_revision"},
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::Adoption.test_stale_revision_and_changed_pins_are_refused"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g23-stale-revision"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g211-stale-sha"},
+      {"stage": "d", "test": "scripts/test_p4f_adoption216_api.py::Adoption.test_the_route"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::EarlierSubmissions.test_a_submission_is_kept_through_later_work"}]},
+    {"si": "SI14", "clause": "earlier workspace body, revision and scenarios kept", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::Adoption.test_adoption_commits_once_with_its_evidence"},
+      {"stage": "d", "test": "scripts/test_p4f_adoption216_api.py::Adoption.test_a_refusal_writes_nothing"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Reopen.test_earlier_rows_survive_an_adoption_on_a_reopened_store"}]},
+    {"si": "SI14", "clause": "earlier submissions kept", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p6.py::Adapter.test_duplicate_id_conflict"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::EarlierSubmissions.test_a_submission_is_kept_through_later_work"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::AfterSupport.test_a_published_release_is_kept"}]},
+    {"si": "SI14", "clause": "earlier API behaviour kept", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::ForcedManifest.test_selections_without_adopted_documents_are_unchanged"},
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::ForcedManifest.test_export_builds_a_2_28_proposal_with_the_manifest"}]},
+    {"si": "SI15", "clause": "plan made stale by a later change is refused", "refs": [
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-4-plans/cases.json#stale-wire"},
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-4-plans/cases.json#stale-decision"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g23-set-plan-digest-other"},
+      {"stage": "d", "test": "scripts/test_p4f_adoption216_api.py::Refusals.test_the_manifest_preflight"},
+      {"stage": "d", "case": "fixtures/solution-intake/submission-229/cases.json#g23-relabel-target"},
+      {"stage": "d", "case": "fixtures/solution-intake/submission-229/cases.json#g211-relabel-target"}]},
+    {"si": "SI15", "clause": "interruption and retry", "refs": [
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-4-plans/cases.json#interrupt-before-commit"},
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-4-plans/cases.json#interrupt-after-commit"},
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::Adoption.test_a_crash_before_commit_leaves_nothing"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g23-crash-after-commit"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Interruptions.test_a_crash_inside_the_save_writes_nothing"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Interruptions.test_a_crash_after_the_commit"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Interruptions.test_a_crash_after_the_receipt"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Interruptions.test_a_retry_of_a_stopped_adoption_then_exports"}]},
+    {"si": "SI15", "clause": "no duplicate adoption", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::Adoption.test_same_key_same_request_returns_the_same_result_without_a_revision"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g23-replay"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g23-replay-other"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g211-second-key"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Reopen.test_replay_and_export_after_reopening"}]},
+    {"si": "SI15", "clause": "receipt recovered from the workspace commit", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::Adoption.test_a_crash_after_the_receipt_is_recovered_and_the_receipt_is_regenerated"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g23-receipt-removed"},
+      {"stage": "d", "case": "fixtures/solution-intake/adoption-216-api/cases.json#g211-receipt-removed"},
+      {"stage": "d", "test": "scripts/test_p4f_adoption216_api.py::Adoption.test_the_record_and_bytes"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::Interruptions.test_a_crash_after_the_commit"}]},
+    {"si": "SI15", "clause": "sidecar damage", "refs": [
+      {"stage": "earlier", "test": "scripts/test_p4f_sidecar1.py::Isolation.test_status_of_a_damaged_file_does_not_change_it"},
+      {"stage": "earlier", "case": "fixtures/solution-intake/sidecar-4-plans/cases.json#set-damaged"},
+      {"stage": "d", "test": "scripts/test_p4f_adoption216_api.py::Refusals.test_damaged_evidence_refuses_the_result"},
+      {"stage": "d", "case": "fixtures/solution-intake/submission-229/cases.json#g23-evidence-damaged-decision"}]},
+    {"si": "SI15", "clause": "new submission blocked before readiness", "refs": [
+      {"stage": "d", "case": "fixtures/solution-intake/submission-229/cases.json#g23-evidence-missing-plan-wire"},
+      {"stage": "d", "case": "fixtures/solution-intake/submission-229/cases.json#g211-evidence-damaged-snapshot"},
+      {"stage": "d", "test": "scripts/test_p4f_submission229.py::Submission.test_a_refused_export_writes_nothing"},
+      {"stage": "d", "test": "scripts/test_p4f_submission229.py::Submission.test_a_build_without_stored_rows_is_refused"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::EarlierSubmissions.test_a_submission_is_kept_through_later_work"}]},
+    {"si": "SI18", "clause": "refused before support", "refs": [
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::BeforeSupport.test_the_proposal_is_refused"}]},
+    {"si": "SI18", "clause": "checked independently after support", "refs": [
+      {"stage": "d", "test": "scripts/test_p4f_submission229.py::BifrostReceives.test_validate_approve_publish"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::AfterSupport.test_a_published_release_is_kept"}]},
+    {"si": "SI18", "clause": "earlier proposal, signed approval and publication kept", "refs": [
+      {"stage": "earlier", "test": "scripts/test_ty02_publication.py::Flow.test_approval_is_separate_and_does_not_publish"},
+      {"stage": "earlier", "test": "scripts/test_ty02_publication.py::TamperAfterApproval.test_bundle_changed_after_approval_is_not_published"},
+      {"stage": "earlier", "test": "scripts/test_p4f_d0_adoption.py::BifrostReceives.test_validate_approve_publish"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::AfterSupport.test_changed_after_approval_is_not_published"},
+      {"stage": "d", "d4a": true, "test": "scripts/test_p4f_d4a_regression.py::AfterSupport.test_a_published_release_is_kept"}]}
+  ]
+}
