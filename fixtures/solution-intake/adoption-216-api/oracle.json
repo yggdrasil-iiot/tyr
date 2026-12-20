@@ -1,0 +1,866 @@
+{
+ "about": "Expected results for cases.json, written separately from RULES.md, the cases and the fixtures, without the code under test.",
+ "cases": [
+  {
+   "case": "g23-none",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": true,
+   "generated": [
+    [
+     "source-definition",
+     "syn-l1-mode"
+    ],
+    [
+     "source-definition",
+     "syn-l1-reset"
+    ],
+    [
+     "source-definition",
+     "syn-l1-speed"
+    ],
+    [
+     "source-definition",
+     "syn-l1-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-pio-line1-model"
+    ],
+    [
+     "target-instance",
+     "syn-pio-line1"
+    ],
+    [
+     "mapping-set",
+     "syn-pio-line1-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-pio-like-manual"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-2",
+    "decision-3",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g23-replay",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": false,
+   "generated": [
+    [
+     "source-definition",
+     "syn-l1-mode"
+    ],
+    [
+     "source-definition",
+     "syn-l1-reset"
+    ],
+    [
+     "source-definition",
+     "syn-l1-speed"
+    ],
+    [
+     "source-definition",
+     "syn-l1-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-pio-line1-model"
+    ],
+    [
+     "target-instance",
+     "syn-pio-line1"
+    ],
+    [
+     "mapping-set",
+     "syn-pio-line1-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-pio-like-manual"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-2",
+    "decision-3",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g23-replay-other",
+   "status": 409,
+   "code": "adoption.key-conflict"
+  },
+  {
+   "case": "g23-second-key",
+   "status": 409,
+   "code": "adoption.already-adopted"
+  },
+  {
+   "case": "g23-stale-revision",
+   "status": 409,
+   "code": "adoption.workspace-changed"
+  },
+  {
+   "case": "g23-stale-sha",
+   "status": 409,
+   "code": "adoption.workspace-changed"
+  },
+  {
+   "case": "g23-no-sidecar",
+   "status": 409,
+   "code": "sidecar.absent"
+  },
+  {
+   "case": "g23-blocked-plan",
+   "status": 422,
+   "code": "adoption.not-candidate"
+  },
+  {
+   "case": "g23-drop-equipment",
+   "status": 422,
+   "code": "adoption.workspace-invalid"
+  },
+  {
+   "case": "g23-crash-after-commit",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": false,
+   "generated": [
+    [
+     "source-definition",
+     "syn-l1-mode"
+    ],
+    [
+     "source-definition",
+     "syn-l1-reset"
+    ],
+    [
+     "source-definition",
+     "syn-l1-speed"
+    ],
+    [
+     "source-definition",
+     "syn-l1-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-pio-line1-model"
+    ],
+    [
+     "target-instance",
+     "syn-pio-line1"
+    ],
+    [
+     "mapping-set",
+     "syn-pio-line1-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-pio-like-manual"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-2",
+    "decision-3",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g23-receipt-removed",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": false,
+   "generated": [
+    [
+     "source-definition",
+     "syn-l1-mode"
+    ],
+    [
+     "source-definition",
+     "syn-l1-reset"
+    ],
+    [
+     "source-definition",
+     "syn-l1-speed"
+    ],
+    [
+     "source-definition",
+     "syn-l1-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-pio-line1-model"
+    ],
+    [
+     "target-instance",
+     "syn-pio-line1"
+    ],
+    [
+     "mapping-set",
+     "syn-pio-line1-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-pio-like-manual"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-2",
+    "decision-3",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g23-export",
+   "status": 422,
+   "code": "export.until-d3b"
+  },
+  {
+   "case": "g211-none",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": true,
+   "generated": [
+    [
+     "source-definition",
+     "syn-g211-a"
+    ],
+    [
+     "source-definition",
+     "syn-g211-arr"
+    ],
+    [
+     "source-definition",
+     "syn-g211-b"
+    ],
+    [
+     "source-definition",
+     "syn-g211-high"
+    ],
+    [
+     "source-definition",
+     "syn-g211-low"
+    ],
+    [
+     "source-definition",
+     "syn-g211-temp"
+    ],
+    [
+     "value-graph",
+     "syn-g211-count"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-1"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-3"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-4"
+    ],
+    [
+     "value-graph",
+     "syn-g211-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-g211-press"
+    ],
+    [
+     "target-instance",
+     "syn-g211-press2"
+    ],
+    [
+     "mapping-set",
+     "syn-g211-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-g211-notes"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-10",
+    "decision-11",
+    "decision-12",
+    "decision-13",
+    "decision-14",
+    "decision-15",
+    "decision-16",
+    "decision-17",
+    "decision-18",
+    "decision-19",
+    "decision-2",
+    "decision-20",
+    "decision-21",
+    "decision-22",
+    "decision-23",
+    "decision-24",
+    "decision-25",
+    "decision-26",
+    "decision-27",
+    "decision-28",
+    "decision-29",
+    "decision-3",
+    "decision-30",
+    "decision-31",
+    "decision-32",
+    "decision-33",
+    "decision-34",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g211-replay",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": false,
+   "generated": [
+    [
+     "source-definition",
+     "syn-g211-a"
+    ],
+    [
+     "source-definition",
+     "syn-g211-arr"
+    ],
+    [
+     "source-definition",
+     "syn-g211-b"
+    ],
+    [
+     "source-definition",
+     "syn-g211-high"
+    ],
+    [
+     "source-definition",
+     "syn-g211-low"
+    ],
+    [
+     "source-definition",
+     "syn-g211-temp"
+    ],
+    [
+     "value-graph",
+     "syn-g211-count"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-1"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-3"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-4"
+    ],
+    [
+     "value-graph",
+     "syn-g211-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-g211-press"
+    ],
+    [
+     "target-instance",
+     "syn-g211-press2"
+    ],
+    [
+     "mapping-set",
+     "syn-g211-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-g211-notes"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-10",
+    "decision-11",
+    "decision-12",
+    "decision-13",
+    "decision-14",
+    "decision-15",
+    "decision-16",
+    "decision-17",
+    "decision-18",
+    "decision-19",
+    "decision-2",
+    "decision-20",
+    "decision-21",
+    "decision-22",
+    "decision-23",
+    "decision-24",
+    "decision-25",
+    "decision-26",
+    "decision-27",
+    "decision-28",
+    "decision-29",
+    "decision-3",
+    "decision-30",
+    "decision-31",
+    "decision-32",
+    "decision-33",
+    "decision-34",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g211-replay-other",
+   "status": 409,
+   "code": "adoption.key-conflict"
+  },
+  {
+   "case": "g211-second-key",
+   "status": 409,
+   "code": "adoption.already-adopted"
+  },
+  {
+   "case": "g211-stale-revision",
+   "status": 409,
+   "code": "adoption.workspace-changed"
+  },
+  {
+   "case": "g211-stale-sha",
+   "status": 409,
+   "code": "adoption.workspace-changed"
+  },
+  {
+   "case": "g211-no-sidecar",
+   "status": 409,
+   "code": "sidecar.absent"
+  },
+  {
+   "case": "g211-blocked-plan",
+   "status": 422,
+   "code": "adoption.not-candidate"
+  },
+  {
+   "case": "g211-drop-equipment",
+   "status": 422,
+   "code": "adoption.workspace-invalid"
+  },
+  {
+   "case": "g211-crash-after-commit",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": false,
+   "generated": [
+    [
+     "source-definition",
+     "syn-g211-a"
+    ],
+    [
+     "source-definition",
+     "syn-g211-arr"
+    ],
+    [
+     "source-definition",
+     "syn-g211-b"
+    ],
+    [
+     "source-definition",
+     "syn-g211-high"
+    ],
+    [
+     "source-definition",
+     "syn-g211-low"
+    ],
+    [
+     "source-definition",
+     "syn-g211-temp"
+    ],
+    [
+     "value-graph",
+     "syn-g211-count"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-1"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-3"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-4"
+    ],
+    [
+     "value-graph",
+     "syn-g211-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-g211-press"
+    ],
+    [
+     "target-instance",
+     "syn-g211-press2"
+    ],
+    [
+     "mapping-set",
+     "syn-g211-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-g211-notes"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-10",
+    "decision-11",
+    "decision-12",
+    "decision-13",
+    "decision-14",
+    "decision-15",
+    "decision-16",
+    "decision-17",
+    "decision-18",
+    "decision-19",
+    "decision-2",
+    "decision-20",
+    "decision-21",
+    "decision-22",
+    "decision-23",
+    "decision-24",
+    "decision-25",
+    "decision-26",
+    "decision-27",
+    "decision-28",
+    "decision-29",
+    "decision-3",
+    "decision-30",
+    "decision-31",
+    "decision-32",
+    "decision-33",
+    "decision-34",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g211-receipt-removed",
+   "status": 200,
+   "code": "ok",
+   "revisionAfter": 3,
+   "newRevision": false,
+   "generated": [
+    [
+     "source-definition",
+     "syn-g211-a"
+    ],
+    [
+     "source-definition",
+     "syn-g211-arr"
+    ],
+    [
+     "source-definition",
+     "syn-g211-b"
+    ],
+    [
+     "source-definition",
+     "syn-g211-high"
+    ],
+    [
+     "source-definition",
+     "syn-g211-low"
+    ],
+    [
+     "source-definition",
+     "syn-g211-temp"
+    ],
+    [
+     "value-graph",
+     "syn-g211-count"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-1"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-3"
+    ],
+    [
+     "value-graph",
+     "syn-g211-element-4"
+    ],
+    [
+     "value-graph",
+     "syn-g211-temp"
+    ],
+    [
+     "semantic-definition",
+     "syn-g211-press"
+    ],
+    [
+     "target-instance",
+     "syn-g211-press2"
+    ],
+    [
+     "mapping-set",
+     "syn-g211-mapping"
+    ]
+   ],
+   "citedArtifacts": [
+    "synthetic-g211-notes"
+   ],
+   "evidence": [
+    "bundle",
+    "context",
+    "contract",
+    "decision-1",
+    "decision-10",
+    "decision-11",
+    "decision-12",
+    "decision-13",
+    "decision-14",
+    "decision-15",
+    "decision-16",
+    "decision-17",
+    "decision-18",
+    "decision-19",
+    "decision-2",
+    "decision-20",
+    "decision-21",
+    "decision-22",
+    "decision-23",
+    "decision-24",
+    "decision-25",
+    "decision-26",
+    "decision-27",
+    "decision-28",
+    "decision-29",
+    "decision-3",
+    "decision-30",
+    "decision-31",
+    "decision-32",
+    "decision-33",
+    "decision-34",
+    "decision-4",
+    "decision-5",
+    "decision-6",
+    "decision-7",
+    "decision-8",
+    "decision-9",
+    "plan",
+    "plan-wire",
+    "profile",
+    "run",
+    "snapshot"
+   ],
+   "packageBytesEqual": true,
+   "receipt": true
+  },
+  {
+   "case": "g211-export",
+   "status": 422,
+   "code": "export.until-d3b"
+  },
+  {
+   "case": "g211-drop-connection",
+   "status": 422,
+   "code": "adoption.workspace-invalid"
+  },
+  {
+   "case": "g23-present-source",
+   "status": 409,
+   "code": "adoption.document-present"
+  },
+  {
+   "case": "g211-present-source",
+   "status": 409,
+   "code": "adoption.document-present"
+  },
+  {
+   "case": "g23-set-key-upper",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-key-number",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-revision-zero",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-revision-string",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-sha-short",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-plan-kind",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-plan-digest-number",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-extra-member",
+   "status": 422,
+   "code": "adoption.request"
+  },
+  {
+   "case": "g23-set-plan-unknown",
+   "status": 422,
+   "code": "evidence.plan-unknown"
+  },
+  {
+   "case": "g23-set-plan-digest-other",
+   "status": 422,
+   "code": "evidence.plan-unknown"
+  }
+ ]
+}
