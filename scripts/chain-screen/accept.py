@@ -85,7 +85,7 @@ def main():
                         [...s.querySelectorAll('tr')].map(r => [...r.children].map(c => c.textContent))])),
                     buttons: [...document.getElementById('it-chain').querySelectorAll('button')].map(b => b.dataset.itChainReturn || b.textContent)}; }""")
         statement = screen["paragraphs"][0] if screen["paragraphs"] else ""
-        check("browser.chain-statement", all(x in statement for x in ("Bifrost 승인이 아니다", "제품 동등성이 아니다", "의미 문맥의 확인 기록으로만", "D 단계 수신 검증 전까지 비활성")), statement=statement)
+        check("browser.chain-statement", all(x in statement for x in ("Bifrost 승인이 아니다", "제품 동등성이 아니다", "의미 문맥의 확인 기록으로만", "D3b 단계 전까지 비활성")), statement=statement)
         check("browser.chain-sections", list(screen["tables"]) == SECTIONS, sections=list(screen["tables"]))
         check("browser.chain-read-only-controls", screen["buttons"] == ["html", "xlsx", "json"], buttons=screen["buttons"])
 
@@ -101,7 +101,7 @@ def main():
         check("browser.candidate-and-blocked", plans[gp.A]["status"] == "candidate" and plans[gp.A]["blockers"] == []
               and plans["plans/count"]["status"] == "blocked" and any(b.startswith("interpretation-loss:") for b in plans["plans/count"]["blockers"]),
               plans={k: [p["status"], p["blockers"]] for k, p in plans.items()})
-        check("browser.not-approval-not-adoption", model["scope"] == {"approval": "not-requested", "adoption": "disabled-until-stage-d", "virtualRuns": "in-scope-cases-only"})
+        check("browser.not-approval-not-adoption", model["scope"] == {"approval": "not-requested", "adoption": "explicit-one-candidate", "submission": "disabled-until-d3b", "virtualRuns": "in-scope-cases-only"})
         period = [r for r in screen["tables"]["meaning"][1:] if r[2] == "period"]
         check("browser.meaning-from-confirmation", period and all(r[4] == "unknown" and r[3] == "-" for r in period), period=period)
         csp = page.evaluate("window.__csp")

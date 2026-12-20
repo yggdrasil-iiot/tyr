@@ -1,0 +1,286 @@
+{
+ "about": "P4-F D3a-2: adoption of one stored 2.16.0 candidate (RULES.md section 5).",
+ "cases": [
+  {
+   "case": "g23-none",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "none"
+   }
+  },
+  {
+   "case": "g23-replay",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "replay"
+   }
+  },
+  {
+   "case": "g23-replay-other",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "replay-other"
+   }
+  },
+  {
+   "case": "g23-second-key",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "second-key"
+   }
+  },
+  {
+   "case": "g23-stale-revision",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "stale-revision"
+   }
+  },
+  {
+   "case": "g23-stale-sha",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "stale-sha"
+   }
+  },
+  {
+   "case": "g23-no-sidecar",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "no-sidecar"
+   }
+  },
+  {
+   "case": "g23-blocked-plan",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "blocked-plan"
+   }
+  },
+  {
+   "case": "g23-drop-equipment",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "drop-equipment"
+   }
+  },
+  {
+   "case": "g23-crash-after-commit",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "crash-after-commit"
+   }
+  },
+  {
+   "case": "g23-receipt-removed",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "receipt-removed"
+   }
+  },
+  {
+   "case": "g23-export",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "export"
+   }
+  },
+  {
+   "case": "g211-none",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "none"
+   }
+  },
+  {
+   "case": "g211-replay",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "replay"
+   }
+  },
+  {
+   "case": "g211-replay-other",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "replay-other"
+   }
+  },
+  {
+   "case": "g211-second-key",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "second-key"
+   }
+  },
+  {
+   "case": "g211-stale-revision",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "stale-revision"
+   }
+  },
+  {
+   "case": "g211-stale-sha",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "stale-sha"
+   }
+  },
+  {
+   "case": "g211-no-sidecar",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "no-sidecar"
+   }
+  },
+  {
+   "case": "g211-blocked-plan",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "blocked-plan"
+   }
+  },
+  {
+   "case": "g211-drop-equipment",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "drop-equipment"
+   }
+  },
+  {
+   "case": "g211-crash-after-commit",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "crash-after-commit"
+   }
+  },
+  {
+   "case": "g211-receipt-removed",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "receipt-removed"
+   }
+  },
+  {
+   "case": "g211-export",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "export"
+   }
+  },
+  {
+   "case": "g211-drop-connection",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "drop-connection"
+   }
+  },
+  {
+   "case": "g23-present-source",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "present",
+    "id": "syn-l1-temp"
+   }
+  },
+  {
+   "case": "g211-present-source",
+   "scenario": "g211-recipe-a",
+   "change": {
+    "op": "present",
+    "id": "syn-g211-low"
+   }
+  },
+  {
+   "case": "g23-set-key-upper",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/idempotencyKey",
+    "value": "D3a"
+   }
+  },
+  {
+   "case": "g23-set-key-number",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/idempotencyKey",
+    "value": 7
+   }
+  },
+  {
+   "case": "g23-set-revision-zero",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/expectedRevision",
+    "value": 0
+   }
+  },
+  {
+   "case": "g23-set-revision-string",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/expectedRevision",
+    "value": "2"
+   }
+  },
+  {
+   "case": "g23-set-sha-short",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/workspaceSha256",
+    "value": "abc"
+   }
+  },
+  {
+   "case": "g23-set-plan-kind",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/plan/kind",
+    "value": "generation-contract"
+   }
+  },
+  {
+   "case": "g23-set-plan-digest-number",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/plan/digest",
+    "value": 7
+   }
+  },
+  {
+   "case": "g23-set-extra-member",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/extra",
+    "value": 1
+   }
+  },
+  {
+   "case": "g23-set-plan-unknown",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/plan/id",
+    "value": "synthetic/d1a/plan-unknown"
+   }
+  },
+  {
+   "case": "g23-set-plan-digest-other",
+   "scenario": "g23-temp",
+   "change": {
+    "op": "set",
+    "pointer": "/plan/digest",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  }
+ ]
+}

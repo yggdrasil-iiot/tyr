@@ -20,8 +20,8 @@ FIELDS = (("businessDefinition", ("businessDefinition",), "text"), ("identityBas
           ("validity.undefinedCode", ("validity", "undefinedCode"), "value"), ("codeDictionary", ("codeDictionary",), "entries"))
 STATEMENT = ("이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. "
              "의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. "
-             "새 경로의 채택과 제출은 D 단계 수신 검증 전까지 비활성이다.")
-SCOPE = {"approval": "not-requested", "adoption": "disabled-until-stage-d", "virtualRuns": "in-scope-cases-only"}
+             "새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.")
+SCOPE = {"approval": "not-requested", "adoption": "explicit-one-candidate", "submission": "disabled-until-d3b", "virtualRuns": "in-scope-cases-only"}
 
 
 def _pin5(row): return dict(zip(PIN5, row[1:6]))
@@ -74,7 +74,7 @@ def model(c, digest):
     damaged = [{"kind": r[1], "id": r[3], "version": r[4], "digest": r[5]} for r, v, d in stored
                if r[1] in (v210.KIND, cp.KIND) and d is None and r[6] == digest]
     pins = json.loads(row[5])
-    return {"kind": "tyr-interpretation-chain", "formatVersion": "1.0.0", "snapshot": pins["snapshot"], "bundle": pins["bundle"], "profile": pins["profile"],
+    return {"kind": "tyr-interpretation-chain", "formatVersion": "1.1.0", "snapshot": pins["snapshot"], "bundle": pins["bundle"], "profile": pins["profile"],
             "set": {"integrity": view["integrity"], "review": view["review"]}, "sidecarRevision": sc._meta(c)["revision"], "scope": SCOPE,
             "contracts": contracts, "damaged": damaged}
 

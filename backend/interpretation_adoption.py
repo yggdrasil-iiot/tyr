@@ -316,12 +316,13 @@ def receipt_path(store, key): return store.path.resolve().with_suffix(".adoption
 
 
 def result(store, key):
-    """The adoption's result, regenerated from the stored record; writes the receipt file if it is missing or differs."""
+    """The adoption's result, regenerated from the stored record; writes the receipt file if it is missing or differs.
+    Used for D0 records and for the 2.0.0 records of D3a-2 (interpretation_adoption_216.adopt); `storage` is the record's."""
     with store.connect() as c: row = stored(c).get(key)
     if row is None: raise Refused("adoption.missing", key)
     if row["damaged"]: raise Refused("adoption.evidence-damaged", ", ".join(row["damaged"]))
     record = row["record"]
-    body = {"kind": "interpretation-adoption-receipt", "storage": STORAGE, "record": record,
+    body = {"kind": "interpretation-adoption-receipt", "storage": record["storage"], "record": record,
             "after": {"revision": row["afterRevision"], "workspaceSha256": row["afterWorkspaceSha256"]},
             "evidence": {r: sha(b) for r, b in sorted(row["files"].items())}}
     raw = (json.dumps(body, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
@@ -329,7 +330,7 @@ def result(store, key):
     if not path.is_file() or path.read_bytes() != raw:
         path.parent.mkdir(parents=True, exist_ok=True); tmp = path.with_suffix(".tmp"); tmp.write_bytes(raw); tmp.replace(path)
     _fault("after-receipt")
-    return {"kind": "interpretation-adoption", "storage": STORAGE, "idempotencyKey": key, "revision": row["afterRevision"],
+    return {"kind": "interpretation-adoption", "storage": record["storage"], "idempotencyKey": key, "revision": row["afterRevision"],
             "workspaceSha256": row["afterWorkspaceSha256"], "record": record, "receiptSha256": sha(raw), "execution": "excluded"}
 
 

@@ -11,8 +11,10 @@ adopted documents and receipts share one namespace. This module holds what the w
 - the package: the adopted source definitions are written as they are, and every evidence artifact the adopted
   documents cite gets a note Tyr writes from the record alone, which says it is not a manual review.
 
-Nothing here adopts anything (D3a-2) and nothing submits: a selection holding adopted candidate documents is refused
-by interpretation_adoption.carry until D3b.
+D3a-2 adds the adoption itself (`adopt`, fixtures/solution-intake/adoption-216-api/RULES.md): one request names one
+stored candidate plan; its wire documents and their references are committed to the workspace in one save, with the
+record and the bytes the plan was computed with. Nothing submits: a selection holding adopted candidate documents is
+refused by interpretation_adoption.carry until D3b.
 """
 import re
 import validate_contracts as vc
@@ -146,3 +148,141 @@ def build(state, folder, proposal):
                    "product": None, "scope": scope}
             rel = "evidence/" + aid + ".json"; vc.save(folder/rel, art)
             proposal["files"].append({"path": rel, "kind": art["kind"], "id": aid, "version": "1.0.0", "sha256": vc.hashed(folder/rel)})
+
+
+# ---- adoption (D3a-2, fixtures/solution-intake/adoption-216-api/RULES.md) -------------------------------------------
+REQUEST = ("idempotencyKey", "expectedRevision", "workspaceSha256", "plan")
+REFS = {"sourceRef": "source-definition", "graphRef": "value-graph", "semanticDefinitionRef": "semantic-definition",
+        "targetInstanceRef": "target-instance"}
+MAX_CLOSURE = 256
+
+
+def _fault(point): pass  # Test-only process interruption seam ("after-commit").
+
+
+def _refuse(status, code, detail=""):
+    import interpretation_sidecar as sc
+    raise sc.Refused(status, code, detail)
+
+
+def request_sha256(value):
+    """SHA-256 of the JCS form of {plan, workspaceSha256}: the key and the expected revision are not part of it, so a
+    retry after a crash names the same request."""
+    import hashlib, interpretation_intake as ii
+    return hashlib.sha256(ii.jcs({"plan": value["plan"], "workspaceSha256": value["workspaceSha256"]}).encode("utf-8")).hexdigest()
+
+
+def _request(value):
+    if not isinstance(value, dict) or set(value) != set(REQUEST): _refuse(422, "adoption.request", "fields")
+    if not isinstance(value["idempotencyKey"], str) or not KEY.fullmatch(value["idempotencyKey"]): _refuse(422, "adoption.request", "idempotencyKey")
+    if type(value["expectedRevision"]) is not int or value["expectedRevision"] < 1: _refuse(422, "adoption.request", "expectedRevision")
+    if not isinstance(value["workspaceSha256"], str) or not SHA.fullmatch(value["workspaceSha256"]): _refuse(422, "adoption.request", "workspaceSha256")
+    p = value["plan"]
+    if not (isinstance(p, dict) and set(p) == set(PLAN_KEYS) and all(isinstance(p[k], str) for k in PLAN_KEYS) and p["kind"] == "conversion-plan"):
+        _refuse(422, "adoption.request", "plan")
+
+
+def _refs(doc):
+    """(kind, id, version) of every wire document the document references by a *Ref object."""
+    out = set()
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in REFS and isinstance(v, dict) and isinstance(v.get("id"), str) and isinstance(v.get("version"), str):
+                    out.add((REFS[k], v["id"], v["version"]))
+                walk(v)
+        elif isinstance(x, list):
+            for v in x: walk(v)
+    walk(doc)
+    return out
+
+
+def closure(target, stored):
+    """The plan target's wire documents and every wire document they reference, transitively: {(kind, id, version):
+    bytes}, each one stored in the sidecar. Refused when one is not stored or one (kind, id) appears in two versions."""
+    import interpretation_evidence as ie, interpretation_intake as ii
+    todo = [(p["kind"], p["id"], p["version"]) for p in ie._wire_pins(target)]; out = {}
+    while todo:
+        key = todo.pop()
+        if key in out: continue
+        if key not in stored: _refuse(422, "adoption.closure", "/".join(key))
+        out[key] = stored[key]
+        if len(out) > MAX_CLOSURE: _refuse(422, "adoption.closure", "too many documents")
+        todo += sorted(_refs(ii.parse(stored[key].decode("utf-8"))))
+    if len({(k, i) for k, i, _ in out}) != len(out): _refuse(422, "adoption.closure", "two versions of one document")
+    return out
+
+
+def _row_note(key, plan):
+    return (f"Adopted by Tyr adoption {key} from conversion plan {plan['id']} {plan['version']}. This note is not a manual review; "
+            "the definition keeps the evidence references it was adopted with.")
+
+
+def place(state, docs, key, plan, at):
+    """The new workspace with the adopted documents added; Refused when one is already adopted or already present."""
+    import copy
+    taken = {(g.get("kind"), g.get("id")) for r in (state.get("interpretationAdoptions") or []) for g in (r.get("generated") or [])}
+    new = copy.deepcopy(state)
+    for kind, did, version in sorted(docs, key=lambda k: (KINDS.index(k[0]), k[1])):
+        if (kind, did) in taken: _refuse(409, "adoption.already-adopted", kind + ":" + did)
+        rows = new.setdefault(SECTIONS[kind], [])
+        ids = [(x.get("definition") or {}).get("id") if kind == "source-definition" else x.get("id") for x in rows if isinstance(x, dict)]
+        if did in ids: _refuse(409, "adoption.document-present", kind + ":" + did)
+        doc = docs[(kind, did, version)]
+        rows.append({"definition": doc, "label": did, "note": _row_note(key, plan), "origin": "synthetic", "capturedAt": at}
+                    if kind == "source-definition" else doc)
+    return new
+
+
+def adopt(store, value, check_state):
+    """D3a-2 RULES.md section 3, in order. Returns the adoption's result (interpretation_adoption.result)."""
+    from datetime import datetime, timezone
+    import interpretation_adoption as ia, interpretation_evidence as ie, interpretation_intake as ii, sample_quality as sq
+    _request(value)
+    key = value["idempotencyKey"]; request_sha = request_sha256(value)
+    current, state, _ = ia._current(store)
+    mine = [r for r in (state.get(ia.SECTION) or []) if isinstance(r, dict) and r.get("idempotencyKey") == key]
+    if mine:
+        if not is_candidate(mine[0]) or mine[0]["requestSha256"] != request_sha: _refuse(409, "adoption.key-conflict", key)
+        return _result(store, key)
+    if value["expectedRevision"] != current or value["workspaceSha256"] != sq.digest(state):
+        _refuse(409, "adoption.workspace-changed", f"the workspace is at revision {current}")
+    if not (isinstance(state, dict) and state.get("workspaceVersion") == "2.0.0"): _refuse(422, "adoption.workspace-version", "2.0 workspace required")
+    plan_doc, carried, plan_wire, stored = ie.read(store.path, dict(value["plan"]))
+    if plan_doc["body"]["status"] != "candidate": _refuse(422, "adoption.not-candidate", ",".join(plan_doc["body"]["blockers"]))
+    raw = closure(plan_doc["body"]["target"], stored)
+    docs = {}
+    for k, b in raw.items():
+        d = ii.parse(b.decode("utf-8"))
+        if ia.text(d) != b: _refuse(422, "adoption.wire-bytes", "/".join(k))
+        docs[k] = d
+    at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    new = place(state, docs, key, value["plan"], at)
+    cited = sorted(set().union(*(_cited(d) for d in docs.values())))
+    if any(a.startswith(RESERVED) or not ARTIFACT.fullmatch(a) for a in cited): _refuse(422, "adoption.artifact-reserved", "an adopted document cites an id Tyr writes itself")
+    named = {a for r in records(state) for a in r["citedArtifacts"]}
+    if named & set(cited): _refuse(409, "adoption.artifact-shared", "another adoption names " + sorted(named & set(cited))[0])
+    files = {"snapshot": carried["snapshot"], "bundle": carried["bundle"], "profile": carried["profile"], "context": carried["context"],
+             "contract": carried["contract"], "run": carried["run"], "plan": carried["plan"],
+             "plan-wire": ii.jcs(sorted([list(k) + [h] for k, h in plan_wire.items()])).encode("utf-8")}
+    files.update({f"decision-{i}": b for i, b in enumerate(carried["decisions"], 1)})
+    record = {"recordVersion": RECORD_VERSION, "storage": STORAGE, "idempotencyKey": key, "requestSha256": request_sha, "adoptedAt": at,
+              "plan": dict(value["plan"]), "evidence": {r: ia.sha(b) for r, b in sorted(files.items())},
+              "generated": [{"kind": k[0], "id": k[1], "version": k[2], "sha256": ia.sha(raw[k])} for k in sorted(raw, key=lambda k: (KINDS.index(k[0]), k[1]))],
+              "citedArtifacts": cited, "before": {"revision": current, "workspaceSha256": value["workspaceSha256"]}, "after": {"revision": current + 1}}
+    new["interpretationAdoptions"] = list(state.get("interpretationAdoptions") or []) + [record]
+    try: check_state(new)
+    except (ValueError, TypeError, KeyError) as e: _refuse(422, "adoption.workspace-invalid", str(e))
+    # The manifest D3b will submit must be buildable from what is adopted now (D1b builder, same bytes). A save that
+    # loses the race to another save is refused by Store.save (409) and writes nothing.
+    ie.assemble(carried, plan_wire, raw, {"workspaceRevision": current + 1, "workspaceSha256": sq.digest(new), "idempotencyKey": key}, at)
+    store.save(current, new, adoption={"record": record, "files": files})
+    _fault("after-commit")
+    return _result(store, key)
+
+
+def _result(store, key):
+    """interpretation_adoption.result, its refusals given the sidecar's status and code form."""
+    import interpretation_adoption as ia
+    try: return ia.result(store, key)
+    except ia.Refused as e: _refuse(409, e.code, str(e))

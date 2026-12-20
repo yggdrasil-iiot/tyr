@@ -142,12 +142,9 @@ def _raw(c, kind, pin):
     return None if row is None or row[0] != pin["digest"] else sc._blob(c, row[1])
 
 
-def from_sidecar(db, plan_pin, adoption, wire, at):
-    """Builder RULES.md section 2: the carried files of the stored conversion plan `plan_pin` of the sidecar of the
-    workspace database `db`, read on one read-only connection, then `assemble`. Writes nothing."""
-    sc._ready(db)
-    if not sc._is_pin(plan_pin) or plan_pin["kind"] != cp.KIND: _refuse("evidence.request", "plan")
-    _adoption(adoption)
+def _read(db, plan_pin):
+    """The stored plan `plan_pin` of the sidecar of `db` and what it was computed with, on one read-only connection:
+    (plan, carried bytes, plan wire rows {(kind, id, version): sha256}, stored wire bytes {(kind, id, version): bytes})."""
     with closing(sc._open(sc.path(db), "ro")) as c:
         c.execute("BEGIN")
         try:
@@ -165,8 +162,26 @@ def from_sidecar(db, plan_pin, adoption, wire, at):
                            "contract": _raw(c, "generation-contract", body["subject"]), "run": _raw(c, run["kind"], body["run"]) if run else b"null",
                            "plan": _raw(c, cp.KIND, plan_pin)}
                 plan_wire = {(k, i, v): h for k, i, v, h in sc._wire_rows(c)}
+                stored = sc._stored_wire(c)
             except (ii.Violation, sc.Refused, ValueError, KeyError, TypeError) as e:
                 _refuse("evidence.plan-stale", getattr(e, "code", type(e).__name__))
         finally:
             c.execute("ROLLBACK")
+    return plan, carried, plan_wire, stored
+
+
+def read(db, plan_pin):
+    """D3a-2: `_read` after the sidecar state and the pin are checked as `from_sidecar` checks them."""
+    sc._ready(db)
+    if not sc._is_pin(plan_pin) or plan_pin["kind"] != cp.KIND: _refuse("evidence.request", "plan")
+    return _read(db, plan_pin)
+
+
+def from_sidecar(db, plan_pin, adoption, wire, at):
+    """Builder RULES.md section 2: the carried files of the stored conversion plan `plan_pin` of the sidecar of the
+    workspace database `db`, read on one read-only connection, then `assemble`. Writes nothing."""
+    sc._ready(db)
+    if not sc._is_pin(plan_pin) or plan_pin["kind"] != cp.KIND: _refuse("evidence.request", "plan")
+    _adoption(adoption)
+    _, carried, plan_wire, _ = _read(db, plan_pin)
     return assemble(carried, plan_wire, wire, adoption, at)
