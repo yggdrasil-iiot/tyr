@@ -831,7 +831,7 @@
      "code": null,
      "reply": {
       "state": "ready",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "revision": 11,
       "sets": 3,
       "backups": []
@@ -1801,7 +1801,7 @@
      "code": null,
      "reply": {
       "state": "ready",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "revision": 2,
       "sets": 1,
       "backups": [
@@ -1815,7 +1815,7 @@
      "code": null,
      "reply": {
       "state": "ready",
-      "schemaVersion": 3,
+      "schemaVersion": 4,
       "revision": 2,
       "sets": 1,
       "backups": [

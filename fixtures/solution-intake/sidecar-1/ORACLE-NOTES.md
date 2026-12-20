@@ -21,3 +21,5 @@ schema version, so the `foreign` step of `moved-pair` now expects `schemaVersion
 
 Schema version 3 (B4a) adds revision transfers; the `foreign` step of `moved-pair` now expects `schemaVersion: 3`.
 Nothing else changed.
+
+Schema version 4 (C4b-1) adds editor and wire documents; the `foreign` step of `moved-pair` now expects `schemaVersion: 4`.

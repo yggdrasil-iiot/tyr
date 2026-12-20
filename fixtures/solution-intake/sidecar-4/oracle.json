@@ -1,0 +1,1658 @@
+{
+  "about": "Expected observations for sidecar-4/cases.json, written from RULES.md, the earlier sidecar rules and the fixture files by a reviewer who did not read the implementation. Given facts (merged checkers, not under test): the valid fixtures pass their own checks, the refused context and the wrong run are refused by their own checks with the codes in ORACLE-NOTES.md.",
+  "cases": [
+    {
+      "id": "store-chain",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 38,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-again",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": false,
+          "revision": 38,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": false,
+          "revision": 38,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.key-reused",
+          "revisionAfter": 38
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 38,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.key-reused",
+          "revisionAfter": 38
+        }
+      ]
+    },
+    {
+      "id": "absent",
+      "steps": [
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.absent",
+          "revisionAfter": null
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": null,
+          "state": "absent"
+        }
+      ]
+    },
+    {
+      "id": "request-shape",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.request",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.id-mismatch",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.stale",
+          "revisionAfter": 35
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 35,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "wire-refusals",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.wire-invalid",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "json.invalid",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.wire-conflict",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.wire-conflict",
+          "revisionAfter": 36
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 36,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "document-refusals",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.role-mismatch",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "json.invalid",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.role-mismatch",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.context-unknown",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.contract-unknown",
+          "revisionAfter": 36
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.document-conflict",
+          "revisionAfter": 37
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "run.verdict-mismatch",
+          "revisionAfter": 37
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 37,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-unknown",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "stored": true,
+          "revision": 1,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.set-unknown",
+          "revisionAfter": 1
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 1,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-damaged",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "tamper-set",
+          "http": null,
+          "code": null,
+          "revisionAfter": 36
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.set-damaged",
+          "revisionAfter": 36
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 36,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "context-chain",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.context-unknown",
+          "revisionAfter": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "stored": true,
+          "revision": 1,
+          "documentId": "synthetic/context/good-count",
+          "wireStored": 5
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.context-unknown",
+          "revisionAfter": 1
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 2,
+          "stored": true,
+          "revision": 2,
+          "documentId": "synthetic/context/good-count",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 3,
+          "stored": true,
+          "revision": 3,
+          "documentId": "synthetic/context/good-count",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.document-conflict",
+          "revisionAfter": 3
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 3,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 3,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/context/good-count",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/context/good-count",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/context/good-count",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 5,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "earlier-contract",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 10,
+          "revision": 10
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 11,
+          "stored": true,
+          "revision": 11,
+          "documentId": "synthetic/gc23/context-temp",
+          "wireStored": 11
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 12,
+          "stored": true,
+          "revision": 12,
+          "documentId": "synthetic/gc23/contract-temp",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 13,
+          "stored": true,
+          "revision": 13,
+          "documentId": "syn-v210.g23-temp",
+          "wireStored": 0
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 13,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 13,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/gc23/context-temp",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/gc23/contract-temp",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v210.g23-temp",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 11,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tamper-wire",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "tamper-wire",
+          "http": null,
+          "code": null,
+          "revisionAfter": 38
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 38,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "sidecar.input-damaged"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "sidecar.input-damaged"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "sidecar.input-damaged"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 1
+          }
+        },
+        {
+          "op": "backup",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "revision": 38
+        },
+        {
+          "op": "restore",
+          "http": 422,
+          "code": "sidecar.backup-invalid",
+          "revisionAfter": 38
+        }
+      ]
+    },
+    {
+      "id": "tamper-editor",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "tamper-editor",
+          "http": null,
+          "code": null,
+          "revisionAfter": 38
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 38,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "damaged",
+              "check": "sidecar.input-damaged"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "sidecar.input-damaged"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "backup-restore",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "backup",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "revision": 38
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 39,
+          "stored": true,
+          "revision": 39,
+          "documentId": "synthetic/g211/context-b",
+          "wireStored": 0
+        },
+        {
+          "op": "restore",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "revision": 40
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 40,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 40,
+          "sets": 1,
+          "backupsCount": 2,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "migrate-v3",
+      "steps": [
+        {
+          "op": "create-v3",
+          "http": null,
+          "code": null,
+          "revisionAfter": null
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": null,
+          "state": "older",
+          "schemaVersion": 3
+        },
+        {
+          "op": "migrate",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 2,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 2,
+          "sets": 1,
+          "backupsCount": 1,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 2,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 2,
+          "sets": 1,
+          "backupsCount": 1,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 3,
+          "stored": true,
+          "revision": 3,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "restore",
+          "http": 422,
+          "code": "sidecar.backup-invalid",
+          "revisionAfter": 3
+        }
+      ]
+    },
+    {
+      "id": "migrate-v1",
+      "steps": [
+        {
+          "op": "create-v1",
+          "http": null,
+          "code": null,
+          "revisionAfter": null
+        },
+        {
+          "op": "migrate",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 2,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 2,
+          "sets": 1,
+          "backupsCount": 1,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 2,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 2,
+          "sets": 1,
+          "backupsCount": 1,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "wire-limits",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.request",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "sidecar.request",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 36,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-check-refusals",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "context.code-duplicate",
+          "revisionAfter": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 422,
+          "code": "editor.input-node-kind-unsupported",
+          "revisionAfter": 36
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 36,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-damaged-after",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "import",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 1,
+          "revision": 1
+        },
+        {
+          "op": "decisions",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 35,
+          "revision": 35
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 36,
+          "stored": true,
+          "revision": 36,
+          "documentId": "synthetic/g211/context-a",
+          "wireStored": 17
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 37,
+          "stored": true,
+          "revision": 37,
+          "documentId": "synthetic/g211/contract-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "editor",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "stored": true,
+          "revision": 38,
+          "documentId": "syn-v213.g211-recipe-a",
+          "wireStored": 0
+        },
+        {
+          "op": "tamper-set",
+          "http": null,
+          "code": null,
+          "revisionAfter": 38
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 38,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 38,
+          "sets": 1,
+          "backupsCount": 0,
+          "editor": [
+            {
+              "kind": "semantic-context",
+              "id": "synthetic/g211/context-a",
+              "integrity": "ok",
+              "check": "ok"
+            },
+            {
+              "kind": "generation-contract",
+              "id": "synthetic/g211/contract-recipe-a",
+              "integrity": "ok",
+              "check": "sidecar.input-damaged"
+            },
+            {
+              "kind": "virtual-run",
+              "id": "syn-v213.g211-recipe-a",
+              "integrity": "ok",
+              "check": "ok"
+            }
+          ],
+          "wire": {
+            "count": 17,
+            "damaged": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "newer",
+      "steps": [
+        {
+          "op": "start",
+          "http": 200,
+          "code": null,
+          "revisionAfter": 0,
+          "state": "ready",
+          "schemaVersion": 4,
+          "revision": 0,
+          "sets": 0,
+          "backupsCount": 0,
+          "editor": [],
+          "wire": {
+            "count": 0,
+            "damaged": 0
+          }
+        },
+        {
+          "op": "set-schema-version",
+          "http": null,
+          "code": null,
+          "revisionAfter": null
+        },
+        {
+          "op": "status",
+          "http": 200,
+          "code": null,
+          "revisionAfter": null,
+          "state": "newer",
+          "schemaVersion": 5
+        },
+        {
+          "op": "editor",
+          "http": 409,
+          "code": "sidecar.newer",
+          "revisionAfter": null
+        },
+        {
+          "op": "migrate",
+          "http": 409,
+          "code": "sidecar.newer",
+          "revisionAfter": null
+        }
+      ]
+    }
+  ]
+}

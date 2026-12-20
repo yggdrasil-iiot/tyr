@@ -1,10 +1,13 @@
-"""P4-F B1: the opt-in interpretation sidecar (fixtures/solution-intake/sidecar-1/RULES.md, sidecar-2/RULES.md).
+"""P4-F B1: the opt-in interpretation sidecar (fixtures/solution-intake/sidecar-1/RULES.md, sidecar-2/RULES.md, sidecar-4/RULES.md).
 
 The sidecar is a second SQLite file beside the workspace database, `<stem>.interpretations.sqlite3`. Schema version 1
 (B1a) holds the Mimir snapshot sets taken in for review, as the bytes received. Schema version 2 (B1b) adds the review
 decisions and endpoint assessments about those snapshots, backup and restore, and the explicit migration of a
 version 1 file. Schema version 3 (B4a, transfer-1/RULES.md) adds the SI11 review-transfer records between revisions,
-whose carried decisions start the later snapshot's chain. Nothing here touches the workspace database: the workspace is only read, for the provenance recorded at
+whose carried decisions start the later snapshot's chain. Schema version 4 (C4b-1, sidecar-4/RULES.md) adds the
+editor documents of stages A to C (semantic contexts, generation contracts, virtual runs) and the wire documents their
+checks read; each is checked by its merged checker against what is stored before it is kept, and checked again on every
+read. Migration takes any earlier version to the current one after a backup named `v<old>-...`. Nothing here touches the workspace database: the workspace is only read, for the provenance recorded at
 creation and at each import. The workspace Store never calls this module, so an editor that never starts the feature
 never opens, creates or reads the sidecar.
 
@@ -21,7 +24,8 @@ no longer holds is reported `damaged` and stays listed. The document checks are 
 adds no rule of its own to a document.
 
 A backup is a complete copy made with SQLite's backup API while the write lock is held. A restore copies the backup to
-a private file, verifies that copy (schema version, binding, sidecar id, every set and its review), saves the current
+a private file, verifies that copy (schema version, binding, sidecar id, every set and its review, every transfer, editor and
+wire document), saves the current
 sidecar as a backup, and then replaces the content in one transaction, with the revision set past the current one.
 Nothing claims that the workspace database and the sidecar are restored as one pair.
 """
@@ -31,13 +35,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 import interpretation_intake as ii
 import interpretation_transfer as tr
+import interpretation_contracts_23 as c23, interpretation_conversion_plans_216 as cp, interpretation_virtual_runs_210 as v210
 import sample_quality
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 APPLICATION_ID = 0x54595249  # "TYRI": marks the file as a Tyr interpretation sidecar
 MAX_FILE = 512 * 1024
 KEY = re.compile(r"^[a-z][a-z0-9._-]{0,99}$")
-BACKUP = re.compile(r"^(v[12]-)?r[0-9]+-[0-9a-f]{12}\.sqlite3$")
+BACKUP = re.compile(r"^(v[1-9][0-9]*-)?r[0-9]+-[0-9a-f]{12}\.sqlite3$")  # one rule for every schema version (C4b-1)
 ROLES = (("snapshot", "interpretation-snapshot"), ("bundle", "source-bundle"), ("profile", "interpretation-profile"))
 TABLES_V1 = (
     "CREATE TABLE meta (id INTEGER PRIMARY KEY CHECK(id=1), schema_version INTEGER NOT NULL, sidecar_id TEXT NOT NULL,"
@@ -66,10 +71,18 @@ TABLES_V3 = (
     "CREATE TABLE transfers (seq INTEGER PRIMARY KEY, from_digest TEXT NOT NULL, to_digest TEXT NOT NULL UNIQUE,"
     " digest TEXT NOT NULL, document_sha256 TEXT NOT NULL REFERENCES blobs(sha256), sidecar_revision INTEGER NOT NULL)",
 )
+TABLES_V4 = (
+    "CREATE TABLE wire_documents (seq INTEGER PRIMARY KEY, kind TEXT NOT NULL, id TEXT NOT NULL, version TEXT NOT NULL,"
+    " sha256 TEXT NOT NULL REFERENCES blobs(sha256), sidecar_revision INTEGER NOT NULL, UNIQUE(kind, id, version))",
+    "CREATE TABLE editor_documents (seq INTEGER PRIMARY KEY, kind TEXT NOT NULL, contract_version TEXT NOT NULL, id TEXT NOT NULL,"
+    " version TEXT NOT NULL, digest TEXT NOT NULL, snapshot_digest TEXT, document_sha256 TEXT NOT NULL REFERENCES blobs(sha256),"
+    " sidecar_revision INTEGER NOT NULL, UNIQUE(kind, id, version))",
+)
 IMMUTABLE_V1 = ("blobs", "sets", "requests")
 IMMUTABLE_V2 = IMMUTABLE_V1 + ("decisions", "assessments", "restores")
-IMMUTABLE = IMMUTABLE_V2 + ("transfers",)
-CONTENT = ("blobs", "sets", "requests", "decisions", "assessments", "restores", "transfers")  # parents first
+IMMUTABLE_V3 = IMMUTABLE_V2 + ("transfers",)
+IMMUTABLE = IMMUTABLE_V3 + ("wire_documents", "editor_documents")
+CONTENT = ("blobs", "sets", "requests", "decisions", "assessments", "restores", "transfers", "wire_documents", "editor_documents")  # parents first
 
 
 def _triggers(tables, guarded):
@@ -79,9 +92,10 @@ def _triggers(tables, guarded):
 
 
 DDL = {1: TABLES_V1 + _triggers(IMMUTABLE_V1, False), 2: TABLES_V1 + TABLES_V2 + _triggers(IMMUTABLE_V2, True),
-       3: TABLES_V1 + TABLES_V2 + TABLES_V3 + _triggers(IMMUTABLE, True)}
-TRIGGERS = {1: IMMUTABLE_V1, 2: IMMUTABLE_V2}
-ADDED = {1: TABLES_V2 + TABLES_V3, 2: TABLES_V3}
+       3: TABLES_V1 + TABLES_V2 + TABLES_V3 + _triggers(IMMUTABLE_V3, True),
+       4: TABLES_V1 + TABLES_V2 + TABLES_V3 + TABLES_V4 + _triggers(IMMUTABLE, True)}
+TRIGGERS = {1: IMMUTABLE_V1, 2: IMMUTABLE_V2, 3: IMMUTABLE_V3}
+ADDED = {1: TABLES_V2 + TABLES_V3 + TABLES_V4, 2: TABLES_V3 + TABLES_V4, 3: TABLES_V4}
 
 
 class Refused(Exception):
@@ -227,7 +241,7 @@ def status(db):
     with closing(_open(path(db), "ro")) as c:
         meta = _meta(c)
         return {"state": "ready", "sidecarId": meta["sidecarId"], "schemaVersion": meta["schemaVersion"],
-                "revision": meta["revision"], "sets": _sets(c),
+                "revision": meta["revision"], "sets": _sets(c), "editor": _editor_views(c), "wire": _wire_views(c),
                 "backups": sorted(p.name for p in folder.iterdir() if BACKUP.fullmatch(p.name)) if folder.is_dir() else []}
 
 
@@ -564,6 +578,138 @@ def revision(store, value):
             "transfer": view, "blocked": blocked}
 
 
+# ---- editor documents (schema version 4, sidecar-4/RULES.md) --------------------------------------------------------
+EDITOR_KINDS = {"semantic-context": ("2.3.0",), "generation-contract": tuple(cp.CHECKERS), v210.KIND: tuple(cp.RUNS)}
+MAX_WIRE = 32
+EDITOR_COLUMNS = "seq, kind, contract_version, id, version, digest, snapshot_digest, document_sha256, sidecar_revision"
+
+
+def _wire_rows(c): return c.execute("SELECT kind, id, version, sha256 FROM wire_documents ORDER BY kind, id, version").fetchall()
+
+
+def _stored_wire(c):
+    """(kind, id, version) -> bytes of every stored wire document; raises ValueError when one is damaged."""
+    return {(k, i, v): _blob(c, h) for k, i, v, h in _wire_rows(c)}
+
+
+def _wire_views(c):
+    out = []
+    for k, i, v, h in _wire_rows(c):
+        try: _blob(c, h); ok = "ok"
+        except ValueError: ok = "damaged"
+        out.append({"kind": k, "id": i, "version": v, "sha256": h, "integrity": ok})
+    return out
+
+
+def _editor_pin(doc): return {k: doc[k] for k in ("kind", "contractVersion", "id", "version", "digest")}
+
+
+def _editor_doc(c, row):
+    """The stored editor document of a row, checked against what the row recorded; raises ValueError when it no longer holds."""
+    doc = _doc(c, row[7])
+    if not isinstance(doc, dict) or [doc.get(k) for k in ("kind", "contractVersion", "id", "version", "digest")] != list(row[1:6]) \
+            or ii.digest(doc) != row[5]:
+        raise ValueError("editor document " + row[3])
+    return doc
+
+
+def _stored_editor(c, kind, pin):
+    """The stored document of `kind` the pin names (id, version and digest), or None."""
+    row = c.execute(f"SELECT {EDITOR_COLUMNS} FROM editor_documents WHERE kind=? AND id=? AND version=?", (kind, pin.get("id"), pin.get("version"))).fetchone()
+    if row is None or row[5] != pin.get("digest"): return None
+    return _editor_doc(c, row)
+
+
+def _context_chain(c, context):
+    """The earlier contexts the context's previousContextRef names, newest first, every one stored."""
+    chain, ref = [], context["body"].get("previousContextRef")
+    while ref is not None:
+        prev = _stored_editor(c, "semantic-context", ref)
+        if prev is None: raise Refused(422, "sidecar.context-unknown", str(ref.get("id")))
+        chain.append(prev); ref = prev["body"].get("previousContextRef")
+        if len(chain) > 64: raise Refused(422, "sidecar.context-unknown", "chain too long")
+    return chain
+
+
+def _editor_check(c, doc, wire):
+    """Section 2 steps 9 and 10 for one editor document with the wire documents `wire`. Returns its snapshot digest."""
+    kind = doc["kind"]
+    if kind == "semantic-context":
+        c23.check_semantic_context_23(doc, wire, _context_chain(c, doc)); return None
+    if kind == "generation-contract":
+        b = doc["body"]; digest = b["snapshotRef"]["digest"]
+        row, docs, decisions = _writable_set(c, digest)
+        context = _stored_editor(c, "semantic-context", b["semanticContextRef"])
+        if context is None: raise Refused(422, "sidecar.context-unknown", b["semanticContextRef"].get("id"))
+        cp.CHECKERS[doc["contractVersion"]](doc, docs["snapshot"], docs["bundle"], docs["profile"], decisions, context, wire, _context_chain(c, context))
+        return digest
+    contract = _stored_editor(c, "generation-contract", doc["body"]["contract"])
+    if contract is None or _editor_pin(contract) != doc["body"]["contract"]: raise Refused(422, "sidecar.contract-unknown")
+    cp.RUNS[doc["contractVersion"]](doc, contract, wire)
+    return contract["body"]["snapshotRef"]["digest"]
+
+
+def _editor_views(c, checked=True):
+    out = []
+    for row in c.execute(f"SELECT {EDITOR_COLUMNS} FROM editor_documents ORDER BY seq").fetchall():
+        view = {"document": dict(zip(("kind", "contractVersion", "id", "version", "digest"), row[1:6])), "snapshotDigest": row[6], "sidecarRevision": row[8]}
+        try: doc = _editor_doc(c, row); view["integrity"] = "ok"
+        except BAD: doc = None; view["integrity"] = "damaged"
+        if checked:
+            if doc is None: view["check"] = "sidecar.input-damaged"
+            else:
+                try: _editor_check(c, doc, _stored_wire(c)); view["check"] = "ok"
+                except Refused as e: view["check"] = "sidecar.input-damaged" if e.code == "sidecar.set-damaged" else e.code
+                except ii.Violation as e: view["check"] = e.code
+                except BAD: view["check"] = "sidecar.input-damaged"
+        out.append(view)
+    return out
+
+
+def _parse_json(raw, at):
+    try: return ii.parse(raw.decode("utf-8"))
+    except UnicodeDecodeError: raise ii.Violation("json.invalid", at)
+
+
+def editor_document(store, value):
+    _ready(store.path)
+    _shape(value, ("sidecarId", "expectedRevision", "idempotencyKey", "document", "wire"))
+    raw = _b64(value["document"], "document")
+    if not isinstance(value["wire"], list) or len(value["wire"]) > MAX_WIRE: raise Refused(422, "sidecar.request", "wire")
+    wires = [_b64(w, f"wire[{i}]") for i, w in enumerate(value["wire"])]
+
+    def apply(c, meta):
+        try:
+            stored = {(k, i, v): h for k, i, v, h in _wire_rows(c)}; new = {}
+            for i, w in enumerate(wires):
+                d = _parse_json(w, f"wire[{i}]")
+                if not isinstance(d, dict) or not all(isinstance(d.get(k), str) for k in ("kind", "id", "version")): raise Refused(422, "sidecar.wire-invalid", f"wire[{i}]")
+                key = (d["kind"], d["id"], d["version"])
+                if new.get(key, sha(w)) != sha(w) or stored.get(key, sha(w)) != sha(w): raise Refused(409, "sidecar.wire-conflict", "/".join(key))
+                if key not in stored: new[key] = sha(w)
+            doc = _parse_json(raw, "document")
+            if not isinstance(doc, dict) or doc.get("contractVersion") not in EDITOR_KINDS.get(doc.get("kind"), ()): raise Refused(422, "sidecar.role-mismatch", "document")
+            row = c.execute("SELECT digest FROM editor_documents WHERE kind=? AND id=? AND version=?", (doc["kind"], doc.get("id"), doc.get("version"))).fetchone()
+            if row is not None:
+                if row[0] != doc.get("digest"): raise Refused(409, "sidecar.document-conflict", str(doc.get("id")))
+                return {"stored": False, "revision": meta["revision"], "document": _editor_pin(doc)}
+            wire = dict(_stored_wire(c)); wire.update({k: next(w for w in wires if sha(w) == h) for k, h in new.items()})
+            snapshot = _editor_check(c, doc, wire)
+        except ii.Violation as e: raise Refused(422, e.code, str(e))
+        except ValueError: raise Refused(409, "sidecar.input-damaged")
+        rev = _bump(c, meta)
+        for key, h in sorted(new.items()):
+            body = wire[key]; c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (h, body))
+            c.execute("INSERT INTO wire_documents (kind, id, version, sha256, sidecar_revision) VALUES (?,?,?,?,?)", (*key, h, rev))
+        c.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (sha(raw), raw))
+        c.execute("INSERT INTO editor_documents (kind, contract_version, id, version, digest, snapshot_digest, document_sha256, sidecar_revision)"
+                  " VALUES (?,?,?,?,?,?,?,?)", (doc["kind"], doc["contractVersion"], doc["id"], doc["version"], doc["digest"], snapshot, sha(raw), rev))
+        return {"stored": True, "revision": rev, "document": _editor_pin(doc),
+                "wire": [{"kind": k, "id": i, "version": v, "sha256": h} for (k, i, v), h in sorted(new.items())]}
+    return _write(store, value, {"op": "editor", "sidecarId": value["sidecarId"], "expectedRevision": value["expectedRevision"],
+                                 "document": sha(raw), "wire": [sha(w) for w in wires]}, apply)
+
+
 # ---- backup, restore, migration -----------------------------------------------------------------------------------------
 def _copy(source, folder, name):
     """A complete copy of the committed content of the sidecar file `source`, read on its own read-only connection
@@ -601,7 +747,8 @@ def _verified(db, candidate, sidecar_id):
     if state != "ready" or meta["sidecarId"] != sidecar_id: return False
     with closing(_open(candidate, "ro")) as c:
         return all(s["integrity"] == "ok" and s["review"] == "ok" for s in _sets(c)) \
-            and all(_transfer_view(c, row)["integrity"] == "ok" for row in c.execute(f"SELECT {TRANSFER_COLUMNS} FROM transfers ORDER BY seq").fetchall())
+            and all(_transfer_view(c, row)["integrity"] == "ok" for row in c.execute(f"SELECT {TRANSFER_COLUMNS} FROM transfers ORDER BY seq").fetchall()) \
+            and all(x["integrity"] == "ok" for x in _editor_views(c, checked=False) + _wire_views(c))
 
 
 def restore(store, value):
