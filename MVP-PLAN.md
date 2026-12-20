@@ -834,7 +834,7 @@ B/C fixture는 pending을 유지하며 A 완료를 위해 모두 구현할 필�
 
 ### B 저장·최종 태그 탐색·쟁점 검토·반환 (A 이후, 현장 자료 불필요)
 
-- [ ] 원본 해석→의미 계약→생성 계약의 근거/판정·고정 버전을 sidecar/화면/대조표에서 별도 조회한다. 이름·타입/단위·가상 수치 일치만으로 의미 적합성을 확정하지 않는다. MG01/MG02/MG07의 저장·반환·호환성을 검증한다.
+- [x] 원본 해석→의미 계약→생성 계약의 근거/판정·고정 버전을 sidecar/화면/대조표에서 별도 조회한다. 이름·타입/단위·가상 수치 일치만으로 의미 적합성을 확정하지 않는다. MG01/MG02/MG07의 저장·반환·호환성을 검증한다. C4b-1과 C4b-2가 이 문서를 고정 버전과 함께 sidecar에 저장하고 [C5a](docs/P4-F-C5A-CHAIN-REPORT.md)가 JSON, HTML, xlsx로 반환했으며 [C5b](docs/P4-F-C5B-CHAIN-SCREEN.md)가 화면에 띄워 격리 수용 시험에서 검증했으나, MG02의 누적 합계와 작업지시 합계 구분은 snapshot에 묶인 fixture가 없는 한계로 남아 있다.
 
 - [x] 별도 opt-in sidecar SQLite와 schema 버전·원본 보존·CAS·불변 검토 이력·backup/복구. 기존 DB 열기/저장·시나리오·제출 회귀 검증. B1a·B1b에서 선택 사용 sidecar(schema 1·2), 재검증하는 snapshot 세트, idempotency key와 함께 쓰는 단일 revision CAS, 불변 결정·평가 이력, backup, 검증 후 restore, backup을 남기는 migration, workspace 데이터베이스가 바뀌지 않음을 확인하는 시험을 추가했다([B1a](docs/P4-F-B1A-SIDECAR.md), [B1b](docs/P4-F-B1B-SIDECAR.md)). 남은 제약으로 workspace와 sidecar는 한 쌍으로 함께 restore하지 않으며 backup 파일은 자동으로 정리하지 않는다.
 - [x] 설정 단독/두 자료 대조/개정 비교 진입점, native 계층·생성 과정·원문 locator, 불명 부분과 영향 endpoint·근거 보충/보류 화면. B4b에서 해석 화면에 설정 단독 정의서, 두 출처 나란히 보기, 이전 설정과 비교, 이어서 하기 진입점을 추가했다([B4b](docs/P4-F-B4B-REVISION-SCREEN.md)). 원본 계층, closure, 원문 locator는 B2a에서, 미해석 항목과 영향받는 endpoint, 보류·근거 필요 판단은 B2b에서 구현했다([B2a](docs/P4-F-B2A-EXPLORE.md), [B2b](docs/P4-F-B2B-REVIEW.md)). 네트워크를 차단한 Docker와 headless Chromium 환경에서 단계 종료 조건에 따라 격리 브라우저 수용 시험을 실행해 점검 20건 중 20건을 통과했다. 남은 제약으로 두 출처 화면은 어떤 항목도 자동으로 짝을 맞추지 않으며, 두 출처가 같은 뜻인지 가르는 일은 검토자 판단으로 남아 있다.
