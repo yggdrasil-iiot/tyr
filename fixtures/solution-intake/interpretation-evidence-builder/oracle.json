@@ -1,0 +1,159 @@
+{
+  "about": "Written by an independent reviewer from RULES.md, cases.json and the fixture files only, without reading the code under test.",
+  "assumptions": [
+    "The standard sidecar setup succeeds for both scenarios: each scenario's context has no previousContextRef, the bundle has at most 32 wire documents (7 and 15), and D1a RULES section 1 states that the contract's check passes, the run passes and the plan is a candidate on exactly this clean wire set with these merged decisions.",
+    "The plan the sidecar computes for planId synthetic/d1a/plan-<scenario> has the same content (and digest) as the D1a plan, since the inputs are the same; it is stored as its RFC 8785 form (builder RULES section 2), while the D1a bundle carries it indented (Tyr's document writing). So in sidecar ok cases the manifest's /editor/conversionPlan/sha256 differs from D1a and nothing else in the manifest does.",
+    "In assemble cases the carried documents are the D1a bundle's files as they are (the plan in its indented D1a bytes), plan_wire and wire are the bundle's wire documents and adoption is the D1a manifest's, so only the changed document can make the manifest differ.",
+    "The extra plans (synthetic/d1b/blocked and synthetic/d1b/other, no run) are stored successfully with status blocked (only blocker virtual-equivalence-not-run), and their sidecar plan check passes on read.",
+    "The contract cases store successfully: the count contract (2.11.0, shape graph) and the speed contract (2.3.0, shape mapping) name the scenario's snapshot, their contexts have no previous context, and their own checks pass against the scenario's decisions and repinned wire documents. The count plan then fails the subject check (shape graph) before the candidate check; the speed plan passes the subject check and is refused as not a candidate.",
+    "plan-version: a pin whose contractVersion differs from the stored plan's is not a stored plan's pin (section 2 step 4), so evidence.plan-unknown, not evidence.request (step 2 checks only the shape and the kind).",
+    "Tampering with a stored wire document makes the stored plan's check sidecar.input-damaged, refused as evidence.plan-stale (section 2 step 5); a tampered plan blob is evidence.plan-stale by step 4.",
+    "In g23-temp the plan target pins only source syn-l1-temp, so changing syn-l1-speed in the request is a plan-input mismatch and dropping it is allowed; in g211-recipe-a the target pins syn-g211-a, so changing it is evidence.target.",
+    "context-digest: the changed digest enters the basis row of the context, so the basis no longer equals the plan's basis.workspace (evidence.plan-stale); profile and snapshot changes are caught earlier by the profile step.",
+    "run-unconfirmed: the run's digest is not stamped again, so the basis still holds; the manifest differs in the run pin's sha256 (new bytes), equivalence.notCovered (3 entries to 1) and unconfirmed (7 entries to 5), each list differing as a whole."
+  ],
+  "cases": [
+    {
+      "case": "valid-g23-temp",
+      "result": "ok",
+      "manifestEqualsD1a": false,
+      "manifestDiffers": [
+        "/editor/conversionPlan/sha256"
+      ]
+    },
+    {
+      "case": "valid-g211-recipe-a",
+      "result": "ok",
+      "manifestEqualsD1a": false,
+      "manifestDiffers": [
+        "/editor/conversionPlan/sha256"
+      ]
+    },
+    {
+      "case": "no-sidecar",
+      "result": "sidecar.absent"
+    },
+    {
+      "case": "plan-kind",
+      "result": "evidence.request"
+    },
+    {
+      "case": "plan-no-digest",
+      "result": "evidence.request"
+    },
+    {
+      "case": "adoption-key",
+      "result": "evidence.request"
+    },
+    {
+      "case": "adoption-revision",
+      "result": "evidence.request"
+    },
+    {
+      "case": "adoption-extra",
+      "result": "evidence.request"
+    },
+    {
+      "case": "adoption-sha",
+      "result": "evidence.request"
+    },
+    {
+      "case": "plan-unknown",
+      "result": "evidence.plan-unknown"
+    },
+    {
+      "case": "plan-version",
+      "result": "evidence.plan-unknown"
+    },
+    {
+      "case": "plan-id",
+      "result": "evidence.plan-unknown"
+    },
+    {
+      "case": "adoption-first",
+      "result": "evidence.request"
+    },
+    {
+      "case": "not-candidate",
+      "result": "evidence.not-candidate"
+    },
+    {
+      "case": "not-candidate-211",
+      "result": "evidence.not-candidate"
+    },
+    {
+      "case": "subject-graph",
+      "result": "evidence.subject-unsupported"
+    },
+    {
+      "case": "other-contract-23",
+      "result": "evidence.not-candidate"
+    },
+    {
+      "case": "tamper-wire",
+      "result": "evidence.plan-stale"
+    },
+    {
+      "case": "tamper-plan",
+      "result": "evidence.plan-stale"
+    },
+    {
+      "case": "target-dropped",
+      "result": "evidence.target"
+    },
+    {
+      "case": "target-changed",
+      "result": "evidence.target"
+    },
+    {
+      "case": "input-changed",
+      "result": "evidence.plan-inputs"
+    },
+    {
+      "case": "input-dropped",
+      "result": "ok",
+      "manifestEqualsD1a": false,
+      "manifestDiffers": [
+        "/editor/conversionPlan/sha256"
+      ]
+    },
+    {
+      "case": "profile-format",
+      "result": "evidence.profile-unsupported"
+    },
+    {
+      "case": "profile-empty",
+      "result": "evidence.profile-unsupported"
+    },
+    {
+      "case": "profile-mixed",
+      "result": "evidence.profile-unsupported"
+    },
+    {
+      "case": "snapshot-version",
+      "result": "evidence.profile-unsupported"
+    },
+    {
+      "case": "context-digest",
+      "result": "evidence.plan-stale"
+    },
+    {
+      "case": "plan-shape",
+      "result": "evidence.subject-unsupported"
+    },
+    {
+      "case": "plan-status",
+      "result": "evidence.not-candidate"
+    },
+    {
+      "case": "run-unconfirmed",
+      "result": "ok",
+      "manifestEqualsD1a": false,
+      "manifestDiffers": [
+        "/editor/virtualRun/sha256",
+        "/equivalence/notCovered",
+        "/unconfirmed"
+      ]
+    }
+  ]
+}
