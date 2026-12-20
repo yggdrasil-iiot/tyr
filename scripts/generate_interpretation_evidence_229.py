@@ -19,6 +19,7 @@ import interpretation_contracts_23 as c23, interpretation_contracts_211 as c211
 import interpretation_virtual_runs_210 as v210, interpretation_virtual_runs_213 as v213
 import interpretation_conversion_plans_216 as cp
 import sample_quality as sq
+import interpretation_evidence as ie
 
 OUT = R/"fixtures/solution-intake/interpretation-evidence-2.29.0"
 SRC = R/"fixtures/solution-intake"
@@ -26,15 +27,6 @@ MIMIR = ("interpretation-snapshot", "source-bundle", "interpretation-profile")
 WIRE_KINDS = ("source-definition", "value-graph", "semantic-definition", "target-instance", "mapping-set")
 CAPTURED = "2026-12-19T00:00:00Z"
 REVISION = 2  # an empty Tyr store migrated to workspace 2.0 (revision 1), then this workspace saved
-SCOPE_TEXT = "Tyr's virtual run of the listed cases on the clean wire set; not the product's value, timing or behaviour"
-MEDIA = {"interp-snapshot": "application/vnd.yggdrasil.mimir.interpretation-snapshot+json",
-         "interp-bundle": "application/vnd.yggdrasil.mimir.source-bundle+json",
-         "interp-profile": "application/vnd.yggdrasil.mimir.interpretation-profile+json",
-         "interp-semantic-context": "application/vnd.yggdrasil.tyr.semantic-context+json",
-         "interp-decision": "application/vnd.yggdrasil.tyr.review-decision+json",
-         "interp-generation-contract": "application/vnd.yggdrasil.tyr.generation-contract+json",
-         "interp-virtual-run": "application/vnd.yggdrasil.tyr.virtual-run+json",
-         "interp-conversion-plan": "application/vnd.yggdrasil.tyr.conversion-plan+json"}
 SCENARIOS = {
     "g23-temp": {"folder": "generation-contract-2.3.0", "case": "temp", "run": "virtual-run-2.10.0/valid/g23-temp.json",
                  "keep": ["temp", "speed", "mode", "reset"], "elements": [], "check": c23.check_generation_contract_23, "runs": v210},
@@ -111,21 +103,6 @@ def workspace(wire):
             "semantics": of("semantic-definition"), "targets": of("target-instance"), "graphs": of("value-graph"), "mappings": of("mapping-set")}
 
 
-def unconfirmed(capture, context, run):
-    out = [] if capture == "declared-complete" else [f"capture scope is {capture}; no final-value equivalence is claimed"]
-    out.append("no input bytes are carried: the Mimir set is synthetic")
-    for k, v in context["body"].items():
-        if isinstance(v, dict) and isinstance(v.get("confirmation"), dict) and v["confirmation"]["status"] != "confirmed":
-            out.append(f"semantic context {k} is {v['confirmation']['status']}")
-        if k == "validity" and isinstance(v, dict):
-            for n, x in v.items():
-                if isinstance(x, dict) and isinstance(x.get("confirmation"), dict) and x["confirmation"]["status"] != "confirmed":
-                    out.append(f"semantic context validity.{n} is {x['confirmation']['status']}")
-    out += [f"the virtual run does not cover {x}" for x in run["body"]["notCovered"]]
-    out.append("runtime operation is not confirmed")
-    return out
-
-
 def scenario(name):
     spec = SCENARIOS[name]; m = merged(spec)
     wire = clean_wire(spec, m["wire"]); s, b, p = (m["mimir"][k] for k in MIMIR)
@@ -142,48 +119,22 @@ def scenario(name):
     w = workspace(wire)
 
     files = {}  # bundle path -> bytes
-    carried = [("interp-snapshot", m["raw"]["interpretation-snapshot"], s), ("interp-bundle", m["raw"]["source-bundle"], b),
-               ("interp-profile", m["raw"]["interpretation-profile"], p), ("interp-semantic-context", m["contextRaw"], m["context"])]
-    carried += [(f"interp-decision-{i}", text(d), d) for i, d in enumerate(m["decisions"], 1)]
-    carried += [("interp-generation-contract", text(contract), contract), ("interp-virtual-run", text(run), run), ("interp-conversion-plan", text(plan), plan)]
     equipment = sorted({json.loads(x).get("equipmentInstanceId") for x in wire.values()} - {None})
     entries = []
-    def artifact(aid, data_path, data, media):
-        files[data_path] = data
-        art = {"kind": "evidence-artifact", "schemaVersion": "1.1.0", "id": aid, "version": "1.0.0", "origin": "synthetic",
-               "file": {"path": data_path, "sha256": sha(data), "mediaType": media}, "capturedAt": CAPTURED, "product": None, "scope": equipment}
-        files["evidence/" + aid + ".json"] = text(art); entries.append(("evidence/" + aid + ".json", art))
     for k, data in wire.items():
         path = f"wire/{k[0]}/{k[1]}.json"; files[path] = data; entries.append((path, json.loads(data)))
     for aid in sorted(set(re.findall(r'"artifactId": "([^"]+)"', b"".join(wire.values()).decode("utf-8")))):
-        artifact(aid, f"data/notes/{aid}.txt", f"synthetic D1a note for {aid}\n".encode("utf-8"), "text/plain")
-    pins = {}
-    for aid, data, doc in carried:
-        artifact(aid, f"data/interp/{aid}.json", data, MEDIA["interp-decision" if aid.startswith("interp-decision-") else aid])
-        pins[aid] = {"evidence": {"id": aid, "version": "1.0.0"}, "sha256": sha(data),
-                     "document": {"kind": doc["kind"], "contractVersion": None if doc["kind"] in MIMIR else doc["contractVersion"],
-                                  "id": doc["id"], "version": doc["version"], "digest": doc["digest"]}}
-    g = contract["body"]; rb = run["body"]
-    rows = [[d["kind"], d["id"], d["version"], d["digest"]] for d in [contract, run, s, b, p, m["context"]] + list(m["decisions"])]
-    rows += [[k[0], k[1], k[2], sha(v)] for k, v in wire.items()]
-    manifest = {"kind": "interpretation-evidence", "schemaVersion": "2.29.0", "id": f"interp-d1a-{name}", "version": "1.0.0",
-                "mimir": {"contractVersion": "1.1.0", "profileClass": "synthetic", "snapshot": pins["interp-snapshot"],
-                          "bundle": pins["interp-bundle"], "profile": pins["interp-profile"]},
-                "inputManifest": {"entries": s["body"]["inputManifest"], "bytesCarried": False},
-                "endpoint": g["endpoint"], "closure": g["closure"], "captureScope": g["captureScope"], "exclusions": g["exclusions"],
-                "scope": {"policy": "one-endpoint-closure"},
-                "editor": {"semanticContext": pins["interp-semantic-context"],
-                           "decisions": [pins[f"interp-decision-{i}"] for i in range(1, len(m["decisions"]) + 1)],
-                           "generationContract": pins["interp-generation-contract"], "virtualRun": pins["interp-virtual-run"],
-                           "conversionPlan": pins["interp-conversion-plan"]},
-                "planInputs": [{"kind": r[0], "id": r[1], "version": r[2], "sha256": r[3]} for r in sorted(rows)],
-                "planBasis": plan["body"]["basis"],
-                "status": {"businessFit": g["businessFit"]["status"], "virtualTest": rb["status"], "signedApproval": "not-requested", "runtimeConfirmation": "unknown"},
-                "equivalence": {"engine": rb["engine"], "caseIds": [c["caseId"] for c in rb["cases"]], "notCovered": rb["notCovered"], "scope": SCOPE_TEXT},
-                "unconfirmed": unconfirmed(g["captureScope"], m["context"], run),
-                "targets": plan["body"]["target"],
-                "adoption": {"workspaceRevision": REVISION, "workspaceSha256": sq.digest(w), "idempotencyKey": f"d1a-{name}"}}
-    files["interpretation/0.json"] = text(manifest); entries.append(("interpretation/0.json", manifest))
+        data_path = f"data/notes/{aid}.txt"; data = f"synthetic D1a note for {aid}\n".encode("utf-8"); files[data_path] = data
+        art = {"kind": "evidence-artifact", "schemaVersion": "1.1.0", "id": aid, "version": "1.0.0", "origin": "synthetic",
+               "file": {"path": data_path, "sha256": sha(data), "mediaType": "text/plain"}, "capturedAt": CAPTURED, "product": None, "scope": equipment}
+        files["evidence/" + aid + ".json"] = text(art); entries.append(("evidence/" + aid + ".json", art))
+    # The carried files and the manifest: the D1b builder's own assembly (interpretation_evidence.assemble).
+    carried = {"snapshot": m["raw"]["interpretation-snapshot"], "bundle": m["raw"]["source-bundle"], "profile": m["raw"]["interpretation-profile"],
+               "context": m["contextRaw"], "decisions": [text(d) for d in m["decisions"]], "contract": text(contract), "run": text(run), "plan": text(plan)}
+    adoption = {"workspaceRevision": REVISION, "workspaceSha256": sq.digest(w), "idempotencyKey": f"d1a-{name}"}
+    out, made, manifest = ie.assemble(carried, {k: sha(v) for k, v in wire.items()}, wire, adoption, CAPTURED)
+    files.update(out); docs = dict(out)
+    entries += [(e["path"], manifest if e["path"] == ie.MANIFEST_PATH else json.loads(docs[e["path"]])) for e in made]
     proposal = {"kind": "mapping-proposal", "schemaVersion": "2.29.0", "id": f"p4f-d1a-{name}", "version": "1.0.0", "baseRelease": None,
                 "files": [{"path": path, "kind": d["kind"], "id": d["id"], "version": d["version"], "sha256": sha(files[path])} for path, d in sorted(entries, key=lambda x: x[0])]}
     files["proposal.json"] = text(proposal)

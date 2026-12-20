@@ -70,8 +70,11 @@ class Boundaries(unittest.TestCase):
     def test_no_wire_or_intake_entry_takes_a_virtual_run(self):
         with self.assertRaises(ii.Violation) as e: ii.check(valid("g23-temp"))
         self.assertEqual(e.exception.code, "contract.kind-unknown")
+        # interpretation_evidence.py carries a stored run as evidence of a 2.29.0 manifest (D1b); it never feeds
+        # a run to a wire or intake check.
         for p in (R/"backend").glob("*.py"):
-            if p.name not in ("interpretation_virtual_runs_210.py", "interpretation_virtual_runs_213.py", "interpretation_intake.py"):
+            if p.name not in ("interpretation_virtual_runs_210.py", "interpretation_virtual_runs_213.py", "interpretation_intake.py",
+                              "interpretation_evidence.py"):
                 with self.subTest(p.name): self.assertNotIn("virtual-run", p.read_text(encoding="utf-8"))
 
     def test_the_engine_is_called_as_it_is(self):

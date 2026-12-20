@@ -1,0 +1,311 @@
+{
+  "about": "Cases for the D1b builder, RULES.md section 5. A sidecar case runs the standard setup on a fresh workspace database, then the change, then one build; an assemble case calls assemble directly with the scenario's documents and one carried document changed.",
+  "cases": [
+    {
+      "case": "valid-g23-temp",
+      "scenario": "g23-temp"
+    },
+    {
+      "case": "valid-g211-recipe-a",
+      "scenario": "g211-recipe-a"
+    },
+    {
+      "case": "no-sidecar",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "skip-start"
+      }
+    },
+    {
+      "case": "plan-kind",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "set",
+        "in": "plan",
+        "member": "kind",
+        "value": "generation-contract"
+      }
+    },
+    {
+      "case": "plan-no-digest",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "remove",
+        "in": "plan",
+        "member": "digest"
+      }
+    },
+    {
+      "case": "adoption-key",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "set",
+        "in": "adoption",
+        "member": "idempotencyKey",
+        "value": "D1b"
+      }
+    },
+    {
+      "case": "adoption-revision",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "set",
+        "in": "adoption",
+        "member": "workspaceRevision",
+        "value": 0
+      }
+    },
+    {
+      "case": "adoption-extra",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "set",
+        "in": "adoption",
+        "member": "note",
+        "value": "x"
+      }
+    },
+    {
+      "case": "adoption-sha",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "set",
+        "in": "adoption",
+        "member": "workspaceSha256",
+        "value": "ABC"
+      }
+    },
+    {
+      "case": "plan-unknown",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "set",
+        "in": "plan",
+        "member": "digest",
+        "value": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "case": "plan-version",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "set",
+        "in": "plan",
+        "member": "contractVersion",
+        "value": "2.15.0"
+      }
+    },
+    {
+      "case": "plan-id",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "set",
+        "in": "plan",
+        "member": "id",
+        "value": "synthetic/d1a/plan-other"
+      }
+    },
+    {
+      "case": "adoption-first",
+      "scenario": "g211-recipe-a",
+      "changes": [
+        {
+          "op": "set",
+          "in": "adoption",
+          "member": "workspaceRevision",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "in": "plan",
+          "member": "digest",
+          "value": "0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ]
+    },
+    {
+      "case": "not-candidate",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "plan-blocked"
+      }
+    },
+    {
+      "case": "not-candidate-211",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "plan-blocked"
+      }
+    },
+    {
+      "case": "subject-graph",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "contract",
+        "context": "generation-contract-2.11.0/contexts/count.json",
+        "file": "generation-contract-2.11.0/valid/count.json"
+      }
+    },
+    {
+      "case": "other-contract-23",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "contract",
+        "context": "generation-contract-2.3.0/contexts/speed.json",
+        "file": "generation-contract-2.3.0/valid/speed.json"
+      }
+    },
+    {
+      "case": "tamper-wire",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "tamper",
+        "what": "wire",
+        "index": 0
+      }
+    },
+    {
+      "case": "tamper-plan",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "tamper",
+        "what": "plan"
+      }
+    },
+    {
+      "case": "target-dropped",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "wire-drop",
+        "key": [
+          "mapping-set",
+          "syn-pio-line1-mapping",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "case": "target-changed",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "wire-append",
+        "key": [
+          "source-definition",
+          "syn-g211-a",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "case": "input-changed",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "wire-append",
+        "key": [
+          "source-definition",
+          "syn-l1-speed",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "case": "input-dropped",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "wire-drop",
+        "key": [
+          "source-definition",
+          "syn-l1-speed",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "case": "profile-format",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "assemble",
+        "role": "profile",
+        "pointer": "/body/supports/0/inputFormats",
+        "value": [
+          "pio-project"
+        ]
+      }
+    },
+    {
+      "case": "profile-empty",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "assemble",
+        "role": "profile",
+        "pointer": "/body/supports",
+        "value": []
+      }
+    },
+    {
+      "case": "profile-mixed",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "assemble",
+        "role": "profile",
+        "pointer": "/body/supports/0/inputFormats",
+        "value": [
+          "synthetic",
+          "pio-project"
+        ]
+      }
+    },
+    {
+      "case": "snapshot-version",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "assemble",
+        "role": "snapshot",
+        "pointer": "/contractVersion",
+        "value": "1.0.0"
+      }
+    },
+    {
+      "case": "context-digest",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "assemble",
+        "role": "context",
+        "pointer": "/digest",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "case": "plan-shape",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "assemble",
+        "role": "plan",
+        "pointer": "/body/target/shape",
+        "value": "source"
+      }
+    },
+    {
+      "case": "plan-status",
+      "scenario": "g211-recipe-a",
+      "change": {
+        "op": "assemble",
+        "role": "plan",
+        "pointer": "/body/status",
+        "value": "blocked"
+      }
+    },
+    {
+      "case": "run-unconfirmed",
+      "scenario": "g23-temp",
+      "change": {
+        "op": "assemble",
+        "role": "run",
+        "pointer": "/body/notCovered",
+        "value": [
+          "timing"
+        ]
+      }
+    }
+  ]
+}
