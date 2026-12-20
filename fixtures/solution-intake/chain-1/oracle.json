@@ -96,7 +96,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r40.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -123,7 +123,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -304,7 +304,7 @@
           "revisionAfter": 40,
           "fileName": "interpretation-chain-bfaf684c8d93-r40.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 40",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -629,7 +629,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r40.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -656,7 +656,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -923,7 +923,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r42.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -950,7 +950,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -1226,7 +1226,7 @@
           "revisionAfter": 42,
           "fileName": "interpretation-chain-bfaf684c8d93-r42.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 42",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -1633,7 +1633,7 @@
           "fileName": "interpretation-chain-bcb10e40f0f7-r14.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-pio-like/snapshot",
@@ -1660,7 +1660,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -1818,7 +1818,7 @@
           "revisionAfter": 14,
           "fileName": "interpretation-chain-bcb10e40f0f7-r14.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-pio-like/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 14",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -2127,7 +2127,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -2154,7 +2154,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -2289,7 +2289,7 @@
           "revisionAfter": 39,
           "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -2589,7 +2589,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -2616,7 +2616,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -2694,7 +2694,7 @@
           "revisionAfter": 39,
           "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -2922,7 +2922,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -2949,7 +2949,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -3042,7 +3042,7 @@
           "revisionAfter": 39,
           "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -3270,7 +3270,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -3297,7 +3297,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -3490,7 +3490,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r35.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -3517,7 +3517,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [],
@@ -3531,7 +3531,7 @@
           "revisionAfter": 35,
           "fileName": "interpretation-chain-bfaf684c8d93-r35.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 35",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -3735,7 +3735,7 @@
           "fileName": "interpretation-chain-bcb10e40f0f7-r49.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-pio-like/snapshot",
@@ -3762,7 +3762,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [],
@@ -3777,7 +3777,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r49.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -3804,7 +3804,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -4019,7 +4019,7 @@
           "fileName": "interpretation-chain-bcb10e40f0f7-r16.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-pio-like/snapshot",
@@ -4046,7 +4046,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -4163,7 +4163,7 @@
           "fileName": "interpretation-chain-ae9a5e4751ab-r16.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-kepware-like/snapshot",
@@ -4190,7 +4190,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -4303,7 +4303,7 @@
           "revisionAfter": 16,
           "fileName": "interpretation-chain-ae9a5e4751ab-r16.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-kepware-like/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 16",
             "JSON 보고서 sha256 <sha256>"
           ],
@@ -4685,7 +4685,7 @@
           "fileName": "interpretation-chain-bfaf684c8d93-r39.json",
           "report": {
             "kind": "tyr-interpretation-chain",
-            "formatVersion": "1.1.0",
+            "formatVersion": "1.2.0",
             "snapshot": {
               "kind": "interpretation-snapshot",
               "id": "synthetic/synthetic-structure-raw/snapshot",
@@ -4712,7 +4712,7 @@
             "scope": {
               "approval": "not-requested",
               "adoption": "explicit-one-candidate",
-              "submission": "disabled-until-d3b",
+              "submission": "one-adoption-2.29.0",
               "virtualRuns": "in-scope-cases-only"
             },
             "contracts": [
@@ -4869,7 +4869,7 @@
           "revisionAfter": 39,
           "fileName": "interpretation-chain-bfaf684c8d93-r39.html",
           "paragraphs": [
-            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.",
+            "이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.",
             "snapshot synthetic/synthetic-structure-raw/snapshot @ 1.0.0 · set 무결성 ok · 검토 ok · sidecar revision 39",
             "JSON 보고서 sha256 <sha256>"
           ],

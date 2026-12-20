@@ -5,14 +5,14 @@ Status: rules for the implementer and the independent oracle writer. Code: `adop
 ## 0. What this is and is not
 
 - An adoption takes one conversion plan stored in the interpretation sidecar whose status is `candidate` and commits its wire documents to the workspace in one workspace save, with an immutable record and the bytes the plan was computed with. It is explicit: one request, one plan.
-- **Nothing is submitted.** The adopted documents cannot be exported until D3b (D3a-1 RULES section 5).
+- **Submission is D3b.** The adopted documents are exported as `../submission-229/RULES.md` specifies (D3a-1 RULES section 5).
 - **Tyr invents no equipment and no connection.** The workspace must already hold the equipment rows and logical connections the adopted documents name.
 - Not supported: adopting into a workspace that already holds one of the documents (by kind and id), for example a second endpoint of a mapping set already in the workspace.
 - There is no screen (D4b).
 
 ## 1. The request
 
-`POST /api/interpretations-adopt` with exactly the members:
+`PUT /api/interpretations-adopt` (header `X-Tyr-Editor: 1`) with exactly the members:
 
 - `idempotencyKey`: matches `^[a-z][a-z0-9._-]{0,99}$`;
 - `expectedRevision`: an integer of at least 1, the workspace revision the caller saw;
@@ -77,7 +77,7 @@ Changes:
 - `receipt-removed`: the standard request, the receipt file deleted, the standard request again.
 - `export`: the standard request, then an export of the new revision selecting the bundle's mapping set (no Bifrost configured).
 
-The result of a case is an object with `status` (the HTTP status of the last request, `200` for a result) and `code` (`"ok"` for a result, otherwise the code). For the `export` change the last request is the export: a refused export is `422` with the code of D3a-1 RULES section 5. For a `200` result the object also has, in this order:
+The result of a case is an object with `status` (the HTTP status of the last request, `200` for a result) and `code` (`"ok"` for a result, otherwise the code). For the `export` change the last request is the export: a refused export is `422` with the code of D3a-1 RULES section 5 (`../submission-229/RULES.md`), and an export that succeeds is `{"status": 200, "code": "ok"}` with no other member. For a `200` result the object also has, in this order:
 
 - `revisionAfter`: the result's `revision`;
 - `newRevision`: whether the last request wrote a new workspace revision (`false` for a replay);

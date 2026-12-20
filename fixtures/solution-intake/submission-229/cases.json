@@ -1,0 +1,16 @@
+{
+  "about": "P4-F D3b: one export of an adopted 2.16.0 candidate as wire 2.29.0 per case. Rules: RULES.md. Expected results: oracle.json, written separately.",
+  "cases": [
+    {"case": "g23-export", "scenario": "g23-temp", "change": {"op": "export"}},
+    {"case": "g211-export", "scenario": "g211-recipe-a", "change": {"op": "export"}},
+    {"case": "g23-key", "scenario": "g23-temp", "change": {"op": "key", "value": "d3b-second"}},
+    {"case": "g211-key", "scenario": "g211-recipe-a", "change": {"op": "key", "value": "press2.recipe-a"}},
+    {"case": "g23-evidence-missing-plan-wire", "scenario": "g23-temp", "change": {"op": "evidence-missing", "role": "plan-wire"}},
+    {"case": "g211-evidence-missing-contract", "scenario": "g211-recipe-a", "change": {"op": "evidence-missing", "role": "contract"}},
+    {"case": "g211-evidence-missing-last-decision", "scenario": "g211-recipe-a", "change": {"op": "evidence-missing", "role": "decision-34"}},
+    {"case": "g23-evidence-damaged-decision", "scenario": "g23-temp", "change": {"op": "evidence-damaged", "role": "decision-1"}},
+    {"case": "g211-evidence-damaged-snapshot", "scenario": "g211-recipe-a", "change": {"op": "evidence-damaged", "role": "snapshot"}},
+    {"case": "g23-relabel-target", "scenario": "g23-temp", "change": {"op": "relabel-target", "value": "Line1 renamed after adoption"}},
+    {"case": "g211-relabel-target", "scenario": "g211-recipe-a", "change": {"op": "relabel-target", "value": "Press 2 renamed after adoption"}}
+  ]
+}

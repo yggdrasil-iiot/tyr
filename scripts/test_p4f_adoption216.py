@@ -18,7 +18,7 @@ CODES = (("manual evidence reference mismatch", "workspace.manual-evidence"), ("
          ("cites an artifact its record does not name", "record.artifact-unnamed"), ("two records name one artifact", "record.artifact-shared"),
          ("interpretationAdoptions: invalid record", "record.invalid"), ("interpretationAdoptions: expected list", "record.invalid"),
          ("adoption records are immutable", "record.append"), ("an adoption appends exactly its own record", "record.append"),
-         ("not submitted before stage D3b", "export.until-d3b"))
+         ("Adoption evidence missing or stale", "export.evidence-missing"))
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()

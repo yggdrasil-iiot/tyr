@@ -5,7 +5,7 @@ Status: rules for the implementer and the independent oracle writer. Code: `back
 ## 0. What this is and is not
 
 - D3a adopts one stored 2.16.0 candidate into the workspace. D3a-1 (these rules) makes the workspace able to hold what an adoption writes: the adoption record and the adopted wire documents with the evidence references the plan pinned. D3a-2 adds the adoption itself (request, checks, evidence bytes, receipt). Nothing here adopts anything: the cases write the record directly through the workspace store, as an adoption save would.
-- **Nothing is submitted.** A selection that holds a document an adoption record lists is refused until D3b (section 5).
+- **Submission is D3b.** A selection that holds a document an adoption record lists is exported as the D3b submission (section 5).
 - **Tyr invents no equipment and no connection.** An adopted document whose equipment or logical connection the workspace does not hold is refused, as any other source is.
 
 ## 1. Why the workspace needs a rule
@@ -56,7 +56,7 @@ The adopted documents cite this note. Tyr wrote it at adoption from the adoption
 
 ## 5. Export
 
-A selection for export that holds a document listed in any record's `generated` (by kind and id) is refused when one of those records is a 2.0.0 record (`export.until-d3b`); D3b replaces this with the 2.29.0 submission. Selections without such a document export as before.
+A selection for export that holds a document listed in any record's `generated` (by kind and id) is exported as D3b specifies (`../submission-229/RULES.md`): when one of those records is a 2.0.0 record, the proposal is 2.29.0 and its manifest is built from the evidence bytes stored with the record. A record written to the workspace without stored evidence bytes (as the cases here write records) refuses the export (`export.evidence-missing`). Selections without such a document export as before.
 
 ## 6. Cases
 

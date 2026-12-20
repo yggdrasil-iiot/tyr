@@ -1,0 +1,687 @@
+{
+  "about": "Expected results of the submission-229 cases, written from RULES.md, the rules it references and the D1a fixtures only.",
+  "assumptions": [
+    "The adoption in every case succeeds and commits revision 3; the scenario's closure (plan target pins plus sourceRef, graphRef, semanticDefinitionRef and targetInstanceRef references) is exactly the D1a wire set (7 documents for g23-temp, 15 for g211-recipe-a), verified by computation, and every D1a wire file already has the bytes Tyr writes, so no adoption.wire-bytes refusal arises.",
+    "The keys d3b-second and press2.recipe-a match the idempotency key pattern, and the manifest ids interp-d3b-second and interp-press2.recipe-a match the manifest id pattern of the 2.29.0 schema, so the key cases succeed like the plain export cases.",
+    "For a successful export the package check reports no findings, written as an empty list for preflight.",
+    "schemaVersion of a successful export is the manifest's 2.29.0.",
+    "wire lists one [kind, id, version, sha256] row per adopted document (the export of the mapping set reaches every adopted document and nothing else), with sha256 of the D1a wire file bytes, sorted as plain lexicographic list order (so mapping-set rows come first and value-graph rows last).",
+    "carried maps each interp-* evidence id to the SHA-256 of its D1a data/interp file, except interp-conversion-plan, whose SHA-256 is that of the UTF-8 RFC 8785 form of the parsed D1a plan document (the D1a plan file is indented, so the two differ); keys are written in sorted order.",
+    "artifacts holds the evidence-artifact ids of the proposal: every interp-* carried id plus the cited artifact ids (synthetic-pio-like-manual for g23-temp, synthetic-g211-notes for g211-recipe-a), sorted.",
+    "The manifest's adoption.workspaceRevision is 3 (the revision the adoption committed); manifest.adoption in the output carries only workspaceRevision and idempotencyKey as the output shape lists.",
+    "sameAsD1a: id and adoption differ from the D1a manifest (key and revision differ); editor differs because its conversionPlan pin's sha256 is that of the JCS plan bytes rather than of the indented D1a file; every other listed member is computed from the same stored documents (D1a bytes, same plan, same wire rows) and equals the D1a manifest. Evidence-artifact capturedAt is not part of any manifest member, so the different adoptedAt does not affect sameAsD1a.",
+    "evidence-missing: the deleted row leaves other rows under the key, so check 1 passes and check 3 refuses with export.evidence-missing (the record's evidence includes plan-wire, contract and every decision role; g211-recipe-a has 34 decisions, so decision-34 is its last).",
+    "evidence-damaged: the replaced bytes no longer match the stored SHA-256, so check 2 refuses with export.evidence-damaged before check 3.",
+    "relabel-target: the relabel save at revision 4 passes the workspace check (only the target instance label changes; it keeps its id, version and evidence references), the export still reaches the target instance with its recorded version, and its package bytes no longer hash to the record's sha256, so check 4 refuses with export.document-changed."
+  ],
+  "results": {
+    "g23-export": {
+      "result": "ok",
+      "submissions": 1,
+      "schemaVersion": "2.29.0",
+      "preflight": [],
+      "wire": [
+        [
+          "mapping-set",
+          "syn-pio-line1-mapping",
+          "1.0.0",
+          "483ae222a4989ed0eda6ae49f078a16b691b6c6a4bf37e5c0f6e4768c0402442"
+        ],
+        [
+          "semantic-definition",
+          "syn-pio-line1-model",
+          "1.0.0",
+          "7052d3e284080703b38861de37fdb799577c167162e681d3996de36f01195a21"
+        ],
+        [
+          "source-definition",
+          "syn-l1-mode",
+          "1.0.0",
+          "bcf4271b3e45776da69ee8952644d15ea19af67fa07a26ba8c67bd800e062a46"
+        ],
+        [
+          "source-definition",
+          "syn-l1-reset",
+          "1.0.0",
+          "b00c90b092672e1e0984536e63ef5e051d3b74f7febc150644c78496a7f6147b"
+        ],
+        [
+          "source-definition",
+          "syn-l1-speed",
+          "1.0.0",
+          "9e0f0bb2075b90bcefa10b1efc1569435b7fce8d22fdf29d8b9424de1f7ec901"
+        ],
+        [
+          "source-definition",
+          "syn-l1-temp",
+          "1.0.0",
+          "5e795dd45fc6e81573f8e4e93bb73e123a47c612ddb680a036b33820af824f9b"
+        ],
+        [
+          "target-instance",
+          "syn-pio-line1",
+          "1.0.0",
+          "b9ff1323d87bd349853d9a7d1e98ea988bf4e0c6292bc0f0ab47a34b0a5ecfb1"
+        ]
+      ],
+      "carried": {
+        "interp-bundle": "0006204ac64d00d603314e38e7fadd4dfaa68c700c316fe974f5dde8d0ceb217",
+        "interp-conversion-plan": "da867bc3d9517e0bf2c4223ddb6a9df03fea898334ad8a6b5d0c2d4d70479418",
+        "interp-decision-1": "e41113f2f66da1d5211e84ccd20405f2465a58aceefdb27ee3e789898e5b2c92",
+        "interp-decision-2": "2e3b435707fb936070252d4f04bf550990136c5fb860fa2517476603536d138b",
+        "interp-decision-3": "72d3d979cd6bdd3596590bf3958316333d76353bc531a7d116e75ec35f93d749",
+        "interp-decision-4": "a80952f446077c963d978d55c0546fb5afd68274a43ce1323b719bb159e7b382",
+        "interp-decision-5": "b88366b477191b8aaf5dfdb5379bcafb3d7cf602950461e4063ae891596cc6bb",
+        "interp-decision-6": "11033bfde5a6763bb7c1562e107bdf5f9635e1c2d7d52343b91a77dd4aa5bbd4",
+        "interp-decision-7": "24f17aad5889b35eb80dac0f60fa180dfff7df50afae146d82229627bb43b734",
+        "interp-decision-8": "34f246242d359dcf314c42477a6d762d9cc7aba0f586f52873d54302eee91351",
+        "interp-decision-9": "89b5a0a398f5c99e6a2f2a8f833ba0d348589260e8568ed3769dc91c7164b95c",
+        "interp-generation-contract": "4b9c725b7ad505218b71e9838d10ccdbb27f9738ff7997ac77fe2d53d3319b29",
+        "interp-profile": "a3a760ddb75ecf83f4a60634ba10eb95d6f9be1b9edc23151c9f1dd60098236a",
+        "interp-semantic-context": "0db5814f462dbff16f4afc5152535dfda6daea54ce4b734874a5ba258c343476",
+        "interp-snapshot": "41c5a04766a43662a1b95aecbbb83539a845a31141d27fbd94a84736411d9ddc",
+        "interp-virtual-run": "c51f7a122515256f488649c806c70b8ae3fe2f2c9c9a7ec302b771845069e4f7"
+      },
+      "artifacts": [
+        "interp-bundle",
+        "interp-conversion-plan",
+        "interp-decision-1",
+        "interp-decision-2",
+        "interp-decision-3",
+        "interp-decision-4",
+        "interp-decision-5",
+        "interp-decision-6",
+        "interp-decision-7",
+        "interp-decision-8",
+        "interp-decision-9",
+        "interp-generation-contract",
+        "interp-profile",
+        "interp-semantic-context",
+        "interp-snapshot",
+        "interp-virtual-run",
+        "synthetic-pio-like-manual"
+      ],
+      "manifest": {
+        "id": "interp-d3a-g23-temp",
+        "adoption": {
+          "workspaceRevision": 3,
+          "idempotencyKey": "d3a-g23-temp"
+        },
+        "sameAsD1a": [
+          "captureScope",
+          "closure",
+          "endpoint",
+          "equivalence",
+          "exclusions",
+          "inputManifest",
+          "kind",
+          "mimir",
+          "planBasis",
+          "planInputs",
+          "schemaVersion",
+          "scope",
+          "status",
+          "targets",
+          "unconfirmed"
+        ]
+      }
+    },
+    "g211-export": {
+      "result": "ok",
+      "submissions": 1,
+      "schemaVersion": "2.29.0",
+      "preflight": [],
+      "wire": [
+        [
+          "mapping-set",
+          "syn-g211-mapping",
+          "1.0.0",
+          "680e115a9cb0b4b4c7adabaa694baa32299a8a54520577147868ebb25cde5c91"
+        ],
+        [
+          "semantic-definition",
+          "syn-g211-press",
+          "1.0.0",
+          "685a23d4fdbc73881351bbae9e0bf7f7e03424f5d5fde7aabee4eb04b9e23439"
+        ],
+        [
+          "source-definition",
+          "syn-g211-a",
+          "1.0.0",
+          "e33d1fd66f8c0305919f175044ed136102d513175d0b2a2ebe571eea82d836bc"
+        ],
+        [
+          "source-definition",
+          "syn-g211-arr",
+          "1.0.0",
+          "b587e204810d23240ff67b2f335f6b8e5a3a5582d5bc0507a0a98f90fabad466"
+        ],
+        [
+          "source-definition",
+          "syn-g211-b",
+          "1.0.0",
+          "72219818a43f7c2dc401d25d12c945e75e07fdbd5cd93fc879ded027d0372d20"
+        ],
+        [
+          "source-definition",
+          "syn-g211-high",
+          "1.0.0",
+          "484e0b755c67d440ca8bfb829771a180d31e3ea3ba89bdd7fb05f6b1a34ace40"
+        ],
+        [
+          "source-definition",
+          "syn-g211-low",
+          "1.0.0",
+          "1cd8af06798079fcb6fde4ced8bbb55f9419e78eff8899e66cbb9b0a430d84f5"
+        ],
+        [
+          "source-definition",
+          "syn-g211-temp",
+          "1.0.0",
+          "bc3c54257e3a11e834dbfae2a3a308240f2a120f27379c463b393b4b02f46b11"
+        ],
+        [
+          "target-instance",
+          "syn-g211-press2",
+          "1.0.0",
+          "b4e4e485a9a0d3372daad71ff5ce936b86d96116f34530cda87a8554fa8507c1"
+        ],
+        [
+          "value-graph",
+          "syn-g211-count",
+          "1.0.0",
+          "401733fd5d86df6ed6daa262d589ec528a5d075d74628630fea52db20b322ced"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element",
+          "1.0.0",
+          "f21e038f42614b0f64d1712c01a2432c39578923935d0238de0e9ccc0cf2b782"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element-1",
+          "1.0.0",
+          "9cfd2ab238a34b1c3212de7cb647891431b00510ccf811f1e2928b5e7c8986ac"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element-3",
+          "1.0.0",
+          "653d1e03feff260f0dae0f51024ea2e7d99a6a5427ed6799a18a14be0c829439"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element-4",
+          "1.0.0",
+          "151d455a2ef9a6b983f017a67421a1a7c2577e1fd0f235ea84996f82a19360cc"
+        ],
+        [
+          "value-graph",
+          "syn-g211-temp",
+          "1.0.0",
+          "76b5f4916df1a80283b52c06b7a21b8e1201b461c668069c543d4213f20e59ce"
+        ]
+      ],
+      "carried": {
+        "interp-bundle": "7ed02d8432dc762d844bf85646fae990c87efc47abdee0f2ecc2d118c4b84934",
+        "interp-conversion-plan": "c5d145ff5e29e92b60bbdd1588dc5a9728f1120871f7253b182e82d3e2bfaa5b",
+        "interp-decision-1": "ba426d64a2b3275bb2a2be2b9c808e30f8b1c57be601ad9ac0501c00dbebc445",
+        "interp-decision-10": "07f02adaf994d6189b0b0e9b479b8c35d9597a2bd8ad95d86ad02a980da4cd02",
+        "interp-decision-11": "00784f1599b594506ce003b0430acd8955cd7a6236a81924dd9eca0143cbbfa0",
+        "interp-decision-12": "cab57d4a5f28ba8af9511105db3ecfa0158d254667b16708fb0fd4b917162206",
+        "interp-decision-13": "a64b0dd52b8f423c63239cd022ce3a57e0d1498739908db08fead731336c04da",
+        "interp-decision-14": "e565ce5f430d5eff817f5022ff68c0e0089179fcaa86b1ff8a54111503ed6835",
+        "interp-decision-15": "b9f7882338bc15eef414fbc1dcff55fde8b487bde913e2804912697bd9b13d22",
+        "interp-decision-16": "b6eb73cdeea18fe7d560049b32d9bde96d91e8b8a2799c19d222bcac4cfcd1d6",
+        "interp-decision-17": "6e674a4f2c8dfb3d0f7cf7c9b5c7de68afb2e20da724a5b452215665e65349ae",
+        "interp-decision-18": "6502c1babaabdb9e331838a65d7fa4aa58f87f5dc27a3250e0437726713ba343",
+        "interp-decision-19": "8cb83a893bd56c2000eeba534658ef4cde51d7fe334646a347b9dbf3e228473c",
+        "interp-decision-2": "976eef206ff643146fc1b2574b237601a83991a6ef4a7263467c60287824b40b",
+        "interp-decision-20": "54d95e7ea6ef50cc996d60dfa2341d2046233ae38b26b024709ab1a05f32e1d6",
+        "interp-decision-21": "4735f156f999e6bd3915475d7854a9d4416bdbccd24c32a3097967de9d72a20d",
+        "interp-decision-22": "842ba53b6520241d203af05676045fdaa8eae36b2d462ccdee6b5530d1642f8c",
+        "interp-decision-23": "eb2e6cd2c9e8da065cfb118622d1737a0e031ff788f7ef558a30e931870de4d9",
+        "interp-decision-24": "e904a5fc6defa4634692122bf915bfd1b32fc51ae8c8e6e5f9458c5b3c4ab6cb",
+        "interp-decision-25": "d75bfcd6c33a0583fd65eaa26fc9ce28393f7ddac02f948fdd5e32fd18e734ac",
+        "interp-decision-26": "f7b06f613e90a895b128e9fef7f3ecf89f64609253fb6ef2e3f16ac4c2d2131a",
+        "interp-decision-27": "941918e626810362dfd3865da0c7570bb63a85941c5673036701e6901ca225e6",
+        "interp-decision-28": "c052a8cd9f8057e757a14ae7e9a9ea7421dd4748de2bfc8decf974a42628ce5d",
+        "interp-decision-29": "991f2cdda0f41c3efa60be23aa98755249ae392562d011b997e1dd762af793b8",
+        "interp-decision-3": "dd400f19c96c208a6456351be352abd017ee18cc630eaa4904e71c1046f9ff8e",
+        "interp-decision-30": "c1755214f25d20d56c0d925d3150dfb11af0c9ba50bb2c592eb49f3464692ebc",
+        "interp-decision-31": "c0d77ec55d32b3067a9f7374f7e37c66c519062732d3a42774aec678fffdb1ae",
+        "interp-decision-32": "aa0b55b07190760279c8f6f1f0bb8a5bda5b9d7905f8fe33edbbb8c1110ae13d",
+        "interp-decision-33": "00e1548649bf0393e2df2885674024d7a0448100f699ae457f2c0c5599e6c35e",
+        "interp-decision-34": "ece396cc7fcdb40fce918e6065f8684700422d4e90157ece095246345fe8c39d",
+        "interp-decision-4": "dec5b3b0b64a794dc12590ad2fe223e7bce3d071efc19c84a32083a4d2a3aed9",
+        "interp-decision-5": "a226ae2de7ba8294652e86752459191f3bec9184a53c0d4b6690fcc3bdb3cf31",
+        "interp-decision-6": "0b3fe5971d222ab2826aa8edec752bdcb55dc2991644be8e77a56357a65432b9",
+        "interp-decision-7": "23e7b5eca01f85d71a13e6bad2ea3e139947a32861ce1c1c568ec56e932fed9e",
+        "interp-decision-8": "b3683e696a691a89a2dbc09e67f3e6547e660f4b8b2a180f35fe9749965204e2",
+        "interp-decision-9": "c6bb82ed5c643764f7812d5688ccfa0d5d04efb266a2c29e5b9724e6a55f4b35",
+        "interp-generation-contract": "6c0f855e670bdf9c974b24cc48bedae0f6cb20d81729c27139d0a8ec76e847f6",
+        "interp-profile": "e8db1ba27696407f81d5debeb2b0a0e211857de505e0c57e3a2bc25123630402",
+        "interp-semantic-context": "b5945856ec3580759f04423e7035979e9e6105ce57c1de9f184d69084a678625",
+        "interp-snapshot": "bb6326d67c63eb53006983a0b0329d19d4a00b3c862e0d6d27fefd89dc2ab453",
+        "interp-virtual-run": "e68d5dcbc39d2e48efa20cdbf6d6e84988a8e5428e40dafcdebb927d84685f1c"
+      },
+      "artifacts": [
+        "interp-bundle",
+        "interp-conversion-plan",
+        "interp-decision-1",
+        "interp-decision-10",
+        "interp-decision-11",
+        "interp-decision-12",
+        "interp-decision-13",
+        "interp-decision-14",
+        "interp-decision-15",
+        "interp-decision-16",
+        "interp-decision-17",
+        "interp-decision-18",
+        "interp-decision-19",
+        "interp-decision-2",
+        "interp-decision-20",
+        "interp-decision-21",
+        "interp-decision-22",
+        "interp-decision-23",
+        "interp-decision-24",
+        "interp-decision-25",
+        "interp-decision-26",
+        "interp-decision-27",
+        "interp-decision-28",
+        "interp-decision-29",
+        "interp-decision-3",
+        "interp-decision-30",
+        "interp-decision-31",
+        "interp-decision-32",
+        "interp-decision-33",
+        "interp-decision-34",
+        "interp-decision-4",
+        "interp-decision-5",
+        "interp-decision-6",
+        "interp-decision-7",
+        "interp-decision-8",
+        "interp-decision-9",
+        "interp-generation-contract",
+        "interp-profile",
+        "interp-semantic-context",
+        "interp-snapshot",
+        "interp-virtual-run",
+        "synthetic-g211-notes"
+      ],
+      "manifest": {
+        "id": "interp-d3a-g211-recipe-a",
+        "adoption": {
+          "workspaceRevision": 3,
+          "idempotencyKey": "d3a-g211-recipe-a"
+        },
+        "sameAsD1a": [
+          "captureScope",
+          "closure",
+          "endpoint",
+          "equivalence",
+          "exclusions",
+          "inputManifest",
+          "kind",
+          "mimir",
+          "planBasis",
+          "planInputs",
+          "schemaVersion",
+          "scope",
+          "status",
+          "targets",
+          "unconfirmed"
+        ]
+      }
+    },
+    "g23-key": {
+      "result": "ok",
+      "submissions": 1,
+      "schemaVersion": "2.29.0",
+      "preflight": [],
+      "wire": [
+        [
+          "mapping-set",
+          "syn-pio-line1-mapping",
+          "1.0.0",
+          "483ae222a4989ed0eda6ae49f078a16b691b6c6a4bf37e5c0f6e4768c0402442"
+        ],
+        [
+          "semantic-definition",
+          "syn-pio-line1-model",
+          "1.0.0",
+          "7052d3e284080703b38861de37fdb799577c167162e681d3996de36f01195a21"
+        ],
+        [
+          "source-definition",
+          "syn-l1-mode",
+          "1.0.0",
+          "bcf4271b3e45776da69ee8952644d15ea19af67fa07a26ba8c67bd800e062a46"
+        ],
+        [
+          "source-definition",
+          "syn-l1-reset",
+          "1.0.0",
+          "b00c90b092672e1e0984536e63ef5e051d3b74f7febc150644c78496a7f6147b"
+        ],
+        [
+          "source-definition",
+          "syn-l1-speed",
+          "1.0.0",
+          "9e0f0bb2075b90bcefa10b1efc1569435b7fce8d22fdf29d8b9424de1f7ec901"
+        ],
+        [
+          "source-definition",
+          "syn-l1-temp",
+          "1.0.0",
+          "5e795dd45fc6e81573f8e4e93bb73e123a47c612ddb680a036b33820af824f9b"
+        ],
+        [
+          "target-instance",
+          "syn-pio-line1",
+          "1.0.0",
+          "b9ff1323d87bd349853d9a7d1e98ea988bf4e0c6292bc0f0ab47a34b0a5ecfb1"
+        ]
+      ],
+      "carried": {
+        "interp-bundle": "0006204ac64d00d603314e38e7fadd4dfaa68c700c316fe974f5dde8d0ceb217",
+        "interp-conversion-plan": "da867bc3d9517e0bf2c4223ddb6a9df03fea898334ad8a6b5d0c2d4d70479418",
+        "interp-decision-1": "e41113f2f66da1d5211e84ccd20405f2465a58aceefdb27ee3e789898e5b2c92",
+        "interp-decision-2": "2e3b435707fb936070252d4f04bf550990136c5fb860fa2517476603536d138b",
+        "interp-decision-3": "72d3d979cd6bdd3596590bf3958316333d76353bc531a7d116e75ec35f93d749",
+        "interp-decision-4": "a80952f446077c963d978d55c0546fb5afd68274a43ce1323b719bb159e7b382",
+        "interp-decision-5": "b88366b477191b8aaf5dfdb5379bcafb3d7cf602950461e4063ae891596cc6bb",
+        "interp-decision-6": "11033bfde5a6763bb7c1562e107bdf5f9635e1c2d7d52343b91a77dd4aa5bbd4",
+        "interp-decision-7": "24f17aad5889b35eb80dac0f60fa180dfff7df50afae146d82229627bb43b734",
+        "interp-decision-8": "34f246242d359dcf314c42477a6d762d9cc7aba0f586f52873d54302eee91351",
+        "interp-decision-9": "89b5a0a398f5c99e6a2f2a8f833ba0d348589260e8568ed3769dc91c7164b95c",
+        "interp-generation-contract": "4b9c725b7ad505218b71e9838d10ccdbb27f9738ff7997ac77fe2d53d3319b29",
+        "interp-profile": "a3a760ddb75ecf83f4a60634ba10eb95d6f9be1b9edc23151c9f1dd60098236a",
+        "interp-semantic-context": "0db5814f462dbff16f4afc5152535dfda6daea54ce4b734874a5ba258c343476",
+        "interp-snapshot": "41c5a04766a43662a1b95aecbbb83539a845a31141d27fbd94a84736411d9ddc",
+        "interp-virtual-run": "c51f7a122515256f488649c806c70b8ae3fe2f2c9c9a7ec302b771845069e4f7"
+      },
+      "artifacts": [
+        "interp-bundle",
+        "interp-conversion-plan",
+        "interp-decision-1",
+        "interp-decision-2",
+        "interp-decision-3",
+        "interp-decision-4",
+        "interp-decision-5",
+        "interp-decision-6",
+        "interp-decision-7",
+        "interp-decision-8",
+        "interp-decision-9",
+        "interp-generation-contract",
+        "interp-profile",
+        "interp-semantic-context",
+        "interp-snapshot",
+        "interp-virtual-run",
+        "synthetic-pio-like-manual"
+      ],
+      "manifest": {
+        "id": "interp-d3b-second",
+        "adoption": {
+          "workspaceRevision": 3,
+          "idempotencyKey": "d3b-second"
+        },
+        "sameAsD1a": [
+          "captureScope",
+          "closure",
+          "endpoint",
+          "equivalence",
+          "exclusions",
+          "inputManifest",
+          "kind",
+          "mimir",
+          "planBasis",
+          "planInputs",
+          "schemaVersion",
+          "scope",
+          "status",
+          "targets",
+          "unconfirmed"
+        ]
+      }
+    },
+    "g211-key": {
+      "result": "ok",
+      "submissions": 1,
+      "schemaVersion": "2.29.0",
+      "preflight": [],
+      "wire": [
+        [
+          "mapping-set",
+          "syn-g211-mapping",
+          "1.0.0",
+          "680e115a9cb0b4b4c7adabaa694baa32299a8a54520577147868ebb25cde5c91"
+        ],
+        [
+          "semantic-definition",
+          "syn-g211-press",
+          "1.0.0",
+          "685a23d4fdbc73881351bbae9e0bf7f7e03424f5d5fde7aabee4eb04b9e23439"
+        ],
+        [
+          "source-definition",
+          "syn-g211-a",
+          "1.0.0",
+          "e33d1fd66f8c0305919f175044ed136102d513175d0b2a2ebe571eea82d836bc"
+        ],
+        [
+          "source-definition",
+          "syn-g211-arr",
+          "1.0.0",
+          "b587e204810d23240ff67b2f335f6b8e5a3a5582d5bc0507a0a98f90fabad466"
+        ],
+        [
+          "source-definition",
+          "syn-g211-b",
+          "1.0.0",
+          "72219818a43f7c2dc401d25d12c945e75e07fdbd5cd93fc879ded027d0372d20"
+        ],
+        [
+          "source-definition",
+          "syn-g211-high",
+          "1.0.0",
+          "484e0b755c67d440ca8bfb829771a180d31e3ea3ba89bdd7fb05f6b1a34ace40"
+        ],
+        [
+          "source-definition",
+          "syn-g211-low",
+          "1.0.0",
+          "1cd8af06798079fcb6fde4ced8bbb55f9419e78eff8899e66cbb9b0a430d84f5"
+        ],
+        [
+          "source-definition",
+          "syn-g211-temp",
+          "1.0.0",
+          "bc3c54257e3a11e834dbfae2a3a308240f2a120f27379c463b393b4b02f46b11"
+        ],
+        [
+          "target-instance",
+          "syn-g211-press2",
+          "1.0.0",
+          "b4e4e485a9a0d3372daad71ff5ce936b86d96116f34530cda87a8554fa8507c1"
+        ],
+        [
+          "value-graph",
+          "syn-g211-count",
+          "1.0.0",
+          "401733fd5d86df6ed6daa262d589ec528a5d075d74628630fea52db20b322ced"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element",
+          "1.0.0",
+          "f21e038f42614b0f64d1712c01a2432c39578923935d0238de0e9ccc0cf2b782"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element-1",
+          "1.0.0",
+          "9cfd2ab238a34b1c3212de7cb647891431b00510ccf811f1e2928b5e7c8986ac"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element-3",
+          "1.0.0",
+          "653d1e03feff260f0dae0f51024ea2e7d99a6a5427ed6799a18a14be0c829439"
+        ],
+        [
+          "value-graph",
+          "syn-g211-element-4",
+          "1.0.0",
+          "151d455a2ef9a6b983f017a67421a1a7c2577e1fd0f235ea84996f82a19360cc"
+        ],
+        [
+          "value-graph",
+          "syn-g211-temp",
+          "1.0.0",
+          "76b5f4916df1a80283b52c06b7a21b8e1201b461c668069c543d4213f20e59ce"
+        ]
+      ],
+      "carried": {
+        "interp-bundle": "7ed02d8432dc762d844bf85646fae990c87efc47abdee0f2ecc2d118c4b84934",
+        "interp-conversion-plan": "c5d145ff5e29e92b60bbdd1588dc5a9728f1120871f7253b182e82d3e2bfaa5b",
+        "interp-decision-1": "ba426d64a2b3275bb2a2be2b9c808e30f8b1c57be601ad9ac0501c00dbebc445",
+        "interp-decision-10": "07f02adaf994d6189b0b0e9b479b8c35d9597a2bd8ad95d86ad02a980da4cd02",
+        "interp-decision-11": "00784f1599b594506ce003b0430acd8955cd7a6236a81924dd9eca0143cbbfa0",
+        "interp-decision-12": "cab57d4a5f28ba8af9511105db3ecfa0158d254667b16708fb0fd4b917162206",
+        "interp-decision-13": "a64b0dd52b8f423c63239cd022ce3a57e0d1498739908db08fead731336c04da",
+        "interp-decision-14": "e565ce5f430d5eff817f5022ff68c0e0089179fcaa86b1ff8a54111503ed6835",
+        "interp-decision-15": "b9f7882338bc15eef414fbc1dcff55fde8b487bde913e2804912697bd9b13d22",
+        "interp-decision-16": "b6eb73cdeea18fe7d560049b32d9bde96d91e8b8a2799c19d222bcac4cfcd1d6",
+        "interp-decision-17": "6e674a4f2c8dfb3d0f7cf7c9b5c7de68afb2e20da724a5b452215665e65349ae",
+        "interp-decision-18": "6502c1babaabdb9e331838a65d7fa4aa58f87f5dc27a3250e0437726713ba343",
+        "interp-decision-19": "8cb83a893bd56c2000eeba534658ef4cde51d7fe334646a347b9dbf3e228473c",
+        "interp-decision-2": "976eef206ff643146fc1b2574b237601a83991a6ef4a7263467c60287824b40b",
+        "interp-decision-20": "54d95e7ea6ef50cc996d60dfa2341d2046233ae38b26b024709ab1a05f32e1d6",
+        "interp-decision-21": "4735f156f999e6bd3915475d7854a9d4416bdbccd24c32a3097967de9d72a20d",
+        "interp-decision-22": "842ba53b6520241d203af05676045fdaa8eae36b2d462ccdee6b5530d1642f8c",
+        "interp-decision-23": "eb2e6cd2c9e8da065cfb118622d1737a0e031ff788f7ef558a30e931870de4d9",
+        "interp-decision-24": "e904a5fc6defa4634692122bf915bfd1b32fc51ae8c8e6e5f9458c5b3c4ab6cb",
+        "interp-decision-25": "d75bfcd6c33a0583fd65eaa26fc9ce28393f7ddac02f948fdd5e32fd18e734ac",
+        "interp-decision-26": "f7b06f613e90a895b128e9fef7f3ecf89f64609253fb6ef2e3f16ac4c2d2131a",
+        "interp-decision-27": "941918e626810362dfd3865da0c7570bb63a85941c5673036701e6901ca225e6",
+        "interp-decision-28": "c052a8cd9f8057e757a14ae7e9a9ea7421dd4748de2bfc8decf974a42628ce5d",
+        "interp-decision-29": "991f2cdda0f41c3efa60be23aa98755249ae392562d011b997e1dd762af793b8",
+        "interp-decision-3": "dd400f19c96c208a6456351be352abd017ee18cc630eaa4904e71c1046f9ff8e",
+        "interp-decision-30": "c1755214f25d20d56c0d925d3150dfb11af0c9ba50bb2c592eb49f3464692ebc",
+        "interp-decision-31": "c0d77ec55d32b3067a9f7374f7e37c66c519062732d3a42774aec678fffdb1ae",
+        "interp-decision-32": "aa0b55b07190760279c8f6f1f0bb8a5bda5b9d7905f8fe33edbbb8c1110ae13d",
+        "interp-decision-33": "00e1548649bf0393e2df2885674024d7a0448100f699ae457f2c0c5599e6c35e",
+        "interp-decision-34": "ece396cc7fcdb40fce918e6065f8684700422d4e90157ece095246345fe8c39d",
+        "interp-decision-4": "dec5b3b0b64a794dc12590ad2fe223e7bce3d071efc19c84a32083a4d2a3aed9",
+        "interp-decision-5": "a226ae2de7ba8294652e86752459191f3bec9184a53c0d4b6690fcc3bdb3cf31",
+        "interp-decision-6": "0b3fe5971d222ab2826aa8edec752bdcb55dc2991644be8e77a56357a65432b9",
+        "interp-decision-7": "23e7b5eca01f85d71a13e6bad2ea3e139947a32861ce1c1c568ec56e932fed9e",
+        "interp-decision-8": "b3683e696a691a89a2dbc09e67f3e6547e660f4b8b2a180f35fe9749965204e2",
+        "interp-decision-9": "c6bb82ed5c643764f7812d5688ccfa0d5d04efb266a2c29e5b9724e6a55f4b35",
+        "interp-generation-contract": "6c0f855e670bdf9c974b24cc48bedae0f6cb20d81729c27139d0a8ec76e847f6",
+        "interp-profile": "e8db1ba27696407f81d5debeb2b0a0e211857de505e0c57e3a2bc25123630402",
+        "interp-semantic-context": "b5945856ec3580759f04423e7035979e9e6105ce57c1de9f184d69084a678625",
+        "interp-snapshot": "bb6326d67c63eb53006983a0b0329d19d4a00b3c862e0d6d27fefd89dc2ab453",
+        "interp-virtual-run": "e68d5dcbc39d2e48efa20cdbf6d6e84988a8e5428e40dafcdebb927d84685f1c"
+      },
+      "artifacts": [
+        "interp-bundle",
+        "interp-conversion-plan",
+        "interp-decision-1",
+        "interp-decision-10",
+        "interp-decision-11",
+        "interp-decision-12",
+        "interp-decision-13",
+        "interp-decision-14",
+        "interp-decision-15",
+        "interp-decision-16",
+        "interp-decision-17",
+        "interp-decision-18",
+        "interp-decision-19",
+        "interp-decision-2",
+        "interp-decision-20",
+        "interp-decision-21",
+        "interp-decision-22",
+        "interp-decision-23",
+        "interp-decision-24",
+        "interp-decision-25",
+        "interp-decision-26",
+        "interp-decision-27",
+        "interp-decision-28",
+        "interp-decision-29",
+        "interp-decision-3",
+        "interp-decision-30",
+        "interp-decision-31",
+        "interp-decision-32",
+        "interp-decision-33",
+        "interp-decision-34",
+        "interp-decision-4",
+        "interp-decision-5",
+        "interp-decision-6",
+        "interp-decision-7",
+        "interp-decision-8",
+        "interp-decision-9",
+        "interp-generation-contract",
+        "interp-profile",
+        "interp-semantic-context",
+        "interp-snapshot",
+        "interp-virtual-run",
+        "synthetic-g211-notes"
+      ],
+      "manifest": {
+        "id": "interp-press2.recipe-a",
+        "adoption": {
+          "workspaceRevision": 3,
+          "idempotencyKey": "press2.recipe-a"
+        },
+        "sameAsD1a": [
+          "captureScope",
+          "closure",
+          "endpoint",
+          "equivalence",
+          "exclusions",
+          "inputManifest",
+          "kind",
+          "mimir",
+          "planBasis",
+          "planInputs",
+          "schemaVersion",
+          "scope",
+          "status",
+          "targets",
+          "unconfirmed"
+        ]
+      }
+    },
+    "g23-evidence-missing-plan-wire": {
+      "result": "export.evidence-missing",
+      "submissions": 0
+    },
+    "g211-evidence-missing-contract": {
+      "result": "export.evidence-missing",
+      "submissions": 0
+    },
+    "g211-evidence-missing-last-decision": {
+      "result": "export.evidence-missing",
+      "submissions": 0
+    },
+    "g23-evidence-damaged-decision": {
+      "result": "export.evidence-damaged",
+      "submissions": 0
+    },
+    "g211-evidence-damaged-snapshot": {
+      "result": "export.evidence-damaged",
+      "submissions": 0
+    },
+    "g23-relabel-target": {
+      "result": "export.document-changed",
+      "submissions": 0
+    },
+    "g211-relabel-target": {
+      "result": "export.document-changed",
+      "submissions": 0
+    }
+  }
+}

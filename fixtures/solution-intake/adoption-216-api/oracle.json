@@ -282,8 +282,8 @@
   },
   {
    "case": "g23-export",
-   "status": 422,
-   "code": "export.until-d3b"
+   "status": 200,
+   "code": "ok"
   },
   {
    "case": "g211-none",
@@ -794,8 +794,8 @@
   },
   {
    "case": "g211-export",
-   "status": 422,
-   "code": "export.until-d3b"
+   "status": 200,
+   "code": "ok"
   },
   {
    "case": "g211-drop-connection",

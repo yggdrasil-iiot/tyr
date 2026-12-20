@@ -17,11 +17,11 @@ The reply is `{"fileName": "interpretation-chain-<first 12 hex of d>-r<revision>
 UTF-8, keys sorted, indented by one space, ending in a newline. The same state gives the same bytes.
 
 ```
-{"kind": "tyr-interpretation-chain", "formatVersion": "1.1.0",
+{"kind": "tyr-interpretation-chain", "formatVersion": "1.2.0",
  "snapshot": pin, "bundle": pin, "profile": pin,          (the set's pins: kind, id, version, digest)
  "set": {"integrity": "ok" | "damaged", "review": "ok" | "damaged"},
  "sidecarRevision": r,
- "scope": {"approval": "not-requested", "adoption": "explicit-one-candidate", "submission": "disabled-until-d3b", "virtualRuns": "in-scope-cases-only"},
+ "scope": {"approval": "not-requested", "adoption": "explicit-one-candidate", "submission": "one-adoption-2.29.0", "virtualRuns": "in-scope-cases-only"},
  "contracts": [...], "damaged": [...]}
 ```
 
@@ -49,7 +49,7 @@ UTF-8, keys sorted, indented by one space, ending in a newline. The same state g
 
 One static page in the manner of `../returns-1/RULES.md` section 3: `<!DOCTYPE html>`, `lang="ko"`, one inline style, no script, nothing loaded, every text escaped. Title `해석 사슬 대조표 · <snapshot id>`; heading `해석 사슬 대조표`. Before the tables, three paragraphs:
 
-1. `이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 D3b 단계 전까지 비활성이다.`
+1. `이 문서는 Tyr의 검토 기록이며 Bifrost 승인이 아니다. 가상 실행 통과는 사례 범위의 가상 시험이며 제품 동등성이 아니다. 의미 적합성은 의미 문맥의 확인 기록으로만 판단하고 이름·타입·단위·가상 수치의 일치로 정하지 않는다. 새 경로의 채택은 저장된 후보를 요청당 하나씩 명시해야 가능하며 제출은 채택 한 건의 문서를 2.29.0 제안으로 전달하고 Bifrost가 자체 코드로 검사한다.`
 2. `snapshot <id> @ <version> · set 무결성 <integrity> · 검토 <review> · sidecar revision <r>`
 3. `JSON 보고서 sha256 <hex>` (the SHA-256 of the JSON report of the same state).
 
@@ -70,4 +70,4 @@ The same projection laid out as `../returns-2/RULES.md` section 2 lays out the r
 
 ## 5. Not here
 
-Screens and the isolated browser acceptance (C5b); submission and its receipts (stage D3b). Adoption is the D3a-2 route (`../adoption-216-api/RULES.md`); format 1.1.0 names it in `scope` (D3a-2 changed `adoption` from `disabled-until-stage-d` and added `submission`).
+Screens and the isolated browser acceptance (C5b). Adoption is the D3a-2 route (`../adoption-216-api/RULES.md`); format 1.1.0 named it in `scope` (D3a-2 changed `adoption` from `disabled-until-stage-d` and added `submission`). Submission is the D3b export (`../submission-229/RULES.md`); format 1.2.0 changed `submission` from `disabled-until-d3b` to `one-adoption-2.29.0`.
