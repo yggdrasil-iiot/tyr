@@ -91,6 +91,12 @@ def build(state,folder,legacy_build):
                 p["files"].append({"path":rel,"kind":d["kind"],"id":d["id"],"version":d["version"],"sha256":vc.hashed(folder/rel)})
     # Spec 2.27 row 1 (rule.envelope): a 2.27.0 document, a typed String source included, travels only in a 2.27.0 proposal.
     if any(r["definition"].get("schemaVersion")=="2.27.0" for r in state["sources"]):p["schemaVersion"]="2.27.0"
+    if state.get("sceneBindings"):
+        (folder/"scene-bindings").mkdir(exist_ok=True)
+        p["schemaVersion"]="2.30.0"
+        for i,d in enumerate(state["sceneBindings"]):
+            rel="scene-bindings/"+str(i)+".json";vc.save(folder/rel,d)
+            p["files"].append({"path":rel,"kind":d["kind"],"id":d["id"],"version":d["version"],"sha256":vc.hashed(folder/rel)})
     vc.save(folder/"proposal.json",p)
 def findings(state,legacy_build):
     if not any(state[k] for k in ("sources","semantics","targets","graphs","mappings")) and not state.get("imports") and not state.get("writes"):return [{"ruleCode":"workspace.empty","path":None}]
@@ -101,7 +107,7 @@ def findings(state,legacy_build):
 
 def check(state,legacy_check,legacy_build):
     keys={"workspaceVersion","equipment","connections","sources","semantics","mappings","targets","graphs"}
-    if not keys<=set(state) or set(state)-keys-{"imports","writes","semanticLifecycles","mappingTemplates","templateApplications","recordMappings","resultSchemas","equipmentHierarchies","hierarchyEvidence","metricDefinitions","readBindings","serverCertificates","commandBindings","occupancyBindings","incidentBindings","attributionRules","impactRules","interpretationAdoptions"}:raise ValueError("workspace: unexpected/missing fields")
+    if not keys<=set(state) or set(state)-keys-{"imports","writes","semanticLifecycles","mappingTemplates","templateApplications","recordMappings","resultSchemas","equipmentHierarchies","hierarchyEvidence","metricDefinitions","readBindings","serverCertificates","commandBindings","occupancyBindings","incidentBindings","attributionRules","impactRules","sceneBindings","interpretationAdoptions"}:raise ValueError("workspace: unexpected/missing fields")
     if state["workspaceVersion"]!=VERSION:raise ValueError("Unsupported workspaceVersion")
     for k in keys-{"workspaceVersion"}:
         if not isinstance(state[k],list) or len(state[k])>1000:raise ValueError(k+": expected list")
@@ -184,6 +190,12 @@ def check(state,legacy_check,legacy_build):
             if d.get("schemaVersion")!=cb.VERSION or p3.schema_errors(cb.KIND,d):raise ValueError(cb.KIND+": schema validation failed")
             if d["id"] in ids:raise ValueError(cb.KIND+": duplicate id")
             ids.add(d["id"])
+    if "sceneBindings" in state:
+        import scene_binding as sb
+        scenes=state["sceneBindings"]
+        if not isinstance(scenes,list) or len(scenes)>64:raise ValueError("scene-binding.limit")
+        for d in scenes:
+            if not isinstance(d,dict) or p3.schema_errors(sb.KIND,d):raise ValueError(sb.KIND+": schema validation failed")
     # P4-F D0: the opt-in adoption section (D0 interim storage), present only once an adoption committed.
     import interpretation_adoption
     interpretation_adoption.check_section(state)

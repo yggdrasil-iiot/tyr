@@ -85,6 +85,8 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         # the bundle); occupancyBindingRef then brings its profile. An impact rule travels with its attribution rule.
         selected|={k for k,d in docs.items() if k[0]==ar.KIND and all(("mapping-set",m["mappingSetRef"]["id"],m["mappingSetRef"]["version"]) in selected for m in d["members"])}
         selected|={k for k,d in docs.items() if k[0]==ir.KIND and (ar.KIND,d["attributionRuleRef"]["id"],d["attributionRuleRef"]["version"]) in selected}
+        # A scene binding always travels: leaving one out would withdraw the scene's approval without anyone deciding it.
+        selected|={k for k in docs if k[0]=="scene-binding"}
         def include_application(a):
             include("template-application",a);include_template(a["templateRef"])
             if a["previousApplicationRef"] is not None:include_application(include("template-application",a["previousApplicationRef"]))
@@ -152,6 +154,7 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         # manifest built from the stored adoption record and evidence bytes (adoption_evidence, read in the export
         # transaction); anything else is refused before building.
         adopted=ia.adopted_in(state,selected)
+        require(not(adopted and any(k[0]=="scene-binding" for k in selected)),"scene-binding.interpretation")
         if adopted:carried,carried_entries,carried_manifest=ia.carry(state,adopted,selected,{k:(root/entries[k]["path"]).read_bytes() for k in selected},adoption_evidence)
         folder.mkdir(parents=True,exist_ok=False)
         p["files"]=[entries[k] for k in sorted(selected)]
