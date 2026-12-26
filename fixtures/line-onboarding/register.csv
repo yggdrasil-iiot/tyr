@@ -1,0 +1,7 @@
+equipmentInstanceId,label,equipmentLevel,parent,type,server,nodePrefix,overrides,hold
+synthetic-site,Synthetic site,SITE_1,,,,,,
+line3,Line 3,PRODUCTIONLINE_5,synthetic-site,,,,,
+l3-station1,Station 1,WORKCELL_6,line3,,,,,
+l3-nutrunner1,Nutrunner 1,WORKUNIT_11,l3-station1,nutrunner@1.0.0,sim,Line3/Station1/Nutrunner1,,
+l3-nutrunner2,Nutrunner 2,WORKUNIT_11,l3-station1,nutrunner@1.0.0,sim,Line3/Station1/Nutrunner2,torque=Line3/Legacy/N2/ActualTorque,
+l3-nutrunner3,Nutrunner 3,WORKUNIT_11,l3-station1,nutrunner@1.0.0,sim,Line3/Station1/Nutrunner3,,the controller has no visit id yet
