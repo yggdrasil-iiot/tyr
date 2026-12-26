@@ -38,6 +38,22 @@ Bifrost에서 바이트 단위로 동일하게 `contracts/2.25.0/` 디렉터리�
 
 패키지 빌더는 DER을 변경 없이 그대로 `data/server-certificate-<n>.der`에 작성하고 `evidence/server-certificate-<n>.json`(evidence-artifact `schemaVersion` `1.1.0`, `id` = `server-certificate-` + 레코드 `id`, 미디어 타입 `application/pkix-cert`, `scope` = 레코드의 `scope`)으로 감싼다.
 
+## 계약 2.31.0과 작업지시
+
+Tyr는 Bifrost의 매핑 계약 2.31.0 문서(`command-binding`, `common`, `mapping-proposal`)를 바이트 사본으로 둔다. 2.31.0 `command-binding`은 작업지시가 있어야만 호출할 수 있는 OPC 40450-1 `SelectJoiningProcess` Method를 가리키는 링크이다. 이 링크에는 `readBindingRef`와 `inputs`가 없고, `method.callForm`, `workOrder.issuer`, 1에서 900 사이의 값을 갖는 `maxValiditySeconds`, 그리고 그 설비의 매핑 집합에서 차량, 방문, 재실 여부를 나타내는 세 매핑을 지정하는 `visit` 필드를 둔다. 기존 2.26.0 링크는 바뀌지 않으며, 두 버전의 링크 모두 작업공간의 `commandBindings` 목록에 함께 담긴다.
+
+Tyr는 자체 코드로 2.31.0 링크를 검사하며 Bifrost와 같은 거부 코드를 사용한다.
+
+| 거부 코드 | 거부 사유 |
+| --- | --- |
+| `command-binding.unresolved` | 대상 참조를 해석할 수 없음 |
+| `command-binding.visit` | `visit`이 다른 설비의 매핑 집합을 가리키거나, 세 매핑이 변환 없이 `maxAgeMs`가 0보다 크고 각각 `String`, `String`, `Boolean` 타입인 서로 다른 세 OPC UA 노드가 아님(신규) |
+| `command-binding.endpoint` | 엔드포인트 검증 실패 |
+| `command-binding.duplicate` | 버전이나 설비에 관계없이 같은 Method를 가리키는 다른 링크가 존재함(신규 조건 추가) |
+| `command-binding.envelope` | 엔벨로프 검증 실패 |
+
+작업공간에 2.31.0 링크가 하나라도 있으면 내보내기 제안도 2.31.0으로 생성되며 장면 표가 함께 실린다. 2.31.0 링크는 `visit`을 읽어 오는 매핑 집합과 함께 이동하고 서버 인증서도 같이 포함한다. 채택된 해석과 2.31.0 링크를 함께 내보내려는 작업공간은 Tyr 전용 코드인 `command-binding.interpretation`으로 거부된다. 명령 링크 작성 화면은 2.26.0 링크만 작성한다. 이전에는 모든 링크를 2.26.0 형식으로 다시 써서 2.31.0 링크가 실패했지만, 이제는 2.31.0 링크를 읽기 전용으로 보여 주고 변경 없이 그대로 저장한다. 2.31.0 링크는 작업공간 JSON에 직접 작성한다.
+
 ## read binding 가져오기
 작업공간 키 `readBindings`에 최대 256개 레코드를 허용한다. 편집기 스키마 `editor-contracts/1.0.0/read-binding-import.schema.json`에는 `id`, `version`, `label`, `bytesBase64`, `sha256`, `origin`(`synthetic` 또는 `field`), `capturedAt`, `reviewer`, `product` 필드가 정의되어 있다. 프로필 바이트 크기는 최대 64 KiB이다.
 

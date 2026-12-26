@@ -72,12 +72,13 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
             if k[0]=="record-mapping":include_record(docs[k])
         # A metric travels with the record-mapping result it is computed over.
         selected|={k for k,d in docs.items() if k[0]=="metric-definition" and ("record-mapping",d["dataset"]["recordMappingRef"]["id"],d["dataset"]["recordMappingRef"]["version"]) in selected}
-        # A command link travels with the mapping set its read binding reads; readBindingRef then brings the read binding
+        # A command link travels with the mapping set its read binding reads, or its visit is read from; readBindingRef then brings the read binding
         # and each certificateRef the server certificate it names.
         def read_binding(ref):
             a=docs.get(("evidence-artifact",ref["id"],ref["version"]))
             return None if a is None else cb.profile((root/a["file"]["path"]).read_bytes())
         def read_set(c):
+            if c["schemaVersion"]==cb.WORK_ORDER_VERSION:return ("mapping-set",c["visit"]["mappingSetRef"]["id"],c["visit"]["mappingSetRef"]["version"])
             b=read_binding(c["readBindingRef"])
             return None if b is None else ("mapping-set",b["mappingSetRef"]["id"],b["mappingSetRef"]["version"])
         selected|={k for k,d in docs.items() if k[0]==cb.KIND and read_set(d) in selected}
@@ -155,6 +156,7 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         # transaction); anything else is refused before building.
         adopted=ia.adopted_in(state,selected)
         require(not(adopted and any(k[0]=="scene-binding" for k in selected)),"scene-binding.interpretation")
+        require(not(adopted and any(k[0]==cb.KIND and docs[k]["schemaVersion"]==cb.WORK_ORDER_VERSION for k in selected)),"command-binding.interpretation")
         if adopted:carried,carried_entries,carried_manifest=ia.carry(state,adopted,selected,{k:(root/entries[k]["path"]).read_bytes() for k in selected},adoption_evidence)
         folder.mkdir(parents=True,exist_ok=False)
         p["files"]=[entries[k] for k in sorted(selected)]

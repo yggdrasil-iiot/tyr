@@ -1,0 +1,54 @@
+{
+  "kind": "command-binding",
+  "schemaVersion": "2.31.0",
+  "id": "nutrunner1-select",
+  "version": "1.0.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.0.0",
+    "equipmentInstanceId": "nutrunner1"
+  },
+  "command": {
+    "group": "Bifrost:Line2",
+    "edge": "joining-edge-cmd"
+  },
+  "method": {
+    "objectNodeId": "nsu=urn:bifrost:opcua:sim;s=Line2/Station1/Nutrunner1/JoiningProcessManagement",
+    "methodNodeId": "nsu=urn:bifrost:opcua:sim;s=Line2/Station1/Nutrunner1/JoiningProcessManagement.SelectJoiningProcess",
+    "callForm": "opc-40450-1-select-joining-process"
+  },
+  "endpointRef": {
+    "applicationUri": "urn:bifrost:opcua:sim-server",
+    "certificates": [
+      {
+        "thumbprintSha1": "f1b10d79fbe4ee83c978761ebc506bec9a123c5c",
+        "certificateRef": {
+          "id": "server-certificate-sim",
+          "version": "1.0.0"
+        }
+      }
+    ]
+  },
+  "workOrder": {
+    "issuer": "urn:sindri:line2"
+  },
+  "visit": {
+    "mappingSetRef": {
+      "id": "nutrunner1-mapping",
+      "version": "1.0.0"
+    },
+    "unitMappingId": "nutrunner1-unit",
+    "visitMappingId": "nutrunner1-visit",
+    "presentMappingId": "nutrunner1-present"
+  },
+  "maxValiditySeconds": 30,
+  "evidenceRefs": [
+    {
+      "artifactId": "manual-nutrunner1-unit",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}
