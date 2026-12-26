@@ -46,3 +46,11 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 검증 코드는 `scripts/scene_binding.py`, 시험은 `scripts/test_scene_binding.py`, 픽스처는 `fixtures/scene-binding/bundle`에 둔다.
 
 시험은 같은 번들을 Bifrost에 넣어 두 쪽의 거부 코드가 같은지 확인한다. Bifrost와 코드를 공유하지 않고 스키마만 바이트 사본으로 둔다.
+
+## 도장 차체 버퍼(PBS) 예제
+
+`fixtures/scene-binding/pbs-bundle`은 조립 라인 `line2-cell`과 도장 차체 버퍼의 출구 `pbs-exit`, 두 장면을 한 제안에 담은 예제다. 설비 계층 `line2-plant` 1.1.0은 기존 라인 옆에 저장 구역 `pbs`를 두고 그 아래에 레인 4개와 리프트 1대를 둔다. 단계는 OPC 10030의 `STORAGEZONE_8`, `STORAGEUNIT_9`, `WORKUNIT_11`이다.
+
+계층의 버전이 바뀌면 그 계층을 가리키는 문서도 새 버전이 된다. 이 예제에서는 귀속 규칙, 그 규칙을 가리키는 영향 규칙, 장면 대응표가 새 버전이 된다. 라인의 의미 정의·대상·소스·매핑은 바이트까지 같다.
+
+버퍼 설비에는 대상 인스턴스가 없다. 대응표는 대상 인스턴스가 없는 설비도 담을 수 있으므로 여섯 설비를 모두 적는다. 시험은 `scripts/test_pbs_equipment.py`에 있다.
