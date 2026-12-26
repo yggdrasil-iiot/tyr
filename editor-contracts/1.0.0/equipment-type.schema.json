@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tyr:editor:equipment-type:1.0.0",
+  "title": "What every equipment of one type has in common; the register adds what differs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schemaVersion", "id", "version", "evidence", "semanticDefinition", "temporalPolicy", "signals", "workOrderMethod"],
+  "properties": {
+    "kind": {"const": "equipment-type"},
+    "schemaVersion": {"const": "1.0.0"},
+    "id": {"$ref": "#/$defs/id"},
+    "version": {"$ref": "#/$defs/version"},
+    "evidence": {"$ref": "#/$defs/line", "description": "The document the type was written from, one line"},
+    "semanticDefinition": {"type": "object", "description": "A semantic-definition document, as published"},
+    "temporalPolicy": {"type": "object", "description": "The temporalPolicy of every mapping of this type, as published"},
+    "signals": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "memberId", "nodeSuffix", "valueType", "inputStage", "unit", "transform"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "memberId": {"type": "string", "minLength": 1},
+          "nodeSuffix": {"$ref": "#/$defs/line"},
+          "valueType": {"type": "string", "minLength": 1},
+          "inputStage": {"type": "string", "minLength": 1},
+          "unit": {"type": "object"},
+          "transform": {"type": "array"}
+        }
+      }
+    },
+    "workOrderMethod": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["objectSuffix", "methodSuffix", "callForm", "maxValiditySeconds", "unitSignal", "visitSignal", "presentSignal"],
+          "properties": {
+            "objectSuffix": {"$ref": "#/$defs/line"},
+            "methodSuffix": {"$ref": "#/$defs/line"},
+            "callForm": {"const": "opc-40450-1-select-joining-process"},
+            "maxValiditySeconds": {"type": "integer", "minimum": 1, "maximum": 900},
+            "unitSignal": {"$ref": "#/$defs/id"},
+            "visitSignal": {"$ref": "#/$defs/id"},
+            "presentSignal": {"$ref": "#/$defs/id"}
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "line": {"type": "string", "pattern": "^[^\\r\\n]{1,1024}$"}
+  }
+}

@@ -36,6 +36,7 @@ import result_schemas
 import hierarchy_authoring
 import command_binding_authoring
 import attribution_authoring
+import line_onboarding
 import record_preview
 import broadcast_authoring
 import broadcast_preview
@@ -209,6 +210,7 @@ class Store:
             c.execute("CREATE TABLE IF NOT EXISTS migrations (revision INTEGER PRIMARY KEY, backup TEXT NOT NULL, assignments TEXT NOT NULL, created_at TEXT NOT NULL)")
             change_review.init(c)
             publication.init(c)
+            line_onboarding.init(c)
             c.execute("CREATE TABLE IF NOT EXISTS preview_scenarios (id TEXT PRIMARY KEY, revision INTEGER NOT NULL, body TEXT NOT NULL, updated_at TEXT NOT NULL)")
             c.execute("INSERT OR IGNORE INTO workspace VALUES (1,0,?,?)", (json.dumps(EMPTY), datetime.now(timezone.utc).isoformat()))
     @contextmanager
@@ -226,7 +228,7 @@ class Store:
         with self.connect() as c:
             migration=c.execute("SELECT revision,backup,assignments,created_at FROM migrations ORDER BY revision DESC LIMIT 1").fetchone()
         return {"revision": revision, "workspace": state, "updatedAt": at, "findings": findings_for(state), "migration": ({"revision":migration[0],"backup":migration[1],"assignments":json.loads(migration[2]),"createdAt":migration[3]} if migration else None)}
-    def save(self, revision, state, expression_recipe=None, adoption=None):
+    def save(self, revision, state, expression_recipe=None, adoption=None, onboarding=None):
         require(type(revision) is int and revision >= 0, "revision: expected nonnegative integer")
         check_state(state)
         findings = findings_for(state)
@@ -255,6 +257,7 @@ class Store:
                 raise Conflict("다른 창에서 변경했습니다. 작성 내용을 복사한 뒤 최신 저장본을 다시 여세요.")
             if expression_recipe is not None:expression_authoring.insert(c,expression_recipe,state,revision+1)
             if adoption is not None:interpretation_adoption.insert(c,adoption,state,revision+1)
+            if onboarding is not None:line_onboarding.insert(c,onboarding,revision+1)
         return {"revision": revision + 1, "workspace": state, "updatedAt": at, "findings": findings}
 
     def scenarios(self):

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tyr:editor:line-setup:1.0.0",
+  "title": "One line: its register, the types it uses and the servers its equipment answers on",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schemaVersion", "streamId", "hierarchyId", "label", "reviewer", "origin", "register", "types", "servers", "command"],
+  "properties": {
+    "kind": {"const": "line-setup"},
+    "schemaVersion": {"const": "1.0.0"},
+    "streamId": {"$ref": "#/$defs/id"},
+    "hierarchyId": {"$ref": "#/$defs/id"},
+    "label": {"$ref": "#/$defs/line"},
+    "reviewer": {"$ref": "#/$defs/line"},
+    "origin": {"enum": ["field", "synthetic"]},
+    "register": {"$ref": "#/$defs/file"},
+    "types": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/line"}},
+    "servers": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "accessProfileRef", "namespaceUri", "certificate"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "label": {"$ref": "#/$defs/line"},
+          "accessProfileRef": {"$ref": "#/$defs/line"},
+          "namespaceUri": {"$ref": "#/$defs/line"},
+          "certificate": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/file"}]}
+        }
+      }
+    },
+    "command": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["group", "edge", "workOrderIssuer"],
+          "properties": {"group": {"$ref": "#/$defs/line"}, "edge": {"$ref": "#/$defs/line"}, "workOrderIssuer": {"$ref": "#/$defs/line"}}
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$"},
+    "line": {"type": "string", "pattern": "^[^\\r\\n]{1,1024}$"},
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "capturedAt"],
+      "properties": {"path": {"$ref": "#/$defs/line"}, "capturedAt": {"type": "string", "format": "date-time"}}
+    }
+  }
+}

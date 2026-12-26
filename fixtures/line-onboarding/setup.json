@@ -1,0 +1,33 @@
+{
+ "kind": "line-setup",
+ "schemaVersion": "1.0.0",
+ "streamId": "line3",
+ "hierarchyId": "line3-plant",
+ "label": "Synthetic plant, line 3",
+ "reviewer": "line3-engineer",
+ "origin": "synthetic",
+ "register": {
+  "path": "register.csv",
+  "capturedAt": "2026-12-27T00:00:00Z"
+ },
+ "types": [
+  "nutrunner.type.json"
+ ],
+ "servers": [
+  {
+   "id": "sim",
+   "label": "Line 3 OPC UA server",
+   "accessProfileRef": "s7-1500-opcua-v1",
+   "namespaceUri": "urn:bifrost:opcua:sim",
+   "certificate": {
+    "path": "../command-binding/bundle/data/server-certificate-0.der",
+    "capturedAt": "2026-11-05T00:00:00Z"
+   }
+  }
+ ],
+ "command": {
+  "group": "Bifrost:Line3",
+  "edge": "joining-edge-cmd",
+  "workOrderIssuer": "urn:sindri:line3"
+ }
+}
