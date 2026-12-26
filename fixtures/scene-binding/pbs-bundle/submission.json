@@ -1,0 +1,100 @@
+{
+  "kind": "mapping-submission",
+  "schemaVersion": "2.9.0",
+  "id": "pbs-equipment-fixture",
+  "streamId": "line2",
+  "version": "1.0.0",
+  "workspaceSha256": "833be94b7b962312b9d7515044cb435a2b8772464361fe9334545fa721a407fd",
+  "proposalSha256": "a3eb2f5d86e7a46764e9b1f6a63b9ddf8a1c63597c8df21e7966c506f9766935",
+  "baseRelease": null,
+  "proposedBy": "proposer",
+  "execution": "excluded",
+  "context": {
+    "equipment": [
+      {
+        "id": "synthetic-site",
+        "label": "Synthetic site"
+      },
+      {
+        "id": "line2",
+        "label": "Line 2"
+      },
+      {
+        "id": "station1",
+        "label": "Station 1"
+      },
+      {
+        "id": "station2",
+        "label": "Station 2"
+      },
+      {
+        "id": "nutrunner1",
+        "label": "Nutrunner 1"
+      },
+      {
+        "id": "nutrunner2",
+        "label": "Nutrunner 2"
+      },
+      {
+        "id": "station3",
+        "label": "Station 3"
+      },
+      {
+        "id": "pbs",
+        "label": "Painted body store"
+      },
+      {
+        "id": "pbs-lane1",
+        "label": "Painted body store lane 1"
+      },
+      {
+        "id": "pbs-lane2",
+        "label": "Painted body store lane 2"
+      },
+      {
+        "id": "pbs-lane3",
+        "label": "Painted body store lane 3"
+      },
+      {
+        "id": "pbs-lane4",
+        "label": "Painted body store lane 4"
+      },
+      {
+        "id": "pbs-lift1",
+        "label": "Painted body store lift 1"
+      }
+    ],
+    "connections": [
+      {
+        "id": "sim-opcua-station1",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "station1",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-station2",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "station2",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-nutrunner1",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "nutrunner1",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-nutrunner2",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "nutrunner2",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-station3",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "station3",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      }
+    ]
+  }
+}
