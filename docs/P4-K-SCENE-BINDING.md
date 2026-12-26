@@ -1,0 +1,48 @@
+# P4-K 장면 대응표(scene binding)
+
+## 범위
+
+장면 검사기가 유효한 설비 id만 알면 두 프림의 id를 맞바꾼 장면을 알아채지 못한다. 승인된 대응표가 있으면 이 오류가 드러난다.
+
+Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인은 Bifrost가 맡는다. 장면 파일은 Tyr도 Bifrost도 읽지 않는다. 프림이 장면에 실제로 있는지는 idavoll의 검사기가 확인한다.
+
+## 계약 2.30.0
+
+매핑 계약 2.30.0은 문서 종류 `scene-binding`을 추가한다. USD 장면 하나의 어느 프림이 어느 설비를 가리키는지 기록한 승인 표다. 문서 `id`는 장면 id다.
+
+필드는 `kind`, `schemaVersion`, `id`, `version`, `equipmentRef`(설비 계층의 id와 version), `scopeRoot`(표가 다루는 하위 트리의 루트 설비), `prims`(`primPath`와 `equipmentInstanceId` 행 목록), `evidenceRefs`다. 모두 필수이며 다른 속성은 허용하지 않는다. `primPath`는 변형이나 속성이 없는 절대 ASCII 프림 경로이며 최대 1024자다.
+
+표에는 장면 다이제스트를 두지 않는다. 카메라를 옮겨도 새 승인이 필요 없다. 대상 인스턴스 참조도 두지 않는다. 릴리스가 이미 설비와 정의를 연결하기 때문이다.
+
+2.29.0 이하 제안은 `scene-binding`을 담을 수 없고 스키마 검증에서 실패한다. 2.21.0부터 2.27.0까지의 문서는 2.30.0 제안에 그대로 실린다. 해석 근거 매니페스트는 2.30.0 제안에서 `interpretation.envelope`로 거부한다. 수신 측 검사기가 이를 판정하지 않기 때문이다.
+
+## 작성과 내보내기
+
+작업공간의 선택 섹션 `sceneBindings`에 문서를 담는다. 최대 64개까지 넣는다. 전용 작성 화면은 없고 작업공간 JSON으로 직접 입력한다.
+
+내보낼 때 장면 대응표는 선택한 매핑과 관계없이 항상 함께 나간다. 빼고 내보내면 아무도 결정하지 않았는데 승인이 사라지기 때문이다. 대응표가 하나라도 있으면 제안 버전은 2.30.0이다.
+
+해석 근거를 채택한 작업공간에서 대응표를 함께 내보내면 `scene-binding.interpretation`으로 거부한다.
+
+## 거부 코드
+
+| 코드 | 구분 | 조건 |
+| --- | --- | --- |
+| `scene-binding.duplicate-scene` | 공통 | 같은 장면 id의 표가 둘 이상이다. |
+| `scene-binding.unresolved` | 공통 | 설비 계층, `scopeRoot`, 또는 설비가 해석되지 않는다. |
+| `scene-binding.duplicate-prim` | 공통 | 같은 `primPath`가 중복된다. |
+| `scene-binding.duplicate-equipment` | 공통 | 같은 `equipmentInstanceId`가 중복된다. |
+| `scene-binding.outside-scope` | 공통 | 행의 설비가 `scopeRoot` 이하에 없다. |
+| `scene-binding.incomplete` | 공통 | `scopeRoot` 이하에서 대상 인스턴스가 있는 설비의 행이 빠졌다. |
+| `scene-binding.evidence-scope` | 공통 | 인용한 근거가 행을 덮지 않는다. |
+| `scene-binding.envelope` | 공통 | 2.30.0 문서를 다른 제안 버전에 넣었다. 스키마 검증이 먼저 거부하므로 이중 확인이다. |
+| `interpretation.envelope` | 공통 | 2.30.0 제안에 해석 근거 매니페스트를 넣었다. |
+| `scene-binding.prim-path` | Tyr 전용 | `primPath` 형식 규칙을 위반했다. |
+| `scene-binding.limit` | Tyr 전용 | `sceneBindings` 문서가 64개를 넘었다. |
+| `scene-binding.interpretation` | Tyr 전용 | 해석 근거를 채택한 작업공간에서 대응표를 함께 내보낸다. |
+
+## 시험
+
+검증 코드는 `scripts/scene_binding.py`, 시험은 `scripts/test_scene_binding.py`, 픽스처는 `fixtures/scene-binding/bundle`에 둔다.
+
+시험은 같은 번들을 Bifrost에 넣어 두 쪽의 거부 코드가 같은지 확인한다. Bifrost와 코드를 공유하지 않고 스키마만 바이트 사본으로 둔다.

@@ -19,6 +19,7 @@ import metric_definition
 import command_binding
 import attribution_rule
 import impact_rule
+import scene_binding
 ROOT=vc.ROOT
 NEW={"mapping-proposal","mapping-set","target-instance","value-graph"}
 OLD={"source-definition","semantic-definition","evidence-artifact","source-observation"}
@@ -26,6 +27,7 @@ NUMERIC={"Int16","UInt16","Int32","UInt32","Int64","Float32","Float64","Double",
 INTEGER={"Int16":16,"UInt16":16,"Int32":32,"UInt32":32,"Int64":64}
 def schema_errors(kind,doc):
     v=doc.get("schemaVersion")
+    if v=='2.30.0' and kind in ('mapping-proposal','scene-binding'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v in ('2.28.0','2.29.0') and kind in ('mapping-proposal','interpretation-evidence'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v=='2.27.0' and kind in ('mapping-proposal','attribution-rule','impact-rule','source-definition'):return list(vc.schema_validator(kind,v).iter_errors(doc))
     if v in ('2.25.0','2.26.0') and kind in ('mapping-proposal','command-binding'):return list(vc.schema_validator(kind,v).iter_errors(doc))
@@ -114,16 +116,19 @@ def validate_package(root):
             docs[key]=d
         except (OSError,ValueError):add("bundle.unreadable",e["path"])
     if any(d.get('schemaVersion')=='2.21.0' for d in docs.values()):
-        if proposal['schemaVersion'] not in ('2.21.0','2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0'):add('record-field.envelope','proposal.json')
+        if proposal['schemaVersion'] not in ('2.21.0','2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0','2.30.0'):add('record-field.envelope','proposal.json')
         try:
             import record_fields
             record_fields.validate(docs.values())
         except ValueError as e:add(str(e),'record-field')
-    if any(d.get('schemaVersion')=='2.22.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0'):add('broadcast.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.22.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0','2.30.0'):add('broadcast.envelope','proposal.json')
     # As Bifrost: a 2.26.0 document travels only in a 2.26.0 proposal, whose links all name their server.
-    if any(d.get('schemaVersion')=='2.26.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.26.0','2.27.0','2.28.0'):add('command-binding.envelope','proposal.json')
-    # As Bifrost (rule.envelope): a 2.27.0 document, rule or source definition, travels only in a 2.27.0 or 2.28.0 proposal.
-    if any(d.get('schemaVersion')=='2.27.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.27.0','2.28.0'):add('rule.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.26.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.26.0','2.27.0','2.28.0','2.30.0'):add('command-binding.envelope','proposal.json')
+    # As Bifrost (rule.envelope): a 2.27.0 document, rule or source definition, travels only in a 2.27.0, 2.28.0 or 2.30.0 proposal.
+    if any(d.get('schemaVersion')=='2.27.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.27.0','2.28.0','2.30.0'):add('rule.envelope','proposal.json')
+    # As Bifrost: a 2.30.0 document travels only in a 2.30.0 proposal, and an interpretation manifest only in its own version's.
+    if any(d.get('schemaVersion')=='2.30.0' for d in docs.values()) and proposal['schemaVersion']!='2.30.0':add('scene-binding.envelope','proposal.json')
+    if proposal['schemaVersion']=='2.30.0' and any(d['kind']=='interpretation-evidence' for d in docs.values()):add('interpretation.envelope','proposal.json')
     # P4-F D0: a 2.28.0 proposal carries exactly one interpretation-evidence manifest, and what it names is in the bundle.
     if proposal['schemaVersion']=='2.28.0':interpretation_evidence(proposal,docs,add)
     # P4-F D1a: a 2.29.0 proposal carries exactly one 2.29.0 manifest (proposals before 2.28.0 cannot list one).
@@ -180,6 +185,8 @@ def validate_package(root):
         except (OSError,ValueError) as e:add(str(e) if isinstance(e,ValueError) else "attribution.binding-profile",attribution_rule.KIND)
         try:impact_rule.validate(docs.values(),lambda p:vc.safe(root,p).read_bytes())
         except (OSError,ValueError) as e:add(str(e) if isinstance(e,ValueError) else "impact.binding-profile",impact_rule.KIND)
+        try:scene_binding.validate(docs.values())
+        except ValueError as e:add(str(e),scene_binding.KIND)
     concepts={};targets={};members={}
     for key,d in docs.items():
         path=d["kind"]+":"+d["id"]
