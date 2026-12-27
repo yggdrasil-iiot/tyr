@@ -15,6 +15,10 @@ SHOPS=[('press-line','Press line','PRODUCTIONLINE_5','synthetic-site'),('press-c
        ('paint-line','Paint line','PRODUCTIONLINE_5','synthetic-site'),('paint-booth','Paint booth','WORKCELL_6','paint-line'),('paint-oven','Paint oven','WORKCELL_6','paint-line')]
 CELL='synthetic-site:body-line:weld-cell'
 HIERARCHY='1.2.0'
+# One scene for each shop, approved by itself: table, scope root and the prims in it. A line has no prim of its own, like line 2.
+SCENES=[('press-shop','press-line',{'press-cell':'/PressShop/Guard','press1':'/PressShop/Press1'}),
+ ('body-shop','body-line',{'weld-cell':'/BodyShop/Cell',**{e:'/BodyShop/Robot'+e[-1] for e in ROBOTS}}),
+ ('paint-shop','paint-line',{'paint-booth':'/PaintShop/Booth','paint-oven':'/PaintShop/Oven'})]
 WELDED=('weld-cell',*ROBOTS)
 SETS=(*base.SETS,*(e+'-mapping' for e in WELDED))
 def running(s):
@@ -52,11 +56,16 @@ def state():
  for section,ref in (('attributionRules','equipmentRef'),('impactRules','attributionRuleRef')):
   rule=s[section][0];rule['version']=HIERARCHY;rule[ref]['version']=HIERARCHY
  for table,version in zip(s['sceneBindings'],('1.2.0','1.1.0')):table['version']=version;table['equipmentRef']['version']=HIERARCHY
+ line={n['equipmentInstanceId']:n['evidenceRefs'][0] for n in h['nodes']}
+ s['sceneBindings']+=[{**copy.deepcopy(s['sceneBindings'][0]),'id':id,'version':'1.0.0','scopeRoot':root,'prims':[{'primPath':p,'equipmentInstanceId':e} for e,p in prims.items()],
+  'evidenceRefs':[line[e] for e in prims]} for id,root,prims in SCENES]
  running(s);rules(s);return s
 def built(folder):return publish(state(),folder,sets=SETS,id='shops-equipment-fixture')
 def named(folder,id):return next(folder+'/'+p.name for p in sorted((BUNDLE/folder).glob('*.json')) if base.load(p)['id']==id)
 CASES=[('a robot that is not in the cell','impact-rules','weld-impact',lambda d:d['incidentScope'].__setitem__(0,'synthetic-site:press-line:press-cell:press1'),'impact.scope-containment'),
  ('a robot the hierarchy does not hold','attribution-rules','weld-attribution',lambda d:d['activity'][1].update(equipmentPath=CELL+':weld-robot9'),'attribution.activity-member'),
+ ('a scene without one of its robots','scene-bindings','body-shop',lambda d:d['prims'].pop(1),'scene-binding.incomplete'),
+ ('a booth in the scene of the weld cell','scene-bindings','body-shop',lambda d:d['prims'][0].update(equipmentInstanceId='paint-booth'),'scene-binding.outside-scope'),
  ("another robot's signal",'attribution-rules','weld-attribution',lambda d:d['activity'][1].update(memberRef='weld-robot2-running'),'attribution.activity-member')]
 class Shops(unittest.TestCase):
  def test_the_workspace_exports_the_fixture(self):
@@ -68,6 +77,10 @@ class Shops(unittest.TestCase):
  def test_the_equipment_before_the_shops_is_unchanged(self):
   before,after=(base.load(b/'hierarchy/0.json')['nodes'] for b in (pbs.BUNDLE,BUNDLE))
   self.assertEqual(after[:len(before)],before);self.assertEqual([(n['equipmentInstanceId'],n['label'],n['equipmentLevel'],n['parentEquipmentInstanceId']) for n in after[len(before):]],SHOPS)
+ def test_the_scenes_hold_every_new_cell_and_unit_once(self):
+  tables=[base.load(p) for p in sorted((BUNDLE/'scene-bindings').glob('*.json'))]
+  self.assertEqual({t['id']:t['scopeRoot'] for t in tables},{'line2-cell':'line2','pbs-exit':'pbs',**{id:root for id,root,_ in SCENES}})
+  self.assertEqual(sorted(p['equipmentInstanceId'] for t in tables if t['id'].endswith('-shop') for p in t['prims']),sorted(e for e,_,level,_ in SHOPS if level!='PRODUCTIONLINE_5'))
  def test_the_rules_of_the_line_change_only_in_what_names_the_hierarchy(self):
   for folder,id,ref in (('attribution-rules','line2-attribution','equipmentRef'),('impact-rules','line2-impact','attributionRuleRef')):
    before=base.load(pbs.BUNDLE/(folder+'/0.json'));after=base.load(BUNDLE/named(folder,id));before['version']=before[ref]['version']=HIERARCHY;self.assertEqual(after,before)

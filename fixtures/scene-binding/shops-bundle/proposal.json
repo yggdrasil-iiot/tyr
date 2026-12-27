@@ -258,6 +258,13 @@
       "sha256": "e9a1ec05c991568d24827ca3608b00f0c0152283f05f2761a000921af97d3b0b"
     },
     {
+      "path": "scene-bindings/3.json",
+      "kind": "scene-binding",
+      "id": "body-shop",
+      "version": "1.0.0",
+      "sha256": "6bd80c6f18f281a6939bb2649e912d060d772c4693e8790adab5f49ac1952b84"
+    },
+    {
       "path": "scene-bindings/0.json",
       "kind": "scene-binding",
       "id": "line2-cell",
@@ -265,11 +272,25 @@
       "sha256": "4aed542b41765cfc7f5b3764ed932c4bcf7661a387e49f47bab81cf7d2cbd4f4"
     },
     {
+      "path": "scene-bindings/4.json",
+      "kind": "scene-binding",
+      "id": "paint-shop",
+      "version": "1.0.0",
+      "sha256": "847b605e748c40d558abe34501a96706527572b2b649208a223ffad065f6da83"
+    },
+    {
       "path": "scene-bindings/1.json",
       "kind": "scene-binding",
       "id": "pbs-exit",
       "version": "1.1.0",
       "sha256": "049ef6127a303dfc7e88b804bffa5278173b559f2a4dc9f4a57cc0a95763b0cd"
+    },
+    {
+      "path": "scene-bindings/2.json",
+      "kind": "scene-binding",
+      "id": "press-shop",
+      "version": "1.0.0",
+      "sha256": "9aedf421df291faebc86301e25d5d7da34fd783000d816651dc52058a6aece2e"
     },
     {
       "path": "semantics/4.json",

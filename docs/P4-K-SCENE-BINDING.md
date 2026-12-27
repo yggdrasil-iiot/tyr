@@ -61,6 +61,8 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 
 용접 셀과 로봇 4대에는 `Running` 신호가 있다. 귀속 규칙 `weld-attribution` 1.0.0은 용접 셀 한 곳을, 영향 규칙 `weld-impact` 1.0.0은 로봇 4대를 다룬다. Forseti는 이 규칙으로 어느 로봇이 어느 차체를 작업했는지 판정한다.
 
+장면 대응표는 라인마다 하나씩 `press-shop`, `body-shop`, `paint-shop` 세 장이다. `scopeRoot`는 각각 `press-line`, `body-line`, `paint-line`이다. 세 장에 구역과 설비 9개를 담고, 라인은 `line2`처럼 프림을 두지 않는다. 프레스와 도장 설비에는 대상 인스턴스가 없지만 대응표에는 적는다.
+
 프레스와 도장 설비에는 신호가 없다. 이 구역의 사건은 제조 실행 시스템의 계보로 답한다.
 
-시험은 `scripts/test_shop_equipment.py`에 있다. Tyr와 Bifrost가 묶음을 모두 받아들이고, 바꾼 묶음 세 개를 같은 코드로 거부하는지 확인한다.
+시험은 `scripts/test_shop_equipment.py`에 있다. Tyr와 Bifrost가 묶음을 모두 받아들이고, 바꾼 묶음 다섯 개를 같은 코드로 거부하는지 확인한다.
