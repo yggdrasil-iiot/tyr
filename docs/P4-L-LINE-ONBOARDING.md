@@ -40,6 +40,14 @@ python backend/line_onboarding.py submit --db line3.sqlite3 --id line3-1 --by <�
 - 생성된 db 파일은 편집기에서도 열 수 있다.
 - `--bifrost-jar`와 `--mapping-registry`를 함께 주면 `submit`이 현재 릴리스를 기준으로 기록한다.
 
+## 명령이 바꾸는 신호
+
+설비 유형 정의(`*.type.json`)의 `workOrderMethod`에 `changedSignals`를 선택적으로 적는다. Method 호출이 성공하면 값이 바뀌는 신호 ID를 중복 없이 1~16개 지정한다. 유형에 없는 신호와 방문 확인에 쓰는 신호(`unitSignal`, `visitSignal`, `presentSignal`)는 거부한다. 방문 신호는 Method를 실행해도 되는지 판단하는 값이다.
+
+`changedSignals`를 적으면 계약 2.32.0 명령 연결 문서가 만들어지고 `effects`에 해당 신호의 매핑이 들어간다. 에지는 명령 전후의 값을 명령 원장에 남긴다. Bifrost의 `gates tag-history`는 이 원장을 바탕으로 태그 변경을 명령과 대조한다.
+
+`changedSignals`를 적지 않으면 계약 2.31.0 문서가 만들어진다. 태그 이력은 해당 설비를 `effects-undeclared`로 보고하며, 선언하지 않은 유형은 보고서의 `changesUndeclared`에 나타난다.
+
 ## 두 번째 실행
 
 이전 실행이 쓴 결과와 비교한다. 내용이 같으면 버전을 유지한다. 내용이 바뀌면 다음 minor 버전을 올리고, 이를 참조하는 문서도 함께 올린다.
@@ -56,6 +64,7 @@ python backend/line_onboarding.py submit --db line3.sqlite3 --id line3-1 --by <�
 - 두 신호가 같은 노드를 읽는 경우
 - `parent`가 대장에 없는 경우
 - 유형에 Method가 있는데 서버 인증서가 없거나 설정에 명령 에지가 없는 경우
+- `changedSignals`가 유형에 없는 신호나 방문 확인에 쓰는 신호를 가리키는 경우
 - 새 버전을 올리지 않고 유형을 바꾼 경우
 - 이전 실행 이후 생성된 문서를 손으로 편집한 경우
 - 라인 크기가 작업본 하나를 넘는 경우
@@ -67,7 +76,7 @@ Windows에서 신호 5개와 Method 1개를 가진 합성 너트러너로 측정
 - 100대: 제출 파일 1,808개, 1.8 MB, `plan` 21초, `apply` 26초, `submit` 21초, Bifrost 승인 10초, 발행 24초.
 - 170대: 파일 3,068개, Bifrost의 `validate`, `approve`, `publish`를 통과했다(승인 16초, 발행 41초, 승인 기록 2.0 MB).
 
-한계는 작업본 크기 1.9 MB로, 이 종류 설비 기준 약 173대다. 더 큰 라인은 스트림 두 개로 나눈다.
+한계는 작업본 크기 1.9 MB로, 이 종류 설비 기준 약 173대다. 지금 픽스처의 너트러너는 신호가 7개라 100대 작업본이 1.5 MB이고 한계는 125대다. 더 큰 라인은 스트림 두 개로 나눈다.
 
 ## 시험
 

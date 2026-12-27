@@ -62,6 +62,9 @@ def read_setup(path):
         if {s["memberId"] for s in t["signals"]}!=members or len(signals)!=len(members):problems.append(name+": signals and semantic members differ")
         method=t["workOrderMethod"]
         if method and not {method[k] for k in ("unitSignal","visitSignal","presentSignal")}<=set(signals):problems.append(name+": the Method's visit names a signal the type does not have")
+        if method:
+            visit={method[k] for k in ("unitSignal","visitSignal","presentSignal")}
+            problems+=[name+": changedSignals names "+c+", which "+("decides whether the Method may run" if c in visit else "the type does not have") for c in method.get("changedSignals",[]) if c in visit or c not in signals]
         types[key]=t
     if problems:raise Refused(problems)
     return setup,types,(path.parent/setup["register"]["path"]).read_bytes(),{s["id"]:sc.der((path.parent/s["certificate"]["path"]).read_bytes()) for s in setup["servers"] if s["certificate"]}
@@ -164,11 +167,12 @@ def generate(setup,types,raw,certificates,rows,before,retired):
         mapping=put("mappings",{"kind":"mapping-set","schemaVersion":"2.12.0","id":i+"-mapping","version":FIRST,"equipmentInstanceId":i,"targetInstanceRef":ref(target),"mappings":mappings})
         m=t["workOrderMethod"]
         if m:
-            node="nsu="+uri+";s="+r["nodePrefix"];command=setup["command"]
-            put("commandBindings",{"kind":cb.KIND,"schemaVersion":cb.WORK_ORDER_VERSION,"id":i+"-work-order","version":FIRST,"equipmentRef":dict(ref(hierarchy),equipmentInstanceId=i),
+            node="nsu="+uri+";s="+r["nodePrefix"];command=setup["command"];changed=m.get("changedSignals")
+            effects={"effects":{"mappingSetRef":ref(mapping),"mappingIds":[sources[c] for c in changed]}} if changed else {}
+            put("commandBindings",{"kind":cb.KIND,"schemaVersion":cb.EFFECTS_VERSION if changed else cb.WORK_ORDER_VERSION,"id":i+"-work-order","version":FIRST,"equipmentRef":dict(ref(hierarchy),equipmentInstanceId=i),
                 "command":{"group":command["group"],"edge":command["edge"]},"method":{"objectNodeId":node+m["objectSuffix"],"methodNodeId":node+m["methodSuffix"],"callForm":m["callForm"]},
                 "endpointRef":ends[s["id"]],"workOrder":{"issuer":command["workOrderIssuer"]},
-                "visit":{"mappingSetRef":ref(mapping),"unitMappingId":sources[m["unitSignal"]],"visitMappingId":sources[m["visitSignal"]],"presentMappingId":sources[m["presentSignal"]]},
+                "visit":{"mappingSetRef":ref(mapping),"unitMappingId":sources[m["unitSignal"]],"visitMappingId":sources[m["visitSignal"]],"presentMappingId":sources[m["presentSignal"]]},**effects,
                 "maxValiditySeconds":m["maxValiditySeconds"],"evidenceRefs":[{"artifactId":"manual-"+sources[m["unitSignal"]],"locator":{"kind":"text-line","line":1}}]})
     return out
 
@@ -220,7 +224,8 @@ def candidate(state,record,setup,types,raw,certificates,remove=False):
         state_of[i]="new" if not any(before.values()) else "unchanged" if mine==before and not any(machine(k,now[k])==i for k in gone if k in now) else "references" if unversioned(mine)==unversioned(before) else "changed"
     groups={g:[i for i in machines if state_of[i]==g] for g in ("new","changed","references")}
     report={"streamId":setup["streamId"],"machines":len(machines),**groups,"unchanged":sum(v=="unchanged" for v in state_of.values()),"removed":lost,
-            "held":{i:r["hold"] for i,r in rows.items() if r["hold"]},"overridden":[i for i in machines if rows[i]["overrides"]],"workspaceBytes":size,"identical":out==state}
+            "held":{i:r["hold"] for i,r in rows.items() if r["hold"]},"overridden":[i for i in machines if rows[i]["overrides"]],
+            "changesUndeclared":sorted({rows[i]["type"] for i in machines if (m:=types[rows[i]["type"]]["workOrderMethod"]) and not m.get("changedSignals")}),"workspaceBytes":size,"identical":out==state}
     return out,{"streamId":setup["streamId"],"rows":{k:digest(r) for k,r in new.items()},"types":{**known,**{k:digest(t) for k,t in types.items()}},"retired":retired},report
 
 def init(c):c.execute("CREATE TABLE IF NOT EXISTS line_onboarding (revision INTEGER PRIMARY KEY, body TEXT NOT NULL)")

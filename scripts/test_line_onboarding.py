@@ -36,7 +36,7 @@ class Line(unittest.TestCase):
 class First(Line):
  def test_one_row_is_everything_an_author_would_write(self):
   r=self.run_();self.assertEqual((r['machines'],r['new'],r['held'],r['findings']),(2,[ONE,TWO],{HELD:'the controller has no visit id yet'},[]))
-  s=self.state();self.assertEqual(sum(lo.machine(k,d)==ONE for k,d in s.items()),9)  # connection, five sources, target, mapping, command link
+  s=self.state();self.assertEqual(sum(lo.machine(k,d)==ONE for k,d in s.items()),11)  # connection, seven sources, target, mapping, command link
   self.assertEqual(s['sources/l3-nutrunner1-torque']['definition']['access']['identifier'],'Line3/Station1/Nutrunner1.Torque')
   self.assertEqual(s['sources/l3-nutrunner2-torque']['definition']['access']['identifier'],'Line3/Legacy/N2/ActualTorque')
   self.assertEqual([k for k in s if HELD in k],['equipment/'+HELD]);self.assertIn(HELD,[n['equipmentInstanceId'] for n in s['equipmentHierarchies/line3-plant']['nodes']])
@@ -51,11 +51,22 @@ class First(Line):
   self.edit('setup.json',lambda d:(d.update(command=None),d['servers'][0].update(certificate=None)));self.refused('names no command edge','has no certificate')
  def test_a_type_whose_signals_and_members_differ_is_refused(self):
   self.edit('nutrunner.type.json',lambda d:d['signals'].pop());self.refused('signals and semantic members differ')
+ def test_a_method_link_names_the_signals_a_call_changes(self):
+  r=self.run_();link=self.state()['commandBindings/'+ONE+'-work-order'];self.assertEqual(r['changesUndeclared'],[])
+  self.assertEqual((link['schemaVersion'],link['effects']),('2.32.0',{'mappingSetRef':link['visit']['mappingSetRef'],'mappingIds':[ONE+'-selected-process',ONE+'-selection-count']}))
+  self.assertEqual(self.state()['sources/'+ONE+'-selection-count']['definition']['access']['identifier'],'Line3/Station1/Nutrunner1/JoiningProcessManagement.SelectionCount')
+ def test_a_type_that_does_not_say_is_written_as_before_and_named(self):
+  self.edit('nutrunner.type.json',lambda d:d['workOrderMethod'].pop('changedSignals'));r=self.run_();link=self.state()['commandBindings/'+ONE+'-work-order']
+  self.assertEqual((link['schemaVersion'],'effects' in link,r['changesUndeclared'],r['findings']),('2.31.0',False,['nutrunner@1.0.0'],[]))
+ def test_a_changed_signal_is_one_of_the_type_and_not_the_visit(self):
+  self.edit('nutrunner.type.json',lambda d:d['workOrderMethod'].update(changedSignals=['speed','visit','running']))
+  self.refused('changedSignals names speed, which the type does not have','changedSignals names visit, which decides whether the Method may run')
+  for bad in ([],['running','running']):self.edit('nutrunner.type.json',lambda d:d['workOrderMethod'].update(changedSignals=bad));self.refused('changedSignals')
  def test_a_plan_is_checked_as_a_save_is(self):
   self.edit('nutrunner.type.json',lambda d:d['signals'][0].update(unit={'status':'known','code':'furlong'}));self.refused('source-definition')
  def test_a_line_beyond_the_workspace_is_refused_with_the_numbers(self):
   for n in range(4,204):self.add(n)
-  self.refused('split it','sources 1010 of 1000')
+  self.refused('split it','sources 1414 of 1000')
  def test_a_stale_plan_is_refused(self):
   sha=lo.plan(self.store,self.dir/'setup.json')[2]['planSha256'];self.add(4)
   with self.assertRaisesRegex(ValueError,'plan again'):lo.apply(self.store,self.dir/'setup.json',sha)
@@ -80,6 +91,12 @@ class Again(Line):
   shutil.copyfile(self.dir/'nutrunner.type.json',self.dir/'v2.json');shutil.copyfile(FIXTURE/'nutrunner.type.json',self.dir/'nutrunner.type.json')
   self.edit('v2.json',lambda d:d.update(version='1.1.0'));self.edit('setup.json',lambda d:d['types'].append('v2.json'));self.cell(ONE,'type','nutrunner@1.1.0')
   self.assertEqual(self.run_()['changed'],[ONE]);s=self.state();self.assertEqual([s['mappings/'+i+'-mapping']['mappings'][0]['temporalPolicy']['maxAgeMs'] for i in (ONE,TWO)],[2000,5000])
+ def test_a_site_that_starts_to_declare_changes_does_it_under_a_new_type_version(self):
+  self.edit('nutrunner.type.json',lambda d:d['workOrderMethod'].update(changedSignals=['selection-count']));self.refused('type nutrunner@1.0.0 changed without a new version')
+  shutil.copyfile(self.dir/'nutrunner.type.json',self.dir/'v2.json');shutil.copyfile(FIXTURE/'nutrunner.type.json',self.dir/'nutrunner.type.json')
+  self.edit('v2.json',lambda d:d.update(version='1.1.0'));self.edit('setup.json',lambda d:d['types'].append('v2.json'));self.cell(ONE,'type','nutrunner@1.1.0')
+  self.assertEqual(self.run_()['changed'],[ONE]);s=self.state();self.assertEqual(self.version('commandBindings/'+ONE+'-work-order'),'1.1.0')
+  self.assertEqual([s['commandBindings/'+i+'-work-order']['effects']['mappingIds'] for i in (ONE,TWO)],[[ONE+'-selection-count'],[TWO+'-selected-process',TWO+'-selection-count']])
  def test_a_replaced_certificate_reaches_every_link_and_no_signal(self):
   key=ec.generate_private_key(ec.SECP256R1());name=x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME,'replaced')]);day=datetime.datetime(2026,12,1)
   uri=self.before['commandBindings/'+ONE+'-work-order']['endpointRef']['applicationUri']
@@ -98,6 +115,6 @@ class Again(Line):
   rev,w,_=lo.load(self.store);w['equipment'].append({'id':'bench','label':'Bench'});self.store.save(rev,w);self.add(4);self.run_();self.assertIn('equipment/bench',self.state())
 class Submitted(Line):
  def test_bifrost_accepts_the_submission(self):
-  self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter());self.assertEqual(r['preflightFindings'],[])
+  self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter());self.assertEqual(r['preflightFindings'],[]);self.assertEqual(json.loads((Path(r['path'])/'proposal.json').read_text(encoding='utf-8'))['schemaVersion'],'2.32.0')
   p=subprocess.run(['java','-jar',str(JAR),'mapping','validate',r['path']],capture_output=True,text=True);self.assertTrue(json.loads(p.stdout)['accepted'],p.stdout)
 if __name__=='__main__':unittest.main()
