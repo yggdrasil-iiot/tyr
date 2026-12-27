@@ -19,7 +19,8 @@ import server_certificate as sc
 KIND='command-binding'
 VERSION='2.26.0'
 EFFECTS_VERSION='2.32.0'
-WORK_ORDER_VERSIONS=('2.31.0',EFFECTS_VERSION)
+WORK_ORDER_VERSION='2.31.0'
+WORK_ORDER_VERSIONS=(WORK_ORDER_VERSION,EFFECTS_VERSION)
 PROFILE='0.1.0'
 PREFIX='read-binding-'
 FIELDS={'profileVersion','streamId','mappingSetRef','mappingId','equipmentInstanceId','semanticId','group','edge','device','metric','governedDefinitionRef','projection'}
