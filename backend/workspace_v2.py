@@ -97,7 +97,9 @@ def build(state,folder,legacy_build):
         for i,d in enumerate(state["sceneBindings"]):
             rel="scene-bindings/"+str(i)+".json";vc.save(folder/rel,d)
             p["files"].append({"path":rel,"kind":d["kind"],"id":d["id"],"version":d["version"],"sha256":vc.hashed(folder/rel)})
-    if any(d["schemaVersion"]=="2.31.0" for d in state.get("commandBindings") or []):p["schemaVersion"]="2.31.0"
+    import command_binding as cb
+    ordered={d["schemaVersion"] for d in state.get("commandBindings") or []}&set(cb.WORK_ORDER_VERSIONS)
+    if ordered:p["schemaVersion"]=max(ordered)
     vc.save(folder/"proposal.json",p)
 def findings(state,legacy_build):
     if not any(state[k] for k in ("sources","semantics","targets","graphs","mappings")) and not state.get("imports") and not state.get("writes"):return [{"ruleCode":"workspace.empty","path":None}]
@@ -188,7 +190,7 @@ def check(state,legacy_check,legacy_build):
         ids=set()
         for d in cs:
             # A link Tyr writes names its server (2.26.0): a 2.25.0 link would publish but authorize no command.
-            if d.get("schemaVersion") not in (cb.VERSION,cb.WORK_ORDER_VERSION) or p3.schema_errors(cb.KIND,d):raise ValueError(cb.KIND+": schema validation failed")
+            if d.get("schemaVersion") not in (cb.VERSION,*cb.WORK_ORDER_VERSIONS) or p3.schema_errors(cb.KIND,d):raise ValueError(cb.KIND+": schema validation failed")
             if d["id"] in ids:raise ValueError(cb.KIND+": duplicate id")
             ids.add(d["id"])
     if "sceneBindings" in state:

@@ -78,10 +78,12 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
             a=docs.get(("evidence-artifact",ref["id"],ref["version"]))
             return None if a is None else cb.profile((root/a["file"]["path"]).read_bytes())
         def read_set(c):
-            if c["schemaVersion"]==cb.WORK_ORDER_VERSION:return ("mapping-set",c["visit"]["mappingSetRef"]["id"],c["visit"]["mappingSetRef"]["version"])
+            if c["schemaVersion"] in cb.WORK_ORDER_VERSIONS:return ("mapping-set",c["visit"]["mappingSetRef"]["id"],c["visit"]["mappingSetRef"]["version"])
             b=read_binding(c["readBindingRef"])
             return None if b is None else ("mapping-set",b["mappingSetRef"]["id"],b["mappingSetRef"]["version"])
         selected|={k for k,d in docs.items() if k[0]==cb.KIND and read_set(d) in selected}
+        # The tags a Method changes may be mapped in another set of the same equipment: that set travels with the link.
+        for d in [docs[k] for k in selected if k[0]==cb.KIND and "effects" in docs[k]]:include("mapping-set",d["effects"]["mappingSetRef"])
         # An attribution rule travels only when every mapping set its members read is selected (Bifrost resolves each member in
         # the bundle); occupancyBindingRef then brings its profile. An impact rule travels with its attribution rule.
         selected|={k for k,d in docs.items() if k[0]==ar.KIND and all(("mapping-set",m["mappingSetRef"]["id"],m["mappingSetRef"]["version"]) in selected for m in d["members"])}
@@ -156,7 +158,7 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         # transaction); anything else is refused before building.
         adopted=ia.adopted_in(state,selected)
         require(not(adopted and any(k[0]=="scene-binding" for k in selected)),"scene-binding.interpretation")
-        require(not(adopted and any(k[0]==cb.KIND and docs[k]["schemaVersion"]==cb.WORK_ORDER_VERSION for k in selected)),"command-binding.interpretation")
+        require(not(adopted and any(k[0]==cb.KIND and docs[k]["schemaVersion"] in cb.WORK_ORDER_VERSIONS for k in selected)),"command-binding.interpretation")
         if adopted:carried,carried_entries,carried_manifest=ia.carry(state,adopted,selected,{k:(root/entries[k]["path"]).read_bytes() for k in selected},adoption_evidence)
         folder.mkdir(parents=True,exist_ok=False)
         p["files"]=[entries[k] for k in sorted(selected)]
