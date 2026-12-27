@@ -54,3 +54,13 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 계층의 버전이 바뀌면 그 계층을 가리키는 문서도 새 버전이 된다. 이 예제에서는 귀속 규칙, 그 규칙을 가리키는 영향 규칙, 장면 대응표가 새 버전이 된다. 라인의 의미 정의·대상·소스·매핑은 바이트까지 같다.
 
 버퍼 설비에는 대상 인스턴스가 없다. 대응표는 대상 인스턴스가 없는 설비도 담을 수 있으므로 여섯 설비를 모두 적는다. 시험은 `scripts/test_pbs_equipment.py`에 있다.
+
+## 프레스·차체·도장 예제
+
+`fixtures/scene-binding/shops-bundle`은 조립 전 공정의 설비를 추가한 제안이다. 설비 계층 `line2-plant` 1.2.0에 설비 12개를 더한다. `press-line` 아래 `press-cell`과 `press1`, `body-line` 아래 `weld-cell`과 `weld-robot1~4`, `paint-line` 아래 `paint-booth`와 `paint-oven`을 둔다. 각 단계는 OPC 10030의 `PRODUCTIONLINE_5`, `WORKCELL_6`, `WORKUNIT_11`을 따른다.
+
+용접 셀과 로봇 4대에는 `Running` 신호가 있다. 귀속 규칙 `weld-attribution` 1.0.0은 용접 셀 한 곳을, 영향 규칙 `weld-impact` 1.0.0은 로봇 4대를 다룬다. Forseti는 이 규칙으로 어느 로봇이 어느 차체를 작업했는지 판정한다.
+
+프레스와 도장 설비에는 신호가 없다. 이 구역의 사건은 제조 실행 시스템의 계보로 답한다.
+
+시험은 `scripts/test_shop_equipment.py`에 있다. Tyr와 Bifrost가 묶음을 모두 받아들이고, 바꾼 묶음 세 개를 같은 코드로 거부하는지 확인한다.

@@ -1,0 +1,21 @@
+{
+  "kind": "target-instance",
+  "schemaVersion": "2.0.0",
+  "id": "weld-robot2",
+  "version": "1.0.0",
+  "equipmentInstanceId": "weld-robot2",
+  "label": "Weld robot 2",
+  "semanticDefinitionRef": {
+    "id": "robot-model",
+    "version": "1.0.0"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "manual-weld-robot2-running",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}

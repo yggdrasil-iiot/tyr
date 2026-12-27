@@ -1,0 +1,41 @@
+{
+  "kind": "evidence-artifact",
+  "schemaVersion": "1.1.0",
+  "id": "hierarchy-plant-register",
+  "version": "1.2.0",
+  "origin": "synthetic",
+  "file": {
+    "path": "data/hierarchy-0.csv",
+    "sha256": "2167c5fb5acc871fc9a4fd8d1ce4b28e70b40ed741fc904a684fc5a94f947471",
+    "mediaType": "text/csv"
+  },
+  "capturedAt": "2026-11-07T00:00:00Z",
+  "product": null,
+  "scope": [
+    "synthetic-site",
+    "line2",
+    "station1",
+    "station2",
+    "nutrunner1",
+    "nutrunner2",
+    "station3",
+    "pbs",
+    "pbs-lane1",
+    "pbs-lane2",
+    "pbs-lane3",
+    "pbs-lane4",
+    "pbs-lift1",
+    "press-line",
+    "press-cell",
+    "press1",
+    "body-line",
+    "weld-cell",
+    "weld-robot1",
+    "weld-robot2",
+    "weld-robot3",
+    "weld-robot4",
+    "paint-line",
+    "paint-booth",
+    "paint-oven"
+  ]
+}

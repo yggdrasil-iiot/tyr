@@ -1,0 +1,70 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "line2-cell",
+  "version": "1.2.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.2.0"
+  },
+  "scopeRoot": "line2",
+  "prims": [
+    {
+      "primPath": "/World/Line2/Tools/Nutrunner1",
+      "equipmentInstanceId": "nutrunner1"
+    },
+    {
+      "primPath": "/World/Line2/Tools/Nutrunner2",
+      "equipmentInstanceId": "nutrunner2"
+    },
+    {
+      "primPath": "/World/Line2/Station1",
+      "equipmentInstanceId": "station1"
+    },
+    {
+      "primPath": "/World/Line2/Station2",
+      "equipmentInstanceId": "station2"
+    },
+    {
+      "primPath": "/World/Line2/Station3",
+      "equipmentInstanceId": "station3"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 6
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 7
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 4
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 5
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 8
+      }
+    }
+  ]
+}
