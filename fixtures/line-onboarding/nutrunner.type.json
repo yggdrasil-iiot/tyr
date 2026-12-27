@@ -73,6 +73,30 @@
     },
     "role": "status",
     "range": null
+   },
+   {
+    "memberId": "selected-process",
+    "name": "SelectedJoiningProcessId",
+    "semanticId": "urn:bifrost:sem:Tool/SelectedJoiningProcessId",
+    "description": "Joining process the tool will run next",
+    "valueType": "String",
+    "unit": {
+     "status": "not-applicable"
+    },
+    "role": "status",
+    "range": null
+   },
+   {
+    "memberId": "selection-count",
+    "name": "SelectionCount",
+    "semanticId": "urn:bifrost:sem:Tool/SelectionCount",
+    "description": "Selections since the controller started",
+    "valueType": "Int32",
+    "unit": {
+     "status": "not-applicable"
+    },
+    "role": "status",
+    "range": null
    }
   ]
  },
@@ -148,6 +172,35 @@
     "status": "not-applicable"
    },
    "transform": []
+  },
+  {
+   "id": "selected-process",
+   "memberId": "selected-process",
+   "nodeSuffix": "/JoiningProcessManagement.SelectedJoiningProcessId",
+   "valueType": "String",
+   "inputStage": "already-engineered",
+   "unit": {
+    "status": "not-applicable"
+   },
+   "transform": []
+  },
+  {
+   "id": "selection-count",
+   "memberId": "selection-count",
+   "nodeSuffix": "/JoiningProcessManagement.SelectionCount",
+   "valueType": "UInt32",
+   "inputStage": "already-engineered",
+   "unit": {
+    "status": "not-applicable"
+   },
+   "transform": [
+    {
+     "op": "cast",
+     "to": "Int32",
+     "rounding": "exact",
+     "overflow": "error"
+    }
+   ]
   }
  ],
  "workOrderMethod": {
@@ -157,6 +210,10 @@
   "maxValiditySeconds": 30,
   "unitSignal": "unit",
   "visitSignal": "visit",
-  "presentSignal": "present"
+  "presentSignal": "present",
+  "changedSignals": [
+   "selected-process",
+   "selection-count"
+  ]
  }
 }
