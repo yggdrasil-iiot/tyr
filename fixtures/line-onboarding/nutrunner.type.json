@@ -177,6 +177,7 @@
    "id": "selected-process",
    "memberId": "selected-process",
    "nodeSuffix": "/JoiningProcessManagement.SelectedJoiningProcessId",
+   "maxAgeMs": 86400000,
    "valueType": "String",
    "inputStage": "already-engineered",
    "unit": {
@@ -188,6 +189,7 @@
    "id": "selection-count",
    "memberId": "selection-count",
    "nodeSuffix": "/JoiningProcessManagement.SelectionCount",
+   "maxAgeMs": 86400000,
    "valueType": "UInt32",
    "inputStage": "already-engineered",
    "unit": {

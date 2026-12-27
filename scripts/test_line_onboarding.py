@@ -62,6 +62,10 @@ class First(Line):
   self.edit('nutrunner.type.json',lambda d:d['workOrderMethod'].update(changedSignals=['speed','visit','running']))
   self.refused('changedSignals names speed, which the type does not have','changedSignals names visit, which decides whether the Method may run')
   for bad in ([],['running','running']):self.edit('nutrunner.type.json',lambda d:d['workOrderMethod'].update(changedSignals=bad));self.refused('changedSignals')
+ def test_a_signal_may_have_its_own_age_and_the_others_keep_the_type_s(self):
+  self.run_();ages={m['mappingId']:m['temporalPolicy']['maxAgeMs'] for m in self.state()['mappings/'+ONE+'-mapping']['mappings']}
+  self.assertEqual({k for k,v in ages.items() if v==86400000},{ONE+'-selected-process',ONE+'-selection-count'});self.assertEqual(set(ages.values()),{5000,86400000})
+  self.edit('nutrunner.type.json',lambda d:d['signals'][0].update(maxAgeMs=86400001));self.refused('maxAgeMs')
  def test_a_plan_is_checked_as_a_save_is(self):
   self.edit('nutrunner.type.json',lambda d:d['signals'][0].update(unit={'status':'known','code':'furlong'}));self.refused('source-definition')
  def test_a_line_beyond_the_workspace_is_refused_with_the_numbers(self):

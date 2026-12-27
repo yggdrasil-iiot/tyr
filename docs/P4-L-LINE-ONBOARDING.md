@@ -48,6 +48,8 @@ python backend/line_onboarding.py submit --db line3.sqlite3 --id line3-1 --by <�
 
 `changedSignals`를 적지 않으면 계약 2.31.0 문서가 만들어진다. 태그 이력은 해당 설비를 `effects-undeclared`로 보고하며, 선언하지 않은 유형은 보고서의 `changesUndeclared`에 나타난다.
 
+설비 유형 정의의 신호마다 `maxAgeMs`(1~86,400,000ms)를 선택적으로 지정한다. 값을 지정하면 해당 신호 매핑은 유형 전체 시간 정책(`temporalPolicy.maxAgeMs`) 대신 이 값을 쓴다. 선택된 체결 공정과 선택 횟수처럼 명령이 있을 때만 바뀌는 신호는 소스 시각이 마지막 변경 시각에 머문다. 유형 전체 기준인 5초를 그대로 쓰면 Mimir `preflight`가 이런 신호를 `preflight.stale`로 지적한다. 픽스처는 두 신호에 상한인 하루를 지정한다. 하루가 넘게 바뀌지 않은 신호는 여전히 지적한다.
+
 ## 두 번째 실행
 
 이전 실행이 쓴 결과와 비교한다. 내용이 같으면 버전을 유지한다. 내용이 바뀌면 다음 minor 버전을 올리고, 이를 참조하는 문서도 함께 올린다.

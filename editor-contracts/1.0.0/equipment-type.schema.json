@@ -26,7 +26,8 @@
           "valueType": {"type": "string", "minLength": 1},
           "inputStage": {"type": "string", "minLength": 1},
           "unit": {"type": "object"},
-          "transform": {"type": "array"}
+          "transform": {"type": "array"},
+          "maxAgeMs": {"type": "integer", "minimum": 1, "maximum": 86400000}
         }
       }
     },
