@@ -162,7 +162,7 @@ def generate(setup,types,raw,certificates,rows,before,retired):
                 "note":note,"origin":setup["origin"],"capturedAt":setup["register"]["capturedAt"]},"definition",("capturedAt",))
             sources[g["id"]]=source
             mappings.append({"mappingId":source,"valueRef":{"kind":"source","sourceRef":ref(d)},"memberPath":[{"kind":"member","memberId":g["memberId"]}],"transform":g["transform"],
-                "outputUnit":members[g["memberId"]]["unit"],"invalidValuePolicy":"bad-quality","evidenceRefs":evidence,"temporalPolicy":t["temporalPolicy"]})
+                "outputUnit":members[g["memberId"]]["unit"],"invalidValuePolicy":"bad-quality","evidenceRefs":evidence,"temporalPolicy":t["temporalPolicy"]|({"maxAgeMs":g["maxAgeMs"]} if "maxAgeMs" in g else {})})
         target=put("targets",{"kind":"target-instance","schemaVersion":"2.0.0","id":i,"version":FIRST,"equipmentInstanceId":i,"label":r["label"],"semanticDefinitionRef":ref(model),"evidenceRefs":mappings[0]["evidenceRefs"]})
         mapping=put("mappings",{"kind":"mapping-set","schemaVersion":"2.12.0","id":i+"-mapping","version":FIRST,"equipmentInstanceId":i,"targetInstanceRef":ref(target),"mappings":mappings})
         m=t["workOrderMethod"]
