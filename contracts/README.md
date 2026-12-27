@@ -128,9 +128,9 @@ common/value-graph만 추가한다. 2.5.0 그래프의 기존 노드와 sqrt/cla
 
 semantic-definition/mapping-set/common만 추가한다. Structure/StructureArray의 inline members, shape/lowerBounds와 member/index 경로를 선언한다. 깊이 8·정의 256·확장 말단 256·rank 3의 bounded 논리 모델이며 native byte 배치는 정의하지 않는다. 기존 64개 schema와 workspace 2.0.0·SQLite 테이블·publication envelope는 유지한다. [상세](../docs/P3-E-LOGICAL-STRUCTURES.md).
 
-## 2.10.0·2.13.0~2.31.0 버전 색인
+## 2.10.0·2.13.0~2.32.0 버전 색인
 
-`contracts/`에는 이 README에서 다루지 않은 2.10.0과 2.13.0~2.31.0 버전도 있다. 아래 표는 버전별로 각 디렉터리의 스키마 파일과 그 버전을 설명하는 설계 문서를 정리한다.
+`contracts/`에는 이 README에서 다루지 않은 2.10.0과 2.13.0~2.32.0 버전도 있다. 아래 표는 버전별로 각 디렉터리의 스키마 파일과 그 버전을 설명하는 설계 문서를 정리한다.
 
 | 버전 | 스키마 | 설명 문서 |
 |---|---|---|
@@ -154,3 +154,4 @@ semantic-definition/mapping-set/common만 추가한다. Structure/StructureArray
 | 2.29.0 | common, interpretation-evidence, mapping-proposal | [P4-F-D1A-EVIDENCE](../docs/P4-F-D1A-EVIDENCE.md) |
 | 2.30.0 | common, mapping-proposal, scene-binding | [P4-K-SCENE-BINDING](../docs/P4-K-SCENE-BINDING.md) |
 | 2.31.0 | command-binding, common, mapping-proposal | [P4-I-COMMAND-BINDING](../docs/P4-I-COMMAND-BINDING.md) |
+| 2.32.0 | command-binding, common, mapping-proposal | [P4-I-COMMAND-BINDING](../docs/P4-I-COMMAND-BINDING.md) |
