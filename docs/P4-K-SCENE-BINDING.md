@@ -71,6 +71,6 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 
 `fixtures/scene-binding/assembly-bundle`은 `shops-bundle`에 조립 스테이션을 더한 제안이다. 설비 계층 `line2-plant` 1.3.0은 `line2` 아래에 `trim-doors-off`, `glass-cell`, `marriage`, `wheel-station`, `fluid-fill`, `doors-on`을 둔다. 새 라인 `door-line` 아래에는 `door-station1`을 둔다.
 
-새 스테이션에는 신호와 대상 인스턴스가 없다. 그곳에서 한 작업은 제조 실행 시스템이 기록한다. 3D 장면에 아직 프림이 없으므로 대응표 `line2-cell`에는 적지 않는다.
+새 스테이션에는 신호와 대상 인스턴스가 없다. 그곳에서 한 작업은 제조 실행 시스템이 기록한다. 대상 인스턴스가 없어도 대응표에는 적는다. 대응표 `line2-cell`은 기존 다섯 행 뒤에 `line2` 아래 스테이션 여섯 곳을 더한다. `door-station1`은 `scopeRoot`가 `door-line`인 새 대응표 `door-line`에 담는다.
 
-계층을 가리키는 귀속 규칙, 영향 규칙, 장면 대응표는 새 버전이 된다. 내용은 버전 말고 바뀌지 않는다. 시험은 `scripts/test_assembly_equipment.py`에 있다.
+계층을 가리키는 귀속 규칙, 영향 규칙, 장면 대응표는 새 버전이 된다. 두 규칙과 나머지 대응표는 버전만 바뀐다. 시험은 `scripts/test_assembly_equipment.py`에 있다.

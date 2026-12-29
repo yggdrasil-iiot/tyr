@@ -265,11 +265,18 @@
       "sha256": "2a8afe08d754e6f1a599872e39753fc333945d1d4a0bd449e767a1e7ac690afa"
     },
     {
+      "path": "scene-bindings/5.json",
+      "kind": "scene-binding",
+      "id": "door-line",
+      "version": "1.0.0",
+      "sha256": "c0b0728631521a0f28b748c9128f87665789b71a2add305ae617fed5937f284f"
+    },
+    {
       "path": "scene-bindings/0.json",
       "kind": "scene-binding",
       "id": "line2-cell",
       "version": "1.3.0",
-      "sha256": "ab8a8a28dfb99f50eda4d741606c82e0a3b4fac1a6c17946cdd4fe1efe61a22f"
+      "sha256": "5661ff68d48e9a7e4b793b9af7b5fc39b20ce5eeef410b2041ca60b6862a8153"
     },
     {
       "path": "scene-bindings/4.json",
