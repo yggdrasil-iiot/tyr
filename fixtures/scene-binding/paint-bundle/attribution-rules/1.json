@@ -1,0 +1,125 @@
+{
+  "kind": "attribution-rule",
+  "schemaVersion": "2.27.0",
+  "id": "weld-attribution",
+  "version": "1.3.0",
+  "label": "Weld cell occupancy-join attribution",
+  "description": "Joins the running signals of the weld robots with the visits of bodies to the weld cell by event time.",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.5.0"
+  },
+  "stations": [
+    "synthetic-site:body-line:weld-cell"
+  ],
+  "members": [
+    {
+      "mappingSetRef": {
+        "id": "weld-cell-mapping",
+        "version": "1.0.0"
+      },
+      "mappingId": "weld-cell-running",
+      "semanticId": "urn:bifrost:sem:Station/Running",
+      "metric": "Running"
+    },
+    {
+      "mappingSetRef": {
+        "id": "weld-robot1-mapping",
+        "version": "1.0.0"
+      },
+      "mappingId": "weld-robot1-running",
+      "semanticId": "urn:bifrost:sem:Robot/Running",
+      "metric": "Running"
+    },
+    {
+      "mappingSetRef": {
+        "id": "weld-robot2-mapping",
+        "version": "1.0.0"
+      },
+      "mappingId": "weld-robot2-running",
+      "semanticId": "urn:bifrost:sem:Robot/Running",
+      "metric": "Running"
+    },
+    {
+      "mappingSetRef": {
+        "id": "weld-robot3-mapping",
+        "version": "1.0.0"
+      },
+      "mappingId": "weld-robot3-running",
+      "semanticId": "urn:bifrost:sem:Robot/Running",
+      "metric": "Running"
+    },
+    {
+      "mappingSetRef": {
+        "id": "weld-robot4-mapping",
+        "version": "1.0.0"
+      },
+      "mappingId": "weld-robot4-running",
+      "semanticId": "urn:bifrost:sem:Robot/Running",
+      "metric": "Running"
+    }
+  ],
+  "activity": [
+    {
+      "equipmentPath": "synthetic-site:body-line:weld-cell",
+      "memberRef": "weld-cell-running",
+      "activeWhen": true
+    },
+    {
+      "equipmentPath": "synthetic-site:body-line:weld-cell:weld-robot1",
+      "memberRef": "weld-robot1-running",
+      "activeWhen": true
+    },
+    {
+      "equipmentPath": "synthetic-site:body-line:weld-cell:weld-robot2",
+      "memberRef": "weld-robot2-running",
+      "activeWhen": true
+    },
+    {
+      "equipmentPath": "synthetic-site:body-line:weld-cell:weld-robot3",
+      "memberRef": "weld-robot3-running",
+      "activeWhen": true
+    },
+    {
+      "equipmentPath": "synthetic-site:body-line:weld-cell:weld-robot4",
+      "memberRef": "weld-robot4-running",
+      "activeWhen": true
+    }
+  ],
+  "occupancyBindingRef": {
+    "id": "occupancy-binding-line2",
+    "version": "1.0.0"
+  },
+  "identity": {
+    "mode": "occupancy-join",
+    "crossCheck": "none"
+  },
+  "temporal": {
+    "timestampBasis": "source",
+    "outOfOrdernessMs": 30000,
+    "allowedLatenessMs": 720000,
+    "horizonMs": 86400000,
+    "enterToleranceMs": 45000,
+    "leaveToleranceMs": 45000
+  },
+  "quality": {
+    "uncertainInput": "reject",
+    "maxBadShare": 0.1
+  },
+  "coverage": {
+    "expectedPeriodMs": 1000,
+    "maxMissingPeriods": 3
+  },
+  "overlap": {
+    "policy": "reject-ambiguous"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "manual-weld-cell-running",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}
