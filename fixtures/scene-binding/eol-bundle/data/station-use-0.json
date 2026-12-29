@@ -1,0 +1,24 @@
+{
+  "profileVersion": "0.1.0",
+  "scannedStations": [
+    "synthetic-site:line2:trim-doors-off",
+    "synthetic-site:line2:station1",
+    "synthetic-site:line2:station2",
+    "synthetic-site:line2:station3",
+    "synthetic-site:line2:glass-cell",
+    "synthetic-site:line2:marriage",
+    "synthetic-site:line2:wheel-station",
+    "synthetic-site:line2:fluid-fill",
+    "synthetic-site:line2:doors-on",
+    "synthetic-site:eol-line:eol-align",
+    "synthetic-site:eol-line:eol-roll",
+    "synthetic-site:eol-line:eol-final",
+    "synthetic-site:eol-line:eol-rework"
+  ],
+  "toolStations": [
+    "synthetic-site:line2:station1",
+    "synthetic-site:line2:station2",
+    "synthetic-site:line2:station3"
+  ],
+  "capacities": []
+}

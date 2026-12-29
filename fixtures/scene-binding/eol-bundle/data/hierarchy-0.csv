@@ -1,0 +1,39 @@
+equipmentInstanceId,label,equipmentLevel,parent
+synthetic-site,Synthetic site,SITE_1,
+line2,Line 2,PRODUCTIONLINE_5,synthetic-site
+station1,Station 1,WORKCELL_6,line2
+station2,Station 2,WORKCELL_6,line2
+nutrunner1,Nutrunner 1,WORKUNIT_11,station1
+nutrunner2,Nutrunner 2,WORKUNIT_11,station1
+station3,Station 3,WORKCELL_6,line2
+pbs,Painted body store,STORAGEZONE_8,synthetic-site
+pbs-lane1,Painted body store lane 1,STORAGEUNIT_9,pbs
+pbs-lane2,Painted body store lane 2,STORAGEUNIT_9,pbs
+pbs-lane3,Painted body store lane 3,STORAGEUNIT_9,pbs
+pbs-lane4,Painted body store lane 4,STORAGEUNIT_9,pbs
+pbs-lift1,Painted body store lift 1,WORKUNIT_11,pbs
+press-line,Press line,PRODUCTIONLINE_5,synthetic-site
+press-cell,Press cell,WORKCELL_6,press-line
+press1,Press 1,WORKUNIT_11,press-cell
+body-line,Body line,PRODUCTIONLINE_5,synthetic-site
+weld-cell,Weld cell,WORKCELL_6,body-line
+weld-robot1,Weld robot 1,WORKUNIT_11,weld-cell
+weld-robot2,Weld robot 2,WORKUNIT_11,weld-cell
+weld-robot3,Weld robot 3,WORKUNIT_11,weld-cell
+weld-robot4,Weld robot 4,WORKUNIT_11,weld-cell
+paint-line,Paint line,PRODUCTIONLINE_5,synthetic-site
+paint-booth,Paint booth,WORKCELL_6,paint-line
+paint-oven,Paint oven,WORKCELL_6,paint-line
+trim-doors-off,Doors off,WORKCELL_6,line2
+glass-cell,Glass cell,WORKCELL_6,line2
+marriage,Marriage,WORKCELL_6,line2
+wheel-station,Wheel station,WORKCELL_6,line2
+fluid-fill,Fluid fill,WORKCELL_6,line2
+doors-on,Doors on,WORKCELL_6,line2
+door-line,Door line,PRODUCTIONLINE_5,synthetic-site
+door-station1,Door station 1,WORKCELL_6,door-line
+eol-line,End of line,PRODUCTIONLINE_5,synthetic-site
+eol-align,Wheel alignment,WORKCELL_6,eol-line
+eol-roll,Roll test,WORKCELL_6,eol-line
+eol-final,Final check,WORKCELL_6,eol-line
+eol-rework,Rework,WORKCELL_6,eol-line

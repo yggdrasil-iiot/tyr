@@ -110,7 +110,7 @@ def findings(state,legacy_build):
 
 def check(state,legacy_check,legacy_build):
     keys={"workspaceVersion","equipment","connections","sources","semantics","mappings","targets","graphs"}
-    if not keys<=set(state) or set(state)-keys-{"imports","writes","semanticLifecycles","mappingTemplates","templateApplications","recordMappings","resultSchemas","equipmentHierarchies","hierarchyEvidence","metricDefinitions","readBindings","serverCertificates","commandBindings","occupancyBindings","incidentBindings","attributionRules","impactRules","sceneBindings","interpretationAdoptions"}:raise ValueError("workspace: unexpected/missing fields")
+    if not keys<=set(state) or set(state)-keys-{"imports","writes","semanticLifecycles","mappingTemplates","templateApplications","recordMappings","resultSchemas","equipmentHierarchies","hierarchyEvidence","metricDefinitions","readBindings","serverCertificates","commandBindings","occupancyBindings","incidentBindings","stationUses","attributionRules","impactRules","sceneBindings","interpretationAdoptions"}:raise ValueError("workspace: unexpected/missing fields")
     if state["workspaceVersion"]!=VERSION:raise ValueError("Unsupported workspaceVersion")
     for k in keys-{"workspaceVersion"}:
         if not isinstance(state[k],list) or len(state[k])>1000:raise ValueError(k+": expected list")
@@ -170,7 +170,7 @@ def check(state,legacy_check,legacy_build):
     if "serverCertificates" in state:
         import server_certificates
         server_certificates.check(state,equip)
-    if "occupancyBindings" in state or "incidentBindings" in state:
+    if any(k in state for k in ("occupancyBindings","incidentBindings","stationUses")):
         import binding_profiles
         binding_profiles.check(state,equip)
     for section,module in (("attributionRules","attribution_rule"),("impactRules","impact_rule")):
