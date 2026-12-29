@@ -66,3 +66,11 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 프레스와 도장 설비에는 신호가 없다. 이 구역의 사건은 제조 실행 시스템의 계보로 답한다.
 
 시험은 `scripts/test_shop_equipment.py`에 있다. Tyr와 Bifrost가 묶음을 모두 받아들이고, 바꾼 묶음 다섯 개를 같은 코드로 거부하는지 확인한다.
+
+## 조립 라인 전체 예제
+
+`fixtures/scene-binding/assembly-bundle`은 `shops-bundle`에 조립 스테이션을 더한 제안이다. 설비 계층 `line2-plant` 1.3.0은 `line2` 아래에 `trim-doors-off`, `glass-cell`, `marriage`, `wheel-station`, `fluid-fill`, `doors-on`을 둔다. 새 라인 `door-line` 아래에는 `door-station1`을 둔다.
+
+새 스테이션에는 신호와 대상 인스턴스가 없다. 그곳에서 한 작업은 제조 실행 시스템이 기록한다. 3D 장면에 아직 프림이 없으므로 대응표 `line2-cell`에는 적지 않는다.
+
+계층을 가리키는 귀속 규칙, 영향 규칙, 장면 대응표는 새 버전이 된다. 내용은 버전 말고 바뀌지 않는다. 시험은 `scripts/test_assembly_equipment.py`에 있다.

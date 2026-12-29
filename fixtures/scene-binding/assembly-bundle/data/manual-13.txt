@@ -1,0 +1,2 @@
+Field label: weld-cell-running
+Body/WeldCell/Cell.Running, Boolean
