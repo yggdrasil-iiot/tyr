@@ -1,0 +1,17 @@
+{
+  "kind": "evidence-artifact",
+  "schemaVersion": "1.0.0",
+  "id": "manual-weld-robot4-running",
+  "version": "1.0.0",
+  "origin": "synthetic",
+  "file": {
+    "path": "data/manual-17.txt",
+    "sha256": "e3e257fc6ac0cd7aff49c62f57dddb2f8ec3b2e6f6f49c25b8e8f8db0c4340a2",
+    "mediaType": "text/plain"
+  },
+  "capturedAt": "2026-11-07T00:00:00Z",
+  "product": null,
+  "scope": [
+    "weld-robot4"
+  ]
+}

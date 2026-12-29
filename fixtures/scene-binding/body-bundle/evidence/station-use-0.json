@@ -1,0 +1,36 @@
+{
+  "kind": "evidence-artifact",
+  "schemaVersion": "1.1.0",
+  "id": "station-use-line2",
+  "version": "1.2.0",
+  "origin": "synthetic",
+  "file": {
+    "path": "data/station-use-0.json",
+    "sha256": "887ca18ad306b332877549730c5f0c4d0b24c011a2b4a1538e26520c4b762f96",
+    "mediaType": "application/vnd.sindri.station-use+json"
+  },
+  "capturedAt": "2026-11-07T00:00:00Z",
+  "product": null,
+  "scope": [
+    "weld-cell",
+    "closure-cell",
+    "body-inspect",
+    "trim-doors-off",
+    "station1",
+    "station2",
+    "station3",
+    "glass-cell",
+    "marriage",
+    "wheel-station",
+    "fluid-fill",
+    "doors-on",
+    "eol-align",
+    "eol-roll",
+    "eol-final",
+    "eol-rework",
+    "pt-ed-cell",
+    "ed-oven",
+    "paint-oven",
+    "paint-inspect"
+  ]
+}

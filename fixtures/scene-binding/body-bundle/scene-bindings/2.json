@@ -1,0 +1,37 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "press-shop",
+  "version": "1.4.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.6.0"
+  },
+  "scopeRoot": "press-line",
+  "prims": [
+    {
+      "primPath": "/PressShop/Guard",
+      "equipmentInstanceId": "press-cell"
+    },
+    {
+      "primPath": "/PressShop/Press1",
+      "equipmentInstanceId": "press1"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 16
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 17
+      }
+    }
+  ]
+}

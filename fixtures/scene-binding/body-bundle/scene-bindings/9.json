@@ -1,0 +1,125 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "body-line",
+  "version": "1.0.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.6.0"
+  },
+  "scopeRoot": "body-line",
+  "prims": [
+    {
+      "primPath": "/BodyLine/Underbody",
+      "equipmentInstanceId": "underbody-cell"
+    },
+    {
+      "primPath": "/BodyLine/SideLeft",
+      "equipmentInstanceId": "side-lh-cell"
+    },
+    {
+      "primPath": "/BodyLine/SideRight",
+      "equipmentInstanceId": "side-rh-cell"
+    },
+    {
+      "primPath": "/BodyLine/Framing",
+      "equipmentInstanceId": "weld-cell"
+    },
+    {
+      "primPath": "/BodyLine/Framing/Robot1",
+      "equipmentInstanceId": "weld-robot1"
+    },
+    {
+      "primPath": "/BodyLine/Framing/Robot2",
+      "equipmentInstanceId": "weld-robot2"
+    },
+    {
+      "primPath": "/BodyLine/Framing/Robot3",
+      "equipmentInstanceId": "weld-robot3"
+    },
+    {
+      "primPath": "/BodyLine/Framing/Robot4",
+      "equipmentInstanceId": "weld-robot4"
+    },
+    {
+      "primPath": "/BodyLine/Closure",
+      "equipmentInstanceId": "closure-cell"
+    },
+    {
+      "primPath": "/BodyLine/Inspect",
+      "equipmentInstanceId": "body-inspect"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 47
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 48
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 49
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 19
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 20
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 21
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 22
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 23
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 50
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 51
+      }
+    }
+  ]
+}

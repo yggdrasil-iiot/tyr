@@ -1,0 +1,59 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "eol-line",
+  "version": "1.2.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.6.0"
+  },
+  "scopeRoot": "eol-line",
+  "prims": [
+    {
+      "primPath": "/EndOfLine/Align",
+      "equipmentInstanceId": "eol-align"
+    },
+    {
+      "primPath": "/EndOfLine/Roll",
+      "equipmentInstanceId": "eol-roll"
+    },
+    {
+      "primPath": "/EndOfLine/Final",
+      "equipmentInstanceId": "eol-final"
+    },
+    {
+      "primPath": "/EndOfLine/Rework",
+      "equipmentInstanceId": "eol-rework"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 36
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 37
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 38
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 39
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "paint-line",
+  "version": "1.1.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.6.0"
+  },
+  "scopeRoot": "paint-line",
+  "prims": [
+    {
+      "primPath": "/PaintLine/Dip",
+      "equipmentInstanceId": "pt-ed-cell"
+    },
+    {
+      "primPath": "/PaintLine/DipOven",
+      "equipmentInstanceId": "ed-oven"
+    },
+    {
+      "primPath": "/PaintLine/Sealer",
+      "equipmentInstanceId": "sealer-cell"
+    },
+    {
+      "primPath": "/PaintLine/Primer",
+      "equipmentInstanceId": "primer-booth"
+    },
+    {
+      "primPath": "/PaintLine/Booth",
+      "equipmentInstanceId": "paint-booth"
+    },
+    {
+      "primPath": "/PaintLine/Clear",
+      "equipmentInstanceId": "clear-booth"
+    },
+    {
+      "primPath": "/PaintLine/Oven",
+      "equipmentInstanceId": "paint-oven"
+    },
+    {
+      "primPath": "/PaintLine/Inspect",
+      "equipmentInstanceId": "paint-inspect"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 40
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 41
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 42
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 43
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 25
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 44
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 26
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 45
+      }
+    }
+  ]
+}
