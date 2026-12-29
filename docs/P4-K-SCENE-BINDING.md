@@ -74,3 +74,13 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 새 스테이션에는 신호와 대상 인스턴스가 없다. 그곳에서 한 작업은 제조 실행 시스템이 기록한다. 대상 인스턴스가 없어도 대응표에는 적는다. 대응표 `line2-cell`은 기존 다섯 행 뒤에 `line2` 아래 스테이션 여섯 곳을 더한다. `door-station1`은 `scopeRoot`가 `door-line`인 새 대응표 `door-line`에 담는다.
 
 계층을 가리키는 귀속 규칙, 영향 규칙, 장면 대응표는 새 버전이 된다. 두 규칙과 나머지 대응표는 버전만 바뀐다. 시험은 `scripts/test_assembly_equipment.py`에 있다.
+
+## 검사 라인과 스테이션 용도 예제
+
+`fixtures/scene-binding/eol-bundle`은 `assembly-bundle`에 완성차 검사 라인을 더한 제안이다. 설비 계층 `line2-plant` 1.4.0에 새 라인 `eol-line`을 두고 그 아래에 `eol-align`, `eol-roll`, `eol-final`, `eol-rework`를 배치한다. 새 스테이션에는 신호와 대상 인스턴스가 없다. 네 곳의 프림은 `scopeRoot`가 `eol-line`인 새 대응표 `eol-line`에 담는다.
+
+이 묶음에는 스테이션 용도 파일 `data/station-use-0.json`이 들어 있으며, 제조 실행 시스템 Sindri가 승인된 릴리스에서 이 파일을 읽는다. `scannedStations`는 차의 도착과 출발을 기록하는 곳이고, `toolStations`는 작업지시로 공구를 지정할 수 있는 곳이며, `capacities`는 여러 대가 머무는 곳의 대수다.
+
+스테이션 용도 파일은 작업공간의 `stationUses`에 한 건만 둘 수 있다. 다른 문서가 인용하지 않으므로 제출할 때 항상 묶음에 넣는다. 내용 검사는 `scripts/station_use.py`가 맡고, Bifrost는 파일의 해시와 서명을 맡는다. 매핑 계약은 바뀌지 않는다.
+
+계층에 없는 스테이션은 `station-use.station`으로, 형식이 틀린 파일은 `station-use.profile`로 거부한다. 시험은 `scripts/test_eol_equipment.py`에 있다.

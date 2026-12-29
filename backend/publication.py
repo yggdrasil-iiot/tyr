@@ -8,6 +8,7 @@ import validate_contracts as vc
 import command_binding as cb
 import attribution_rule as ar
 import impact_rule as ir
+import station_use
 import interpretation_adoption as ia
 ID=re.compile(r"^[a-z][a-z0-9._-]{0,127}$")
 def require(v,message):
@@ -90,6 +91,8 @@ def build(state,folder,id,stream,by,base,mapping_ids,include_writes,build_packag
         selected|={k for k,d in docs.items() if k[0]==ir.KIND and (ar.KIND,d["attributionRuleRef"]["id"],d["attributionRuleRef"]["version"]) in selected}
         # A scene binding always travels: leaving one out would withdraw the scene's approval without anyone deciding it.
         selected|={k for k in docs if k[0]=="scene-binding"}
+        # So does the station use, which no other document cites.
+        selected|={k for k in docs if k[0]=="evidence-artifact" and k[1].startswith(station_use.PREFIX)}
         def include_application(a):
             include("template-application",a);include_template(a["templateRef"])
             if a["previousApplicationRef"] is not None:include_application(include("template-application",a["previousApplicationRef"]))

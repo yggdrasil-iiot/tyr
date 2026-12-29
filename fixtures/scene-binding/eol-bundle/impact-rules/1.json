@@ -1,0 +1,44 @@
+{
+  "kind": "impact-rule",
+  "schemaVersion": "2.27.0",
+  "id": "weld-impact",
+  "version": "1.2.0",
+  "label": "Weld robot incident impact",
+  "description": "Marks the bodies a weld robot worked on inside an incident's suspect interval.",
+  "attributionRuleRef": {
+    "id": "weld-attribution",
+    "version": "1.2.0"
+  },
+  "incidentScope": [
+    "synthetic-site:body-line:weld-cell:weld-robot1",
+    "synthetic-site:body-line:weld-cell:weld-robot2",
+    "synthetic-site:body-line:weld-cell:weld-robot3",
+    "synthetic-site:body-line:weld-cell:weld-robot4"
+  ],
+  "incidentBindingRef": {
+    "id": "incident-binding-line2",
+    "version": "1.0.0"
+  },
+  "interval": {
+    "start": "suspectFrom",
+    "overlap": "any-overlap",
+    "openEnd": "provisional-until-closed"
+  },
+  "evidence": {
+    "match": "equipment-evidence",
+    "onBasisRetracted": "by-cause",
+    "onWithdrawn": "not-affected"
+  },
+  "retention": {
+    "workRecordsMs": 604800000
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "manual-weld-cell-running",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ]
+}
