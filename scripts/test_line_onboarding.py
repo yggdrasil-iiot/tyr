@@ -117,6 +117,26 @@ class Again(Line):
   rev,w,_=lo.load(self.store);next(d for d in w['targets'] if d['id']==ONE)['label']='Renamed in the editor';self.store.save(rev,w);self.cell(TWO,'label','N2');self.refused('targets/'+ONE+': edited by hand')
  def test_what_an_author_added_stays(self):
   rev,w,_=lo.load(self.store);w['equipment'].append({'id':'bench','label':'Bench'});self.store.save(rev,w);self.add(4);self.run_();self.assertIn('equipment/bench',self.state())
+class Weld(Line):
+ """A weld controller: its units came with contract 2.33.0, and only the documents that use them take that version."""
+ def setUp(self):
+  super().setUp();shutil.copyfile(FIXTURE/'weld-controller.type.json',self.dir/'weld-controller.type.json')
+  self.edit('setup.json',lambda d:d['types'].append('weld-controller.type.json'));self.add(4,equipmentInstanceId='l3-weld1',label='Weld 1',type='weld-controller@1.0.0',nodePrefix='Line3/Station1/Weld1')
+ def test_only_what_uses_the_units_takes_the_new_version(self):
+  self.run_();s=self.state()
+  self.assertEqual({k:s['sources/l3-weld1-'+k]['definition']['unit']['code'] for k in ('weld-current','weld-time','electrode-force')},{'weld-current':'kA','weld-time':'ms','electrode-force':'kN'})
+  self.assertEqual({k for k,d in s.items() if (d.get('definition') or d).get('schemaVersion')=='2.33.0'},{'semantics/weld-controller-model','mappings/l3-weld1-mapping',*('sources/l3-weld1-'+k for k in ('weld-current','weld-time','electrode-force'))})
+ def test_an_older_model_has_no_such_unit(self):
+  self.edit('weld-controller.type.json',lambda d:d['semanticDefinition'].update(schemaVersion='2.12.0'));self.refused('semantic-definition')
+ def test_a_unit_outside_the_list_is_refused(self):
+  self.edit('weld-controller.type.json',lambda d:(d['signals'][0]['unit'].update(code='A'),d['semanticDefinition']['members'][0]['unit'].update(code='A')));self.refused('source-definition',"'code': 'A'")
+ def test_the_older_proposal_cannot_carry_it(self):
+  self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter());self.assertEqual(r['preflightFindings'],[]);p=Path(r['path'])/'proposal.json'
+  d=json.loads(p.read_text(encoding='utf-8'));self.assertEqual(d['schemaVersion'],'2.33.0');d['schemaVersion']='2.32.0';server.contracts.save(p,d)
+  self.assertIn({'ruleCode':'unit.envelope','path':'proposal.json'},server.v2.p3.validate_package(p.parent)[0])
+ def test_bifrost_accepts_the_submission(self):
+  self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter())
+  p=subprocess.run(['java','-jar',str(JAR),'mapping','validate',r['path']],capture_output=True,text=True);self.assertTrue(json.loads(p.stdout)['accepted'],p.stdout)
 class Submitted(Line):
  def test_bifrost_accepts_the_submission(self):
   self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter());self.assertEqual(r['preflightFindings'],[]);self.assertEqual(json.loads((Path(r['path'])/'proposal.json').read_text(encoding='utf-8'))['schemaVersion'],'2.32.0')

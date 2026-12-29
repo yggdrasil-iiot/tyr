@@ -1,6 +1,7 @@
 """Bounded canonical logical structures; no vendor memory layout or device IO."""
 import copy,itertools,json,math,re
 CONTAINERS={"Structure","StructureArray"}
+VERSIONS=("2.12.0","2.33.0")   # semantic definitions whose members may be structures
 class StructureError(ValueError):
     def __init__(self,code):self.code=code;super().__init__(code)
 def path_key(path):
@@ -24,7 +25,7 @@ def preflight(model):
             if count>256:raise StructureError("structure.size")
             if isinstance(n,dict) and "members" in n:pending.append((n["members"],depth+1))
 def layout(model):
-    if model.get("schemaVersion")!="2.12.0":
+    if model.get("schemaVersion") not in VERSIONS:
         ids=[m["memberId"] for m in model["members"]]
         if len(ids)!=len(set(ids)):raise StructureError("semantic.duplicate")
         return {"leaves":{m["memberId"]:{"member":m,"memberPath":[{"kind":"member","memberId":m["memberId"]}],"label":m["memberId"]} for m in model["members"]},"definitions":model["members"],"arrays":[]}

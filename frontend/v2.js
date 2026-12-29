@@ -1,8 +1,9 @@
 /* P3-A 2.0 object/graph authoring, no device access. */
 function memberPathKey(p){return JSON.stringify(p.map(x=>x.kind==="member"?["member",x.memberId]:["index",x.indices]));}
 function memberPathLabel(p){let out="";for(const x of p){if(x.kind==="index")out+="["+x.indices.join(",")+"]";else if(/^[a-z][a-z0-9_-]*$/.test(x.memberId))out+=(out?".":"")+x.memberId;else out+="["+JSON.stringify(x.memberId)+"]";}return out;}
+const structured=model=>["2.12.0","2.33.0"].includes(model?.schemaVersion);
 function modelLeaves(model){
- if(model.schemaVersion!=="2.12.0")return model.members.map(n=>({...n,_path:[{kind:"member",memberId:n.memberId}],_label:n.memberId}));
+ if(!structured(model))return model.members.map(n=>({...n,_path:[{kind:"member",memberId:n.memberId}],_label:n.memberId}));
  const out=[];
  function walk(nodes,paths,depth){
   if(depth>8)throw Error("structure.depth");
@@ -143,11 +144,11 @@ collectObjectMapping=function(){
  if(op==="advanced")ts=JSON.parse(val("pipeline-"+i));else ts.push({op:"cast",to:member.valueType,rounding:val("rounding-"+i),overflow:"error"});
  const old=previous?.mappings.find(m=>memberPathKey(m.memberPath)===memberPathKey(member._path));
  let bindingId=old?.mappingId;
- if(!bindingId){if(model.schemaVersion==="2.12.0"){let seq=1;while(usedIds.has(val("mapping-id")+"-leaf-"+seq))seq++;bindingId=val("mapping-id")+"-leaf-"+seq;usedIds.add(bindingId);}else bindingId=val("mapping-id")+"-"+member.memberId;}
+ if(!bindingId){if(structured(model)){let seq=1;while(usedIds.has(val("mapping-id")+"-leaf-"+seq))seq++;bindingId=val("mapping-id")+"-leaf-"+seq;usedIds.add(bindingId);}else bindingId=val("mapping-id")+"-"+member.memberId;}
  mappings.push({mappingId:bindingId,valueRef:v,memberPath:member._path,transform:ts,outputUnit:member.unit,invalidValuePolicy:"bad-quality",evidenceRefs:refsFor(info.sources)});
  });
  if(!mappings.length)throw Error("하나 이상의 프로퍼티를 연결하세요.");
- return {kind:"mapping-set",schemaVersion:"2.2.0",id:val("mapping-id"),version:previous?.version||"1.0.0",equipmentInstanceId:target.equipmentInstanceId,targetInstanceRef:ref(target),mappings};
+ return {kind:"mapping-set",schemaVersion:mappings.some(m=>weldUnit(m.outputUnit))?"2.33.0":"2.2.0",id:val("mapping-id"),version:previous?.version||"1.0.0",equipmentInstanceId:target.equipmentInstanceId,targetInstanceRef:ref(target),mappings};
 };
 comparisonView=function(){
  if(!v2Mode())return legacyComparisonView();
