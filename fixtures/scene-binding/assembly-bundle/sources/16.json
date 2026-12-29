@@ -1,0 +1,38 @@
+{
+  "kind": "source-definition",
+  "schemaVersion": "2.7.0",
+  "id": "weld-robot3-running",
+  "version": "1.0.0",
+  "equipmentInstanceId": "weld-robot3",
+  "connectionProfileRef": "plc-weld-robot3",
+  "accessProfileRef": "s7-1500-opcua-v1",
+  "status": "ready",
+  "rawAddressText": "nsu=urn:bifrost:opcua:sim;s=Body/WeldCell/Robot3.Running",
+  "addressRadix": null,
+  "access": {
+    "kind": "opcua-node",
+    "namespaceUri": "urn:bifrost:opcua:sim",
+    "identifierType": "string",
+    "identifier": "Body/WeldCell/Robot3.Running"
+  },
+  "rawRepresentation": {
+    "mode": "typed",
+    "valueType": "Boolean"
+  },
+  "inputStage": "already-engineered",
+  "unit": {
+    "status": "not-applicable"
+  },
+  "evidenceRefs": [
+    {
+      "artifactId": "manual-weld-robot3-running",
+      "locator": {
+        "kind": "text-line",
+        "line": 1
+      }
+    }
+  ],
+  "viewOf": null,
+  "sourceKind": "plc",
+  "accessMode": "read"
+}
