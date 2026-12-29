@@ -1,0 +1,81 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "pbs-exit",
+  "version": "1.5.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.6.0"
+  },
+  "scopeRoot": "pbs",
+  "prims": [
+    {
+      "primPath": "/Pbs/Exit",
+      "equipmentInstanceId": "pbs"
+    },
+    {
+      "primPath": "/Pbs/Lane1",
+      "equipmentInstanceId": "pbs-lane1"
+    },
+    {
+      "primPath": "/Pbs/Lane2",
+      "equipmentInstanceId": "pbs-lane2"
+    },
+    {
+      "primPath": "/Pbs/Lane3",
+      "equipmentInstanceId": "pbs-lane3"
+    },
+    {
+      "primPath": "/Pbs/Lane4",
+      "equipmentInstanceId": "pbs-lane4"
+    },
+    {
+      "primPath": "/Pbs/Lift1",
+      "equipmentInstanceId": "pbs-lift1"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 9
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 10
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 11
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 12
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 13
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 14
+      }
+    }
+  ]
+}

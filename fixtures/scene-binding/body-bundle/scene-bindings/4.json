@@ -1,0 +1,37 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "paint-shop",
+  "version": "1.4.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.6.0"
+  },
+  "scopeRoot": "paint-line",
+  "prims": [
+    {
+      "primPath": "/PaintShop/Booth",
+      "equipmentInstanceId": "paint-booth"
+    },
+    {
+      "primPath": "/PaintShop/Oven",
+      "equipmentInstanceId": "paint-oven"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 25
+      }
+    },
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 26
+      }
+    }
+  ]
+}

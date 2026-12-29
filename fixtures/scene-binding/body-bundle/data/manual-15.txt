@@ -1,0 +1,2 @@
+Field label: weld-robot2-running
+Body/WeldCell/Robot2.Running, Boolean

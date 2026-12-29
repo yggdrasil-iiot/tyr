@@ -1,0 +1,45 @@
+{
+  "profileVersion": "0.1.0",
+  "scannedStations": [
+    "synthetic-site:body-line:weld-cell",
+    "synthetic-site:body-line:closure-cell",
+    "synthetic-site:body-line:body-inspect",
+    "synthetic-site:line2:trim-doors-off",
+    "synthetic-site:line2:station1",
+    "synthetic-site:line2:station2",
+    "synthetic-site:line2:station3",
+    "synthetic-site:line2:glass-cell",
+    "synthetic-site:line2:marriage",
+    "synthetic-site:line2:wheel-station",
+    "synthetic-site:line2:fluid-fill",
+    "synthetic-site:line2:doors-on",
+    "synthetic-site:eol-line:eol-align",
+    "synthetic-site:eol-line:eol-roll",
+    "synthetic-site:eol-line:eol-final",
+    "synthetic-site:eol-line:eol-rework",
+    "synthetic-site:paint-line:pt-ed-cell",
+    "synthetic-site:paint-line:ed-oven",
+    "synthetic-site:paint-line:paint-oven",
+    "synthetic-site:paint-line:paint-inspect"
+  ],
+  "toolStations": [
+    "synthetic-site:body-line:weld-cell",
+    "synthetic-site:line2:station1",
+    "synthetic-site:line2:station2",
+    "synthetic-site:line2:station3"
+  ],
+  "capacities": [
+    {
+      "station": "synthetic-site:paint-line:pt-ed-cell",
+      "units": 2
+    },
+    {
+      "station": "synthetic-site:paint-line:ed-oven",
+      "units": 3
+    },
+    {
+      "station": "synthetic-site:paint-line:paint-oven",
+      "units": 3
+    }
+  ]
+}

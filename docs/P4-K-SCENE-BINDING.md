@@ -92,3 +92,11 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 스테이션 용도는 1.1.0으로 올린다. `pt-ed-cell`, `ed-oven`, `paint-oven`, `paint-inspect`에서도 차를 스캔한다. 한 번에 `pt-ed-cell`에는 두 대, 건조로 둘에는 세 대씩 들어간다. 도료를 뿌리는 부스는 스캔하지 않고 스키드의 도장 기록으로 차를 찾는다.
 
 새 대응표 `paint-line`은 여덟 스테이션의 프림을 하나씩 적고, 예전 장면의 대응표 `paint-shop`은 그대로 둔다. 시험은 `scripts/test_paint_equipment.py`에 있다.
+
+## 프레스·차체 라인 예제
+
+`fixtures/scene-binding/body-bundle`은 `paint-bundle`에 프레스와 차체 라인의 나머지 스테이션을 더한 제안이다. 설비 계층 `line2-plant` 1.6.0에서는 `press-line` 아래에 `blanking-cell`(블랭킹)을 더한다. `body-line` 아래에는 `underbody-cell`(언더바디), `side-lh-cell`(왼쪽 사이드), `side-rh-cell`(오른쪽 사이드), `closure-cell`(문·후드), `body-inspect`(차체 검사)를 더한다.
+
+스테이션 용도는 1.2.0으로 올린다. `weld-cell`, `closure-cell`, `body-inspect`에서도 차를 스캔하며, `weld-cell`의 로봇은 작업지시의 공구가 될 수 있다. 차는 `underbody-cell`에서 만들어지므로 그 앞 스테이션은 스캔하지 않는다.
+
+새 대응표 `press-line`과 `body-line`에는 스테이션, 프레스, 로봇의 프림을 하나씩 적는다. 예전 장면의 대응표 `press-shop`과 `body-shop`은 그대로 둔다. 시험은 `scripts/test_body_equipment.py`에 있다.

@@ -1,0 +1,278 @@
+{
+  "kind": "mapping-submission",
+  "schemaVersion": "2.9.0",
+  "id": "body-equipment-fixture",
+  "streamId": "line2",
+  "version": "1.0.0",
+  "workspaceSha256": "82066811056aea1aed87b6c90bccd5d1520729f4b33041cde87e3271a77cef2b",
+  "proposalSha256": "53e2fe02fe63449efb0a04aa8c812701ce6a6504de69fa4b5ece31300f7469ca",
+  "baseRelease": null,
+  "proposedBy": "proposer",
+  "execution": "excluded",
+  "context": {
+    "equipment": [
+      {
+        "id": "synthetic-site",
+        "label": "Synthetic site"
+      },
+      {
+        "id": "line2",
+        "label": "Line 2"
+      },
+      {
+        "id": "station1",
+        "label": "Station 1"
+      },
+      {
+        "id": "station2",
+        "label": "Station 2"
+      },
+      {
+        "id": "nutrunner1",
+        "label": "Nutrunner 1"
+      },
+      {
+        "id": "nutrunner2",
+        "label": "Nutrunner 2"
+      },
+      {
+        "id": "station3",
+        "label": "Station 3"
+      },
+      {
+        "id": "pbs",
+        "label": "Painted body store"
+      },
+      {
+        "id": "pbs-lane1",
+        "label": "Painted body store lane 1"
+      },
+      {
+        "id": "pbs-lane2",
+        "label": "Painted body store lane 2"
+      },
+      {
+        "id": "pbs-lane3",
+        "label": "Painted body store lane 3"
+      },
+      {
+        "id": "pbs-lane4",
+        "label": "Painted body store lane 4"
+      },
+      {
+        "id": "pbs-lift1",
+        "label": "Painted body store lift 1"
+      },
+      {
+        "id": "press-line",
+        "label": "Press line"
+      },
+      {
+        "id": "press-cell",
+        "label": "Press cell"
+      },
+      {
+        "id": "press1",
+        "label": "Press 1"
+      },
+      {
+        "id": "body-line",
+        "label": "Body line"
+      },
+      {
+        "id": "weld-cell",
+        "label": "Weld cell"
+      },
+      {
+        "id": "weld-robot1",
+        "label": "Weld robot 1"
+      },
+      {
+        "id": "weld-robot2",
+        "label": "Weld robot 2"
+      },
+      {
+        "id": "weld-robot3",
+        "label": "Weld robot 3"
+      },
+      {
+        "id": "weld-robot4",
+        "label": "Weld robot 4"
+      },
+      {
+        "id": "paint-line",
+        "label": "Paint line"
+      },
+      {
+        "id": "paint-booth",
+        "label": "Paint booth"
+      },
+      {
+        "id": "paint-oven",
+        "label": "Paint oven"
+      },
+      {
+        "id": "trim-doors-off",
+        "label": "Doors off"
+      },
+      {
+        "id": "glass-cell",
+        "label": "Glass cell"
+      },
+      {
+        "id": "marriage",
+        "label": "Marriage"
+      },
+      {
+        "id": "wheel-station",
+        "label": "Wheel station"
+      },
+      {
+        "id": "fluid-fill",
+        "label": "Fluid fill"
+      },
+      {
+        "id": "doors-on",
+        "label": "Doors on"
+      },
+      {
+        "id": "door-line",
+        "label": "Door line"
+      },
+      {
+        "id": "door-station1",
+        "label": "Door station 1"
+      },
+      {
+        "id": "eol-line",
+        "label": "End of line"
+      },
+      {
+        "id": "eol-align",
+        "label": "Wheel alignment"
+      },
+      {
+        "id": "eol-roll",
+        "label": "Roll test"
+      },
+      {
+        "id": "eol-final",
+        "label": "Final check"
+      },
+      {
+        "id": "eol-rework",
+        "label": "Rework"
+      },
+      {
+        "id": "pt-ed-cell",
+        "label": "Pretreatment and e-coat"
+      },
+      {
+        "id": "ed-oven",
+        "label": "E-coat oven"
+      },
+      {
+        "id": "sealer-cell",
+        "label": "Sealer cell"
+      },
+      {
+        "id": "primer-booth",
+        "label": "Primer booth"
+      },
+      {
+        "id": "clear-booth",
+        "label": "Clear booth"
+      },
+      {
+        "id": "paint-inspect",
+        "label": "Paint inspection"
+      },
+      {
+        "id": "blanking-cell",
+        "label": "Blanking cell"
+      },
+      {
+        "id": "underbody-cell",
+        "label": "Underbody cell"
+      },
+      {
+        "id": "side-lh-cell",
+        "label": "Left side cell"
+      },
+      {
+        "id": "side-rh-cell",
+        "label": "Right side cell"
+      },
+      {
+        "id": "closure-cell",
+        "label": "Closure cell"
+      },
+      {
+        "id": "body-inspect",
+        "label": "Body inspection"
+      }
+    ],
+    "connections": [
+      {
+        "id": "sim-opcua-station1",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "station1",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-station2",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "station2",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-nutrunner1",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "nutrunner1",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-nutrunner2",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "nutrunner2",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "sim-opcua-station3",
+        "label": "Bifrost OPC-UA sim",
+        "equipmentInstanceId": "station3",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "plc-weld-cell",
+        "label": "Weld cell controller",
+        "equipmentInstanceId": "weld-cell",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "plc-weld-robot1",
+        "label": "Weld cell controller",
+        "equipmentInstanceId": "weld-robot1",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "plc-weld-robot2",
+        "label": "Weld cell controller",
+        "equipmentInstanceId": "weld-robot2",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "plc-weld-robot3",
+        "label": "Weld cell controller",
+        "equipmentInstanceId": "weld-robot3",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      },
+      {
+        "id": "plc-weld-robot4",
+        "label": "Weld cell controller",
+        "equipmentInstanceId": "weld-robot4",
+        "accessProfileRef": "s7-1500-opcua-v1"
+      }
+    ]
+  }
+}
