@@ -1,0 +1,26 @@
+{
+  "kind": "scene-binding",
+  "schemaVersion": "2.30.0",
+  "id": "door-line",
+  "version": "1.0.0",
+  "equipmentRef": {
+    "id": "line2-plant",
+    "version": "1.3.0"
+  },
+  "scopeRoot": "door-line",
+  "prims": [
+    {
+      "primPath": "/DoorLine/Station1",
+      "equipmentInstanceId": "door-station1"
+    }
+  ],
+  "evidenceRefs": [
+    {
+      "artifactId": "hierarchy-plant-register",
+      "locator": {
+        "kind": "text-line",
+        "line": 34
+      }
+    }
+  ]
+}
