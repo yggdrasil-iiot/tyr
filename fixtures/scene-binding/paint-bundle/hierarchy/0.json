@@ -1,0 +1,671 @@
+{
+  "kind": "equipment-hierarchy",
+  "schemaVersion": "2.23.0",
+  "id": "line2-plant",
+  "version": "1.5.0",
+  "label": "Synthetic plant, the whole paint line, four shops, painted body store, the assembly line and the end of line",
+  "levelVocabulary": "opc-10030-1.00-isa95-equipment-element-level-enum",
+  "nodes": [
+    {
+      "equipmentInstanceId": "synthetic-site",
+      "label": "Synthetic site",
+      "equipmentLevel": "SITE_1",
+      "parentEquipmentInstanceId": null,
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 2
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "line2",
+      "label": "Line 2",
+      "equipmentLevel": "PRODUCTIONLINE_5",
+      "parentEquipmentInstanceId": "synthetic-site",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 3
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "station1",
+      "label": "Station 1",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 4
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "station2",
+      "label": "Station 2",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 5
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "nutrunner1",
+      "label": "Nutrunner 1",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "station1",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 6
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "nutrunner2",
+      "label": "Nutrunner 2",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "station1",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 7
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "station3",
+      "label": "Station 3",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 8
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "pbs",
+      "label": "Painted body store",
+      "equipmentLevel": "STORAGEZONE_8",
+      "parentEquipmentInstanceId": "synthetic-site",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 9
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "pbs-lane1",
+      "label": "Painted body store lane 1",
+      "equipmentLevel": "STORAGEUNIT_9",
+      "parentEquipmentInstanceId": "pbs",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 10
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "pbs-lane2",
+      "label": "Painted body store lane 2",
+      "equipmentLevel": "STORAGEUNIT_9",
+      "parentEquipmentInstanceId": "pbs",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 11
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "pbs-lane3",
+      "label": "Painted body store lane 3",
+      "equipmentLevel": "STORAGEUNIT_9",
+      "parentEquipmentInstanceId": "pbs",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 12
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "pbs-lane4",
+      "label": "Painted body store lane 4",
+      "equipmentLevel": "STORAGEUNIT_9",
+      "parentEquipmentInstanceId": "pbs",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 13
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "pbs-lift1",
+      "label": "Painted body store lift 1",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "pbs",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 14
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "press-line",
+      "label": "Press line",
+      "equipmentLevel": "PRODUCTIONLINE_5",
+      "parentEquipmentInstanceId": "synthetic-site",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 15
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "press-cell",
+      "label": "Press cell",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "press-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 16
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "press1",
+      "label": "Press 1",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "press-cell",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 17
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "body-line",
+      "label": "Body line",
+      "equipmentLevel": "PRODUCTIONLINE_5",
+      "parentEquipmentInstanceId": "synthetic-site",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 18
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "weld-cell",
+      "label": "Weld cell",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "body-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 19
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "weld-robot1",
+      "label": "Weld robot 1",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "weld-cell",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 20
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "weld-robot2",
+      "label": "Weld robot 2",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "weld-cell",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 21
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "weld-robot3",
+      "label": "Weld robot 3",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "weld-cell",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 22
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "weld-robot4",
+      "label": "Weld robot 4",
+      "equipmentLevel": "WORKUNIT_11",
+      "parentEquipmentInstanceId": "weld-cell",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 23
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "paint-line",
+      "label": "Paint line",
+      "equipmentLevel": "PRODUCTIONLINE_5",
+      "parentEquipmentInstanceId": "synthetic-site",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 24
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "paint-booth",
+      "label": "Paint booth",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 25
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "paint-oven",
+      "label": "Paint oven",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 26
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "trim-doors-off",
+      "label": "Doors off",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 27
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "glass-cell",
+      "label": "Glass cell",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 28
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "marriage",
+      "label": "Marriage",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 29
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "wheel-station",
+      "label": "Wheel station",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 30
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "fluid-fill",
+      "label": "Fluid fill",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 31
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "doors-on",
+      "label": "Doors on",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "line2",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 32
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "door-line",
+      "label": "Door line",
+      "equipmentLevel": "PRODUCTIONLINE_5",
+      "parentEquipmentInstanceId": "synthetic-site",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 33
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "door-station1",
+      "label": "Door station 1",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "door-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 34
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "eol-line",
+      "label": "End of line",
+      "equipmentLevel": "PRODUCTIONLINE_5",
+      "parentEquipmentInstanceId": "synthetic-site",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 35
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "eol-align",
+      "label": "Wheel alignment",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "eol-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 36
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "eol-roll",
+      "label": "Roll test",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "eol-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 37
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "eol-final",
+      "label": "Final check",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "eol-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 38
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "eol-rework",
+      "label": "Rework",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "eol-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 39
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "pt-ed-cell",
+      "label": "Pretreatment and e-coat",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 40
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "ed-oven",
+      "label": "E-coat oven",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 41
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "sealer-cell",
+      "label": "Sealer cell",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 42
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "primer-booth",
+      "label": "Primer booth",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 43
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "clear-booth",
+      "label": "Clear booth",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 44
+          }
+        }
+      ]
+    },
+    {
+      "equipmentInstanceId": "paint-inspect",
+      "label": "Paint inspection",
+      "equipmentLevel": "WORKCELL_6",
+      "parentEquipmentInstanceId": "paint-line",
+      "evidenceRefs": [
+        {
+          "artifactId": "hierarchy-plant-register",
+          "locator": {
+            "kind": "text-line",
+            "line": 45
+          }
+        }
+      ]
+    }
+  ],
+  "evidenceRefs": []
+}

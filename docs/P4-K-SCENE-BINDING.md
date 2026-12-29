@@ -84,3 +84,11 @@ Tyr는 장면 대응표를 작성·검증하고 파일로 제출한다. 승인�
 스테이션 용도 파일은 작업공간의 `stationUses`에 한 건만 둘 수 있다. 다른 문서가 인용하지 않으므로 제출할 때 항상 묶음에 넣는다. 내용 검사는 `scripts/station_use.py`가 맡고, Bifrost는 파일의 해시와 서명을 맡는다. 매핑 계약은 바뀌지 않는다.
 
 계층에 없는 스테이션은 `station-use.station`으로, 형식이 틀린 파일은 `station-use.profile`로 거부한다. 시험은 `scripts/test_eol_equipment.py`에 있다.
+
+## 도장 라인 예제
+
+`fixtures/scene-binding/paint-bundle`은 `eol-bundle`에 도장 라인의 나머지 스테이션을 더한 제안이다. 설비 계층 `line2-plant` 1.5.0의 `paint-line` 아래에 `pt-ed-cell`(전처리·전착), `ed-oven`(전착 건조로), `sealer-cell`(실러), `primer-booth`(중도), `clear-booth`(클리어), `paint-inspect`(도장 검사)를 더한다. 이미 있던 `paint-booth`와 `paint-oven`을 합쳐 여덟 곳이다.
+
+스테이션 용도는 1.1.0으로 올린다. `pt-ed-cell`, `ed-oven`, `paint-oven`, `paint-inspect`에서도 차를 스캔한다. 한 번에 `pt-ed-cell`에는 두 대, 건조로 둘에는 세 대씩 들어간다. 도료를 뿌리는 부스는 스캔하지 않고 스키드의 도장 기록으로 차를 찾는다.
+
+새 대응표 `paint-line`은 여덟 스테이션의 프림을 하나씩 적고, 예전 장면의 대응표 `paint-shop`은 그대로 둔다. 시험은 `scripts/test_paint_equipment.py`에 있다.

@@ -1,0 +1,17 @@
+{
+  "kind": "evidence-artifact",
+  "schemaVersion": "1.0.0",
+  "id": "manual-weld-robot2-running",
+  "version": "1.0.0",
+  "origin": "synthetic",
+  "file": {
+    "path": "data/manual-15.txt",
+    "sha256": "d1d920b56944a38e0846c3a1fdf8d535d5bf3f2eba0785835f86fbced65f1a5f",
+    "mediaType": "text/plain"
+  },
+  "capturedAt": "2026-11-07T00:00:00Z",
+  "product": null,
+  "scope": [
+    "weld-robot2"
+  ]
+}
