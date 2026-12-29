@@ -11,7 +11,9 @@ const area = (id,label,value="") => '<label class="full" for="'+esc(id)+'">'+esc
 const val = id => $(id).value.trim();
 const num = id => val(id)===""?null:Number(val(id));
 const unit = id => val(id)==="unknown"?{status:"unknown"}:val(id)==="not-applicable"?{status:"not-applicable"}:{status:"known",code:val(id)};
-const unitOptions = ["rpm","1/s","Cel","K","N.m","mN.m","1","Pa","kPa","bar","unknown","not-applicable"].map(x=>[x,{"unknown":"미확인","not-applicable":"해당 없음"}[x]||x]);
+/* units that came with contract 2.33.0: a definition that uses one takes that version */
+const weldUnits = ["kA","ms","kN"], weldUnit = u=>weldUnits.includes(u?.code);
+const unitOptions = ["rpm","1/s","Cel","K","N.m","mN.m","1","Pa","kPa","bar",...weldUnits,"unknown","not-applicable"].map(x=>[x,{"unknown":"미확인","not-applicable":"해당 없음"}[x]||x]);
 const unitValue = u => u?.status==="known"?u.code:(u?.status||"unknown");
 const ref = d => ({id:d.id,version:d.version});
 const base = (kind,id) => {const list=kind==="source-definition"?state.sources.map(r=>r.definition):kind==="semantic-definition"?state.semantics:state.mappings;return {kind,schemaVersion:"1.1.0",id,version:list.find(d=>d.id===id)?.version||"1.0.0"};};
@@ -197,7 +199,7 @@ document.addEventListener("submit",async event=>{
  if(index>=0&&editing?.memberId!==memberId&&Object.hasOwn(editing||{},"memberId"))throw Error("이미 있는 프로퍼티 ID입니다.");
  const member={memberId,name:val("semantic-name"),semanticId:val("semantic-uri"),description:val("semantic-description"),valueType:val("semantic-type"),unit:unit("semantic-unit"),role:val("semantic-role"),range:low?{low,high}:null};
  if(index<0)members.push(member);else members[index]=member;
- upsert(next.semantics,{...base("semantic-definition",id),schemaVersion:members.some(m=>["Pa","kPa","bar"].includes(m.unit.code))?"2.2.0":(previous?.schemaVersion||"1.1.0"),members});break;
+ upsert(next.semantics,{...base("semantic-definition",id),schemaVersion:members.some(m=>weldUnit(m.unit))?"2.33.0":members.some(m=>["Pa","kPa","bar"].includes(m.unit.code))?"2.2.0":(previous?.schemaVersion||"1.1.0"),members});break;
  }
  case "mapping-form":upsert(next.mappings,collectObjectMapping());break;
  default:return;

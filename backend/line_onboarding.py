@@ -33,6 +33,8 @@ OPTIONAL=("hierarchyEvidence","equipmentHierarchies","serverCertificates","comma
 FIRST="1.0.0"
 MAX_BYTES=1_900_000  # what the editor's own requests can still carry back (2 MiB)
 digest=sample_quality.digest
+WELD_VERSION="2.33.0"  # the contract that has the units of a weld controller
+def weld(unit):return unit.get("code") in ("kA","ms","kN")
 ID=re.compile(r"[a-z][a-z0-9._-]{0,63}")
 LEVELS=[l for l in vc.load(vc.ROOT/"contracts/2.23.0/equipment-hierarchy.schema.json")["properties"]["nodes"]["items"]["properties"]["equipmentLevel"]["enum"] if l!="OTHER_14"]
 
@@ -155,7 +157,7 @@ def generate(setup,types,raw,certificates,rows,before,retired):
             node=r["nodes"][g["id"]];source=i+"-"+g["id"];evidence=[{"artifactId":"manual-"+source,"locator":{"kind":"text-line","line":1}}]
             # The note repeats the row, not its line number or the file's hash: a row that did not change stays the same evidence.
             note="Equipment register, "+i+": type "+r["type"]+", server "+s["id"]+", node "+node+". "+r["type"]+" "+g["id"]+": "+t["evidence"]
-            d=put("sources",{"definition":{"kind":"source-definition","schemaVersion":"2.27.0" if g["valueType"]=="String" else "2.7.0","id":source,"version":FIRST,"equipmentInstanceId":i,
+            d=put("sources",{"definition":{"kind":"source-definition","schemaVersion":WELD_VERSION if weld(g["unit"]) else "2.27.0" if g["valueType"]=="String" else "2.7.0","id":source,"version":FIRST,"equipmentInstanceId":i,
                 "connectionProfileRef":connection["id"],"accessProfileRef":s["accessProfileRef"],"status":"ready","rawAddressText":"nsu="+uri+";s="+node,"addressRadix":None,
                 "access":{"kind":"opcua-node","namespaceUri":uri,"identifierType":"string","identifier":node},"rawRepresentation":{"mode":"typed","valueType":g["valueType"]},
                 "inputStage":g["inputStage"],"unit":g["unit"],"evidenceRefs":evidence,"viewOf":None,"sourceKind":"plc","accessMode":"read"},
@@ -164,7 +166,7 @@ def generate(setup,types,raw,certificates,rows,before,retired):
             mappings.append({"mappingId":source,"valueRef":{"kind":"source","sourceRef":ref(d)},"memberPath":[{"kind":"member","memberId":g["memberId"]}],"transform":g["transform"],
                 "outputUnit":members[g["memberId"]]["unit"],"invalidValuePolicy":"bad-quality","evidenceRefs":evidence,"temporalPolicy":t["temporalPolicy"]|({"maxAgeMs":g["maxAgeMs"]} if "maxAgeMs" in g else {})})
         target=put("targets",{"kind":"target-instance","schemaVersion":"2.0.0","id":i,"version":FIRST,"equipmentInstanceId":i,"label":r["label"],"semanticDefinitionRef":ref(model),"evidenceRefs":mappings[0]["evidenceRefs"]})
-        mapping=put("mappings",{"kind":"mapping-set","schemaVersion":"2.12.0","id":i+"-mapping","version":FIRST,"equipmentInstanceId":i,"targetInstanceRef":ref(target),"mappings":mappings})
+        mapping=put("mappings",{"kind":"mapping-set","schemaVersion":WELD_VERSION if any(weld(m["outputUnit"]) for m in mappings) else "2.12.0","id":i+"-mapping","version":FIRST,"equipmentInstanceId":i,"targetInstanceRef":ref(target),"mappings":mappings})
         m=t["workOrderMethod"]
         if m:
             node="nsu="+uri+";s="+r["nodePrefix"];command=setup["command"];changed=m.get("changedSignals")

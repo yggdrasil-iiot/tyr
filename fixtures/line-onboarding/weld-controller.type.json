@@ -1,0 +1,25 @@
+{
+ "kind": "equipment-type",
+ "schemaVersion": "1.0.0",
+ "id": "weld-controller",
+ "version": "1.0.0",
+ "evidence": "Synthetic manual, weld controller signals",
+ "semanticDefinition": {
+  "kind": "semantic-definition",
+  "schemaVersion": "2.33.0",
+  "id": "weld-controller-model",
+  "version": "1.0.0",
+  "members": [
+   {"memberId": "weld-current", "name": "WeldCurrent", "semanticId": "urn:tyr:concept:weld-current", "description": "RMS current of the last spot", "valueType": "Double", "unit": {"status": "known", "code": "kA"}, "role": "measurement", "range": {"low": "0", "high": "20"}},
+   {"memberId": "weld-time", "name": "WeldTime", "semanticId": "urn:tyr:concept:weld-time", "description": "Duration of the last spot", "valueType": "Double", "unit": {"status": "known", "code": "ms"}, "role": "measurement", "range": {"low": "0", "high": "1000"}},
+   {"memberId": "electrode-force", "name": "ElectrodeForce", "semanticId": "urn:tyr:concept:electrode-force", "description": "Electrode force of the last spot", "valueType": "Double", "unit": {"status": "known", "code": "kN"}, "role": "measurement", "range": {"low": "0", "high": "8"}}
+  ]
+ },
+ "temporalPolicy": {"timestampBasis": "source", "maxAgeMs": 5000, "maxSkewMs": 0, "uncertainInput": "reject", "missingInput": "reject", "badInput": "propagate", "assembly": "latest"},
+ "signals": [
+  {"id": "weld-current", "memberId": "weld-current", "nodeSuffix": ".WeldCurrent", "valueType": "Float64", "inputStage": "already-engineered", "unit": {"status": "known", "code": "kA"}, "transform": [{"op": "cast", "to": "Double", "rounding": "exact", "overflow": "error"}]},
+  {"id": "weld-time", "memberId": "weld-time", "nodeSuffix": ".WeldTime", "valueType": "Float64", "inputStage": "already-engineered", "unit": {"status": "known", "code": "ms"}, "transform": [{"op": "cast", "to": "Double", "rounding": "exact", "overflow": "error"}]},
+  {"id": "electrode-force", "memberId": "electrode-force", "nodeSuffix": ".ElectrodeForce", "valueType": "Float64", "inputStage": "already-engineered", "unit": {"status": "known", "code": "kN"}, "transform": [{"op": "cast", "to": "Double", "rounding": "exact", "overflow": "error"}]}
+ ],
+ "workOrderMethod": null
+}

@@ -3,13 +3,13 @@ const collectBeforeStructures=collectObjectMapping;
 collectObjectMapping=function(){
  const result=collectBeforeStructures();if(!v2Mode())return result;
  const t=state.targets.find(t=>t.id===result.targetInstanceRef.id),model=state.semantics.find(s=>s.id===t.semanticDefinitionRef.id);
- if(model.schemaVersion==="2.12.0")result.schemaVersion="2.12.0";
+ if(structured(model)&&result.schemaVersion!=="2.33.0")result.schemaVersion=model.schemaVersion;
  return result;
 };
 const semanticBeforeStructures=semanticView;
 semanticView=function(){
  const d=editing?.kind==="semantic"?state.semantics.find(s=>s.id===editing.id):null;
- if(d?.schemaVersion==="2.12.0")return structuresView();
+ if(structured(d))return structuresView();
  semanticBeforeStructures();
 };
 function structureDefinitionPaths(nodes,path=[]){
@@ -23,7 +23,7 @@ function structuresView(){
  '<form id="structure-model-form"><div class="fields">'+field("structure-id","의미 모델 ID",d?.id||"","text",true)+field("structure-version","모델 버전",d?.version||"1.0.0","text",true)+'</div>'+area("structure-members","논리 members JSON · 편집/검토",JSON.stringify(initial,null,2))+
  '<details open><summary>구조·배열·프로퍼티 추가</summary><div class="fields">'+select("structure-parent","추가할 부모",[])+field("structure-member-id","새 멤버 ID","value","text",true)+field("structure-member-name","표시 이름","값","text",true)+field("structure-semantic-id","정준 의미 URI","urn:tyr:concept:value","text",true)+select("structure-node-type","종류",[["Double","수치 Double"],["Int32","정수 Int32"],["Boolean","상태 Boolean"],["String","문자열"],["Structure","중첩 구조"],["StructureArray","고정 구조 배열"]],"Double")+select("structure-node-unit","말단 단위",unitOptions,"1")+select("structure-node-role","말단 역할",[["measurement","measurement"],["status","status"],["setpoint","setpoint"]],"measurement")+field("structure-shape","배열 shape (JSON)","[2]","text")+field("structure-lower","배열 lowerBounds (JSON)","[1]","text")+'</div><button type="button" id="structure-add">멤버 추가</button></details><button type="button" class="secondary" id="structure-tree-refresh">트리 확인</button> <button type="submit">논리 모델 저장</button></form><section id="structure-tree"></section>'+
  '<h2>객체 전체 가상 미리보기</h2><form id="logical-preview-form">'+select("logical-target","대상 객체",state.targets.map(t=>[t.id,t.label+" · "+t.id]))+area("logical-samples","가상 입력 JSON · 소스 ID별 bytesHex/typedValue/typedValues","{}")+area("logical-evaluation","시간·품질 평가 기준 JSON · 없으면 null","null")+'<p>09의 말단별 미리보기와 같은 디코더·cast·시간/품질 규칙을 사용합니다. 하나라도 bad/미매핑이면 전체 result는 null, 진단용 partialResult는 별도로 표시합니다. 동시 snapshot 및 프로퍼티 간 skew를 보장하지 않습니다.</p><button type="submit">객체 조립 미리보기 · 저장하지 않음</button></form><section id="logical-preview-result"></section>',
- records(state.semantics.filter(s=>s.schemaVersion==="2.12.0"),"semantic",m=>modelLeaves(m).length+"개 말단 · 논리 모델"));
+ records(state.semantics.filter(structured),"semantic",m=>modelLeaves(m).length+"개 말단 · 논리 모델"));
  if(d)$("structure-id").readOnly=true;
  function tree(){
   const members=JSON.parse($("structure-members").value),paths=structureDefinitionPaths(members);
@@ -67,6 +67,7 @@ document.addEventListener("submit",async e=>{
  try{
   if(e.target.id==="structure-model-form"){
    const model={kind:"semantic-definition",schemaVersion:"2.12.0",id:val("structure-id"),version:val("structure-version"),members:JSON.parse($("structure-members").value)};
+   if(structureDefinitionPaths(model.members).some(p=>weldUnit(p.node.unit)))model.schemaVersion="2.33.0";
    modelLeaves(model);const next=structuredClone(state);upsert(next.semantics,model);await save(next);
   }else{
    busy=true;

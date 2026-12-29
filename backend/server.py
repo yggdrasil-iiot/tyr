@@ -71,7 +71,7 @@ def identifier(value):
     return isinstance(value, str) and bool(ID.fullmatch(value))
 
 def schema(doc, kind):
-    errors = v2.p3.schema_errors(kind,doc) if kind=="semantic-definition" and doc.get("schemaVersion")=="2.12.0" else contracts.validate_schema(kind, doc)
+    errors = v2.p3.schema_errors(kind,doc) if kind=="semantic-definition" and doc.get("schemaVersion") in ("2.12.0","2.33.0") else contracts.validate_schema(kind, doc)
     require(not errors, kind + ": " + "; ".join(str(getattr(e, "message", e)) for e in errors[:3]))
 
 def check_state(state):
@@ -191,7 +191,7 @@ def check_state(state):
         try:return v2.check(state,legacy_check_state,legacy_build_package)
         except ValueError as e:raise Invalid(str(e)) from e
     result=legacy_check_state(state)
-    require(not any(r["definition"].get("schemaVersion") in ("2.7.0","2.10.0","2.27.0") for r in state["sources"]),"Mixed/access-mode sources require the 2.0 authoring workspace")
+    require(not any(r["definition"].get("schemaVersion") in ("2.7.0","2.10.0","2.27.0","2.33.0") for r in state["sources"]),"Mixed/access-mode sources require the 2.0 authoring workspace")
     require(not any("fixedArray" in r["definition"] for r in state["sources"]),"Fixed arrays require the 2.0 authoring workspace")
     return result
 
