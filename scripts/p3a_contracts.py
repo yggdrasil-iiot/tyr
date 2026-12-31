@@ -27,7 +27,7 @@ NUMERIC={"Int16","UInt16","Int32","UInt32","Int64","Float32","Float64","Double",
 INTEGER={"Int16":16,"UInt16":16,"Int32":32,"UInt32":32,"Int64":64}
 def schema_errors(kind,doc):
     v=doc.get("schemaVersion")
-    if v=='2.33.0' and kind in ('mapping-proposal','mapping-set','semantic-definition','source-definition'):
+    if v=='2.33.0' and kind in ('mapping-proposal','mapping-set','semantic-definition','source-definition') or v=='2.34.0' and kind in ('mapping-proposal','semantic-definition'):
         if kind=='semantic-definition':
             try:ls.preflight(doc)
             except ls.StructureError as e:return [e]
@@ -122,24 +122,26 @@ def validate_package(root):
             docs[key]=d
         except (OSError,ValueError):add("bundle.unreadable",e["path"])
     if any(d.get('schemaVersion')=='2.21.0' for d in docs.values()):
-        if proposal['schemaVersion'] not in ('2.21.0','2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0'):add('record-field.envelope','proposal.json')
+        if proposal['schemaVersion'] not in ('2.21.0','2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0','2.34.0'):add('record-field.envelope','proposal.json')
         try:
             import record_fields
             record_fields.validate(docs.values())
         except ValueError as e:add(str(e),'record-field')
-    if any(d.get('schemaVersion')=='2.22.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0'):add('broadcast.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.22.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.22.0','2.23.0','2.24.0','2.25.0','2.26.0','2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0','2.34.0'):add('broadcast.envelope','proposal.json')
     # As Bifrost: a 2.26.0 document travels only in a 2.26.0 proposal, whose links all name their server.
-    if any(d.get('schemaVersion')=='2.26.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.26.0','2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0'):add('command-binding.envelope','proposal.json')
-    # As Bifrost (rule.envelope): a 2.27.0 document, rule or source definition, travels only in a 2.27.0, 2.28.0, 2.30.0, 2.31.0, 2.32.0 or 2.33.0 proposal.
-    if any(d.get('schemaVersion')=='2.27.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0'):add('rule.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.26.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.26.0','2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0','2.34.0'):add('command-binding.envelope','proposal.json')
+    # As Bifrost (rule.envelope): a 2.27.0 document, rule or source definition, travels only in a 2.27.0, 2.28.0, 2.30.0, 2.31.0, 2.32.0, 2.33.0 or 2.34.0 proposal.
+    if any(d.get('schemaVersion')=='2.27.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.27.0','2.28.0','2.30.0','2.31.0','2.32.0','2.33.0','2.34.0'):add('rule.envelope','proposal.json')
     # As Bifrost: a 2.30.0 document travels only in a 2.30.0 proposal or later, a 2.31.0 document in a 2.31.0 one or later, a 2.32.0 document in a 2.32.0 one or later, and an
     # interpretation manifest only in its own version's.
-    if any(d.get('schemaVersion')=='2.30.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.30.0','2.31.0','2.32.0','2.33.0'):add('scene-binding.envelope','proposal.json')
-    if any(d.get('schemaVersion')=='2.31.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.31.0','2.32.0','2.33.0'):add('command-binding.envelope','proposal.json')
-    if any(d.get('schemaVersion')=='2.32.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.32.0','2.33.0'):add('command-binding.envelope','proposal.json')
-    # As Bifrost (unit.envelope): a definition whose units came with 2.33.0 travels only in a 2.33.0 proposal.
-    if any(d.get('schemaVersion')=='2.33.0' for d in docs.values()) and proposal['schemaVersion']!='2.33.0':add('unit.envelope','proposal.json')
-    if proposal['schemaVersion'] in ('2.30.0','2.31.0','2.32.0','2.33.0') and any(d['kind']=='interpretation-evidence' for d in docs.values()):add('interpretation.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.30.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.30.0','2.31.0','2.32.0','2.33.0','2.34.0'):add('scene-binding.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.31.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.31.0','2.32.0','2.33.0','2.34.0'):add('command-binding.envelope','proposal.json')
+    if any(d.get('schemaVersion')=='2.32.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.32.0','2.33.0','2.34.0'):add('command-binding.envelope','proposal.json')
+    # As Bifrost (unit.envelope): a definition whose units came with 2.33.0 travels only in a proposal of that version or later.
+    if any(d.get('schemaVersion')=='2.33.0' for d in docs.values()) and proposal['schemaVersion'] not in ('2.33.0','2.34.0'):add('unit.envelope','proposal.json')
+    # As Bifrost (state.envelope): a definition that says what its state values mean travels only in a 2.34.0 proposal.
+    if any(d.get('schemaVersion')=='2.34.0' for d in docs.values()) and proposal['schemaVersion']!='2.34.0':add('state.envelope','proposal.json')
+    if proposal['schemaVersion'] in ('2.30.0','2.31.0','2.32.0','2.33.0','2.34.0') and any(d['kind']=='interpretation-evidence' for d in docs.values()):add('interpretation.envelope','proposal.json')
     # P4-F D0: a 2.28.0 proposal carries exactly one interpretation-evidence manifest, and what it names is in the bundle.
     if proposal['schemaVersion']=='2.28.0':interpretation_evidence(proposal,docs,add)
     # P4-F D1a: a 2.29.0 proposal carries exactly one 2.29.0 manifest (proposals before 2.28.0 cannot list one).
@@ -231,6 +233,10 @@ def validate_package(root):
                 if m["valueType"] in ls.CONTAINERS:continue
                 if m["unit"]["status"]=="unknown":add("semantic.unit",path)
                 if m["range"] and Decimal(m["range"]["low"])>Decimal(m["range"]["high"]):add("semantic.range",path)
+                if "states" in m:
+                    if m["role"]!="status" or m["valueType"]!="String":add("state.member",path)
+                    values=[e["value"] for e in m["states"]["entries"]]
+                    for _ in range(len(values)-len(set(values))):add("state.value-duplicate",path)
         elif d["kind"]=="target-instance":
             if d["id"] in targets:add("target.multiple-versions",path)
             targets[d["id"]]=d
@@ -362,7 +368,7 @@ def validate_package(root):
             if not sig or not target:continue
             required_evidence={json.dumps(ref,sort_keys=True) for sid,sv in sig["sources"] for ref in docs[("source-definition",sid,sv)]["evidenceRefs"]}
             if not required_evidence.issubset({json.dumps(ref,sort_keys=True) for ref in m["evidenceRefs"]}):add("mapping.evidence-incomplete",mp)
-            typ,unit=sig["type"],sig["unit"]
+            typ,unit,results=sig["type"],sig["unit"],None   # results: every value an enum-map can yield, None where any may come
             if typ=="FixedArray":add("array.whole-mapping",mp)
             for transform in m["transform"]:
                 op=transform["op"]
@@ -380,7 +386,7 @@ def validate_package(root):
                     if typ not in NUMERIC:add("transform.input",mp)
                     values=[Decimal(e["raw"]) for e in transform["entries"]]
                     if len(values)!=len(set(values)):add("transform.enum-duplicate",mp)
-                    typ="String";unit={"status":"not-applicable"}
+                    typ="String";unit={"status":"not-applicable"};results={e["value"] for e in transform["entries"]}
                 elif op=="cast":
                     dest=transform["to"]
                     if dest in ("Double","Int32") and typ not in NUMERIC:add("transform.input",mp)
@@ -392,6 +398,9 @@ def validate_package(root):
                 if v["kind"]=="source":warnings.append({"ruleCode":"mapping.input-unit-unknown-preserved","path":mp})
                 else:add("mapping.input-unit-unknown",mp)
             elif unit!=m["outputUnit"]:add("mapping.unit-conversion-required",mp)
+            if "states" in target:
+                if results is None or typ!="String":add("state.values-open",mp)
+                elif not results<={e["value"] for e in target["states"]["entries"]}:add("state.value-undeclared",mp)
             binding_lineage[m["mappingId"]]={"targetInstanceId":t["id"],"memberPath":m["memberPath"],"sources":[{"id":i,"version":v} for i,v in sorted(sig["sources"])]}
     mixed_sources.validate_writes(docs,add)
     for tid,t in targets.items():

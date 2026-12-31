@@ -137,6 +137,43 @@ class Weld(Line):
  def test_bifrost_accepts_the_submission(self):
   self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter())
   p=subprocess.run(['java','-jar',str(JAR),'mapping','validate',r['path']],capture_output=True,text=True);self.assertTrue(json.loads(p.stdout)['accepted'],p.stdout)
+class States(Line):
+ """A station whose definition says what its state codes mean, contract 2.34.0. The same mistakes are refused here and by Bifrost."""
+ TYPE='transfer-station.type.json'
+ def setUp(self):
+  super().setUp();shutil.copyfile(FIXTURE/self.TYPE,self.dir/self.TYPE)
+  self.edit('setup.json',lambda d:d['types'].append(self.TYPE));self.add(4,equipmentInstanceId='l3-transfer1',label='Transfer 1',type='transfer-station@1.0.0',nodePrefix='Line3/Station1/Transfer1')
+ def submitted(self,change=None):
+  """The rule codes of a submission, from Tyr and from Bifrost, after a change to its documents."""
+  self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter());root=Path(r['path'])
+  if change:
+   p=root/'proposal.json';d=json.loads(p.read_text(encoding='utf-8'));change(d,root)
+   for e in d['files']:e['sha256']=server.contracts.hashed(root/e['path'])
+   server.contracts.save(p,d);s=json.loads((root/'submission.json').read_text(encoding='utf-8'));s['proposalSha256']=s['workspaceSha256']=server.contracts.hashed(p);server.contracts.save(root/'submission.json',s)
+  b=json.loads(subprocess.run(['java','-jar',str(JAR),'mapping','validate',str(root)],capture_output=True,text=True).stdout)
+  return sorted(e['ruleCode'] for e in server.v2.p3.validate_package(root)[0]),sorted(f['ruleCode'] for f in b['findings'])
+ @staticmethod
+ def document(kind,id,mutation):
+  def change(proposal,root):
+   p=root/next(e['path'] for e in proposal['files'] if (e['kind'],e['id'])==(kind,id));d=json.loads(p.read_text(encoding='utf-8'));mutation(d);server.contracts.save(p,d)
+  return change
+ def both(self,code,change):self.assertEqual(self.submitted(change),([code],[code]))
+ def model(self,mutation):return self.document('semantic-definition','transfer-station-model',lambda d:mutation(d['members'][0]))
+ def test_only_the_definition_takes_the_new_version(self):
+  self.assertEqual(self.submitted(),([],[]));self.assertEqual([k for k,d in self.state().items() if (d.get('definition') or d).get('schemaVersion')=='2.34.0'],['semantics/transfer-station-model'])
+ def test_a_code_without_a_meaning(self):
+  self.both('state.value-undeclared',self.document('mapping-set','l3-transfer1-mapping',lambda d:d['mappings'][0]['transform'][0]['entries'].append({'raw':'30','value':'BREAK'})))
+ def test_one_value_has_one_meaning(self):
+  self.both('state.value-duplicate',self.model(lambda m:m['states']['entries'].append({'value':'RUN','state':'NotExecuting'})))
+ def test_the_text_of_the_equipment_may_be_anything(self):
+  def raw(proposal,root):
+   self.document('source-definition','l3-transfer1-state',lambda d:(d.update(schemaVersion='2.27.0'),d['rawRepresentation'].update(valueType='String')))(proposal,root)
+   self.document('mapping-set','l3-transfer1-mapping',lambda d:d['mappings'][0].update(transform=[]))(proposal,root)
+  self.both('state.values-open',raw)
+ def test_only_a_status_has_states(self):self.both('state.member',self.model(lambda m:m.update(role='measurement')))
+ def test_an_older_proposal_cannot_carry_it(self):self.both('state.envelope',lambda d,root:d.update(schemaVersion='2.33.0'))
+ def test_a_state_outside_the_standard(self):
+  self.edit(self.TYPE,lambda d:d['semanticDefinition']['members'][0]['states']['entries'][1].update(state='Starved'));self.refused('semantic-definition','Starved')
 class Submitted(Line):
  def test_bifrost_accepts_the_submission(self):
   self.run_();r=lo.submit(self.store,'line3-1','proposer',publication.Adapter());self.assertEqual(r['preflightFindings'],[]);self.assertEqual(json.loads((Path(r['path'])/'proposal.json').read_text(encoding='utf-8'))['schemaVersion'],'2.32.0')

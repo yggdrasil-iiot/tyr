@@ -56,6 +56,14 @@ python backend/line_onboarding.py submit --db line3.sqlite3 --id line3-1 --by <�
 
 이 단위를 쓰는 의미 정의, 소스 정의, 매핑은 계약 2.33.0 문서로 만들고 제안도 2.33.0이 된다. 다른 설비의 문서는 전과 같은 버전으로 남는다. 예제는 `fixtures/line-onboarding/weld-controller.type.json`이다.
 
+## 상태 부호의 뜻
+
+설비는 상태를 숫자 부호로 내고, 매핑의 `enum-map`이 그 부호를 문자열 값으로 바꾼다. 유형 정의의 상태 프로퍼티에는 그 값마다 OPC 40001-1 MachineryItemState의 네 상태(NotAvailable, OutOfService, NotExecuting, Executing) 가운데 하나를 뜻으로 적을 수 있다. 막힘과 자재 대기는 이 표준의 상태가 아니므로 두 경우 모두 NotExecuting으로 적고, 기다린 이유는 라인의 기록에서 찾는다.
+
+`enum-map`이 만들 수 있는 값이 뜻 목록에 없으면 거부한다. 설비가 보낸 문자열을 그대로 쓰는 매핑에는 어떤 값이 올지 정해져 있지 않으므로 뜻을 적을 수 없다. `enum-map`에 없는 부호는 나쁜 품질이 된다.
+
+뜻을 적은 의미 정의는 계약 2.34.0 문서가 되고 제안도 2.34.0이 된다. 뜻을 바꾸려면 의미 정의의 버전을 올린다. 같은 버전으로 뜻만 바꾸면 Bifrost가 발행을 거부한다. 예제는 `fixtures/line-onboarding/transfer-station.type.json`이다.
+
 ## 두 번째 실행
 
 이전 실행이 쓴 결과와 비교한다. 내용이 같으면 버전을 유지한다. 내용이 바뀌면 다음 minor 버전을 올리고, 이를 참조하는 문서도 함께 올린다.

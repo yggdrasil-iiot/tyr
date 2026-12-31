@@ -13,6 +13,17 @@ const num = id => val(id)===""?null:Number(val(id));
 const unit = id => val(id)==="unknown"?{status:"unknown"}:val(id)==="not-applicable"?{status:"not-applicable"}:{status:"known",code:val(id)};
 /* units that came with contract 2.33.0: a definition that uses one takes that version */
 const weldUnits = ["kA","ms","kN"], weldUnit = u=>weldUnits.includes(u?.code);
+/* contract 2.34.0: what the state values of a machine mean, one "value = state" a line */
+const machineStates = ["NotAvailable","OutOfService","NotExecuting","Executing"];
+const statesText = m=>(m?.states?.entries||[]).map(e=>e.value+" = "+e.state).join("\n");
+function readStates(text){
+ const entries=text.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+  const at=l.lastIndexOf("="),value=l.slice(0,at).trim(),state=l.slice(at+1).trim();
+  if(at<0||!value||!machineStates.includes(state))throw Error("상태의 뜻은 '값 = "+machineStates.join(" | ")+"' 형식으로 한 줄에 하나씩 적으세요: "+l);
+  return {value,state};
+ });
+ return entries.length?{states:{standard:"OPC 40001-1 MachineryItemState",entries}}:{};
+}
 const unitOptions = ["rpm","1/s","Cel","K","N.m","mN.m","1","Pa","kPa","bar",...weldUnits,"unknown","not-applicable"].map(x=>[x,{"unknown":"미확인","not-applicable":"해당 없음"}[x]||x]);
 const unitValue = u => u?.status==="known"?u.code:(u?.status||"unknown");
 const ref = d => ({id:d.id,version:d.version});
@@ -74,7 +85,7 @@ function semanticView(){
  const m=d?.members.find(x=>x.memberId===memberId);
  shell("03 / 공통 의미 객체","하나의 객체에 여러 프로퍼티를 정의합니다. 각 프로퍼티는 별도 의미 ID·역할·타입·단위를 가집니다.",
  '<h2>객체와 프로퍼티</h2><form id="semantic-form"><div class="fields">'+field("semantic-id","객체 정의 ID",d?.id||"","text",true)+(d?select("member-picker","편집할 프로퍼티",[["__new__","＋ 새 프로퍼티"],...d.members.map(x=>[x.memberId,x.name+" · "+x.memberId])],m?.memberId||"__new__"):"")+
- field("member-id","프로퍼티 ID",m?.memberId||"","text",true)+field("semantic-name","프로퍼티 이름",m?.name||"","text",true)+field("semantic-uri","의미 ID (URI)",m?.semanticId||"urn:tyr:concept:","text",true)+select("semantic-role","역할",[["measurement","측정값"],["setpoint","목표값"],["status","상태 / 알람"]],m?.role||"measurement")+select("semantic-type","결과 값 타입",["Double","Int32","Boolean","String"].map(x=>[x,x]),m?.valueType||"Double")+select("semantic-unit","정준 단위",unitOptions,unitValue(m?.unit))+field("range-low","하한 (선택)",m?.range?.low??"")+field("range-high","상한 (선택)",m?.range?.high??"")+area("semantic-description","의미와 측정 문맥 설명",m?.description||"")+'</div><button type="submit">프로퍼티 저장</button></form>'+
+ field("member-id","프로퍼티 ID",m?.memberId||"","text",true)+field("semantic-name","프로퍼티 이름",m?.name||"","text",true)+field("semantic-uri","의미 ID (URI)",m?.semanticId||"urn:tyr:concept:","text",true)+select("semantic-role","역할",[["measurement","측정값"],["setpoint","목표값"],["status","상태 / 알람"]],m?.role||"measurement")+select("semantic-type","결과 값 타입",["Double","Int32","Boolean","String"].map(x=>[x,x]),m?.valueType||"Double")+select("semantic-unit","정준 단위",unitOptions,unitValue(m?.unit))+field("range-low","하한 (선택)",m?.range?.low??"")+field("range-high","상한 (선택)",m?.range?.high??"")+area("semantic-description","의미와 측정 문맥 설명",m?.description||"")+area("semantic-states","상태 값의 뜻 (선택 · 문자열 상태만 · 한 줄에 '값 = "+machineStates.join(" | ")+"')",statesText(m)).replace(" required>",">")+'</div><button type="submit">프로퍼티 저장</button></form>'+
  (d?'<h3>객체 프로퍼티 '+d.members.length+'개</h3>'+d.members.map(x=>'<div class="member-summary"><strong>'+esc(x.name)+'</strong> <code>'+esc(x.memberId)+'</code><small>'+esc(x.role)+" · "+esc(x.valueType)+" · "+esc(unitValue(x.unit))+'<br>'+esc(x.semanticId)+'</small></div>').join(""):""),
  '<label>기존 객체·의미 검색<input id="semantic-search" placeholder="객체, 프로퍼티 이름, 의미 ID"></label><div id="semantic-list">'+semanticRecords(state.semantics)+'</div>');
  if(d)$("semantic-id").readOnly=true;if(m)$("member-id").readOnly=true;
@@ -197,9 +208,9 @@ document.addEventListener("submit",async event=>{
  if(previous&&editing?.id!==id)throw Error("기존 객체를 선택해 프로퍼티를 추가하세요.");
  const index=members.findIndex(m=>m.memberId===memberId);
  if(index>=0&&editing?.memberId!==memberId&&Object.hasOwn(editing||{},"memberId"))throw Error("이미 있는 프로퍼티 ID입니다.");
- const member={memberId,name:val("semantic-name"),semanticId:val("semantic-uri"),description:val("semantic-description"),valueType:val("semantic-type"),unit:unit("semantic-unit"),role:val("semantic-role"),range:low?{low,high}:null};
+ const member={memberId,name:val("semantic-name"),semanticId:val("semantic-uri"),description:val("semantic-description"),valueType:val("semantic-type"),unit:unit("semantic-unit"),role:val("semantic-role"),range:low?{low,high}:null,...readStates(val("semantic-states"))};
  if(index<0)members.push(member);else members[index]=member;
- upsert(next.semantics,{...base("semantic-definition",id),schemaVersion:members.some(m=>weldUnit(m.unit))?"2.33.0":members.some(m=>["Pa","kPa","bar"].includes(m.unit.code))?"2.2.0":(previous?.schemaVersion||"1.1.0"),members});break;
+ upsert(next.semantics,{...base("semantic-definition",id),schemaVersion:members.some(m=>m.states)?"2.34.0":members.some(m=>weldUnit(m.unit))?"2.33.0":members.some(m=>["Pa","kPa","bar"].includes(m.unit.code))?"2.2.0":(previous?.schemaVersion||"1.1.0"),members});break;
  }
  case "mapping-form":upsert(next.mappings,collectObjectMapping());break;
  default:return;

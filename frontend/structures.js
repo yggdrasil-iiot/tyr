@@ -3,7 +3,7 @@ const collectBeforeStructures=collectObjectMapping;
 collectObjectMapping=function(){
  const result=collectBeforeStructures();if(!v2Mode())return result;
  const t=state.targets.find(t=>t.id===result.targetInstanceRef.id),model=state.semantics.find(s=>s.id===t.semanticDefinitionRef.id);
- if(structured(model)&&result.schemaVersion!=="2.33.0")result.schemaVersion=model.schemaVersion;
+ if(structured(model)&&result.schemaVersion!=="2.33.0")result.schemaVersion=model.schemaVersion==="2.34.0"?"2.12.0":model.schemaVersion;
  return result;
 };
 const semanticBeforeStructures=semanticView;
@@ -68,6 +68,7 @@ document.addEventListener("submit",async e=>{
   if(e.target.id==="structure-model-form"){
    const model={kind:"semantic-definition",schemaVersion:"2.12.0",id:val("structure-id"),version:val("structure-version"),members:JSON.parse($("structure-members").value)};
    if(structureDefinitionPaths(model.members).some(p=>weldUnit(p.node.unit)))model.schemaVersion="2.33.0";
+   if(structureDefinitionPaths(model.members).some(p=>p.node.states))model.schemaVersion="2.34.0";
    modelLeaves(model);const next=structuredClone(state);upsert(next.semantics,model);await save(next);
   }else{
    busy=true;

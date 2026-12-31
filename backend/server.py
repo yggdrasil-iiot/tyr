@@ -71,7 +71,7 @@ def identifier(value):
     return isinstance(value, str) and bool(ID.fullmatch(value))
 
 def schema(doc, kind):
-    errors = v2.p3.schema_errors(kind,doc) if kind=="semantic-definition" and doc.get("schemaVersion") in ("2.12.0","2.33.0") else contracts.validate_schema(kind, doc)
+    errors = v2.p3.schema_errors(kind,doc) if kind=="semantic-definition" and doc.get("schemaVersion") in ("2.12.0","2.33.0","2.34.0") else contracts.validate_schema(kind, doc)
     require(not errors, kind + ": " + "; ".join(str(getattr(e, "message", e)) for e in errors[:3]))
 
 def check_state(state):
