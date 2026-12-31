@@ -1,12 +1,18 @@
 """Bounded canonical logical structures; no vendor memory layout or device IO."""
 import copy,itertools,json,math,re
 CONTAINERS={"Structure","StructureArray"}
-VERSIONS=("2.12.0","2.33.0")   # semantic definitions whose members may be structures
+VERSIONS=("2.12.0","2.33.0","2.34.0")   # semantic definitions whose members may be structures
+WELD_UNITS={"kA","ms","kN"}   # units that came with contract 2.33.0
 class StructureError(ValueError):
     def __init__(self,code):self.code=code;super().__init__(code)
 def path_key(path):
     if len(path)==1 and path[0].get("kind")=="member":return path[0]["memberId"]
     return json.dumps(path,sort_keys=True,separators=(",",":"),ensure_ascii=True)
+def mapping_version(model):
+    """The mapping-set version that can map this structured model, None for a flat one. No mapping-set came with 2.34.0."""
+    if model.get("schemaVersion") not in VERSIONS:return None
+    weld=any(n.get("unit",{}).get("code") in WELD_UNITS for n in layout(model)["definitions"])
+    return "2.33.0" if weld or model["schemaVersion"]=="2.33.0" else "2.12.0"
 def label(path):
     out=""
     for x in path:

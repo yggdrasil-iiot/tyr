@@ -1,7 +1,7 @@
 /* P3-A 2.0 object/graph authoring, no device access. */
 function memberPathKey(p){return JSON.stringify(p.map(x=>x.kind==="member"?["member",x.memberId]:["index",x.indices]));}
 function memberPathLabel(p){let out="";for(const x of p){if(x.kind==="index")out+="["+x.indices.join(",")+"]";else if(/^[a-z][a-z0-9_-]*$/.test(x.memberId))out+=(out?".":"")+x.memberId;else out+="["+JSON.stringify(x.memberId)+"]";}return out;}
-const structured=model=>["2.12.0","2.33.0"].includes(model?.schemaVersion);
+const structured=model=>["2.12.0","2.33.0","2.34.0"].includes(model?.schemaVersion);
 function modelLeaves(model){
  if(!structured(model))return model.members.map(n=>({...n,_path:[{kind:"member",memberId:n.memberId}],_label:n.memberId}));
  const out=[];

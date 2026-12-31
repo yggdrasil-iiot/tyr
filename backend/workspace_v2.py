@@ -101,6 +101,7 @@ def build(state,folder,legacy_build):
     ordered={d["schemaVersion"] for d in state.get("commandBindings") or []}&set(cb.WORK_ORDER_VERSIONS)
     if ordered:p["schemaVersion"]=max(ordered)
     if any(d.get("schemaVersion")=="2.33.0" for d in (*(r["definition"] for r in state["sources"]),*state["semantics"],*state["mappings"])):p["schemaVersion"]="2.33.0"
+    if any(d.get("schemaVersion")=="2.34.0" for d in state["semantics"]):p["schemaVersion"]="2.34.0"
     vc.save(folder/"proposal.json",p)
 def findings(state,legacy_build):
     if not any(state[k] for k in ("sources","semantics","targets","graphs","mappings")) and not state.get("imports") and not state.get("writes"):return [{"ruleCode":"workspace.empty","path":None}]

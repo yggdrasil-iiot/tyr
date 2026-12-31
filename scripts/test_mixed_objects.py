@@ -95,6 +95,14 @@ class MixedObjects(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp:
    import shutil
    folder=Path(tmp)/'bundle';shutil.copytree(F/'bundle',folder);p=server.contracts.load(folder/'proposal.json');p['schemaVersion']='2.20.0';server.contracts.save(folder/'proposal.json',p);errors,_=server.v2.p3.validate_package(folder);self.assertTrue(any(e['ruleCode']=='record-field.envelope' for e in errors))
+ def test_the_version_of_the_mapping_follows_the_model(self):
+  """A structured model needs a mapping-set that knows structures, with a time policy or without. No mapping-set came with 2.34.0."""
+  for version,policy,expected in (('2.2.0',False,'2.2.0'),('2.2.0',True,'2.3.0'),('2.12.0',False,'2.12.0'),('2.33.0',False,'2.33.0'),('2.34.0',False,'2.12.0'),('2.34.0',True,'2.12.0')):
+   with self.subTest(version=version,policy=policy),tempfile.TemporaryDirectory() as tmp:
+    state=w();m=state['mappings'][0];target=next(x for x in state['targets'] if x['id']==m['targetInstanceRef']['id']);model=copy.deepcopy(next(x for x in state['semantics'] if x['id']==target['semanticDefinitionRef']['id']));model.update(id='another-model',schemaVersion=version);state['semantics'].append(model)
+    st=server.Store(Path(tmp)/'editor.sqlite3');st.migrate(0,{});st.save(1,state);time=dict(timestampBasis='source',maxAgeMs=1000,maxSkewMs=100,uncertainInput='propagate',missingInput='reject',badInput='propagate',assembly='latest')
+    req=dict(revision=2,modelRef=dict(id='another-model',version=model['version']),equipmentInstanceId=m['equipmentInstanceId'],applicationId='another',label='Another object',templateId='another-template',templateVersion='1.0.0',authoredBy='operator',reason='Version of the mapping',note='Synthetic',memberBindings=[dict(memberPath=b['memberPath'],input=b['valueRef'],transform=b['transform']) for b in m['mappings']],temporalPolicy=time if policy else None)
+    plan=ma.compose(st,req,server.Conflict,server.build_package);self.assertEqual(plan['draft']['template']['mapping']['schemaVersion'],expected);self.assertTrue(plan['valid'],plan['findings'])
  def test_preserved_files(self):
   pins=server.contracts.load(R/'docs/verification/mixed-objects-baseline-pins.json')
   for path,h in pins.items():self.assertEqual(hashlib.sha256((R.parent/path).read_bytes()).hexdigest(),h,path)

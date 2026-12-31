@@ -1,0 +1,27 @@
+{
+ "kind": "equipment-type",
+ "schemaVersion": "1.0.0",
+ "id": "transfer-station",
+ "version": "1.0.0",
+ "evidence": "Synthetic manual, transfer station state codes",
+ "semanticDefinition": {
+  "kind": "semantic-definition",
+  "schemaVersion": "2.34.0",
+  "id": "transfer-station-model",
+  "version": "1.0.0",
+  "members": [
+   {"memberId": "state", "name": "State", "semanticId": "urn:tyr:concept:transfer-station-state", "description": "State of the station as its controller names it", "valueType": "String", "unit": {"status": "not-applicable"}, "role": "status", "range": null,
+    "states": {"standard": "OPC 40001-1 MachineryItemState", "entries": [
+     {"value": "RUN", "state": "Executing"},
+     {"value": "WAIT_IN", "state": "NotExecuting"},
+     {"value": "WAIT_OUT", "state": "NotExecuting"},
+     {"value": "FAULT", "state": "OutOfService"},
+     {"value": "OFF", "state": "NotAvailable"}]}}
+  ]
+ },
+ "temporalPolicy": {"timestampBasis": "source", "maxAgeMs": 5000, "maxSkewMs": 0, "uncertainInput": "reject", "missingInput": "reject", "badInput": "propagate", "assembly": "latest"},
+ "signals": [
+  {"id": "state", "memberId": "state", "nodeSuffix": ".State", "valueType": "Int32", "inputStage": "already-engineered", "unit": {"status": "not-applicable"}, "transform": [{"op": "enum-map", "entries": [{"raw": "0", "value": "OFF"}, {"raw": "10", "value": "RUN"}, {"raw": "20", "value": "WAIT_IN"}, {"raw": "21", "value": "WAIT_OUT"}, {"raw": "90", "value": "FAULT"}], "onUnknown": "bad-quality"}]}
+ ],
+ "workOrderMethod": null
+}
