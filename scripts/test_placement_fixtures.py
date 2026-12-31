@@ -159,21 +159,32 @@ class Bifrost(unittest.TestCase):
    with self.subTest(name),tempfile.TemporaryDirectory() as t:
     reg,receipt=approved(PLACEMENT/name/'bundle',Path(t),stream)
     self.assertEqual(receipt.get('kind'),'mapping-approval',receipt);self.assertEqual((receipt['payload']['streamId'],receipt['payload']['execution']),(stream,'excluded'))
- def test_one_registry_publishes_the_eight_bundles(self):
-  """The two existing streams, the four placement streams and the two starvation streams side by side: approve and publish each
-  under its stream."""
-  bundles=[(FIX/'bundle','line2'),(FIX/'plc-stamped-bundle','line2-plc')]+[(PLACEMENT/n/'bundle',v[3]) for n,v in VARIANTS.items()]+[(PLACEMENT/n/'bundle',v[1]) for n,v in STARVATION.items()]
-  with tempfile.TemporaryDirectory() as t:
-   t=Path(t);reg=t/'registry';keys=t/'keys';(reg/'identity').mkdir(parents=True)
-   lines=[java('identity','keygen',who,'--out',keys) for who in ('proposer','approver')]
-   (reg/'identity/authorized-keys.jsonl').write_text(''.join(json.dumps(v)+'\n' for v in lines),encoding='utf-8')
-   rules=[r for _,s in bundles for r in ({'id':'p-'+s,'principal':'proposer','action':'publish','target':'mapping-publication','kind':'mapping-release','ref':s},{'id':'a-'+s,'principal':'approver','action':'approve','target':'mapping-publication','kind':'mapping-release','ref':s})]
-   (reg/'identity/activation-policy.json').write_text(json.dumps({'version':'1.0.0','default':'deny','rules':rules}),encoding='utf-8')
-   for b,s in bundles:
-    with self.subTest(s):
-     a=java('mapping','approve',reg,b,'approval-'+s,'--by','proposer','--by-key',keys/'proposer.key','--approved-by','approver','--approved-by-key',keys/'approver.key')
-     self.assertEqual(a.get('kind'),'mapping-approval',a)
-     p=java('mapping','publish',reg,b,s,'1.0.0','--approval','approval-'+s);self.assertNotIn('error',p,p)
-     self.assertEqual(java('mapping','status',reg,s)['release']['streamId'],s)
-   self.assertTrue(java('mapping','catalog',reg)['compatible'])
+ def registry(self,root,bundles):
+  """A registry whose policy lets the two principals publish these streams."""
+  reg=root/'registry';keys=root/'keys';(reg/'identity').mkdir(parents=True)
+  lines=[java('identity','keygen',who,'--out',keys) for who in ('proposer','approver')]
+  (reg/'identity/authorized-keys.jsonl').write_text(''.join(json.dumps(v)+'\n' for v in lines),encoding='utf-8')
+  rules=[r for _,s in bundles for r in ({'id':'p-'+s,'principal':'proposer','action':'publish','target':'mapping-publication','kind':'mapping-release','ref':s},{'id':'a-'+s,'principal':'approver','action':'approve','target':'mapping-publication','kind':'mapping-release','ref':s})]
+  (reg/'identity/activation-policy.json').write_text(json.dumps({'version':'1.0.0','default':'deny','rules':rules}),encoding='utf-8');return reg,keys
+ def approve(self,reg,keys,b,s):return java('mapping','approve',reg,b,'approval-'+s,'--by','proposer','--by-key',keys/'proposer.key','--approved-by','approver','--approved-by-key',keys/'approver.key')
+ def test_the_eight_bundles_publish_with_one_judge_per_site(self):
+  """The two existing streams, the four placement streams and the two starvation streams. In a registry every site has one stream
+  that takes its incidents, so the streams of one site go to registries of their own, and next to each other Bifrost refuses the second."""
+  sets=[[(FIX/'bundle','line2'),*((PLACEMENT/n/'bundle',VARIANTS[n][3]) for n in ('dedicated','shared'))],
+        [(FIX/'plc-stamped-bundle','line2-plc'),*((PLACEMENT/n/'bundle',VARIANTS[n][3]) for n in ('dedicated-plc','shared-plc'))],
+        [(PLACEMENT/n/'bundle',v[1]) for n,v in STARVATION.items()]]
+  self.assertEqual({s for g in sets for _,s in g},{'line2','line2-plc'}|{v[3] for v in VARIANTS.values()}|{v[1] for v in STARVATION.values()})
+  for n,bundles in enumerate(sets):
+   with tempfile.TemporaryDirectory() as t:
+    later=[b for g in sets[1:] for b in g] if n==0 else [];reg,keys=self.registry(Path(t),bundles+later)
+    for b,s in bundles:
+     with self.subTest(s):
+      a=self.approve(reg,keys,b,s);self.assertEqual(a.get('kind'),'mapping-approval',a)
+      p=java('mapping','publish',reg,b,s,'1.0.0','--approval','approval-'+s);self.assertNotIn('error',p,p)
+      self.assertEqual(java('mapping','status',reg,s)['release']['streamId'],s)
+    for b,s in later:
+     with self.subTest('second judge '+s):
+      judge=next(x for x in ('line2-dedicated','line2-shared','line2') if s.startswith(x));a=self.approve(reg,keys,b,s)
+      self.assertRegex(a.get('error',''),'^mapping\\.incident-scope-taken:.* is judged by stream '+judge+'$')
+    self.assertTrue(java('mapping','catalog',reg)['compatible'])
 if __name__=='__main__':unittest.main()
